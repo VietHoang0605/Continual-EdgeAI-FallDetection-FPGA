@@ -1,0 +1,93 @@
+{
+  "head": {
+    "text": "centroid_ram.sv — Ping-Pong Dual-Bank Read/Write & bank_swap"
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P........."
+    },
+    {
+      "name": "rst_n",
+      "wave": "01........"
+    },
+    {
+      "name": "bank_swap",
+      "wave": "0.....10.."
+    },
+    {
+      "name": "active_bank",
+      "wave": "0......1.."
+    },
+    {
+      "name": "wr_en",
+      "wave": "01.0......"
+    },
+    {
+      "name": "wr_cluster_id[1:0]",
+      "wave": "x=.x......",
+      "data": [
+        "C0"
+      ]
+    },
+    {
+      "name": "wr_word_idx[6:0]",
+      "wave": "x==x......",
+      "data": [
+        "W0",
+        "W78"
+      ]
+    },
+    {
+      "name": "wr_data[127:0]",
+      "wave": "x==x......",
+      "data": [
+        "N_W0",
+        "N_W78"
+      ]
+    },
+    {
+      "name": "rd_en",
+      "wave": "0..1.0.10."
+    },
+    {
+      "name": "rd_cluster_id[1:0]",
+      "wave": "x..=.x.=x.",
+      "data": [
+        "C0",
+        "C0"
+      ]
+    },
+    {
+      "name": "rd_word_idx[6:0]",
+      "wave": "x..==x.=x.",
+      "data": [
+        "W0",
+        "W78",
+        "W0"
+      ]
+    },
+    {
+      "name": "rd_valid",
+      "wave": "0...1.0.10"
+    },
+    {
+      "name": "centroid_word[127:0]",
+      "wave": "x...33..2.",
+      "data": [
+        "B0:W0",
+        "B0:W78",
+        "B1:W0"
+      ]
+    },
+    {
+      "name": "standby_rd_data[127:0]",
+      "wave": "x...22..3.",
+      "data": [
+        "B1:W0",
+        "B1:W78",
+        "B0:W0"
+      ]
+    }
+  ]
+}

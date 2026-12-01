@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1690 800" width="1690" height="800">
+  <defs>
+    <style>
+      .bg { fill: #111827; }
+      .state-box { fill: #0f172a; stroke-width: 2; rx: 12; ry: 12; }
+      .st-idle { stroke: #94a3b8; }
+      .st-init { stroke: #38bdf8; }
+      .st-core { stroke: #2dd4bf; }
+      .st-upd  { stroke: #c084fc; }
+      .st-out  { stroke: #10b981; }
+      .state-name {
+        font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+        font-size: 14.5px;
+        font-weight: 700;
+        fill: #f8fafc;
+        text-anchor: middle;
+        letter-spacing: 0.3px;
+      }
+      .edge {
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .edge-fwd  { stroke: #38bdf8; }
+      .edge-loop { stroke: #f59e0b; }
+      .edge-alt  { stroke: #c084fc; }
+      .edge-out  { stroke: #10b981; }
+      .edge-rst  { stroke: #94a3b8; }
+      .cond {
+        font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        fill: #e2e8f0;
+        paint-order: stroke;
+        stroke: #111827;
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+      .cond-loop { fill: #fde68a; }
+      .cond-alt  { fill: #e9d5ff; }
+      .cond-out  { fill: #a7f3d0; }
+    </style>
+
+    <marker id="arr-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arr-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc" />
+    </marker>
+    <marker id="arr-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+    </marker>
+    <marker id="arr-rst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1690" height="800" />
+
+  <!-- ================= TRANSITION ARROWS ================= -->
+
+  <!-- Reset -> S_IDLE -->
+  <circle cx="308" cy="43" r="6" fill="#94a3b8" />
+  <path class="edge edge-rst" d="M 308 49 L 308 110" marker-end="url(#arr-rst)" />
+  <text class="cond" x="322" y="83" text-anchor="start">!rst_n</text>
+
+  <!-- S_IDLE -> S_INIT_CENTROIDS -->
+  <path class="edge edge-fwd" d="M 416 137 L 640 137" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="528" y="123" text-anchor="middle">start</text>
+
+  <!-- S_INIT_CENTROIDS -> S_CLEAR_ACCUM -->
+  <path class="edge edge-fwd" d="M 856 137 L 1126 137" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="991" y="123" text-anchor="middle">sub_step == 3'd2</text>
+
+  <!-- S_CLEAR_ACCUM -> S_DIST_CALC -->
+  <path class="edge edge-fwd" d="M 1254 164 L 1254 330" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="1268" y="251" text-anchor="start">accum_clear_done</text>
+
+  <!-- S_DIST_CALC -> S_MIN_ASSIGN -->
+  <path class="edge edge-fwd" d="M 1126 357 L 856 357" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="991" y="331" text-anchor="middle">sub_step == 3'd2</text>
+  <text class="cond" x="991" y="346" text-anchor="middle">&amp;&amp; cluster_idx == K_CLUSTERS-1</text>
+
+  <!-- S_MIN_ASSIGN -> S_ACCUM_VOTE -->
+  <path class="edge edge-fwd" d="M 640 357 L 416 357" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="528" y="343" text-anchor="middle">1 clk</text>
+
+  <!-- S_ACCUM_VOTE -> S_DIST_CALC (Sample Loop) -->
+  <path class="edge edge-loop" d="M 308 330 L 308 240 Q 308 228 320 228 L 1182 228 Q 1194 228 1194 240 L 1194 330" marker-end="url(#arr-loop)" />
+  <text class="cond cond-loop" x="750" y="197" text-anchor="middle">sub_step == 3'd2</text>
+  <text class="cond cond-loop" x="750" y="213" text-anchor="middle">&amp;&amp; (sample_idx + 1) &lt; num_samples_reg</text>
+
+  <!-- S_ACCUM_VOTE -> S_UPDATE_CENTROIDS -->
+  <path class="edge edge-fwd" d="M 308 384 L 308 540" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="322" y="411" text-anchor="start">sub_step == 3'd2</text>
+  <text class="cond" x="322" y="427" text-anchor="start">&amp;&amp; (sample_idx + 1) &gt;= num_samples_reg</text>
+
+  <!-- S_UPDATE_CENTROIDS -> S_HANDLE_EMPTY -->
+  <path class="edge edge-alt" d="M 380 540 L 380 484 Q 380 472 392 472 L 640 472" marker-end="url(#arr-alt)" />
+  <text class="cond cond-alt" x="518" y="491" text-anchor="middle">sub_step == 3'd2</text>
+  <text class="cond cond-alt" x="518" y="507" text-anchor="middle">&amp;&amp; empty_cluster_map != '0</text>
+
+  <!-- S_HANDLE_EMPTY -> S_CHECK_CONVERGE -->
+  <path class="edge edge-alt" d="M 856 472 L 1182 472 Q 1194 472 1194 484 L 1194 540" marker-end="url(#arr-alt)" />
+  <text class="cond cond-alt" x="1025" y="458" text-anchor="middle">sub_step == 3'd2</text>
+
+  <!-- S_UPDATE_CENTROIDS -> S_CHECK_CONVERGE (No empty clusters) -->
+  <path class="edge edge-fwd" d="M 416 567 L 1126 567" marker-end="url(#arr-fwd)" />
+  <text class="cond" x="748" y="588" text-anchor="middle">sub_step == 3'd2 &amp;&amp; empty_cluster_map == '0</text>
+
+  <!-- S_CHECK_CONVERGE -> S_CLEAR_ACCUM (Next Iteration Loop) -->
+  <path class="edge edge-loop" d="M 1342 567 L 1412 567 Q 1424 567 1424 555 L 1424 149 Q 1424 137 1412 137 L 1342 137" marker-end="url(#arr-loop)" />
+  <text class="cond cond-loop" x="1438" y="339" text-anchor="start">sub_step == 3'd2</text>
+  <text class="cond cond-loop" x="1438" y="357" text-anchor="start">&amp;&amp; centroid_changed</text>
+  <text class="cond cond-loop" x="1438" y="375" text-anchor="start">&amp;&amp; iter_cnt_reg &lt; MAX_ITER</text>
+
+  <!-- S_CHECK_CONVERGE -> S_STREAM_OUT -->
+  <path class="edge edge-out" d="M 1234 594 L 1234 710" marker-end="url(#arr-out)" />
+  <text class="cond cond-out" x="1248" y="638" text-anchor="start">sub_step == 3'd2</text>
+  <text class="cond cond-out" x="1248" y="655" text-anchor="start">&amp;&amp; (!centroid_changed</text>
+  <text class="cond cond-out" x="1248" y="672" text-anchor="start">|| iter_cnt_reg &gt;= MAX_ITER)</text>
+
+  <!-- S_STREAM_OUT -> S_DONE -->
+  <path class="edge edge-out" d="M 1126 737 L 576 737" marker-end="url(#arr-out)" />
+  <text class="cond cond-out" x="851" y="705" text-anchor="middle">proto_stream_valid &amp;&amp; proto_stream_ready</text>
+  <text class="cond cond-out" x="851" y="722" text-anchor="middle">&amp;&amp; cluster_idx == K_CLUSTERS-1 &amp;&amp; word_idx == N_WORDS-1</text>
+
+  <!-- S_DONE -> S_IDLE -->
+  <path class="edge edge-rst" d="M 360 737 L 112 737 Q 100 737 100 725 L 100 149 Q 100 137 112 137 L 200 137" marker-end="url(#arr-rst)" />
+  <text class="cond" x="280" y="723" text-anchor="middle">1 clk</text>
+
+  <!-- ================= STATE NODES (11 STATES) ================= -->
+
+  <!-- Row 1 -->
+  <rect class="state-box st-idle" x="200" y="110" width="216" height="54" />
+  <text class="state-name" x="308" y="142">S_IDLE</text>
+
+  <rect class="state-box st-init" x="640" y="110" width="216" height="54" />
+  <text class="state-name" x="748" y="142">S_INIT_CENTROIDS</text>
+
+  <rect class="state-box st-init" x="1126" y="110" width="216" height="54" />
+  <text class="state-name" x="1234" y="142">S_CLEAR_ACCUM</text>
+
+  <!-- Row 2 -->
+  <rect class="state-box st-core" x="1126" y="330" width="216" height="54" />
+  <text class="state-name" x="1234" y="362">S_DIST_CALC</text>
+
+  <rect class="state-box st-core" x="640" y="330" width="216" height="54" />
+  <text class="state-name" x="748" y="362">S_MIN_ASSIGN</text>
+
+  <rect class="state-box st-core" x="200" y="330" width="216" height="54" />
+  <text class="state-name" x="308" y="362">S_ACCUM_VOTE</text>
+
+  <!-- Row 3 -->
+  <rect class="state-box st-upd" x="640" y="445" width="216" height="54" />
+  <text class="state-name" x="748" y="477">S_HANDLE_EMPTY</text>
+
+  <rect class="state-box st-upd" x="200" y="540" width="216" height="54" />
+  <text class="state-name" x="308" y="572">S_UPDATE_CENTROIDS</text>
+
+  <rect class="state-box st-upd" x="1126" y="540" width="216" height="54" />
+  <text class="state-name" x="1234" y="572">S_CHECK_CONVERGE</text>
+
+  <!-- Row 4 -->
+  <rect class="state-box st-out" x="1126" y="710" width="216" height="54" />
+  <text class="state-name" x="1234" y="742">S_STREAM_OUT</text>
+
+  <rect class="state-box st-out" x="360" y="710" width="216" height="54" />
+  <text class="state-name" x="468" y="742">S_DONE</text>
+</svg>

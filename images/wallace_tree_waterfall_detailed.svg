@@ -1,0 +1,502 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1480" width="100%" height="100%" style="background-color: #080c14; font-family: 'Consolas', 'Fira Code', 'Segoe UI', monospace;">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="eda-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b"/>
+    </pattern>
+
+    <!-- Arrow Markers -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+
+    <!-- Shadow -->
+    <filter id="block-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#080c14"/>
+  <rect width="100%" height="100%" fill="url(#eda-grid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <rect x="30" y="20" width="1860" height="85" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="2" filter="url(#block-shadow)"/>
+  <text x="55" y="55" font-size="22" font-weight="bold" fill="#38bdf8" letter-spacing="1">
+    SƠ ĐỒ DÒNG CHẢY THÁC NƯỚC (WATERFALL SCHEMATIC): CÂY CỘNG WALLACE TREE 7 TẦNG
+  </text>
+  <text x="55" y="82" font-size="13" fill="#94a3b8">
+    GIẢI PHẪU CHI TIẾT TỪNG TẦNG NÉN BIT VÀ DỊCH CHUYỂN TRỌNG SỐ TỪ 128 DÂY VÀO (2⁰) ĐẾN SỐ NHỊ PHÂN 8-BIT RA (2⁰ .. 2⁷)
+  </text>
+  <g transform="translate(1480, 36)">
+    <rect x="0" y="0" width="180" height="28" rx="5" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="90" y="19" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">Trễ logic: ~2.1 ns (0 DSP)</text>
+    <rect x="195" y="0" width="180" height="28" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="285" y="19" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Chu kỳ: 1 clock @ 50MHz</text>
+  </g>
+
+  <!-- ==================== WEIGHT LANES HEADER (COLUMNS 2^0 TO 2^7) ==================== -->
+  <!-- 8 Columns: x starts at 280, width = 180 each. 280 + 8*190 = 1800 -->
+  <g transform="translate(0, 125)">
+    <!-- Level Tag column -->
+    <rect x="30" y="0" width="220" height="42" rx="6" fill="#1e293b" stroke="#475569"/>
+    <text x="140" y="26" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">TẦNG NÉN (LEVEL)</text>
+
+    <!-- Col 0: 2^0 -->
+    <rect x="270" y="0" width="180" height="42" rx="6" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="360" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 0: Trọng số 2⁰</text>
+    <text x="360" y="35" font-size="10" fill="#bae6fd" text-anchor="middle">(Hàng đơn vị: ×1)</text>
+
+    <!-- Col 1: 2^1 -->
+    <rect x="470" y="0" width="180" height="42" rx="6" fill="#c2410c" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="560" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 1: Trọng số 2¹</text>
+    <text x="560" y="35" font-size="10" fill="#fed7aa" text-anchor="middle">(Hàng đôi: ×2)</text>
+
+    <!-- Col 2: 2^2 -->
+    <rect x="670" y="0" width="180" height="42" rx="6" fill="#15803d" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="760" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 2: Trọng số 2²</text>
+    <text x="760" y="35" font-size="10" fill="#bbf7d0" text-anchor="middle">(Hàng bốn: ×4)</text>
+
+    <!-- Col 3: 2^3 -->
+    <rect x="870" y="0" width="180" height="42" rx="6" fill="#7e22ce" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="960" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 3: Trọng số 2³</text>
+    <text x="960" y="35" font-size="10" fill="#e9d5ff" text-anchor="middle">(Hàng tám: ×8)</text>
+
+    <!-- Col 4: 2^4 -->
+    <rect x="1070" y="0" width="180" height="42" rx="6" fill="#a16207" stroke="#facc15" stroke-width="1.5"/>
+    <text x="1160" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 4: Trọng số 2⁴</text>
+    <text x="1160" y="35" font-size="10" fill="#fef08a" text-anchor="middle">(Hàng mười sáu: ×16)</text>
+
+    <!-- Col 5: 2^5 -->
+    <rect x="1270" y="0" width="180" height="42" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="1360" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 5: Trọng số 2⁵</text>
+    <text x="1360" y="35" font-size="10" fill="#99f6e4" text-anchor="middle">(Hàng ba mươi hai: ×32)</text>
+
+    <!-- Col 6: 2^6 -->
+    <rect x="1470" y="0" width="180" height="42" rx="6" fill="#be123c" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="1560" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 6: Trọng số 2⁶</text>
+    <text x="1560" y="35" font-size="10" fill="#fecdd3" text-anchor="middle">(Hàng sáu tư: ×64)</text>
+
+    <!-- Col 7: 2^7 -->
+    <rect x="1670" y="0" width="180" height="42" rx="6" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="1760" y="20" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">CỘT 7: Trọng số 2⁷</text>
+    <text x="1760" y="35" font-size="10" fill="#c7d2fe" text-anchor="middle">(Hàng cực đại: ×128)</text>
+  </g>
+
+  <!-- Vertical dashed column guides -->
+  <line x1="260" y1="180" x2="260" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="460" y1="180" x2="460" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="660" y1="180" x2="660" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="860" y1="180" x2="860" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="1060" y1="180" x2="1060" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="1260" y1="180" x2="1260" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="1460" y1="180" x2="1460" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="1660" y1="180" x2="1660" y2="1440" stroke="#334155" stroke-dasharray="4 4"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 0: TOP INPUTS (y: 190 -> 240)                                  -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 190)">
+    <!-- Label -->
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="110" y="24" font-size="12" font-weight="bold" fill="#38bdf8" text-anchor="middle">ĐẦU VÀO GỐC (L0)</text>
+    <text x="110" y="42" font-size="10" fill="#94a3b8" text-anchor="middle">diff_bits[127:0] (Từ Tầng 1 XOR)</text>
+
+    <!-- 128 Bits in Col 0 -->
+    <g transform="translate(240, 0)">
+      <rect x="0" y="0" width="180" height="50" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+      <text x="90" y="24" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">128 BITS (2⁰)</text>
+      <text x="90" y="42" font-size="10" fill="#bae6fd" text-anchor="middle">Tất cả đều mang trọng số 1</text>
+    </g>
+
+    <!-- Empty other columns -->
+    <text x="530" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="730" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="930" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="1130" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="1330" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="1530" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+    <text x="1730" y="30" font-size="12" fill="#475569" text-anchor="middle">0 bit</text>
+  </g>
+
+  <!-- Arrow down into Level 1 -->
+  <line x1="360" y1="240" x2="360" y2="275" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 1 COMPRESSION (y: 275 -> 410)                                  -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 275)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="220" height="135" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="8" fill="#0284c7"/>
+    <text x="110" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG NÉN 1 (LEVEL 1)</text>
+    <text x="15" y="52" font-size="11" fill="#f8fafc">Nhận vào: 128 bit</text>
+    <text x="15" y="74" font-size="11" fill="#38bdf8">• 42 Full Adders (3:2)</text>
+    <text x="25" y="90" font-size="10" fill="#94a3b8">(42 × 3 = 126 bit)</text>
+    <text x="15" y="108" font-size="11" fill="#38bdf8">• 1 Half Adder (2:2)</text>
+    <text x="25" y="124" font-size="10" fill="#94a3b8">(1 × 2 = 2 bit còn lại)</text>
+
+    <!-- Operation in Col 0 -->
+    <g transform="translate(240, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="90" y="24" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">CỘT 2⁰ NÉN 128 BITS</text>
+      
+      <rect x="10" y="35" width="160" height="42" rx="4" fill="#0f172a" stroke="#0284c7"/>
+      <text x="90" y="52" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">42 FA + 1 HA</text>
+      <text x="90" y="68" font-size="9" fill="#38bdf8" text-anchor="middle">Ăn trọn vẹn 128 bit vào</text>
+
+      <!-- Outputs generated -->
+      <text x="15" y="96" font-size="10" font-weight="bold" fill="#38bdf8">↓ 43 Sum (Đi thẳng 2⁰)</text>
+      <text x="15" y="118" font-size="10" font-weight="bold" fill="#fb923c">↘ 43 Carry (Rơi sang 2¹)</text>
+    </g>
+
+    <!-- Result after Level 1 -->
+    <g transform="translate(240, 145)">
+      <!-- Col 0: 43 bits -->
+      <rect x="0" y="0" width="180" height="32" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="90" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">43 BITS (2⁰)</text>
+
+      <!-- Col 1: 43 bits -->
+      <rect x="200" y="0" width="180" height="32" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+      <text x="290" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">43 BITS (2¹)</text>
+
+      <!-- Badge total -->
+      <rect x="400" y="3" width="150" height="26" rx="4" fill="#1e293b" stroke="#4ade80"/>
+      <text x="475" y="20" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">CÒN LẠI: 86 BITS</text>
+    </g>
+  </g>
+
+  <!-- Cascading Wires L1 -> L2 -->
+  <!-- Sum goes straight down Col 0 -->
+  <line x1="360" y1="410" x2="360" y2="452" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <!-- Carry flows diagonally into Col 1 -->
+  <path d="M 440 390 L 560 420 L 560 452" fill="none" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 2 COMPRESSION (y: 455 -> 590)                                  -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 455)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="220" height="135" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="8" fill="#0284c7"/>
+    <text x="110" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG NÉN 2 (LEVEL 2)</text>
+    <text x="15" y="52" font-size="11" fill="#f8fafc">Nhận vào: 86 bit</text>
+    <text x="15" y="72" font-size="10" fill="#94a3b8">• Cột 0: 43 bit (2⁰)</text>
+    <text x="15" y="90" font-size="10" fill="#94a3b8">• Cột 1: 43 bit (2¹)</text>
+    <text x="15" y="112" font-size="11" fill="#4ade80">Tổng FAs: 28 FA</text>
+    <text x="15" y="128" font-size="10" fill="#f59e0b">Bit trôi tự do: 2 bit</text>
+
+    <!-- Col 0 in Level 2: 43 bits -> 14 FA (42 bit) + 1 trôi -->
+    <g transform="translate(240, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">CỘT 2⁰: 43 BITS VÀO</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="90" y="48" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">14 FA (Ăn 42 bit)</text>
+      <text x="90" y="62" font-size="9" fill="#f59e0b" text-anchor="middle">+ 1 bit trôi thẳng xuống</text>
+      <text x="15" y="92" font-size="10" fill="#38bdf8">↓ 14 Sum + 1 trôi = 15 (2⁰)</text>
+      <text x="15" y="115" font-size="10" fill="#fb923c">↘ 14 Carry (Rơi sang 2¹)</text>
+    </g>
+
+    <!-- Col 1 in Level 2: 43 bits -> 14 FA (42 bit) + 1 trôi -->
+    <g transform="translate(440, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">CỘT 2¹: 43 BITS VÀO</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#fb923c"/>
+      <text x="90" y="48" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">14 FA (Ăn 42 bit)</text>
+      <text x="90" y="62" font-size="9" fill="#f59e0b" text-anchor="middle">+ 1 bit trôi thẳng xuống</text>
+      <text x="15" y="92" font-size="10" fill="#fb923c">↓ 14 Sum + 1 trôi = 15 (2¹)</text>
+      <text x="15" y="115" font-size="10" fill="#4ade80">↘ 14 Carry (Rơi sang 2²)</text>
+    </g>
+
+    <!-- Result after Level 2 -->
+    <g transform="translate(240, 145)">
+      <!-- Col 0: 15 bits -->
+      <rect x="0" y="0" width="180" height="32" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="90" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">15 BITS (2⁰)</text>
+
+      <!-- Col 1: 15 + 14 = 29 bits -->
+      <rect x="200" y="0" width="180" height="32" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+      <text x="290" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">29 BITS (2¹)</text>
+
+      <!-- Col 2: 14 bits -->
+      <rect x="400" y="0" width="180" height="32" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="490" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">14 BITS (2²)</text>
+
+      <!-- Badge total -->
+      <rect x="600" y="3" width="150" height="26" rx="4" fill="#1e293b" stroke="#4ade80"/>
+      <text x="675" y="20" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">CÒN LẠI: 58 BITS</text>
+    </g>
+  </g>
+
+  <!-- Cascading Wires L2 -> L3 -->
+  <line x1="360" y1="590" x2="360" y2="632" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="560" y1="590" x2="560" y2="632" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+  <line x1="760" y1="590" x2="760" y2="632" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 3 COMPRESSION (y: 635 -> 770)                                  -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 635)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="220" height="135" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="8" fill="#0284c7"/>
+    <text x="110" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG NÉN 3 (LEVEL 3)</text>
+    <text x="15" y="52" font-size="11" fill="#f8fafc">Nhận vào: 58 bit</text>
+    <text x="15" y="72" font-size="10" fill="#94a3b8">• Cột 0: 15 bit → 5 FA</text>
+    <text x="15" y="90" font-size="10" fill="#94a3b8">• Cột 1: 29 bit → 9 FA + 1 HA</text>
+    <text x="15" y="108" font-size="10" fill="#94a3b8">• Cột 2: 14 bit → 4 FA + 1 HA</text>
+    <text x="15" y="126" font-size="11" fill="#4ade80">Tổng: 18 FA + 2 HA</text>
+
+    <!-- Col 0: 15 in -> 5 FA -> 5 Sum(2^0), 5 Carry(2^1) -->
+    <g transform="translate(240, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">CỘT 2⁰: 15 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Full Adders</text>
+      <text x="15" y="92" font-size="10" fill="#38bdf8">↓ 5 Sum (2⁰)</text>
+      <text x="15" y="115" font-size="10" fill="#fb923c">↘ 5 Carry (Rơi sang 2¹)</text>
+    </g>
+
+    <!-- Col 1: 29 in -> 9 FA + 1 HA -> 10 Sum(2^1), 10 Carry(2^2) -->
+    <g transform="translate(440, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">CỘT 2¹: 29 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#fb923c"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">9 FA + 1 HA</text>
+      <text x="15" y="92" font-size="10" fill="#fb923c">↓ 10 Sum (2¹)</text>
+      <text x="15" y="115" font-size="10" fill="#4ade80">↘ 10 Carry (Rơi sang 2²)</text>
+    </g>
+
+    <!-- Col 2: 14 in -> 4 FA + 1 HA -> 5 Sum(2^2), 5 Carry(2^3) -->
+    <g transform="translate(640, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#4ade80" text-anchor="middle">CỘT 2²: 14 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#4ade80"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4 FA + 1 HA</text>
+      <text x="15" y="92" font-size="10" fill="#4ade80">↓ 5 Sum (2²)</text>
+      <text x="15" y="115" font-size="10" fill="#c084fc">↘ 5 Carry (Rơi sang 2³)</text>
+    </g>
+
+    <!-- Result after Level 3 -->
+    <g transform="translate(240, 145)">
+      <!-- Col 0: 5 -->
+      <rect x="0" y="0" width="180" height="32" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="90" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5 BITS (2⁰)</text>
+      <!-- Col 1: 5 + 10 = 15 -->
+      <rect x="200" y="0" width="180" height="32" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+      <text x="290" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">15 BITS (2¹)</text>
+      <!-- Col 2: 10 + 5 = 15 -->
+      <rect x="400" y="0" width="180" height="32" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="490" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">15 BITS (2²)</text>
+      <!-- Col 3: 5 -->
+      <rect x="600" y="0" width="180" height="32" rx="4" fill="#581c87" stroke="#c084fc"/>
+      <text x="690" y="21" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5 BITS (2³)</text>
+
+      <rect x="800" y="3" width="150" height="26" rx="4" fill="#1e293b" stroke="#4ade80"/>
+      <text x="875" y="20" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">CÒN LẠI: 40 BITS</text>
+    </g>
+  </g>
+
+  <!-- Cascading Wires L3 -> L4 -->
+  <line x1="360" y1="770" x2="360" y2="812" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="560" y1="770" x2="560" y2="812" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+  <line x1="760" y1="770" x2="760" y2="812" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <line x1="960" y1="770" x2="960" y2="812" stroke="#c084fc" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 4 COMPRESSION (y: 815 -> 950)                                  -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 815)">
+    <rect x="0" y="0" width="220" height="135" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="8" fill="#0284c7"/>
+    <text x="110" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG NÉN 4 (LEVEL 4)</text>
+    <text x="15" y="52" font-size="11" fill="#f8fafc">Nhận vào: 40 bit</text>
+    <text x="15" y="72" font-size="10" fill="#94a3b8">• Cột 0: 5 bit → 1 FA + 1 HA</text>
+    <text x="15" y="90" font-size="10" fill="#94a3b8">• Cột 1: 15 bit → 5 FA</text>
+    <text x="15" y="108" font-size="10" fill="#94a3b8">• Cột 2: 15 bit → 5 FA</text>
+    <text x="15" y="126" font-size="10" fill="#94a3b8">• Cột 3: 5 bit → 1 FA + 1 HA</text>
+
+    <!-- Col 0: 5 -> 1 FA + 1 HA -> 2 Sum, 2 Carry -->
+    <g transform="translate(240, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">CỘT 2⁰: 5 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 FA + 1 HA</text>
+      <text x="15" y="92" font-size="10" fill="#38bdf8">↓ 2 Sum (2⁰)</text>
+      <text x="15" y="115" font-size="10" fill="#fb923c">↘ 2 Carry (Sang 2¹)</text>
+    </g>
+
+    <!-- Col 1: 15 -> 5 FA -> 5 Sum, 5 Carry -->
+    <g transform="translate(440, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#fb923c" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">CỘT 2¹: 15 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#fb923c"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Full Adders</text>
+      <text x="15" y="92" font-size="10" fill="#fb923c">↓ 5 Sum (2¹)</text>
+      <text x="15" y="115" font-size="10" fill="#4ade80">↘ 5 Carry (Sang 2²)</text>
+    </g>
+
+    <!-- Col 2: 15 -> 5 FA -> 5 Sum, 5 Carry -->
+    <g transform="translate(640, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#4ade80" text-anchor="middle">CỘT 2²: 15 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#4ade80"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5 Full Adders</text>
+      <text x="15" y="92" font-size="10" fill="#4ade80">↓ 5 Sum (2²)</text>
+      <text x="15" y="115" font-size="10" fill="#c084fc">↘ 5 Carry (Sang 2³)</text>
+    </g>
+
+    <!-- Col 3: 5 -> 1 FA + 1 HA -> 2 Sum, 2 Carry -->
+    <g transform="translate(840, 0)">
+      <rect x="0" y="0" width="180" height="135" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.8"/>
+      <text x="90" y="22" font-size="10" font-weight="bold" fill="#c084fc" text-anchor="middle">CỘT 2³: 5 BITS</text>
+      <rect x="10" y="32" width="160" height="38" rx="4" fill="#0f172a" stroke="#c084fc"/>
+      <text x="90" y="54" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 FA + 1 HA</text>
+      <text x="15" y="92" font-size="10" fill="#c084fc">↓ 2 Sum (2³)</text>
+      <text x="15" y="115" font-size="10" fill="#facc15">↘ 2 Carry (Sang 2⁴)</text>
+    </g>
+
+    <!-- Result after Level 4 -->
+    <g transform="translate(240, 145)">
+      <rect x="0" y="0" width="180" height="32" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="90" y="21" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BITS (2⁰)</text>
+      <rect x="200" y="0" width="180" height="32" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+      <text x="290" y="21" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">7 BITS (2¹)</text>
+      <rect x="400" y="0" width="180" height="32" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="490" y="21" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">10 BITS (2²)</text>
+      <rect x="600" y="0" width="180" height="32" rx="4" fill="#581c87" stroke="#c084fc"/>
+      <text x="690" y="21" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">7 BITS (2³)</text>
+      <rect x="800" y="0" width="180" height="32" rx="4" fill="#713f12" stroke="#facc15"/>
+      <text x="890" y="21" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BITS (2⁴)</text>
+
+      <rect x="1000" y="3" width="150" height="26" rx="4" fill="#1e293b" stroke="#4ade80"/>
+      <text x="1075" y="20" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">CÒN LẠI: 28 BITS</text>
+    </g>
+  </g>
+
+  <!-- Cascading Wires L4 -> L5 -->
+  <line x1="360" y1="950" x2="360" y2="992" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="560" y1="950" x2="560" y2="992" stroke="#fb923c" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+  <line x1="760" y1="950" x2="760" y2="992" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <line x1="960" y1="950" x2="960" y2="992" stroke="#c084fc" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <line x1="1160" y1="950" x2="1160" y2="992" stroke="#facc15" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 5 & LEVEL 6 RAPID COMPRESSION (y: 995 -> 1160)                 -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 995)">
+    <!-- Level 5 Card -->
+    <rect x="0" y="0" width="220" height="75" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="0" y="0" width="220" height="24" rx="6" fill="#0284c7"/>
+    <text x="110" y="16" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG 5: NÉN 28 → 21 BITS</text>
+    <text x="12" y="42" font-size="10" fill="#f8fafc">Cột 0 còn đúng 1 bit (Xong LSB 2⁰!)</text>
+    <text x="12" y="60" font-size="9" fill="#94a3b8">Cột 1..4 nén dồn carry lên 2⁵ (32)</text>
+
+    <!-- Level 5 Summary Row across columns -->
+    <g transform="translate(240, 10)">
+      <rect x="0" y="0" width="180" height="30" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="90" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 BIT (2⁰ - Chốt Xong!)</text>
+      <rect x="200" y="0" width="180" height="30" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+      <text x="290" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4 BITS (2¹)</text>
+      <rect x="400" y="0" width="180" height="30" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="490" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">6 BITS (2²)</text>
+      <rect x="600" y="0" width="180" height="30" rx="4" fill="#581c87" stroke="#c084fc"/>
+      <text x="690" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">6 BITS (2³)</text>
+      <rect x="800" y="0" width="180" height="30" rx="4" fill="#713f12" stroke="#facc15"/>
+      <text x="890" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3 BITS (2⁴)</text>
+      <rect x="1000" y="0" width="180" height="30" rx="4" fill="#134e4a" stroke="#2dd4bf"/>
+      <text x="1090" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 BIT (2⁵)</text>
+    </g>
+
+    <!-- Level 6 Card -->
+    <g transform="translate(0, 85)">
+      <rect x="0" y="0" width="220" height="75" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="0" y="0" width="220" height="24" rx="6" fill="#0284c7"/>
+      <text x="110" y="16" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">TẦNG 6: NÉN 21 → 12 BITS</text>
+      <text x="12" y="42" font-size="10" fill="#f8fafc">Cột 0..1 đã chốt xong 1 bit</text>
+      <text x="12" y="60" font-size="9" fill="#94a3b8">Quy toàn bộ về đúng 2 vector 8-bit</text>
+
+      <!-- Level 6 Row -->
+      <g transform="translate(240, 10)">
+        <rect x="0" y="0" width="180" height="30" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+        <text x="90" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 BIT (2⁰)</text>
+        <rect x="200" y="0" width="180" height="30" rx="4" fill="#7c2d12" stroke="#fb923c"/>
+        <text x="290" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 BIT (2¹ - Chốt!)</text>
+        <rect x="400" y="0" width="180" height="30" rx="4" fill="#064e3b" stroke="#4ade80"/>
+        <text x="490" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BITS (2²)</text>
+        <rect x="600" y="0" width="180" height="30" rx="4" fill="#581c87" stroke="#c084fc"/>
+        <text x="690" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3 BITS (2³)</text>
+        <rect x="800" y="0" width="180" height="30" rx="4" fill="#713f12" stroke="#facc15"/>
+        <text x="890" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BITS (2⁴)</text>
+        <rect x="1000" y="0" width="180" height="30" rx="4" fill="#134e4a" stroke="#2dd4bf"/>
+        <text x="1090" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2 BITS (2⁵)</text>
+        <rect x="1200" y="0" width="180" height="30" rx="4" fill="#881337" stroke="#fb7185"/>
+        <text x="1290" y="20" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1 BIT (2⁶)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================================================================== -->
+  <!-- LEVEL 7: FINAL CARRY-PROPAGATE ADDER (y: 1185 -> 1420)              -->
+  <!-- ==================================================================== -->
+  <g transform="translate(30, 1185)">
+    <rect x="0" y="0" width="1860" height="235" rx="10" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="1860" height="32" rx="10" fill="#6d28d9"/>
+    <text x="930" y="22" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      TẦNG 7 (ĐÍCH ĐẾN CUỐI CÙNG): BỘ CỘNG NHANH CPA 8-BIT GHÉP 2 VECTOR CUỐI
+    </text>
+
+    <!-- Two Final Vectors Presentation -->
+    <g transform="translate(40, 50)">
+      <!-- Vector A: Sum -->
+      <rect x="0" y="0" width="600" height="42" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="15" y="26" font-size="12" font-weight="bold" fill="#38bdf8">VECTOR A (SUM VECTOR):</text>
+      <text x="260" y="26" font-size="13" font-weight="bold" fill="#ffffff">final_sum_vec[7:0] = [S₇, S₆, S₅, S₄, S₃, S₂, S₁, S₀]</text>
+
+      <!-- Plus Operator -->
+      <circle cx="300" cy="65" r="15" fill="#6d28d9"/>
+      <text x="300" y="72" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">+</text>
+
+      <!-- Vector B: Carry -->
+      <rect x="0" y="90" width="600" height="42" rx="6" fill="#0f172a" stroke="#fb923c" stroke-width="1.8"/>
+      <text x="15" y="116" font-size="12" font-weight="bold" fill="#fb923c">VECTOR B (CARRY VECTOR):</text>
+      <text x="260" y="116" font-size="13" font-weight="bold" fill="#ffffff">final_carry_vec[7:0] = [C₇, C₆, C₅, C₄, C₃, C₂, C₁, 0]</text>
+    </g>
+
+    <!-- Fast Adder Block -->
+    <g transform="translate(700, 50)">
+      <rect x="0" y="0" width="380" height="132" rx="8" fill="#2e1065" stroke="#a855f7" stroke-width="2"/>
+      <text x="190" y="32" font-size="14" font-weight="bold" fill="#f8fafc" text-anchor="middle">8-BIT FAST ADDER (CPA)</text>
+      <text x="190" y="55" font-size="11" fill="#ddd6fe" text-anchor="middle">Brent-Kung / Sklansky Architecture</text>
+      <line x1="30" y1="70" x2="350" y2="70" stroke="#7e22ce" stroke-width="1"/>
+      <text x="190" y="95" font-size="11" fill="#cbd5e1" text-anchor="middle">Cộng 2 số 8-bit trong ~0.3 ns</text>
+      <text x="190" y="115" font-size="10" fill="#4ade80" text-anchor="middle">Không tiêu tốn bất kỳ bộ nhân DSP nào!</text>
+    </g>
+
+    <!-- Arrow from Adder to Final Result -->
+    <line x1="1080" y1="116" x2="1180" y2="116" stroke="#4ade80" stroke-width="4" marker-end="url(#arr-green)"/>
+
+    <!-- Final Output Result Tag -->
+    <g transform="translate(1180, 50)">
+      <rect x="0" y="0" width="640" height="132" rx="8" fill="#064e3b" stroke="#4ade80" stroke-width="2.5"/>
+      <text x="320" y="35" font-size="12" font-weight="bold" fill="#a7f3d0" text-anchor="middle">KHOẢNG CÁCH HAMMING TỨC THỜI CỦA TỪ 128-BIT:</text>
+      <text x="320" y="75" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">word_hamming_dist[7:0]</text>
+      <text x="320" y="105" font-size="13" font-weight="bold" fill="#4ade80" text-anchor="middle">
+        GIÁ TRỊ NGUYÊN: TỪ 0 ĐẾN 128 (ĐÚNG 1 CHU KỲ CLOCK 20 NS)
+      </text>
+    </g>
+  </g>
+
+</svg>

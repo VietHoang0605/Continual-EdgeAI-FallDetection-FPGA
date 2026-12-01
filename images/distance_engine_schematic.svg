@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --chart-1: #38bdf8;
+      --chart-2: #2dd4bf;
+      --chart-4: #c084fc;
+      --error: #f43f5e;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+    svg { background-color: #111827; }
+    .wire { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-bus { stroke-width: 2.6; }
+    .wire-ctrl { stroke-dasharray: 5 3; stroke-width: 1.8; }
+    svg text { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    svg text.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="560" fill="#111827" />
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4)" />
+    </marker>
+  </defs>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="12" y="12" width="1176" height="48" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="26" y="33" font-size="14.5" font-weight="700" fill="var(--chart-1)">
+    SƠ ĐỒ KHỐI RTL: distance_engine.sv (128-bit SIMD Hamming Distance Engine · 0 DSP)
+  </text>
+  <text x="26" y="50" font-size="11" fill="var(--muted-foreground)" class="mono">
+    D_WIDTH = 10.000b · BUS_WIDTH = 128b · N_WORDS = 79 (W0..W78) · Quartus 20.1 Fit: 218.9 ALMs · 328 ALUTs · 21 Regs · 0 DSP
+  </text>
+
+  <!-- ==================== STAGE BANDS ==================== -->
+  <g opacity="0.6">
+    <rect x="200" y="72" width="248" height="474" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+    <text x="324" y="534" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">
+      TẦNG 1: XOR 128b &amp; MẶT NẠ WORD 78
+    </text>
+
+    <rect x="492" y="72" width="256" height="474" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+    <text x="620" y="534" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">
+      TẦNG 2: CÂY CỘNG WALLACE TREE 7 TẦNG
+    </text>
+
+    <rect x="812" y="72" width="206" height="474" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+    <text x="915" y="534" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">
+      TẦNG 3: BỘ TÍCH LŨY 16-BIT
+    </text>
+  </g>
+
+  <!-- ==================== LEFT INPUT PORTS RAIL ==================== -->
+  <g id="inputs-rail">
+    <text x="12" y="88" font-size="11" font-weight="700" fill="var(--muted-foreground)">INPUT PORTS (7)</text>
+
+    <rect x="12" y="102" width="166" height="40" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+    <text x="20" y="119" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">sample_word</text>
+    <text x="20" y="134" font-size="10" fill="var(--chart-1)" class="mono">[127:0] (sample_ram)</text>
+
+    <rect x="12" y="162" width="166" height="40" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+    <text x="20" y="179" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">centroid_word</text>
+    <text x="20" y="194" font-size="10" fill="var(--chart-1)" class="mono">[127:0] (centroid_ram)</text>
+
+    <rect x="12" y="236" width="166" height="36" rx="6" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+    <text x="20" y="252" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">is_last_word</text>
+    <text x="20" y="266" font-size="10" fill="var(--warning)" class="mono">1b (Word 78 Mask)</text>
+
+    <rect x="12" y="342" width="166" height="28" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+    <text x="20" y="360" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">clk</text>
+    <text x="170" y="360" text-anchor="end" font-size="10" fill="var(--chart-2)" class="mono">1b · 50MHz</text>
+
+    <rect x="12" y="382" width="166" height="28" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+    <text x="20" y="400" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">rst_n</text>
+    <text x="170" y="400" text-anchor="end" font-size="10" fill="var(--error)" class="mono">1b · Async Low</text>
+
+    <rect x="12" y="422" width="166" height="28" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+    <text x="20" y="440" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">accum_clr</text>
+    <text x="170" y="440" text-anchor="end" font-size="10" fill="var(--chart-2)" class="mono">1b · Clear/W0</text>
+
+    <rect x="12" y="462" width="166" height="28" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+    <text x="20" y="480" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">accum_en</text>
+    <text x="170" y="480" text-anchor="end" font-size="10" fill="var(--chart-2)" class="mono">1b · Acc Enable</text>
+  </g>
+
+  <!-- ==================== RIGHT OUTPUT PORT RAIL ==================== -->
+  <g id="outputs-rail">
+    <text x="1188" y="88" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted-foreground)">OUTPUT PORT (1)</text>
+    <rect x="1044" y="384" width="144" height="46" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+    <text x="1054" y="404" font-size="11.5" font-weight="700" fill="var(--foreground)" class="mono">total_dist</text>
+    <text x="1054" y="421" font-size="10" fill="var(--success)" class="mono">[15:0] (0 .. 10.000)</text>
+  </g>
+
+  <!-- ==================== WIRES LAYER ==================== -->
+  <g id="wires-layer">
+    <path class="wire wire-bus" d="M 178 122 L 204 122" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <path class="wire wire-bus" d="M 178 182 L 204 182" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <path class="wire wire-ctrl" d="M 178 254 L 204 254" stroke="var(--warning)" marker-end="url(#arr-amber)" />
+
+    <path class="wire wire-bus" d="M 438 196 L 496 196" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <text x="469" y="185" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--chart-4)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">diff_bits</text>
+    <text x="469" y="211" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">[127:0]</text>
+
+    <path class="wire wire-bus" d="M 740 186 L 814 186" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <circle cx="776" cy="186" r="3" fill="var(--chart-4)" />
+    <path class="wire wire-bus" d="M 776 186 L 776 322 L 814 322" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <text x="778" y="164" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--chart-4)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">word_dist</text>
+    <text x="778" y="176" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">[7:0]</text>
+
+    <path class="wire wire-bus" d="M 915 218 L 915 280" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <text x="922" y="253" font-size="9.5" font-weight="600" fill="var(--chart-1)" class="mono">next_accum[15:0]</text>
+
+    <path class="wire wire-ctrl" d="M 178 356 L 814 356" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+    <path class="wire wire-ctrl" d="M 178 396 L 814 396" stroke="var(--error)" marker-end="url(#arr-red)" />
+    <path class="wire wire-ctrl" d="M 178 436 L 814 436" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+    <path class="wire wire-ctrl" d="M 178 476 L 814 476" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+
+    <path class="wire wire-bus" d="M 1010 407 L 1038 407" stroke="var(--success)" marker-end="url(#arr-green)" />
+    <circle cx="1026" cy="407" r="3" fill="var(--success)" />
+    <path class="wire wire-bus" d="M 1026 407 L 1026 156 L 1016 156" stroke="var(--success)" marker-end="url(#arr-green)" />
+    <text x="1036" y="270" font-size="9.5" font-weight="600" fill="var(--success)" class="mono" transform="rotate(-90 1036 270)" text-anchor="middle">total_dist feedback [15:0]</text>
+  </g>
+
+  <!-- ==================== BLOCK 1: XOR + WORD 78 MASK ==================== -->
+  <g id="stage-1">
+    <rect x="210" y="88" width="228" height="226" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+    <rect x="210" y="88" width="228" height="26" rx="10" fill="var(--chart-1)" fill-opacity="0.16" />
+    <text x="220" y="105" font-size="11.5" font-weight="700" fill="var(--chart-1)">TẦNG 1: XOR 128b &amp; MẶT NẠ</text>
+
+    <rect x="220" y="122" width="208" height="62" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="228" y="140" font-size="10.5" font-weight="600" fill="var(--foreground)">128x Cổng XOR Song Song</text>
+    <text x="228" y="157" font-size="10" fill="var(--chart-1)" class="mono">sample_word ^ centroid_word</text>
+    <text x="228" y="173" font-size="9.5" fill="var(--muted-foreground)">Đánh dấu bit lệch bằng '1'</text>
+
+    <rect x="220" y="192" width="208" height="82" rx="6" fill="var(--background)" stroke="var(--warning)" stroke-opacity="0.6" />
+    <text x="228" y="210" font-size="10.5" font-weight="600" fill="var(--warning)">MUX Mặt Nạ Word 78 (Zero-Pad)</text>
+    <text x="228" y="228" font-size="10" fill="var(--muted-foreground)" class="mono">is_last_word=0: giữ đủ 128b</text>
+    <text x="228" y="245" font-size="10" fill="var(--warning)" class="mono">is_last_word=1: giữ [15:0]</text>
+    <text x="228" y="261" font-size="9.5" fill="var(--muted-foreground)" class="mono">  &amp; ép 112 bit cao [127:16]=0</text>
+
+    <rect x="220" y="284" width="126" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="283" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · 0 clk</text>
+    <rect x="352" y="284" width="76" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.15" />
+    <text x="390" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-1)" class="mono">L120–130</text>
+  </g>
+
+  <!-- ==================== BLOCK 2: 7-LEVEL WALLACE TREE ==================== -->
+  <g id="stage-2">
+    <rect x="502" y="88" width="238" height="226" rx="10" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2" />
+    <rect x="502" y="88" width="238" height="26" rx="10" fill="var(--chart-4)" fill-opacity="0.16" />
+    <text x="512" y="105" font-size="11.5" font-weight="700" fill="var(--chart-4)">TẦNG 2: WALLACE TREE 7 TẦNG</text>
+
+    <rect x="512" y="122" width="218" height="28" rx="5" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="621" y="140" text-anchor="middle" font-size="10" fill="var(--foreground)" class="mono">L1: 128b → 64 x 2-bit (0..2)</text>
+
+    <rect x="516" y="154" width="210" height="28" rx="5" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="621" y="172" text-anchor="middle" font-size="10" fill="var(--foreground)" class="mono">L2–L3: 64 → 32 x 3b → 16 x 4b</text>
+
+    <rect x="520" y="186" width="202" height="28" rx="5" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="621" y="204" text-anchor="middle" font-size="10" fill="var(--foreground)" class="mono">L4–L5: 16 → 8 x 5b → 4 x 6b</text>
+
+    <rect x="524" y="218" width="194" height="26" rx="5" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="621" y="235" text-anchor="middle" font-size="10" fill="var(--foreground)" class="mono">L6: 4 x 6b → 2 x 7-bit</text>
+
+    <rect x="516" y="248" width="210" height="28" rx="5" fill="var(--chart-4)" fill-opacity="0.14" stroke="var(--chart-4)" stroke-opacity="0.6" />
+    <text x="621" y="266" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-4)" class="mono">L7 CPA: word_dist[7:0] (0..128)</text>
+
+    <rect x="512" y="284" width="128" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="576" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · 0 DSP</text>
+    <rect x="646" y="284" width="84" height="20" rx="4" fill="var(--chart-4)" fill-opacity="0.15" />
+    <text x="688" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-4)" class="mono">L176–217</text>
+  </g>
+
+  <!-- ==================== BLOCK 3.A: COMBINATIONAL ADDER ==================== -->
+  <g id="stage-3a">
+    <rect x="820" y="88" width="190" height="130" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+    <rect x="820" y="88" width="190" height="26" rx="10" fill="var(--chart-1)" fill-opacity="0.16" />
+    <text x="830" y="105" font-size="11" font-weight="700" fill="var(--chart-1)">TẦNG 3.A: CỘNG 16-BIT</text>
+
+    <text x="830" y="134" font-size="10.5" fill="var(--foreground)">Cộng dồn tổ hợp</text>
+    <text x="830" y="153" font-size="10" fill="var(--chart-1)" class="mono">next_accum = total_dist</text>
+    <text x="830" y="170" font-size="10" fill="var(--chart-4)" class="mono">  + {8'd0, word_dist}</text>
+
+    <rect x="830" y="188" width="170" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="915" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · L227–231</text>
+  </g>
+
+  <!-- ==================== BLOCK 3.B: SYNCHRONOUS REGISTER ==================== -->
+  <g id="stage-3b">
+    <rect x="820" y="286" width="190" height="218" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="2" />
+    <rect x="820" y="286" width="190" height="26" rx="10" fill="var(--success)" fill-opacity="0.16" />
+    <text x="830" y="303" font-size="11" font-weight="700" fill="var(--success)">TẦNG 3.B: THANH GHI 16b</text>
+
+    <rect x="830" y="320" width="170" height="146" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="838" y="340" font-size="10" font-weight="700" fill="var(--error)" class="mono">if (!rst_n):</text>
+    <text x="838" y="355" font-size="9.5" fill="var(--muted-foreground)" class="mono">  total_dist &lt;= 16'd0</text>
+
+    <text x="838" y="376" font-size="10" font-weight="700" fill="var(--warning)" class="mono">else if (accum_clr):</text>
+    <text x="838" y="391" font-size="9.5" fill="var(--muted-foreground)" class="mono">  total_dist &lt;= word_dist</text>
+
+    <text x="838" y="412" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">else if (accum_en):</text>
+    <text x="838" y="427" font-size="9.5" fill="var(--muted-foreground)" class="mono">  total_dist &lt;= next_accum</text>
+
+    <text x="838" y="448" font-size="10" font-weight="700" fill="var(--muted-foreground)" class="mono">else:</text>
+    <text x="838" y="460" font-size="9.5" fill="var(--muted-foreground)" class="mono">  Giữ nguyên total_dist</text>
+
+    <rect x="830" y="474" width="170" height="20" rx="4" fill="var(--success)" fill-opacity="0.15" />
+    <text x="915" y="488" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--success)" class="mono">always_ff · 79 chu kỳ/vec</text>
+  </g>
+</svg>

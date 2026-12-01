@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ Đồ Đường Truyền Dữ Liệu K-Means &amp; Cây Cộng Wallace Tree</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b1329;
+            --card-border: #38bdf8;
+            --accent-cyan: #00e5ff;
+            --accent-blue: #0284c7;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: var(--font-main);
+            padding: 40px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .report-header {
+            max-width: 1600px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .report-title {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .report-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #38bdf8;
+        }
+
+        /* PRESENTATION CARD CHUẨN MẪU WEB REPORT */
+        .diagram-container {
+            max-width: 1600px;
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px 24px 24px 24px;
+            position: relative;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15);
+            cursor: zoom-in;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            overflow: hidden;
+        }
+
+        .diagram-container:hover {
+            transform: translateY(-3px);
+            border-color: #00e5ff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px rgba(0, 229, 255, 0.25);
+        }
+
+        /* PILL BUTTON PHÓNG TO */
+        .zoom-pill {
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #0b1329;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            box-shadow: 0 3px 12px rgba(0, 242, 254, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .diagram-container svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* LIGHTBOX MODAL TOÀN MÀN HÌNH */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(11, 19, 41, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 99999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-controls {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 12px;
+            z-index: 100000;
+        }
+
+        .btn-ctrl {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        .btn-ctrl:hover {
+            background: #00e5ff;
+            color: #0b1329;
+            border-color: #00e5ff;
+        }
+
+        .modal-viewport {
+            width: 95vw;
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            overflow: hidden;
+        }
+
+        .modal-viewport:active {
+            cursor: grabbing;
+        }
+
+        .modal-viewport svg {
+            max-width: 95%;
+            max-height: 90%;
+            transition: transform 0.1s ease-out;
+            transform-origin: center center;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-header">
+        <h1 class="report-title">PHẦN II — GIẢI MÃ KIẾN TRÚC ĐƯỜNG TRUYỀN DỮ LIỆU: TỪ BRAM ĐẾN BỘ TÍCH LŨY KHOẢNG CÁCH</h1>
+        <h2 class="report-subtitle">MODULE DISTANCE ENGINE &amp; CÂY CỘNG WALLACE TREE 7 TẦNG (BINARY K-MEANS HARDWARE ACCELERATOR)</h2>
+    </div>
+
+    <div class="diagram-container" id="diagramCard" title="Click để phóng to toàn màn hình">
+        <div class="zoom-pill">🔍 Click để phóng to toàn màn hình</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2460 1060" width="100%" height="100%" style="background:#0b1329; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+<defs>
+    <!-- Drop shadows -->
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+        <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="node-shadow" x="-10%" y="-10%" width="120%" height="125%" filterUnits="userSpaceOnUse">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <filter id="pill-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#00e5ff" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="pill-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00f2fe"/>
+        <stop offset="100%" stop-color="#4facfe"/>
+    </linearGradient>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+
+    <!-- Cylinder Gradients -->
+    <linearGradient id="cyl-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#dbeafe"/>
+        <stop offset="50%" stop-color="#eff6ff"/>
+        <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="cyl-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ede9fe"/>
+        <stop offset="50%" stop-color="#faf5ff"/>
+        <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="cyl-red" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fee2e2"/>
+        <stop offset="50%" stop-color="#fff1f2"/>
+        <stop offset="100%" stop-color="#fecdd3"/>
+    </linearGradient>
+
+    <!-- Arrow Markers -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9333ea"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+</defs>
+<!-- Canvas Header -->
+<g transform="translate(60, 48)">
+    <text x="0" y="0" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="0.5">PHẦN II — GIẢI MÃ KIẾN TRÚC ĐƯỜNG TRUYỀN DỮ LIỆU: TỪ BRAM ĐẾN BỘ TÍCH LŨY KHOẢNG CÁCH</text>
+    <text x="0" y="24" font-size="14" font-weight="600" fill="#38bdf8">LÕI TÍNH KHOẢNG CÁCH DISTANCE ENGINE &amp; CÂY CỘNG WALLACE TREE 7 TẦNG (BINARY K-MEANS ACCELERATOR)</text>
+</g>
+<!-- Main Presentation Card -->
+<rect x="50" y="95" width="2360" height="930" rx="20" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5" filter="url(#card-shadow)"/>
+<!-- Fullscreen Zoom Pill Button -->
+<g transform="translate(2106, 111)" filter="url(#pill-glow)" cursor="pointer">
+    <rect x="0" y="0" width="280" height="36" rx="18" fill="url(#pill-grad)"/>
+    <text x="140.0" y="23" font-size="13" font-weight="800" fill="#0b1329" text-anchor="middle" letter-spacing="0.2">🔍 Click để phóng to toàn màn hình</text>
+</g>
+<!-- Legend Column -->
+<g transform="translate(75, 160)">
+    <rect x="0" y="0" width="250" height="840" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="125.0" y="32" font-size="14" font-weight="900" fill="#1e293b" text-anchor="middle" letter-spacing="0.5">CHÚ THÍCH QUY CHUẨN</text>
+    <line x1="20" y1="46" x2="230" y2="46" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Legend Item: Bus 128-bit -->
+    <g transform="translate(16, 70)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arr-blue)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Bus dữ liệu 128-bit</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Dây tín hiệu song song</text>
+    </g>
+
+    <!-- Legend Item: Bus 8-bit / 16-bit -->
+    <g transform="translate(16, 125)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#ea580c" stroke-width="3" marker-end="url(#arr-orange)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Bus 8-bit / 16-bit</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Khoảng cách &amp; Cộng dồn</text>
+    </g>
+
+    <!-- Legend Item: Control / Flag -->
+    <g transform="translate(16, 180)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Cờ điều khiển / FSM</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">dist_valid, word_idx</text>
+    </g>
+
+    <!-- Legend Item: Solid Line -->
+    <g transform="translate(16, 235)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Nét liền: Luồng tổ hợp</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Tính trong 1 chu kỳ clock</text>
+    </g>
+
+    <!-- Legend Item: Dashed Line -->
+    <g transform="translate(16, 290)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#9333ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-purple)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Nét đứt: Chốt D-FF</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Đồng bộ sườn clk 50MHz</text>
+    </g>
+
+    <line x1="20" y1="340" x2="230" y2="340" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Legend Symbols -->
+    <g transform="translate(16, 360)">
+        <!-- Cylinder shape -->
+        <g transform="translate(5, 5)">
+            <ellipse cx="15" cy="5" rx="15" ry="5" fill="#bfdbfe" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="0" y="5" width="30" height="20" fill="#dbeafe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="0 30 0 30"/>
+            <path d="M 0 5 v 20 a 15 5 0 0 0 30 0 v -20" fill="#dbeafe" stroke="#0284c7" stroke-width="1.5"/>
+            <ellipse cx="15" cy="5" rx="15" ry="5" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5"/>
+        </g>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Khối Bộ nhớ BRAM</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">On-chip M10K Memory</text>
+    </g>
+
+    <g transform="translate(16, 425)">
+        <rect x="5" y="5" width="30" height="25" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Mạch Logic Tổ Hợp</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">XOR, Wallace, CPA Adder</text>
+    </g>
+
+    <g transform="translate(16, 490)">
+        <polygon points="20,2 36,18 20,34 4,18" fill="#ede9fe" stroke="#9333ea" stroke-width="1.5"/>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Bộ So Sánh / Quyết Định</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">min_comparator</text>
+    </g>
+
+    <!-- Technical Specs Box -->
+    <g transform="translate(15, 560)">
+        <rect x="0" y="0" width="220" height="260" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="12" y="24" font-size="11.5" font-weight="800" fill="#334155">THÔNG SỐ KỸ THUẬT:</text>
+        <text x="12" y="46" font-size="10.5" fill="#475569">• Vector: <tspan font-weight="bold" fill="#0284c7">10.000 bit nhị phân</tspan></text>
+        <text x="12" y="66" font-size="10.5" fill="#475569">• Bus rộng: <tspan font-weight="bold">128-bit/word</tspan></text>
+        <text x="12" y="86" font-size="10.5" fill="#475569">• Số từ: <tspan font-weight="bold">79 words</tspan> (0..78)</text>
+        <text x="12" y="106" font-size="10.5" fill="#475569">• Word 78: <tspan font-weight="bold" fill="#ea580c">16 bit thật + 112 bit 0</tspan></text>
+        <text x="12" y="126" font-size="10.5" fill="#475569">• Cây Wallace: <tspan font-weight="bold" fill="#059669">7 tầng nén</tspan></text>
+        <text x="12" y="146" font-size="10.5" fill="#475569">• Trễ Wallace: <tspan font-weight="bold">~2.1 ns</tspan></text>
+        <text x="12" y="166" font-size="10.5" fill="#475569">• Xung clk: <tspan font-weight="bold">50 MHz</tspan> (T = 20 ns)</text>
+        <text x="12" y="186" font-size="10.5" fill="#475569">• Chu kỳ tính: <tspan font-weight="bold">79 nhịp clk</tspan></text>
+        <text x="12" y="206" font-size="10.5" fill="#475569">• Thời gian: <tspan font-weight="bold" fill="#dc2626">1.58 µs / vector</tspan></text>
+        <text x="12" y="226" font-size="10.5" fill="#475569">• Công nghệ: <tspan font-weight="bold">Cyclone V SoC</tspan></text>
+        <text x="12" y="246" font-size="10.5" fill="#059669" font-weight="bold">✓ 100% Timing Met Slack &gt; 16ns</text>
+    </g>
+</g>
+<!-- Stage S1 Box -->
+<g transform="translate(340, 160)">
+    <rect x="0" y="0" width="360" height="840" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="0" y="0" width="360" height="48" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <rect x="0" y="30" width="360" height="18" fill="#e0f2fe"/>
+    <text x="180.0" y="24" font-size="13" font-weight="900" fill="#0369a1" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 1: BRAM NỘI VI &amp; ĐỌC VECTOR</text>
+    <text x="180.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">M10K Dual-Port Embedded RAM</text>
+</g>
+<!-- Stage S2 Box -->
+<g transform="translate(720, 160)">
+    <rect x="0" y="0" width="370" height="840" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="0" y="0" width="370" height="48" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="0" y="30" width="370" height="18" fill="#fef3c7"/>
+    <text x="185.0" y="24" font-size="13" font-weight="900" fill="#b45309" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 2: MẢNG XOR &amp; MẶT NẠ 78</text>
+    <text x="185.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">XOR Parallel Array &amp; Tail-Zero Mask</text>
+</g>
+<!-- Stage S3 Box -->
+<g transform="translate(1110, 160)">
+    <rect x="0" y="0" width="470" height="840" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="470" height="48" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="30" width="470" height="18" fill="#d1fae5"/>
+    <text x="235.0" y="24" font-size="13" font-weight="900" fill="#047857" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 3: CÂY CỘNG WALLACE 7 TẦNG</text>
+    <text x="235.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">128-Input Popcount Compressor Waterfall</text>
+</g>
+<!-- Stage S4 Box -->
+<g transform="translate(1600, 160)">
+    <rect x="0" y="0" width="380" height="840" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <rect x="0" y="0" width="380" height="48" rx="14" fill="#ede9fe" stroke="#9333ea" stroke-width="2"/>
+    <rect x="0" y="30" width="380" height="18" fill="#ede9fe"/>
+    <text x="190.0" y="24" font-size="13" font-weight="900" fill="#7e22ce" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 4: BỘ TÍCH LŨY 16-BIT &amp; ĐIỀU KHIỂN</text>
+    <text x="190.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">16-Bit Accumulator &amp; Cycle Counter</text>
+</g>
+<!-- Stage S5 Box -->
+<g transform="translate(2000, 160)">
+    <rect x="0" y="0" width="385" height="840" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="0" y="0" width="385" height="48" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="0" y="30" width="385" height="18" fill="#fee2e2"/>
+    <text x="192.5" y="24" font-size="13" font-weight="900" fill="#b91c1c" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 5: TÌM CỤM TỐI TIỂU &amp; TÍCH LŨY</text>
+    <text x="192.5" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Downstream Min Comparator &amp; Centroid Bank</text>
+</g>
+<!-- Stage 1 Contents -->
+<g transform="translate(360, 225)">
+    <!-- RAM Sample Cylinder -->
+    <g transform="translate(10, 0)">
+        <path d="M 0 16 v 60 a 140 18 0 0 0 280 0 v -60" fill="url(#cyl-blue)" stroke="#0284c7" stroke-width="2"/>
+        <ellipse cx="140" cy="16" rx="140" ry="16" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+        <text x="140" y="38" font-size="14" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Nhớ Mẫu (Sample RAM)</text>
+        <text x="140" y="56" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">10.000 bit = 79 Words × 128-bit</text>
+        <text x="140" y="72" font-size="11" fill="#475569" text-anchor="middle">M10K True Dual-Port Block RAM</text>
+    </g>
+
+    <!-- RAM Centroid Cylinder -->
+    <g transform="translate(10, 115)">
+        <path d="M 0 16 v 60 a 140 18 0 0 0 280 0 v -60" fill="url(#cyl-blue)" stroke="#0284c7" stroke-width="2"/>
+        <ellipse cx="140" cy="16" rx="140" ry="16" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+        <text x="140" y="38" font-size="14" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Nhớ Tâm Cụm (Centroid RAM)</text>
+        <text x="140" y="56" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">K = 6 Cụm × 79 Words × 128-bit</text>
+        <text x="140" y="72" font-size="11" fill="#475569" text-anchor="middle">M10K ROM / RAM Cập nhật liên tục</text>
+    </g>
+
+    <!-- Address Controller FSM -->
+    <g transform="translate(10, 235)">
+        <rect x="0" y="0" width="300" height="120" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="150" y="26" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Điều Khiển Quét Địa Chỉ FSM</text>
+        <line x1="20" y1="36" x2="280" y2="36" stroke="#e0f2fe" stroke-width="1.5"/>
+        <text x="150" y="56" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">• Bộ đếm từ: word_idx[6:0] (0 .. 78)</text>
+        <text x="150" y="76" font-size="11" fill="#475569" text-anchor="middle">• Phát địa chỉ đọc đồng bộ đến 2 BRAM</text>
+        <text x="150" y="96" font-size="11" fill="#475569" text-anchor="middle">• Thời gian quét: Đúng 79 chu kỳ clock</text>
+    </g>
+
+    <!-- Pipeline Registers / Latency info -->
+    <g transform="translate(10, 395)">
+        <rect x="0" y="0" width="300" height="95" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="150" y="24" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">ĐỘ TRỄ ĐỌC BRAM (1 CLOCK)</text>
+        <text x="150" y="46" font-size="11" fill="#475569" text-anchor="middle">Địa chỉ cấp ở nhịp N → Dữ liệu ra ở N+1</text>
+        <text x="150" y="66" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">sample_word[127:0] &amp; centroid_word[127:0]</text>
+        <text x="150" y="84" font-size="10.5" fill="#64748b" text-anchor="middle">Cung cấp song song 256 bits/nhịp</text>
+    </g>
+
+    <!-- Timing diagram mini box -->
+    <g transform="translate(10, 525)">
+        <rect x="0" y="0" width="300" height="215" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1"/>
+        <text x="15" y="25" font-size="11.5" font-weight="800" fill="#0369a1">TIMING ĐỌC DỮ LIỆU TỪNG TỪ:</text>
+        <text x="15" y="52" font-size="11" fill="#0f172a">Nhịp 0: <tspan font-weight="bold" fill="#0284c7">Nạp Word 0</tspan> (Bits 0..127)</text>
+        <text x="15" y="77" font-size="11" fill="#0f172a">Nhịp 1: <tspan font-weight="bold" fill="#0284c7">Nạp Word 1</tspan> (Bits 128..255)</text>
+        <text x="15" y="102" font-size="11" fill="#64748b">... Quét tuần tự 77 từ tiếp theo ...</text>
+        <text x="15" y="127" font-size="11" fill="#0f172a">Nhịp 77: <tspan font-weight="bold" fill="#0284c7">Nạp Word 77</tspan> (Bits 9856..9983)</text>
+        <text x="15" y="152" font-size="11" fill="#ea580c" font-weight="bold">Nhịp 78: Nạp Word 78 (Từ cuối cùng!)</text>
+        <text x="25" y="172" font-size="10.5" fill="#b45309">Chứa 16 bit thật (9984..9999)</text>
+        <text x="25" y="190" font-size="10.5" fill="#b45309">+ 112 bit đệm rác ở [127:16]</text>
+    </g>
+</g>
+<!-- Stage 2 Contents -->
+<g transform="translate(740, 225)">
+    <!-- XOR 128-bit Array -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="310" height="155" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="310" height="34" rx="10" fill="#fef3c7"/>
+        <rect x="0" y="20" width="310" height="14" fill="#fef3c7"/>
+        <text x="155" y="24" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">Mảng 128 Cổng XOR Song Song</text>
+        
+        <text x="155" y="56" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">raw_diff[i] = sample[i] ^ centroid[i]</text>
+        <text x="155" y="78" font-size="11" fill="#475569" text-anchor="middle">• 128 cổng XOR hoạt động song song 100%</text>
+        <text x="155" y="98" font-size="11" fill="#475569" text-anchor="middle">• So sánh 128 cặp bit cùng một thời điểm</text>
+        <text x="155" y="118" font-size="11" fill="#475569" text-anchor="middle">• Trễ tổ hợp cực nhỏ: <tspan font-weight="bold" fill="#d97706">t_pd ≈ 0.25 ns</tspan></text>
+        <text x="155" y="138" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Bus ra: raw_diff[127:0]</text>
+    </g>
+
+    <!-- Tail Mask Logic Box -->
+    <g transform="translate(10, 195)">
+        <rect x="0" y="0" width="310" height="235" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="310" height="34" rx="10" fill="#fef3c7"/>
+        <rect x="0" y="20" width="310" height="14" fill="#fef3c7"/>
+        <text x="155" y="24" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">Mạch Mặt Nạ Tail-Zero Mask (Word 78)</text>
+
+        <!-- Condition branching inside -->
+        <g transform="translate(15, 45)">
+            <rect x="0" y="0" width="280" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="10" y="20" font-size="11" font-weight="700" fill="#0f172a">Nếu word_idx &lt; 78 (Word 0 đến 77):</text>
+            <text x="10" y="38" font-size="10.5" fill="#059669" font-weight="bold">diff_bits[127:0] = raw_diff[127:0] (Giữ nguyên 100%)</text>
+        </g>
+
+        <g transform="translate(15, 105)">
+            <rect x="0" y="0" width="280" height="80" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+            <text x="10" y="20" font-size="11" font-weight="700" fill="#c2410c">Nếu word_idx == 78 (Word cuối cùng):</text>
+            <text x="10" y="38" font-size="10.5" fill="#0f172a">• [15:0] = raw_diff[15:0] <tspan font-weight="bold" fill="#059669">(16 bit thật)</tspan></text>
+            <text x="10" y="56" font-size="10.5" fill="#0f172a">• [127:16] = 112'b0 <tspan font-weight="bold" fill="#dc2626">(Ép 112 bit đuôi về '0')</tspan></text>
+            <text x="10" y="72" font-size="9.5" fill="#b45309">Triệt tiêu hoàn toàn rác padding!</text>
+        </g>
+
+        <text x="155" y="215" font-size="11.5" font-weight="800" fill="#047857" text-anchor="middle">Bus ra chuẩn: diff_bits[127:0] (128 dây)</text>
+    </g>
+
+    <!-- Visual Bit Slicing Diagram -->
+    <g transform="translate(10, 465)">
+        <rect x="0" y="0" width="310" height="275" rx="10" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="155" y="26" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">CẤU TRÚC PHÂN BỔ 128-BIT WORD 78</text>
+
+        <!-- Graphic of 128 bit slice -->
+        <g transform="translate(15, 45)">
+            <!-- 112 bits 0 -->
+            <rect x="0" y="0" width="200" height="40" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="100" y="20" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">112 BITS ĐỆM = 0</text>
+            <text x="100" y="33" font-size="9.5" fill="#991b1b" text-anchor="middle">Bit [127 : 16]</text>
+
+            <!-- 16 bits real -->
+            <rect x="200" y="0" width="80" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="240" y="20" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">16 BITS THẬT</text>
+            <text x="240" y="33" font-size="9.5" fill="#166534" text-anchor="middle">Bit [15 : 0]</text>
+        </g>
+
+        <text x="20" y="115" font-size="11" font-weight="700" fill="#0f172a">Ý NGHĨA QUYẾT ĐỊNH:</text>
+        <text x="20" y="135" font-size="10.5" fill="#475569">• Vector 10.000 bit không chia hết 128</text>
+        <text x="20" y="153" font-size="10.5" fill="#475569">• 78 words đầu chứa: 78 × 128 = 9984 bits</text>
+        <text x="20" y="171" font-size="10.5" fill="#475569">• Word 78 chỉ chứa: 10.000 - 9984 = 16 bits</text>
+        <text x="20" y="189" font-size="10.5" fill="#475569">• 112 bit còn lại [127:16] là vùng đệm BRAM</text>
+        <text x="20" y="209" font-size="10.5" font-weight="bold" fill="#dc2626">• Bắt buộc ép về 0 để không bị tính vào</text>
+        <text x="20" y="227" font-size="10.5" font-weight="bold" fill="#dc2626">  khoảng cách Hamming!</text>
+        <text x="20" y="255" font-size="11" font-weight="bold" fill="#059669">✓ Đảm bảo kết quả chính xác 100%</text>
+    </g>
+</g>
+<!-- Stage 3 Contents: Wallace Tree Waterfall -->
+<g transform="translate(1130, 220)">
+    <!-- Level 1 -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="410" height="78" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 1: 42 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 128 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• 42 FA nén 126 bits (3 bit → 2 bit) | 1 HA nén 2 bits còn lại</text>
+        <text x="15" y="62" font-size="11" font-weight="700" fill="#0284c7">→ Xuất ra: 43 bit Sum ($2⁰) + 43 bit Carry ($2¹) = <tspan fill="#ea580c">86 bits còn lại</tspan></text>
+    </g>
+
+    <!-- Arrow L1 -> L2 -->
+    <path d="M 215 78 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 2 -->
+    <g transform="translate(10, 93)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 2: 28 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 86 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Nén dồn các cột trọng số 2⁰, 2¹, 2²</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 28 bits → <tspan fill="#ea580c">Còn lại 58 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L2 -> L3 -->
+    <path d="M 215 167 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 3 -->
+    <g transform="translate(10, 182)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 3: 18 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 58 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Tiếp tục nén các bit carry dồn lên trọng số 2³, 2⁴</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 18 bits → <tspan fill="#ea580c">Còn lại 40 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L3 -> L4 -->
+    <path d="M 215 256 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 4 -->
+    <g transform="translate(10, 271)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 4: 12 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 40 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Nén dồn các bit carry lên trọng số 2⁴, 2⁵</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 12 bits → <tspan fill="#ea580c">Còn lại 28 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L4 -> L5 -->
+    <path d="M 215 345 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 5 -->
+    <g transform="translate(10, 360)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 5: 8 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 28 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Cột thấp 2⁰, 2¹ đã nén xong về đúng 1 bit duy nhất</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 7 bits → <tspan fill="#ea580c">Còn lại 21 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L5 -> L6 -->
+    <path d="M 215 434 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 6 -->
+    <g transform="translate(10, 449)">
+        <rect x="0" y="0" width="410" height="90" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 6: 5 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 21 bits</text>
+        <text x="15" y="42" font-size="11" font-weight="700" fill="#0f172a">Thu gọn toàn bộ về ĐÚNG 2 VECTOR CUỐI CÙNG:</text>
+        <text x="25" y="60" font-size="11" font-weight="800" fill="#0284c7">• final_sum_vec[7:0] <tspan font-weight="normal" fill="#475569">(Tổng phần bù)</tspan></text>
+        <text x="25" y="78" font-size="11" font-weight="800" fill="#ea580c">• final_carry_vec[7:0] <tspan font-weight="normal" fill="#475569">(Nhớ dịch trái 1 bit)</tspan></text>
+    </g>
+
+    <!-- Arrow L6 -> L7 -->
+    <path d="M 215 539 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 7: Fast CPA Adder -->
+    <g transform="translate(10, 554)">
+        <rect x="0" y="0" width="410" height="110" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="26" rx="10" fill="#ede9fe"/>
+        <text x="12" y="18" font-size="12" font-weight="900" fill="#6d28d9">LEVEL 7: BỘ CỘNG NHANH 8-BIT CPA (RIPPLE / BRENT-KUNG)</text>
+        
+        <text x="15" y="46" font-size="12" font-weight="700" fill="#0f172a">word_dist[7:0] = final_sum_vec + final_carry_vec</text>
+        <text x="15" y="66" font-size="11" fill="#475569">• Cộng 2 vector 8-bit cuối cùng thành 1 số nguyên duy nhất</text>
+        
+        <rect x="15" y="76" width="380" height="26" rx="6" fill="#10b981"/>
+        <text x="205" y="93" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">OUTPUT: word_hamming_dist[7:0] (0 .. 128)</text>
+    </g>
+
+    <!-- Speed Summary Banner -->
+    <g transform="translate(10, 680)">
+        <rect x="0" y="0" width="410" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="205" y="22" font-size="11.5" font-weight="900" fill="#047857" text-anchor="middle">🚀 POPCOUNT 128-BIT TRONG ĐÚNG 1 CHU KỲ CLOCK!</text>
+        <text x="205" y="40" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">Tổng trễ 7 tầng nén: ~2.1 ns &lt;&lt; 20 ns (Clock 50 MHz Slack &gt; 17 ns)</text>
+    </g>
+</g>
+<!-- Stage 4 Contents: Accumulator -->
+<g transform="translate(1620, 225)">
+    <!-- Combinational 16-bit Adder -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="320" height="150" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="34" rx="10" fill="#ede9fe"/>
+        <text x="160" y="24" font-size="13" font-weight="800" fill="#6b21a8" text-anchor="middle">Bộ Cộng Số Nguyên 16-bit Tổ Hợp</text>
+        
+        <text x="15" y="58" font-size="11.5" font-weight="800" fill="#0f172a">assign next_accum =</text>
+        <text x="35" y="78" font-size="11" font-weight="700" fill="#7e22ce">(word_idx == 0) ? word_dist</text>
+        <text x="135" y="98" font-size="11" font-weight="700" fill="#7e22ce">: (total_dist + word_dist);</text>
+        
+        <text x="160" y="124" font-size="10.5" fill="#475569" text-anchor="middle">• Tự động reset ở Word 0, tích lũy tiếp Word 1..78</text>
+        <text x="160" y="140" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="middle">Đầu ra D-Input: next_accum[15:0]</text>
+    </g>
+
+    <!-- Arrow Adder -> Register -->
+    <path d="M 170 150 v 28" stroke="#9333ea" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+    <!-- 16-bit Accumulator Register (D-FF) -->
+    <g transform="translate(10, 180)">
+        <rect x="0" y="0" width="320" height="155" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2.5" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="34" rx="10" fill="#ede9fe"/>
+        <text x="160" y="24" font-size="13" font-weight="900" fill="#6b21a8" text-anchor="middle">Thanh Ghi D-FF 16-bit (total_dist)</text>
+
+        <g transform="translate(15, 45)">
+            <rect x="0" y="0" width="290" height="42" rx="6" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.2"/>
+            <text x="145" y="26" font-size="13" font-weight="900" fill="#581c87" text-anchor="middle">total_dist &lt;= next_accum; (sườn ↑ clk)</text>
+        </g>
+
+        <text x="160" y="110" font-size="11" fill="#0f172a" text-anchor="middle">• Chốt dữ liệu đồng bộ ở mỗi chu kỳ clock 50MHz</text>
+        <text x="160" y="128" font-size="11" fill="#475569" text-anchor="middle">• Cắt đứt mạch vòng tổ hợp (Break Combinational Loop)</text>
+        <text x="160" y="146" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">Ngăn chặn hoàn toàn hiện tượng chạy đua tín hiệu!</text>
+    </g>
+
+    <!-- Valid Flag Generator -->
+    <g transform="translate(10, 360)">
+        <rect x="0" y="0" width="320" height="125" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="160" y="26" font-size="13" font-weight="800" fill="#6b21a8" text-anchor="middle">Mạch Phát Cờ dist_valid (1 nhịp)</text>
+        <line x1="20" y1="36" x2="300" y2="36" stroke="#ede9fe" stroke-width="1.5"/>
+        <text x="15" y="60" font-size="11.5" font-weight="700" fill="#0f172a">• Tích cực ở: <tspan font-weight="bold" fill="#ea580c">word_idx == 78 (Nhịp thứ 79)</tspan></text>
+        <text x="15" y="80" font-size="11" fill="#475569">• Báo hiệu toàn bộ 10.000 bit đã cộng dồn xong!</text>
+        <text x="15" y="100" font-size="11" fill="#475569">• Kích hoạt khối so sánh hạ lưu chốt nhãn cụm</text>
+        <text x="160" y="118" font-size="11" font-weight="800" fill="#059669" text-anchor="middle">Tín hiệu: dist_valid (1 bit pulse)</text>
+    </g>
+
+    <!-- Accumulator Loop Details -->
+    <g transform="translate(10, 505)">
+        <rect x="0" y="0" width="320" height="235" rx="10" fill="#faf5ff" stroke="#c084fc" stroke-width="1"/>
+        <text x="15" y="25" font-size="12" font-weight="800" fill="#6b21a8">CHU TRÌNH CỘNG DỒN 79 NHỊP:</text>
+        <text x="15" y="50" font-size="11" fill="#0f172a">Nhịp 0: accum = word_dist_0</text>
+        <text x="15" y="70" font-size="11" fill="#0f172a">Nhịp 1: accum = accum + word_dist_1</text>
+        <text x="15" y="90" font-size="11" fill="#64748b">... Tích lũy liên tục qua các sườn xung ...</text>
+        <text x="15" y="110" font-size="11" fill="#0f172a">Nhịp 77: accum = accum + word_dist_77</text>
+        <text x="15" y="130" font-size="11" font-weight="bold" fill="#059669">Nhịp 78: accum = accum + word_dist_78</text>
+        <line x1="15" y1="145" x2="305" y2="145" stroke="#d8b4fe" stroke-width="1.2"/>
+        <text x="15" y="165" font-size="11.5" font-weight="900" fill="#581c87">KHOẢNG CÁCH HOÀN TẤT (0 .. 10.000):</text>
+        <text x="15" y="185" font-size="11" fill="#0f172a">• Giá trị max lý thuyết: <tspan font-weight="bold">10.000</tspan></text>
+        <text x="15" y="203" font-size="11" fill="#0f172a">• Thanh ghi 16-bit lưu tối đa: <tspan font-weight="bold">65.535</tspan></text>
+        <text x="15" y="221" font-size="11" font-weight="bold" fill="#059669">✓ Tuyệt đối KHÔNG BAO GIỜ bị tràn số (Overflow)!</text>
+    </g>
+</g>
+<!-- Stage 5 Contents: Downstream -->
+<g transform="translate(2020, 225)">
+    <!-- Min Comparator Decision -->
+    <g transform="translate(10, 0)">
+        <polygon points="160,0 310,65 160,130 10,65" fill="#ffffff" stroke="#dc2626" stroke-width="2" filter="url(#node-shadow)"/>
+        <text x="160" y="55" font-size="12" font-weight="900" fill="#991b1b" text-anchor="middle">Bộ So Sánh Min</text>
+        <text x="160" y="73" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">total_dist &lt; min_dist?</text>
+        <text x="160" y="90" font-size="10" fill="#64748b" text-anchor="middle">(Khi dist_valid == 1)</text>
+    </g>
+
+    <!-- Best Cluster Register -->
+    <g transform="translate(10, 160)">
+        <rect x="0" y="0" width="320" height="110" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="28" rx="10" fill="#fee2e2"/>
+        <text x="160" y="19" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">Ghi Nhận Cụm Tối Ưu (Cluster ArgMin)</text>
+        
+        <text x="15" y="48" font-size="11" font-weight="700" fill="#0f172a">• Cập nhật: min_dist &lt;= total_dist;</text>
+        <text x="15" y="68" font-size="11" font-weight="700" fill="#0f172a">• Gán nhãn: best_cluster_idx &lt;= cluster_idx;</text>
+        <text x="160" y="96" font-size="11" font-weight="800" fill="#059669" text-anchor="middle">Ghi nhận nhãn cụm gần nhất (0 .. 5)</text>
+    </g>
+
+    <!-- Majority Accumulator Bank Cylinder -->
+    <g transform="translate(10, 295)">
+        <path d="M 0 16 v 65 a 160 18 0 0 0 320 0 v -65" fill="url(#cyl-red)" stroke="#dc2626" stroke-width="2"/>
+        <ellipse cx="160" cy="16" rx="160" ry="16" fill="#fff1f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="160" y="42" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">Khối Biểu Quyết Đa Số (Majority Bank)</text>
+        <text x="160" y="60" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">10.000 bộ đếm 16-bit trên chip</text>
+        <text x="160" y="76" font-size="10.5" fill="#475569" text-anchor="middle">Tích lũy bit '1' để tính toạ độ Centroid mới</text>
+    </g>
+
+    <!-- IRQ Done / ARM HPS -->
+    <g transform="translate(10, 420)">
+        <rect x="0" y="0" width="320" height="100" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="160" y="25" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">Bộ Phân Xử &amp; Báo Ngắt IRQ</text>
+        <line x1="20" y1="35" x2="300" y2="35" stroke="#fee2e2" stroke-width="1.5"/>
+        <text x="15" y="55" font-size="11" fill="#0f172a">• Sau khi duyệt xong K = 6 cụm cho mẫu</text>
+        <text x="15" y="73" font-size="11" fill="#0f172a">• Báo ngắt IRQ Done đến CPU ARM HPS</text>
+        <text x="160" y="92" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">K-Means Hardware Hoàn Toàn Tự Động!</text>
+    </g>
+
+    <!-- System Performance Badge -->
+    <g transform="translate(10, 540)">
+        <rect x="0" y="0" width="320" height="200" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.2"/>
+        <text x="15" y="26" font-size="12" font-weight="900" fill="#991b1b">HIỆU NĂNG PHẦN CỨNG TOÀN DIỆN:</text>
+        <text x="15" y="52" font-size="11" fill="#0f172a">• Thời gian tính 1 cụm: <tspan font-weight="bold" fill="#0284c7">1.58 µs</tspan></text>
+        <text x="15" y="72" font-size="11" fill="#0f172a">• Thời gian gán nhãn 1 mẫu (K=6):</text>
+        <text x="25" y="92" font-size="12" font-weight="900" fill="#b91c1c">6 × 1.58 µs = 9.48 µs (&lt; 10 µs!)</text>
+        <text x="15" y="116" font-size="11" fill="#0f172a">• Nhanh gấp <tspan font-weight="bold" fill="#047857">&gt; 120 LẦN</tspan> so với CPU ARM</text>
+        <text x="15" y="136" font-size="11" fill="#0f172a">• Công suất tiêu thụ lõi: <tspan font-weight="bold" fill="#047857">&lt; 0.25 W</tspan></text>
+        <text x="15" y="156" font-size="11" fill="#0f172a">• Giam 100% dữ liệu trong BRAM nội vi</text>
+        <text x="15" y="176" font-size="11" font-weight="bold" fill="#047857">✓ Đạt chuẩn Real-Time Edge Radar AI</text>
+    </g>
+</g>
+<!-- Inter-Stage Connections -->
+<!-- S1 -> S2: Buses -->
+<g>
+    <!-- Sample Bus -->
+    <path d="M 650 275 L 750 275" stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="655" y="258" width="65" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <text x="687" y="271" font-size="9" font-weight="800" fill="#0284c7" text-anchor="middle">[127:0]</text>
+
+    <!-- Centroid Bus -->
+    <path d="M 650 380 L 750 380" stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="655" y="363" width="65" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <text x="687" y="376" font-size="9" font-weight="800" fill="#0284c7" text-anchor="middle">[127:0]</text>
+
+    <!-- FSM word_idx Control -->
+    <path d="M 650 520 L 750 520" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="655" y="503" width="65" height="18" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+    <text x="687" y="516" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">word_idx</text>
+</g>
+<!-- S2 -> S3: diff_bits Bus -->
+<g>
+    <path d="M 1060 540 L 1140 265" stroke="#0284c7" stroke-width="3.5" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="1065" y="390" width="95" height="24" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="1112" y="406" font-size="10.5" font-weight="800" fill="#0284c7" text-anchor="middle">diff_bits[127:0]</text>
+</g>
+<!-- S3 -> S4: word_hamming_dist Bus -->
+<g>
+    <path d="M 1550 835 L 1630 300" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#arr-orange)"/>
+    <rect x="1555" y="555" width="95" height="24" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="1602" y="571" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">word_dist[7:0]</text>
+</g>
+<!-- Stage 4 Internal Feedback Loop -->
+<g>
+    <path d="M 1950 485 h 22 v -185 h -22" stroke="#9333ea" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arr-purple)"/>
+    <rect x="1954" y="385" width="80" height="20" rx="4" fill="#ffffff" stroke="#9333ea" stroke-width="1"/>
+    <text x="1994" y="399" font-size="9.5" font-weight="700" fill="#7e22ce" text-anchor="middle">total_dist[15:0]</text>
+</g>
+<!-- S4 -> S5: Connections -->
+<g>
+    <!-- total_dist Bus -->
+    <path d="M 1950 425 L 2030 290" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#arr-orange)"/>
+    <rect x="1955" y="345" width="90" height="22" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+    <text x="2000" y="360" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">total_dist[15:0]</text>
+
+    <!-- dist_valid Flag -->
+    <path d="M 1950 645 L 2030 290" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="1955" y="475" width="75" height="20" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+    <text x="1992" y="489" font-size="9.5" font-weight="800" fill="#047857" text-anchor="middle">dist_valid</text>
+</g>
+</svg>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-controls">
+            <button class="btn-ctrl" id="zoomInBtn" title="Phóng to">+</button>
+            <button class="btn-ctrl" id="zoomOutBtn" title="Thu nhỏ">-</button>
+            <button class="btn-ctrl" id="resetBtn" title="Đặt lại kích thước">Reset</button>
+            <button class="btn-ctrl" id="closeBtn" title="Đóng toàn màn hình">✕ Đóng (ESC)</button>
+        </div>
+        <div class="modal-viewport" id="viewport">
+            <div id="svgContainer" style="display:flex; justify-content:center; align-items:center;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2460 1060" width="100%" height="100%" style="background:#0b1329; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+<defs>
+    <!-- Drop shadows -->
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+        <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="node-shadow" x="-10%" y="-10%" width="120%" height="125%" filterUnits="userSpaceOnUse">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <filter id="pill-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#00e5ff" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="pill-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00f2fe"/>
+        <stop offset="100%" stop-color="#4facfe"/>
+    </linearGradient>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+
+    <!-- Cylinder Gradients -->
+    <linearGradient id="cyl-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#dbeafe"/>
+        <stop offset="50%" stop-color="#eff6ff"/>
+        <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="cyl-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ede9fe"/>
+        <stop offset="50%" stop-color="#faf5ff"/>
+        <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="cyl-red" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fee2e2"/>
+        <stop offset="50%" stop-color="#fff1f2"/>
+        <stop offset="100%" stop-color="#fecdd3"/>
+    </linearGradient>
+
+    <!-- Arrow Markers -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#9333ea"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+</defs>
+<!-- Canvas Header -->
+<g transform="translate(60, 48)">
+    <text x="0" y="0" font-size="22" font-weight="900" fill="#ffffff" letter-spacing="0.5">PHẦN II — GIẢI MÃ KIẾN TRÚC ĐƯỜNG TRUYỀN DỮ LIỆU: TỪ BRAM ĐẾN BỘ TÍCH LŨY KHOẢNG CÁCH</text>
+    <text x="0" y="24" font-size="14" font-weight="600" fill="#38bdf8">LÕI TÍNH KHOẢNG CÁCH DISTANCE ENGINE &amp; CÂY CỘNG WALLACE TREE 7 TẦNG (BINARY K-MEANS ACCELERATOR)</text>
+</g>
+<!-- Main Presentation Card -->
+<rect x="50" y="95" width="2360" height="930" rx="20" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5" filter="url(#card-shadow)"/>
+<!-- Fullscreen Zoom Pill Button -->
+<g transform="translate(2106, 111)" filter="url(#pill-glow)" cursor="pointer">
+    <rect x="0" y="0" width="280" height="36" rx="18" fill="url(#pill-grad)"/>
+    <text x="140.0" y="23" font-size="13" font-weight="800" fill="#0b1329" text-anchor="middle" letter-spacing="0.2">🔍 Click để phóng to toàn màn hình</text>
+</g>
+<!-- Legend Column -->
+<g transform="translate(75, 160)">
+    <rect x="0" y="0" width="250" height="840" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="125.0" y="32" font-size="14" font-weight="900" fill="#1e293b" text-anchor="middle" letter-spacing="0.5">CHÚ THÍCH QUY CHUẨN</text>
+    <line x1="20" y1="46" x2="230" y2="46" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Legend Item: Bus 128-bit -->
+    <g transform="translate(16, 70)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arr-blue)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Bus dữ liệu 128-bit</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Dây tín hiệu song song</text>
+    </g>
+
+    <!-- Legend Item: Bus 8-bit / 16-bit -->
+    <g transform="translate(16, 125)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#ea580c" stroke-width="3" marker-end="url(#arr-orange)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Bus 8-bit / 16-bit</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Khoảng cách &amp; Cộng dồn</text>
+    </g>
+
+    <!-- Legend Item: Control / Flag -->
+    <g transform="translate(16, 180)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Cờ điều khiển / FSM</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">dist_valid, word_idx</text>
+    </g>
+
+    <!-- Legend Item: Solid Line -->
+    <g transform="translate(16, 235)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Nét liền: Luồng tổ hợp</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Tính trong 1 chu kỳ clock</text>
+    </g>
+
+    <!-- Legend Item: Dashed Line -->
+    <g transform="translate(16, 290)">
+        <line x1="0" y1="10" x2="45" y2="10" stroke="#9333ea" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-purple)"/>
+        <text x="60" y="14" font-size="12" font-weight="700" fill="#0f172a">Nét đứt: Chốt D-FF</text>
+        <text x="60" y="28" font-size="10.5" fill="#64748b">Đồng bộ sườn clk 50MHz</text>
+    </g>
+
+    <line x1="20" y1="340" x2="230" y2="340" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Legend Symbols -->
+    <g transform="translate(16, 360)">
+        <!-- Cylinder shape -->
+        <g transform="translate(5, 5)">
+            <ellipse cx="15" cy="5" rx="15" ry="5" fill="#bfdbfe" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="0" y="5" width="30" height="20" fill="#dbeafe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="0 30 0 30"/>
+            <path d="M 0 5 v 20 a 15 5 0 0 0 30 0 v -20" fill="#dbeafe" stroke="#0284c7" stroke-width="1.5"/>
+            <ellipse cx="15" cy="5" rx="15" ry="5" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5"/>
+        </g>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Khối Bộ nhớ BRAM</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">On-chip M10K Memory</text>
+    </g>
+
+    <g transform="translate(16, 425)">
+        <rect x="5" y="5" width="30" height="25" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Mạch Logic Tổ Hợp</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">XOR, Wallace, CPA Adder</text>
+    </g>
+
+    <g transform="translate(16, 490)">
+        <polygon points="20,2 36,18 20,34 4,18" fill="#ede9fe" stroke="#9333ea" stroke-width="1.5"/>
+        <text x="60" y="18" font-size="12" font-weight="700" fill="#0f172a">Bộ So Sánh / Quyết Định</text>
+        <text x="60" y="32" font-size="10.5" fill="#64748b">min_comparator</text>
+    </g>
+
+    <!-- Technical Specs Box -->
+    <g transform="translate(15, 560)">
+        <rect x="0" y="0" width="220" height="260" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="12" y="24" font-size="11.5" font-weight="800" fill="#334155">THÔNG SỐ KỸ THUẬT:</text>
+        <text x="12" y="46" font-size="10.5" fill="#475569">• Vector: <tspan font-weight="bold" fill="#0284c7">10.000 bit nhị phân</tspan></text>
+        <text x="12" y="66" font-size="10.5" fill="#475569">• Bus rộng: <tspan font-weight="bold">128-bit/word</tspan></text>
+        <text x="12" y="86" font-size="10.5" fill="#475569">• Số từ: <tspan font-weight="bold">79 words</tspan> (0..78)</text>
+        <text x="12" y="106" font-size="10.5" fill="#475569">• Word 78: <tspan font-weight="bold" fill="#ea580c">16 bit thật + 112 bit 0</tspan></text>
+        <text x="12" y="126" font-size="10.5" fill="#475569">• Cây Wallace: <tspan font-weight="bold" fill="#059669">7 tầng nén</tspan></text>
+        <text x="12" y="146" font-size="10.5" fill="#475569">• Trễ Wallace: <tspan font-weight="bold">~2.1 ns</tspan></text>
+        <text x="12" y="166" font-size="10.5" fill="#475569">• Xung clk: <tspan font-weight="bold">50 MHz</tspan> (T = 20 ns)</text>
+        <text x="12" y="186" font-size="10.5" fill="#475569">• Chu kỳ tính: <tspan font-weight="bold">79 nhịp clk</tspan></text>
+        <text x="12" y="206" font-size="10.5" fill="#475569">• Thời gian: <tspan font-weight="bold" fill="#dc2626">1.58 µs / vector</tspan></text>
+        <text x="12" y="226" font-size="10.5" fill="#475569">• Công nghệ: <tspan font-weight="bold">Cyclone V SoC</tspan></text>
+        <text x="12" y="246" font-size="10.5" fill="#059669" font-weight="bold">✓ 100% Timing Met Slack &gt; 16ns</text>
+    </g>
+</g>
+<!-- Stage S1 Box -->
+<g transform="translate(340, 160)">
+    <rect x="0" y="0" width="360" height="840" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="0" y="0" width="360" height="48" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <rect x="0" y="30" width="360" height="18" fill="#e0f2fe"/>
+    <text x="180.0" y="24" font-size="13" font-weight="900" fill="#0369a1" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 1: BRAM NỘI VI &amp; ĐỌC VECTOR</text>
+    <text x="180.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">M10K Dual-Port Embedded RAM</text>
+</g>
+<!-- Stage S2 Box -->
+<g transform="translate(720, 160)">
+    <rect x="0" y="0" width="370" height="840" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="0" y="0" width="370" height="48" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="0" y="30" width="370" height="18" fill="#fef3c7"/>
+    <text x="185.0" y="24" font-size="13" font-weight="900" fill="#b45309" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 2: MẢNG XOR &amp; MẶT NẠ 78</text>
+    <text x="185.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">XOR Parallel Array &amp; Tail-Zero Mask</text>
+</g>
+<!-- Stage S3 Box -->
+<g transform="translate(1110, 160)">
+    <rect x="0" y="0" width="470" height="840" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="470" height="48" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="30" width="470" height="18" fill="#d1fae5"/>
+    <text x="235.0" y="24" font-size="13" font-weight="900" fill="#047857" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 3: CÂY CỘNG WALLACE 7 TẦNG</text>
+    <text x="235.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">128-Input Popcount Compressor Waterfall</text>
+</g>
+<!-- Stage S4 Box -->
+<g transform="translate(1600, 160)">
+    <rect x="0" y="0" width="380" height="840" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <rect x="0" y="0" width="380" height="48" rx="14" fill="#ede9fe" stroke="#9333ea" stroke-width="2"/>
+    <rect x="0" y="30" width="380" height="18" fill="#ede9fe"/>
+    <text x="190.0" y="24" font-size="13" font-weight="900" fill="#7e22ce" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 4: BỘ TÍCH LŨY 16-BIT &amp; ĐIỀU KHIỂN</text>
+    <text x="190.0" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">16-Bit Accumulator &amp; Cycle Counter</text>
+</g>
+<!-- Stage S5 Box -->
+<g transform="translate(2000, 160)">
+    <rect x="0" y="0" width="385" height="840" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="0" y="0" width="385" height="48" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <rect x="0" y="30" width="385" height="18" fill="#fee2e2"/>
+    <text x="192.5" y="24" font-size="13" font-weight="900" fill="#b91c1c" text-anchor="middle" letter-spacing="0.3">GIAI ĐOẠN 5: TÌM CỤM TỐI TIỂU &amp; TÍCH LŨY</text>
+    <text x="192.5" y="40" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Downstream Min Comparator &amp; Centroid Bank</text>
+</g>
+<!-- Stage 1 Contents -->
+<g transform="translate(360, 225)">
+    <!-- RAM Sample Cylinder -->
+    <g transform="translate(10, 0)">
+        <path d="M 0 16 v 60 a 140 18 0 0 0 280 0 v -60" fill="url(#cyl-blue)" stroke="#0284c7" stroke-width="2"/>
+        <ellipse cx="140" cy="16" rx="140" ry="16" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+        <text x="140" y="38" font-size="14" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Nhớ Mẫu (Sample RAM)</text>
+        <text x="140" y="56" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">10.000 bit = 79 Words × 128-bit</text>
+        <text x="140" y="72" font-size="11" fill="#475569" text-anchor="middle">M10K True Dual-Port Block RAM</text>
+    </g>
+
+    <!-- RAM Centroid Cylinder -->
+    <g transform="translate(10, 115)">
+        <path d="M 0 16 v 60 a 140 18 0 0 0 280 0 v -60" fill="url(#cyl-blue)" stroke="#0284c7" stroke-width="2"/>
+        <ellipse cx="140" cy="16" rx="140" ry="16" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+        <text x="140" y="38" font-size="14" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Nhớ Tâm Cụm (Centroid RAM)</text>
+        <text x="140" y="56" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="middle">K = 6 Cụm × 79 Words × 128-bit</text>
+        <text x="140" y="72" font-size="11" fill="#475569" text-anchor="middle">M10K ROM / RAM Cập nhật liên tục</text>
+    </g>
+
+    <!-- Address Controller FSM -->
+    <g transform="translate(10, 235)">
+        <rect x="0" y="0" width="300" height="120" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="150" y="26" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Điều Khiển Quét Địa Chỉ FSM</text>
+        <line x1="20" y1="36" x2="280" y2="36" stroke="#e0f2fe" stroke-width="1.5"/>
+        <text x="150" y="56" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">• Bộ đếm từ: word_idx[6:0] (0 .. 78)</text>
+        <text x="150" y="76" font-size="11" fill="#475569" text-anchor="middle">• Phát địa chỉ đọc đồng bộ đến 2 BRAM</text>
+        <text x="150" y="96" font-size="11" fill="#475569" text-anchor="middle">• Thời gian quét: Đúng 79 chu kỳ clock</text>
+    </g>
+
+    <!-- Pipeline Registers / Latency info -->
+    <g transform="translate(10, 395)">
+        <rect x="0" y="0" width="300" height="95" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="150" y="24" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">ĐỘ TRỄ ĐỌC BRAM (1 CLOCK)</text>
+        <text x="150" y="46" font-size="11" fill="#475569" text-anchor="middle">Địa chỉ cấp ở nhịp N → Dữ liệu ra ở N+1</text>
+        <text x="150" y="66" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">sample_word[127:0] &amp; centroid_word[127:0]</text>
+        <text x="150" y="84" font-size="10.5" fill="#64748b" text-anchor="middle">Cung cấp song song 256 bits/nhịp</text>
+    </g>
+
+    <!-- Timing diagram mini box -->
+    <g transform="translate(10, 525)">
+        <rect x="0" y="0" width="300" height="215" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1"/>
+        <text x="15" y="25" font-size="11.5" font-weight="800" fill="#0369a1">TIMING ĐỌC DỮ LIỆU TỪNG TỪ:</text>
+        <text x="15" y="52" font-size="11" fill="#0f172a">Nhịp 0: <tspan font-weight="bold" fill="#0284c7">Nạp Word 0</tspan> (Bits 0..127)</text>
+        <text x="15" y="77" font-size="11" fill="#0f172a">Nhịp 1: <tspan font-weight="bold" fill="#0284c7">Nạp Word 1</tspan> (Bits 128..255)</text>
+        <text x="15" y="102" font-size="11" fill="#64748b">... Quét tuần tự 77 từ tiếp theo ...</text>
+        <text x="15" y="127" font-size="11" fill="#0f172a">Nhịp 77: <tspan font-weight="bold" fill="#0284c7">Nạp Word 77</tspan> (Bits 9856..9983)</text>
+        <text x="15" y="152" font-size="11" fill="#ea580c" font-weight="bold">Nhịp 78: Nạp Word 78 (Từ cuối cùng!)</text>
+        <text x="25" y="172" font-size="10.5" fill="#b45309">Chứa 16 bit thật (9984..9999)</text>
+        <text x="25" y="190" font-size="10.5" fill="#b45309">+ 112 bit đệm rác ở [127:16]</text>
+    </g>
+</g>
+<!-- Stage 2 Contents -->
+<g transform="translate(740, 225)">
+    <!-- XOR 128-bit Array -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="310" height="155" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="310" height="34" rx="10" fill="#fef3c7"/>
+        <rect x="0" y="20" width="310" height="14" fill="#fef3c7"/>
+        <text x="155" y="24" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">Mảng 128 Cổng XOR Song Song</text>
+        
+        <text x="155" y="56" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">raw_diff[i] = sample[i] ^ centroid[i]</text>
+        <text x="155" y="78" font-size="11" fill="#475569" text-anchor="middle">• 128 cổng XOR hoạt động song song 100%</text>
+        <text x="155" y="98" font-size="11" fill="#475569" text-anchor="middle">• So sánh 128 cặp bit cùng một thời điểm</text>
+        <text x="155" y="118" font-size="11" fill="#475569" text-anchor="middle">• Trễ tổ hợp cực nhỏ: <tspan font-weight="bold" fill="#d97706">t_pd ≈ 0.25 ns</tspan></text>
+        <text x="155" y="138" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Bus ra: raw_diff[127:0]</text>
+    </g>
+
+    <!-- Tail Mask Logic Box -->
+    <g transform="translate(10, 195)">
+        <rect x="0" y="0" width="310" height="235" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="310" height="34" rx="10" fill="#fef3c7"/>
+        <rect x="0" y="20" width="310" height="14" fill="#fef3c7"/>
+        <text x="155" y="24" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">Mạch Mặt Nạ Tail-Zero Mask (Word 78)</text>
+
+        <!-- Condition branching inside -->
+        <g transform="translate(15, 45)">
+            <rect x="0" y="0" width="280" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="10" y="20" font-size="11" font-weight="700" fill="#0f172a">Nếu word_idx &lt; 78 (Word 0 đến 77):</text>
+            <text x="10" y="38" font-size="10.5" fill="#059669" font-weight="bold">diff_bits[127:0] = raw_diff[127:0] (Giữ nguyên 100%)</text>
+        </g>
+
+        <g transform="translate(15, 105)">
+            <rect x="0" y="0" width="280" height="80" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+            <text x="10" y="20" font-size="11" font-weight="700" fill="#c2410c">Nếu word_idx == 78 (Word cuối cùng):</text>
+            <text x="10" y="38" font-size="10.5" fill="#0f172a">• [15:0] = raw_diff[15:0] <tspan font-weight="bold" fill="#059669">(16 bit thật)</tspan></text>
+            <text x="10" y="56" font-size="10.5" fill="#0f172a">• [127:16] = 112'b0 <tspan font-weight="bold" fill="#dc2626">(Ép 112 bit đuôi về '0')</tspan></text>
+            <text x="10" y="72" font-size="9.5" fill="#b45309">Triệt tiêu hoàn toàn rác padding!</text>
+        </g>
+
+        <text x="155" y="215" font-size="11.5" font-weight="800" fill="#047857" text-anchor="middle">Bus ra chuẩn: diff_bits[127:0] (128 dây)</text>
+    </g>
+
+    <!-- Visual Bit Slicing Diagram -->
+    <g transform="translate(10, 465)">
+        <rect x="0" y="0" width="310" height="275" rx="10" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="155" y="26" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">CẤU TRÚC PHÂN BỔ 128-BIT WORD 78</text>
+
+        <!-- Graphic of 128 bit slice -->
+        <g transform="translate(15, 45)">
+            <!-- 112 bits 0 -->
+            <rect x="0" y="0" width="200" height="40" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="100" y="20" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">112 BITS ĐỆM = 0</text>
+            <text x="100" y="33" font-size="9.5" fill="#991b1b" text-anchor="middle">Bit [127 : 16]</text>
+
+            <!-- 16 bits real -->
+            <rect x="200" y="0" width="80" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="240" y="20" font-size="11" font-weight="800" fill="#16a34a" text-anchor="middle">16 BITS THẬT</text>
+            <text x="240" y="33" font-size="9.5" fill="#166534" text-anchor="middle">Bit [15 : 0]</text>
+        </g>
+
+        <text x="20" y="115" font-size="11" font-weight="700" fill="#0f172a">Ý NGHĨA QUYẾT ĐỊNH:</text>
+        <text x="20" y="135" font-size="10.5" fill="#475569">• Vector 10.000 bit không chia hết 128</text>
+        <text x="20" y="153" font-size="10.5" fill="#475569">• 78 words đầu chứa: 78 × 128 = 9984 bits</text>
+        <text x="20" y="171" font-size="10.5" fill="#475569">• Word 78 chỉ chứa: 10.000 - 9984 = 16 bits</text>
+        <text x="20" y="189" font-size="10.5" fill="#475569">• 112 bit còn lại [127:16] là vùng đệm BRAM</text>
+        <text x="20" y="209" font-size="10.5" font-weight="bold" fill="#dc2626">• Bắt buộc ép về 0 để không bị tính vào</text>
+        <text x="20" y="227" font-size="10.5" font-weight="bold" fill="#dc2626">  khoảng cách Hamming!</text>
+        <text x="20" y="255" font-size="11" font-weight="bold" fill="#059669">✓ Đảm bảo kết quả chính xác 100%</text>
+    </g>
+</g>
+<!-- Stage 3 Contents: Wallace Tree Waterfall -->
+<g transform="translate(1130, 220)">
+    <!-- Level 1 -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="410" height="78" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 1: 42 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 128 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• 42 FA nén 126 bits (3 bit → 2 bit) | 1 HA nén 2 bits còn lại</text>
+        <text x="15" y="62" font-size="11" font-weight="700" fill="#0284c7">→ Xuất ra: 43 bit Sum ($2⁰) + 43 bit Carry ($2¹) = <tspan fill="#ea580c">86 bits còn lại</tspan></text>
+    </g>
+
+    <!-- Arrow L1 -> L2 -->
+    <path d="M 215 78 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 2 -->
+    <g transform="translate(10, 93)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 2: 28 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 86 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Nén dồn các cột trọng số 2⁰, 2¹, 2²</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 28 bits → <tspan fill="#ea580c">Còn lại 58 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L2 -> L3 -->
+    <path d="M 215 167 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 3 -->
+    <g transform="translate(10, 182)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 3: 18 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 58 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Tiếp tục nén các bit carry dồn lên trọng số 2³, 2⁴</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 18 bits → <tspan fill="#ea580c">Còn lại 40 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L3 -> L4 -->
+    <path d="M 215 256 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 4 -->
+    <g transform="translate(10, 271)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 4: 12 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 40 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Nén dồn các bit carry lên trọng số 2⁴, 2⁵</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 12 bits → <tspan fill="#ea580c">Còn lại 28 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L4 -> L5 -->
+    <path d="M 215 345 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 5 -->
+    <g transform="translate(10, 360)">
+        <rect x="0" y="0" width="410" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 5: 8 FULL ADDERS (3:2) + 1 HALF ADDER (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 28 bits</text>
+        <text x="15" y="42" font-size="11" fill="#0f172a">• Cột thấp 2⁰, 2¹ đã nén xong về đúng 1 bit duy nhất</text>
+        <text x="15" y="60" font-size="11" font-weight="700" fill="#0284c7">→ Giảm 7 bits → <tspan fill="#ea580c">Còn lại 21 bits</tspan></text>
+    </g>
+
+    <!-- Arrow L5 -> L6 -->
+    <path d="M 215 434 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 6 -->
+    <g transform="translate(10, 449)">
+        <rect x="0" y="0" width="410" height="90" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="24" rx="8" fill="#d1fae5"/>
+        <text x="12" y="17" font-size="12" font-weight="900" fill="#047857">LEVEL 6: 5 FULL ADDERS (3:2) + 2 HALF ADDERS (2:2)</text>
+        <text x="395" y="17" font-size="11" font-weight="800" fill="#065f46" text-anchor="end">IN: 21 bits</text>
+        <text x="15" y="42" font-size="11" font-weight="700" fill="#0f172a">Thu gọn toàn bộ về ĐÚNG 2 VECTOR CUỐI CÙNG:</text>
+        <text x="25" y="60" font-size="11" font-weight="800" fill="#0284c7">• final_sum_vec[7:0] <tspan font-weight="normal" fill="#475569">(Tổng phần bù)</tspan></text>
+        <text x="25" y="78" font-size="11" font-weight="800" fill="#ea580c">• final_carry_vec[7:0] <tspan font-weight="normal" fill="#475569">(Nhớ dịch trái 1 bit)</tspan></text>
+    </g>
+
+    <!-- Arrow L6 -> L7 -->
+    <path d="M 215 539 v 12" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+    <!-- Level 7: Fast CPA Adder -->
+    <g transform="translate(10, 554)">
+        <rect x="0" y="0" width="410" height="110" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="410" height="26" rx="10" fill="#ede9fe"/>
+        <text x="12" y="18" font-size="12" font-weight="900" fill="#6d28d9">LEVEL 7: BỘ CỘNG NHANH 8-BIT CPA (RIPPLE / BRENT-KUNG)</text>
+        
+        <text x="15" y="46" font-size="12" font-weight="700" fill="#0f172a">word_dist[7:0] = final_sum_vec + final_carry_vec</text>
+        <text x="15" y="66" font-size="11" fill="#475569">• Cộng 2 vector 8-bit cuối cùng thành 1 số nguyên duy nhất</text>
+        
+        <rect x="15" y="76" width="380" height="26" rx="6" fill="#10b981"/>
+        <text x="205" y="93" font-size="12" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">OUTPUT: word_hamming_dist[7:0] (0 .. 128)</text>
+    </g>
+
+    <!-- Speed Summary Banner -->
+    <g transform="translate(10, 680)">
+        <rect x="0" y="0" width="410" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="205" y="22" font-size="11.5" font-weight="900" fill="#047857" text-anchor="middle">🚀 POPCOUNT 128-BIT TRONG ĐÚNG 1 CHU KỲ CLOCK!</text>
+        <text x="205" y="40" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">Tổng trễ 7 tầng nén: ~2.1 ns &lt;&lt; 20 ns (Clock 50 MHz Slack &gt; 17 ns)</text>
+    </g>
+</g>
+<!-- Stage 4 Contents: Accumulator -->
+<g transform="translate(1620, 225)">
+    <!-- Combinational 16-bit Adder -->
+    <g transform="translate(10, 0)">
+        <rect x="0" y="0" width="320" height="150" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="34" rx="10" fill="#ede9fe"/>
+        <text x="160" y="24" font-size="13" font-weight="800" fill="#6b21a8" text-anchor="middle">Bộ Cộng Số Nguyên 16-bit Tổ Hợp</text>
+        
+        <text x="15" y="58" font-size="11.5" font-weight="800" fill="#0f172a">assign next_accum =</text>
+        <text x="35" y="78" font-size="11" font-weight="700" fill="#7e22ce">(word_idx == 0) ? word_dist</text>
+        <text x="135" y="98" font-size="11" font-weight="700" fill="#7e22ce">: (total_dist + word_dist);</text>
+        
+        <text x="160" y="124" font-size="10.5" fill="#475569" text-anchor="middle">• Tự động reset ở Word 0, tích lũy tiếp Word 1..78</text>
+        <text x="160" y="140" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="middle">Đầu ra D-Input: next_accum[15:0]</text>
+    </g>
+
+    <!-- Arrow Adder -> Register -->
+    <path d="M 170 150 v 28" stroke="#9333ea" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+    <!-- 16-bit Accumulator Register (D-FF) -->
+    <g transform="translate(10, 180)">
+        <rect x="0" y="0" width="320" height="155" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2.5" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="34" rx="10" fill="#ede9fe"/>
+        <text x="160" y="24" font-size="13" font-weight="900" fill="#6b21a8" text-anchor="middle">Thanh Ghi D-FF 16-bit (total_dist)</text>
+
+        <g transform="translate(15, 45)">
+            <rect x="0" y="0" width="290" height="42" rx="6" fill="#f3e8ff" stroke="#c084fc" stroke-width="1.2"/>
+            <text x="145" y="26" font-size="13" font-weight="900" fill="#581c87" text-anchor="middle">total_dist &lt;= next_accum; (sườn ↑ clk)</text>
+        </g>
+
+        <text x="160" y="110" font-size="11" fill="#0f172a" text-anchor="middle">• Chốt dữ liệu đồng bộ ở mỗi chu kỳ clock 50MHz</text>
+        <text x="160" y="128" font-size="11" fill="#475569" text-anchor="middle">• Cắt đứt mạch vòng tổ hợp (Break Combinational Loop)</text>
+        <text x="160" y="146" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">Ngăn chặn hoàn toàn hiện tượng chạy đua tín hiệu!</text>
+    </g>
+
+    <!-- Valid Flag Generator -->
+    <g transform="translate(10, 360)">
+        <rect x="0" y="0" width="320" height="125" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="160" y="26" font-size="13" font-weight="800" fill="#6b21a8" text-anchor="middle">Mạch Phát Cờ dist_valid (1 nhịp)</text>
+        <line x1="20" y1="36" x2="300" y2="36" stroke="#ede9fe" stroke-width="1.5"/>
+        <text x="15" y="60" font-size="11.5" font-weight="700" fill="#0f172a">• Tích cực ở: <tspan font-weight="bold" fill="#ea580c">word_idx == 78 (Nhịp thứ 79)</tspan></text>
+        <text x="15" y="80" font-size="11" fill="#475569">• Báo hiệu toàn bộ 10.000 bit đã cộng dồn xong!</text>
+        <text x="15" y="100" font-size="11" fill="#475569">• Kích hoạt khối so sánh hạ lưu chốt nhãn cụm</text>
+        <text x="160" y="118" font-size="11" font-weight="800" fill="#059669" text-anchor="middle">Tín hiệu: dist_valid (1 bit pulse)</text>
+    </g>
+
+    <!-- Accumulator Loop Details -->
+    <g transform="translate(10, 505)">
+        <rect x="0" y="0" width="320" height="235" rx="10" fill="#faf5ff" stroke="#c084fc" stroke-width="1"/>
+        <text x="15" y="25" font-size="12" font-weight="800" fill="#6b21a8">CHU TRÌNH CỘNG DỒN 79 NHỊP:</text>
+        <text x="15" y="50" font-size="11" fill="#0f172a">Nhịp 0: accum = word_dist_0</text>
+        <text x="15" y="70" font-size="11" fill="#0f172a">Nhịp 1: accum = accum + word_dist_1</text>
+        <text x="15" y="90" font-size="11" fill="#64748b">... Tích lũy liên tục qua các sườn xung ...</text>
+        <text x="15" y="110" font-size="11" fill="#0f172a">Nhịp 77: accum = accum + word_dist_77</text>
+        <text x="15" y="130" font-size="11" font-weight="bold" fill="#059669">Nhịp 78: accum = accum + word_dist_78</text>
+        <line x1="15" y1="145" x2="305" y2="145" stroke="#d8b4fe" stroke-width="1.2"/>
+        <text x="15" y="165" font-size="11.5" font-weight="900" fill="#581c87">KHOẢNG CÁCH HOÀN TẤT (0 .. 10.000):</text>
+        <text x="15" y="185" font-size="11" fill="#0f172a">• Giá trị max lý thuyết: <tspan font-weight="bold">10.000</tspan></text>
+        <text x="15" y="203" font-size="11" fill="#0f172a">• Thanh ghi 16-bit lưu tối đa: <tspan font-weight="bold">65.535</tspan></text>
+        <text x="15" y="221" font-size="11" font-weight="bold" fill="#059669">✓ Tuyệt đối KHÔNG BAO GIỜ bị tràn số (Overflow)!</text>
+    </g>
+</g>
+<!-- Stage 5 Contents: Downstream -->
+<g transform="translate(2020, 225)">
+    <!-- Min Comparator Decision -->
+    <g transform="translate(10, 0)">
+        <polygon points="160,0 310,65 160,130 10,65" fill="#ffffff" stroke="#dc2626" stroke-width="2" filter="url(#node-shadow)"/>
+        <text x="160" y="55" font-size="12" font-weight="900" fill="#991b1b" text-anchor="middle">Bộ So Sánh Min</text>
+        <text x="160" y="73" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">total_dist &lt; min_dist?</text>
+        <text x="160" y="90" font-size="10" fill="#64748b" text-anchor="middle">(Khi dist_valid == 1)</text>
+    </g>
+
+    <!-- Best Cluster Register -->
+    <g transform="translate(10, 160)">
+        <rect x="0" y="0" width="320" height="110" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <rect x="0" y="0" width="320" height="28" rx="10" fill="#fee2e2"/>
+        <text x="160" y="19" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">Ghi Nhận Cụm Tối Ưu (Cluster ArgMin)</text>
+        
+        <text x="15" y="48" font-size="11" font-weight="700" fill="#0f172a">• Cập nhật: min_dist &lt;= total_dist;</text>
+        <text x="15" y="68" font-size="11" font-weight="700" fill="#0f172a">• Gán nhãn: best_cluster_idx &lt;= cluster_idx;</text>
+        <text x="160" y="96" font-size="11" font-weight="800" fill="#059669" text-anchor="middle">Ghi nhận nhãn cụm gần nhất (0 .. 5)</text>
+    </g>
+
+    <!-- Majority Accumulator Bank Cylinder -->
+    <g transform="translate(10, 295)">
+        <path d="M 0 16 v 65 a 160 18 0 0 0 320 0 v -65" fill="url(#cyl-red)" stroke="#dc2626" stroke-width="2"/>
+        <ellipse cx="160" cy="16" rx="160" ry="16" fill="#fff1f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="160" y="42" font-size="13" font-weight="800" fill="#991b1b" text-anchor="middle">Khối Biểu Quyết Đa Số (Majority Bank)</text>
+        <text x="160" y="60" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">10.000 bộ đếm 16-bit trên chip</text>
+        <text x="160" y="76" font-size="10.5" fill="#475569" text-anchor="middle">Tích lũy bit '1' để tính toạ độ Centroid mới</text>
+    </g>
+
+    <!-- IRQ Done / ARM HPS -->
+    <g transform="translate(10, 420)">
+        <rect x="0" y="0" width="320" height="100" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" filter="url(#node-shadow)"/>
+        <text x="160" y="25" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">Bộ Phân Xử &amp; Báo Ngắt IRQ</text>
+        <line x1="20" y1="35" x2="300" y2="35" stroke="#fee2e2" stroke-width="1.5"/>
+        <text x="15" y="55" font-size="11" fill="#0f172a">• Sau khi duyệt xong K = 6 cụm cho mẫu</text>
+        <text x="15" y="73" font-size="11" fill="#0f172a">• Báo ngắt IRQ Done đến CPU ARM HPS</text>
+        <text x="160" y="92" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">K-Means Hardware Hoàn Toàn Tự Động!</text>
+    </g>
+
+    <!-- System Performance Badge -->
+    <g transform="translate(10, 540)">
+        <rect x="0" y="0" width="320" height="200" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="1.2"/>
+        <text x="15" y="26" font-size="12" font-weight="900" fill="#991b1b">HIỆU NĂNG PHẦN CỨNG TOÀN DIỆN:</text>
+        <text x="15" y="52" font-size="11" fill="#0f172a">• Thời gian tính 1 cụm: <tspan font-weight="bold" fill="#0284c7">1.58 µs</tspan></text>
+        <text x="15" y="72" font-size="11" fill="#0f172a">• Thời gian gán nhãn 1 mẫu (K=6):</text>
+        <text x="25" y="92" font-size="12" font-weight="900" fill="#b91c1c">6 × 1.58 µs = 9.48 µs (&lt; 10 µs!)</text>
+        <text x="15" y="116" font-size="11" fill="#0f172a">• Nhanh gấp <tspan font-weight="bold" fill="#047857">&gt; 120 LẦN</tspan> so với CPU ARM</text>
+        <text x="15" y="136" font-size="11" fill="#0f172a">• Công suất tiêu thụ lõi: <tspan font-weight="bold" fill="#047857">&lt; 0.25 W</tspan></text>
+        <text x="15" y="156" font-size="11" fill="#0f172a">• Giam 100% dữ liệu trong BRAM nội vi</text>
+        <text x="15" y="176" font-size="11" font-weight="bold" fill="#047857">✓ Đạt chuẩn Real-Time Edge Radar AI</text>
+    </g>
+</g>
+<!-- Inter-Stage Connections -->
+<!-- S1 -> S2: Buses -->
+<g>
+    <!-- Sample Bus -->
+    <path d="M 650 275 L 750 275" stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="655" y="258" width="65" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <text x="687" y="271" font-size="9" font-weight="800" fill="#0284c7" text-anchor="middle">[127:0]</text>
+
+    <!-- Centroid Bus -->
+    <path d="M 650 380 L 750 380" stroke="#0284c7" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="655" y="363" width="65" height="18" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <text x="687" y="376" font-size="9" font-weight="800" fill="#0284c7" text-anchor="middle">[127:0]</text>
+
+    <!-- FSM word_idx Control -->
+    <path d="M 650 520 L 750 520" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="655" y="503" width="65" height="18" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+    <text x="687" y="516" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">word_idx</text>
+</g>
+<!-- S2 -> S3: diff_bits Bus -->
+<g>
+    <path d="M 1060 540 L 1140 265" stroke="#0284c7" stroke-width="3.5" fill="none" marker-end="url(#arr-blue)"/>
+    <rect x="1065" y="390" width="95" height="24" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="1112" y="406" font-size="10.5" font-weight="800" fill="#0284c7" text-anchor="middle">diff_bits[127:0]</text>
+</g>
+<!-- S3 -> S4: word_hamming_dist Bus -->
+<g>
+    <path d="M 1550 835 L 1630 300" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#arr-orange)"/>
+    <rect x="1555" y="555" width="95" height="24" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="1602" y="571" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">word_dist[7:0]</text>
+</g>
+<!-- Stage 4 Internal Feedback Loop -->
+<g>
+    <path d="M 1950 485 h 22 v -185 h -22" stroke="#9333ea" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arr-purple)"/>
+    <rect x="1954" y="385" width="80" height="20" rx="4" fill="#ffffff" stroke="#9333ea" stroke-width="1"/>
+    <text x="1994" y="399" font-size="9.5" font-weight="700" fill="#7e22ce" text-anchor="middle">total_dist[15:0]</text>
+</g>
+<!-- S4 -> S5: Connections -->
+<g>
+    <!-- total_dist Bus -->
+    <path d="M 1950 425 L 2030 290" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#arr-orange)"/>
+    <rect x="1955" y="345" width="90" height="22" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+    <text x="2000" y="360" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">total_dist[15:0]</text>
+
+    <!-- dist_valid Flag -->
+    <path d="M 1950 645 L 2030 290" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="1955" y="475" width="75" height="20" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+    <text x="1992" y="489" font-size="9.5" font-weight="800" fill="#047857" text-anchor="middle">dist_valid</text>
+</g>
+</svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('diagramCard');
+        const modal = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeBtn');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const svgContainer = document.getElementById('svgContainer');
+        const viewport = document.getElementById('viewport');
+
+        let scale = 1;
+        let isDragging = false;
+        let startX, startY;
+        let translateX = 0, translateY = 0;
+
+        function updateTransform() {
+            svgContainer.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        }
+
+        card.addEventListener('click', () => {
+            modal.classList.add('active');
+            scale = 1.05;
+            translateX = 0;
+            translateY = 0;
+            updateTransform();
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        zoomInBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            scale = Math.min(scale * 1.25, 4.0);
+            updateTransform();
+        });
+
+        zoomOutBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            scale = Math.max(scale / 1.25, 0.4);
+            updateTransform();
+        });
+
+        resetBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            scale = 1.0;
+            translateX = 0;
+            translateY = 0;
+            updateTransform();
+        });
+
+        // Mouse Wheel Zoom inside Modal
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            scale = Math.min(Math.max(scale * delta, 0.4), 5.0);
+            updateTransform();
+        });
+
+        // Drag to Pan inside Modal
+        viewport.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.btn-ctrl')) return;
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            updateTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+    </script>
+</body>
+</html>

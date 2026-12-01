@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.vercel/
+raw_docs.json
+verify.py

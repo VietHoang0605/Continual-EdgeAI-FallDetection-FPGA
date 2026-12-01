@@ -1,0 +1,656 @@
+# -*- coding: utf-8 -*-
+import os, re, json, glob, html, textwrap
+import markdown
+from build_helpers import (
+    TOPIC_META, DIAGRAM_CONFIG, extract_toc,
+    inject_placeholders_and_callouts, assign_heading_ids
+)
+
+docs_dir_w1 = r"D:\NCKH\docs\tuần 1"
+docs_dir_w2 = r"D:\NCKH\docs\tuần 2"
+docs_dir_w3 = r"D:\NCKH\FPGA\01_DOCS"
+docs_dir_w3_web = r"D:\NCKH\Web_Report\docs_w3"
+web_dir = r"D:\NCKH\Web_Report"
+output_js = os.path.join(web_dir, "report_data.js")
+
+files_order_w1 = [
+    "01_bao_cao_so_sanh_deeplearning_vs_imagehd.md",
+    "05_chien_luoc_trien_khai_thuc_te_fpga.md",
+    "04_hien_thuc_hoa_thuat_toan_tren_fpga.md",
+    "03_giai_ma_cnn_va_luong_tu_hoa_int8.md",
+    "07_tinh_hoa_nghien_cuu_nang_luong_va_bo_nho.md",
+    "10_bao_cao_nguong_di_biet_va_tu_choi_hdc.md",
+    "11_so_sanh_bram_fpga_vs_sram_asic_va_hieu_nang.md"
+]
+
+files_order_w2 = [
+    "01_phan_tich_du_lieu_bai_bao_cu_va_nghich_ly_te_nga.md",
+    "02_mo_xe_file_dat_va_tai_sao_phai_chia_cum_bram.md",
+    "03_ke_hoach_kiem_thu_toan_dien_dataset_848.md",
+    "04_doi_chuan_chinh_thong_glasgow_vs_usc_va_giai_phap_de_tai.md",
+    "05_giai_ma_toan_dien_thuat_toan_pho_glasgow_va_doi_chuan_tool.md"
+]
+
+# Tuần 3: Spec chuẩn hóa V3.1, 7 Module RTL thành phần, Tích hợp top_kmeans.sv & Co-Simulation Glasgow
+files_order_w3 = [
+    "KMEANS_HARDWARE_SPEC.md",
+    "BAO_CAO_KY_THUAT_SAMPLE_RAM.md",
+    "BAO_CAO_KY_THUAT_CENTROID_RAM.md",
+    "BAO_CAO_KY_THUAT_DISTANCE_ENGINE.md",
+    "BAO_CAO_KY_THUAT_MIN_COMPARATOR.md",
+    "BAO_CAO_KY_THUAT_MAJORITY_ACCUM_BANK.md",
+    "BAO_CAO_KY_THUAT_MAJORITY_VOTER.md",
+    "BAO_CAO_KY_THUAT_KMEANS_FSM.md",
+    "BAO_CAO_KY_THUAT_TOP_KMEANS.md",
+    "BAO_CAO_CO_SIM_GLASGOW.md"
+]
+
+md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
+callout_md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
+
+def callout_replacer(match):
+    alert_type = match.group(1).upper()
+    raw_block = match.group(0)
+    # Remove the opening > [!TYPE] header and strip leading '> ' from every subsequent line
+    body_text = re.sub(r'^>\s*\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][^\n]*\n?', '', raw_block)
+    clean_body = re.sub(r'^[ \t]*>[ \t]?', '', body_text, flags=re.MULTILINE).strip()
+
+    css_class = "callout-intuition"
+    icon = "💡"
+    label = "TRỰC GIÁC VẬT LÝ & GHI NHỚ"
+    
+    if alert_type == "NOTE":
+        css_class = "callout-intuition"
+        icon = "🧠"
+        label = "TRỰC GIÁC & TRẠNG THÁI XÁC MINH"
+    elif alert_type == "TIP":
+        css_class = "callout-breakthrough"
+        icon = "🎯"
+        label = "ĐỘT PHÁ TƯ DUY & KỶ LỤC KỸ THUẬT"
+    elif alert_type == "IMPORTANT":
+        css_class = "callout-mechanism"
+        icon = "⚡"
+        label = "CƠ CHẾ VI MẠCH & MẮT XÍCH NHÂN QUẢ"
+    elif alert_type == "WARNING":
+        css_class = "callout-warning"
+        icon = "⚠️"
+        label = "CẠM BẪY KỸ THUẬT & LƯU Ý SỐNG CÒN"
+    elif alert_type == "CAUTION":
+        css_class = "callout-defense"
+        icon = "🗣️"
+        label = "LUẬN ĐIỂM VÀNG BẢO VỆ TRƯỚC HỘI ĐỒNG"
+
+    callout_md_converter.reset()
+    rendered_body = callout_md_converter.convert(clean_body) if clean_body else ""
+    rendered_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', rendered_body, flags=re.DOTALL)
+        
+    return f'<div class="callout-box {css_class}"><div class="callout-title"><span class="callout-icon">{icon}</span> {label}</div><div class="callout-body">{rendered_body}</div></div>'
+
+def sanitize_latex(text):
+    text = re.sub(r'\\text\{\\textbf\{([^}]+)\}\}', r'\\mathbf{\1}', text)
+    def fix_mathbf(m):
+        inner = m.group(1)
+        if r'\text{' in inner:
+            return m.group(0)
+        inner = inner.replace(r'\_', '_')
+        if '_' in inner:
+            inner = re.sub(r'_+', lambda sm: f"\\text{{{sm.group(0)}}}", inner)
+            return f"\\mathbf{{{inner}}}"
+        return m.group(0)
+    return re.sub(r'\\mathbf\{([^}]+)\}', fix_mathbf, text)
+
+def highlight_terms(text):
+    protected = []
+    def save_prot(m):
+        protected.append(m.group(0))
+        return f"___PROT_{len(protected)-1}___"
+    
+    text = re.sub(r'<pre>.*?</pre>', save_prot, text, flags=re.DOTALL)
+    text = re.sub(r'<svg.*?</svg>', save_prot, text, flags=re.DOTALL)
+    text = re.sub(r'\$\$[\s\S]*?\$\$', save_prot, text)
+    text = re.sub(r'\$[^\$\n]+?\$', save_prot, text)
+    text = re.sub(r'<[^>]+>', save_prot, text)
+
+    terms = [
+        (r'\b(3\.7\s*W)\b', r'<span class="hl-metric hl-emerald">\1</span>'),
+        (r'\b(<\s*2\.5\s*W|2\.5\s*W)\b', r'<span class="hl-metric hl-emerald">\1</span>'),
+        (r'\b(0\.48\s*ms)\b', r'<span class="hl-metric hl-cyan">\1</span>'),
+        (r'\b(126\.6\s*KB)\b', r'<span class="hl-metric hl-amber">\1</span>'),
+        (r'\b(16\s*KB)\b', r'<span class="hl-metric hl-amber">\1</span>'),
+        (r'\b(D\s*=\s*10\.000|D\s*=\s*8192|D\s*=\s*1024)\b', r'<span class="hl-metric hl-purple">\1</span>'),
+        (r'\b(\+0\.0120\s*Acc|\+0\.0120)\b', r'<span class="hl-metric hl-emerald">\1</span>'),
+        (r'\b(128\s*[×x]\s*128)\b', r'<span class="hl-metric hl-cyan">\1</span>'),
+        (r'\b(INT8)\b', r'<span class="hl-chip hl-int8">\1</span>'),
+        (r'\b(FP32)\b', r'<span class="hl-chip hl-fp32">\1</span>'),
+        (r'\b(FMCW\s*Radar)\b', r'<span class="hl-chip hl-radar">\1</span>'),
+        (r'\b(ZCU104|DE10-Nano|Cyclone\s*V)\b', r'<span class="hl-chip hl-fpga">\1</span>'),
+        (r'\b(SkyWater\s*130nm)\b', r'<span class="hl-chip hl-asic">\1</span>'),
+        (r'\b(Dataset_848|1\.752\s*file[s]?)\b', r'<span class="hl-chip hl-radar">\1</span>'),
+        (r'\b(56\.19%|62\.92%)\b', r'<span class="hl-chip hl-fpga" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">\1</span>'),
+        (r'\b(18\.81%|17\.03%|19\.44%|24\.71%)\b', r'<span class="hl-metric hl-amber">\1</span>'),
+        (r'\b(>\s*92\.0%|>\s*92%|>\s*93\.5%|95%)\b', r'<span class="hl-metric hl-emerald">\1</span>'),
+        (r'\b(1\.21\s*m/s|1\.20\s*m/s|\+1\.2\s*m/s|-1\.2\s*m/s)\b', r'<span class="hl-metric hl-cyan">\1</span>'),
+        (r'\b(Ancortek)\b', r'<span class="hl-chip hl-asic">\1</span>'),
+        (r'\b(Multi-Cluster|Hungarian)\b', r'<span class="hl-chip hl-purple">\1</span>'),
+        (r'\b(50\s*MHz|60\.74\s*MHz|57\.92\s*MHz|2\.466\s*ms|0\.960\s*ms|5\.41\s*ms)\b', r'<span class="hl-metric hl-cyan">\1</span>'),
+        (r'\b(0\s*DSP|187\s*(?:khối\s*)?M10K|128\s*(?:khối\s*)?M10K|45\s*(?:khối\s*)?M10K|14\s*(?:khối\s*)?M10K)\b', r'<span class="hl-metric hl-emerald">\1</span>'),
+        (r'\b(Wallace\s*Tree|Ping-Pong|Simple\s*Dual-Port)\b', r'<span class="hl-chip hl-purple">\1</span>'),
+    ]
+    for pat, rep in terms:
+        text = re.sub(pat, rep, text)
+    
+    for i in range(len(protected) - 1, -1, -1):
+        text = text.replace(f"___PROT_{i}___", protected[i])
+
+    return text
+
+def preprocess_week2_markdown(content, fname):
+    # 1. Transform markdown images into responsive diagram cards
+    def wrap_markdown_image(match):
+        alt_text = match.group(1).strip()
+        raw_url = match.group(2).strip()
+        
+        base_name = raw_url.split('/')[-1]
+        img_url = f"images/{base_name}"
+        
+        badge_sub = 'DATASET_848 (1.752 FILES .DAT)'
+        if 'di_bo' in base_name:
+            badge_sub = 'ĐỐI CHUẨN ĐI TIẾN (+1.2 m/s) • ĐI LÙI (-1.2 m/s) • CỤ GIÀ 82T (+0.4 m/s)'
+        elif 'ngoi_cui' in base_name:
+            badge_sub = 'HÌNH THÁI HỌC: NGỒI (A02) vs CÚI (A04) vs TÉ NGÃ (A06)'
+        elif 'range_vs_doppler' in base_name:
+            badge_sub = 'KIỂM CHỨNG VẬT LÝ ĐỘC LẬP: CỰ LY R(t) vs VẬN TỐC v(t) = -dR/dt'
+        elif 'springer' in base_name:
+            badge_sub = 'ĐỐI CHUẨN BÀI BÁO GỐC SPRINGER 2022 (FIG. 2)'
+        elif 'tong_hop' in base_name:
+            badge_sub = 'TỔNG HỢP MA TRẬN PHỔ VI DOPPLER LƯỢNG TỬ INT8 128x128 (16 KB)'
+
+        return f"""
+<div class="interactive-diagram-card" style="margin: 32px 0;">
+  <div class="diagram-card-header">
+    <span class="badge-tech">DỮ LIỆU THỰC NGHIỆM RADAR FMCW 5.8 GHz</span>
+    <span class="badge-status">{badge_sub}</span>
+  </div>
+  <div class="diagram-img-wrap" style="text-align: center; background: #ffffff; padding: 14px; border-radius: 8px; overflow: hidden; border: 1px solid #e6e4dd;">
+    <img src="{img_url}" alt="{alt_text}" class="responsive-diagram-img" style="max-width: 100% !important; height: auto; display: block; margin: 0 auto; border-radius: 6px;" />
+  </div>
+  <div class="diagram-card-footer">
+    <span><strong>{alt_text}</strong> <em>(Nhấp chuột vào hình để phóng to toàn màn hình)</em></span>
+    <span>Cyclone V SoC DE10-Nano</span>
+  </div>
+</div>
+"""
+
+    content = re.sub(r'!\[(.*?)\]\((.*?\.png)\)', wrap_markdown_image, content)
+
+    # Transform any remaining plain file links to images/
+    content = re.sub(r'file:///D:/NCKH/docs/tu[^\/)]+/(.*?\.png)', r'images/\1', content)
+    content = re.sub(r'file:///D:/NCKH/docs/tu%E1%BA%A7n%202/(.*?\.png)', r'images/\1', content)
+    content = re.sub(r'\[(.*?)\]\(file:///D:/NCKH/docs/tu[^\/)]+/(.*?\.png)\)', r'[\1](images/\2)', content)
+    content = re.sub(r'\[(.*?)\]\(file:///D:/NCKH/docs/tu%E1%BA%A7n%202/(.*?\.png)\)', r'[\1](images/\2)', content)
+
+    # 2. In 01_phan_tich_du_lieu_bai_bao_cu_va_nghich_ly_te_nga.md: replace ASCII disaster box
+    if fname == "01_phan_tich_du_lieu_bai_bao_cu_va_nghich_ly_te_nga.md":
+        ascii_box_pattern = r'```\s*\n\s*KỊCH BẢN THẢM HỌA KHI KHÔNG HỌC DÁNG NGỒI/CÚI CỦA CỤ GIÀ:[\s\S]*?```'
+        callout_html = """
+<div class="callout-box callout-warning" style="margin: 24px 0;">
+  <div class="callout-title"><span class="callout-icon">🚨</span> KỊCH BẢN THẢM HỌA: NGUY CƠ BÁO ĐỘNG GIẢ NẾU KHÔNG TỰ HỌC DÁNG NGỒI / CÚI</div>
+  <div class="callout-body">
+    <p><strong>• Ban đầu trong phòng thí nghiệm:</strong> Ngăn <em>"Ngồi xuống"</em> chỉ chứa mẫu của Thanh niên trẻ (ngồi êm ái, kiểm soát cơ bắp tốt).</p>
+    <p><strong>• Ngoài đời thực:</strong> Cụ già 85 tuổi bị yếu cơ đùi. Mỗi khi cụ <strong>NGỒI PHỊCH XUỐNG GHẾ SOFA</strong>, cơ thể cụ buông rơi xuống đệm khá nhanh rồi dừng đột ngột!</p>
+    <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; padding: 14px 18px; margin: 14px 0;">
+      <p style="margin-bottom: 8px; font-weight: 700; color: #fca5a5;">Khi mang lá phiếu 10.000 bit của cú "Ngồi phịch" đó đi chấm điểm:</p>
+      <p style="margin: 4px 0;">1. <strong>So với Ngăn Ngồi xuống</strong> (chỉ biết thanh niên): Do cụ ngồi kiểu buông người $\\implies$ Điểm tương đồng chỉ đạt <span class="hl-chip hl-asic" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.4);">71%</span>!</p>
+      <p style="margin: 4px 0;">2. <strong>So với Ngăn Té ngã:</strong> Do có gia tốc rơi xuống ghế khá nhanh $\\implies$ Điểm giống Té ngã đạt <span class="hl-chip hl-radar" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border-color: rgba(245, 158, 11, 0.4);">76%</span>!</p>
+    </div>
+    <div style="background: rgba(220, 38, 38, 0.2); border-left: 4px solid #ef4444; border-radius: 4px; padding: 10px 14px; color: #fecdd3; font-weight: 700;">
+      💥 HẬU QUẢ: Ngăn Té ngã ($S_1 = 76\\%$) đánh bại Ngăn Ngồi ($S_2 = 71\\%$) với cách biệt $5\\% \\implies$ CÒI BÁO ĐỘNG HÚ INH ỎI, XE CẤP CỨU CHẠY ĐẾN... NHƯNG CỤ ĐANG NGỒI XEM TIVI!
+    </div>
+  </div>
+</div>
+"""
+        content = re.sub(ascii_box_pattern, lambda m: callout_html, content)
+
+    # 3. In 03_ke_hoach_kiem_thu_toan_dien_dataset_848.md: replace ASCII 4 tests box with Mermaid
+    if fname == "03_ke_hoach_kiem_thu_toan_dien_dataset_848.md":
+        ascii_flow_pattern = r'```\s*\n\s*TỔNG QUAN LỘ TRÌNH 4 BÀI TEST CHUẨN MỰC[\s\S]*?```'
+        mermaid_html = """
+<div class="mermaid-box" style="background: #ffffff; border: 1px solid #e6e4dd; border-radius: 10px; padding: 20px; margin: 26px 0;">
+  <div style="text-align: center; font-weight: 700; font-size: 13.5px; color: #0f766e; margin-bottom: 14px; letter-spacing: 0.04em;">
+    TỔNG QUAN LỘ TRÌNH 4 BÀI TEST CHUẨN MỰC TRÊN DATASET_848 (1.752 FILES)
+  </div>
+  <pre class="mermaid">
+flowchart TD
+    D["🗄️ BỘ DỮ LIỆU CHUẨN VÀNG: DATASET_848<br>(1.752 files .dat • 106 tình nguyện viên 21–98 tuổi)"]
+    D --> T1["🧪 BÀI TEST 1: TỔNG QUÁT HÓA QUẦN THỂ<br>• 5-Fold Stratified & Leave-One-Subject-Out<br>• Acc ≥ 92.5% • Fall Recall ≥ 98.0% • FAR ≤ 2.0%"]
+    D --> T2["🧪 BÀI TEST 2: TỰ HỌC THÍCH NGHI DOMAIN SHIFT<br>• Phòng Lab UoG ➔ Viện dưỡng lão NG Homes<br>• AI Đóng băng (rơi xuống 70%) vs Tự học HDC (> 92%)"]
+    D --> T3["🧪 BÀI TEST 3: AN TOÀN BỘ NHỚ BRAM<br>• Stress Test 500 mẫu Đi bộ dồn dập<br>• Khóa ô Té ngã nguyên vẹn 100% • Ổn định bán kính cụm"]
+    T1 --> T4["⚡ BÀI TEST 4: HIỆU NĂNG PHẦN CỨNG TRÊN DE10-NANO<br>• Intel Cyclone V SoC (5CSEBA6U23I7)<br>• BRAM ≤ 15 KB • Độ trễ ≤ 15 ms (66 FPS) • Công suất < 2.5 W"]
+    T2 --> T4
+    T3 --> T4
+  </pre>
+</div>
+"""
+        content = re.sub(ascii_flow_pattern, lambda m: mermaid_html, content)
+
+    # 4. In 04_doi_chuan_chinh_thong_glasgow_vs_usc_va_giai_phap_de_tai.md: replace ASCII strategic bridge
+    if fname == "04_doi_chuan_chinh_thong_glasgow_vs_usc_va_giai_phap_de_tai.md":
+        ascii_bridge_pattern = r'```\s*\n\s*VỊ TRÍ CHIẾN LƯỢC: CHIẾC CẦU NỐI HOÀN HẢO CỦA ĐỀ TÀI[\s\S]*?```'
+        bridge_html = """
+<div class="mermaid-box" style="background: #ffffff; border: 1px solid #e6e4dd; border-radius: 10px; padding: 20px; margin: 26px 0;">
+  <div style="text-align: center; font-weight: 700; font-size: 13.5px; color: #0f766e; margin-bottom: 14px; letter-spacing: 0.04em;">
+    VỊ TRÍ CHIẾN LƯỢC: CẦU NỐI KỸ THUẬT CỦA ĐỀ TÀI
+  </div>
+  <pre class="mermaid">
+flowchart TD
+    subgraph G1["🇬🇧 BÀI BÁO 1: ĐẠI HỌC GLASGOW (2022)"]
+        A1["• Có dữ liệu Radar y tế thực tế Dataset_848<br>• ⚠️ NỖI ĐAU: Đổi phòng từ Lab sang Viện dưỡng lão, AlexNet sụp đổ còn 56.19%!<br>• Chạy PC/GPU cồng kềnh, không có phần cứng biên"]
+    end
+    subgraph G2["🇺🇸 BÀI BÁO 2: ĐH NAM CALIFORNIA (USC, 2024)"]
+        A2["• Có kiến trúc vi mạch tự học biên (MobileNetV2 + HDC 10.000 bit)<br>• ⚠️ NỖI ĐAU: Gom cụm mù quáng trên ảnh CORe50 chỉ đạt 18.81%!<br>• Dùng chip AMD ZCU104 đắt tiền 1.500 USD, ngốn 3.7W điện"]
+    end
+    subgraph G3["💎 ĐỀ TÀI CỦA CHÚNG TA (GIẢI PHÁP ĐỘT PHÁ)"]
+        A3["1. Kế thừa dữ liệu Radar y tế chuẩn của Glasgow<br>2. Kế thừa kiến trúc vi mạch tự học HDC của USC<br>⚡ ĐỘT PHÁ GIẢI QUYẾT TRIỆT ĐỂ CẢ 2 NỖI ĐAU:<br>• Tự học thích nghi tại biên, phục hồi từ 56% lên > 92%!<br>• Đưa vật lý Doppler vào BRAM, triệt tiêu sụp đổ cụm<br>• Triển khai trên kit giá rẻ DE10-Nano (150 USD), công suất < 2.5W!"]
+    end
+    A1 --> G3
+    A2 --> G3
+  </pre>
+</div>
+"""
+        content = re.sub(ascii_bridge_pattern, lambda m: bridge_html, content)
+
+    return content
+
+TIMING_MAP = {
+    "BAO_CAO_KY_THUAT_SAMPLE_RAM.md": ("01_timing_sample_ram", "sample_ram.sv",
+        "Ghi Burst DMA <code>1</code> từ/clk; địa chỉ <code>&gt;= 5056</code> bị khóa (<code>IGN</code>). <code>rd_valid</code> và <code>sample_word[127:0]</code> xuất đồng pha sau <code>rd_en</code> đúng <code>+1 clk</code>."),
+    "BAO_CAO_KY_THUAT_CENTROID_RAM.md": ("02_timing_centroid_ram", "centroid_ram.sv",
+        "Khi <code>active_bank=0</code>: ghi Bank 1, đọc song song B0 (<code>centroid_word</code>) và B1 (<code>standby_rd_data</code>) sau <code>+1 clk</code>. Xung <code>bank_swap</code> (<code>1 clk</code>) đảo <code>active_bank</code> ở cạnh lên kế tiếp."),
+    "BAO_CAO_KY_THUAT_DISTANCE_ENGINE.md": ("03_timing_distance_engine", "distance_engine.sv",
+        "<code>word_dist[7:0]</code> tổ hợp <code>0</code> chu kỳ; <code>accum_clr</code> nạp đè Word 0, <code>accum_en</code> cộng dồn Word 1..78. Tại Word 78 (<code>is_last_word=1</code>) che <code>112</code> bit cao; <code>total_dist</code> giữ ổn định khi <code>accum_en=0</code>."),
+    "BAO_CAO_KY_THUAT_MIN_COMPARATOR.md": ("04_timing_min_comparator", "min_comparator.sv",
+        "Tổ hợp thuần <code>0</code> chu kỳ (không <code>clk</code>/<code>rst_n</code>). Các ô vàng (<code>C1*</code>, <code>C0*</code>, <code>C2*</code>) minh họa phá hòa luôn chọn cụm có chỉ số nhỏ hơn."),
+    "BAO_CAO_KY_THUAT_MAJORITY_ACCUM_BANK.md": ("05_timing_majority_accum_bank", "majority_accum_bank.sv",
+        "<code>clear_start</code> quét xóa <code>316</code> ô rồi phát <code>clear_done</code> (<code>1 clk</code>); RMW <code>1</code> từ/clk không stall. <code>read_valid</code>, <code>bit_counts_out</code>, <code>cluster_sample_count</code> xuất sau <code>read_en</code> đúng <code>+1 clk</code>."),
+    "BAO_CAO_KY_THUAT_MAJORITY_VOTER.md": ("06_timing_majority_voter", "majority_voter.sv",
+        "Tổ hợp <code>0</code> chu kỳ: ngưỡng <code>2*C &gt;= N_k</code>, phá hòa <code>TIE=1</code>, che <code>112</code> bit cao tại Word 78. Cụm rỗng (<code>N=0</code>) khóa <code>new_centroid_valid=0</code> và dựng <code>empty_cluster=1</code>."),
+    "BAO_CAO_KY_THUAT_KMEANS_FSM.md": ("07_timing_kmeans_fsm", "kmeans_fsm.sv",
+        "<code>start</code> kích <code>busy=1</code> ở <code>INIT</code>; <code>centroid_bank_swap</code> cuối <code>INIT</code> và <code>CONV</code>; nhánh <code>EMP</code> khi <code>empty_cluster_flag=1</code>. Rời <code>DONE</code> về <code>IDLE</code>: <code>busy=0</code>, <code>done</code>/<code>irq_done</code> đúng <code>1 clk</code>."),
+    "BAO_CAO_KY_THUAT_TOP_KMEANS.md": ("08_timing_top_kmeans", "top_kmeans.sv (kmeans_core)",
+        "Nạp Burst, <code>start</code> chốt <code>num_samples</code> (bỏ qua <code>start</code> khi <code>busy=1</code>); Backpressure <code>proto_stream_ready=0</code> giữ nguyên <code>P0[1]</code>. Kết phiên: <code>busy=0</code>, <code>done</code>/<code>irq_done</code> <code>1 clk</code>, chốt <code>iter_count</code> và <code>final_inertia</code>."),
+}
+
+TIMING_SRC_DIR = os.path.join(web_dir, "timings")
+
+
+def build_timing_section(fname):
+    stem, module_label, caption = TIMING_MAP[fname]
+    json_path = os.path.join(TIMING_SRC_DIR, f"{stem}.json")
+    with open(json_path, encoding="utf-8") as fp:
+        json_text = "\n".join(ln for ln in fp.read().replace("\r\n", "\n").split("\n") if ln.strip())
+    json_escaped = html.escape(json_text)
+    timing_mode = "0-CYCLE COMBINATIONAL" if stem in ("04_timing_min_comparator", "06_timing_majority_voter") else "POSEDGE CLK • 50 MHZ"
+    card = (
+        f'<div class="interactive-diagram-card timing-card" style="margin: 20px 0 8px 0;">'
+        f'<div class="diagram-card-header"><span class="badge-tech">GIẢN ĐỒ TIMING RTL (WAVEDROM)</span>'
+        f'<span class="badge-status">{html.escape(module_label.upper())} • {timing_mode}</span></div>'
+        f'<div class="diagram-img-wrap" style="text-align: center; background: #FFFFFF; padding: 14px; border-radius: 8px; overflow: hidden; border: 1px solid #DCE2EA;">'
+        f'<img src="images/{stem}.svg" alt="Giản đồ timing {html.escape(module_label)}" class="responsive-diagram-img timing-diagram-img" style="width: 100%; max-width: 100% !important; height: auto; display: block; margin: 0 auto;" /></div>'
+        f'<div class="diagram-card-footer"><span><strong>Giản đồ timing {html.escape(module_label)}</strong> <em>(Nhấp vào sơ đồ để phóng to toàn màn hình)</em></span><span>WaveDrom · #FFFFFF</span></div>'
+        f'<p class="timing-caption" style="margin: 10px 2px 6px 2px; font-size: 0.9375rem; color: #243044;"><strong>Chốt chu kỳ:</strong> {caption}</p>'
+        f'<details class="timing-json" style="margin: 4px 2px 0 2px;">'
+        f'<summary style="cursor: pointer; font-size: 0.875rem; font-weight: 600; color: #1D4ED8;">Mã nguồn WaveDrom JSON (mở để sao chép)</summary>'
+        f'<p style="font-size: 0.875rem; color: #526075; margin: 8px 0;">Sao chép JSON dưới đây và dán vào '
+        f'<a href="https://wavedrom.com/editor.html" target="_blank" rel="noopener" style="color:#1D4ED8; font-weight:600;">WaveDrom Editor</a> để chỉnh sửa; '
+        f'tệp gốc: <a href="timings/{stem}.json" target="_blank" rel="noopener" style="color:#1D4ED8; font-weight:600;">{stem}.json</a>.</p>'
+        f'<pre><code class="language-json">{json_escaped}</code></pre>'
+        f'</details></div>'
+    )
+    # Raw HTML block must contain no blank lines so python-markdown keeps it verbatim
+    card = card.replace("\n\n", "\n")
+    return f"## 1. Giản đồ Timing Hoạt động (WaveDrom)\n\n{card}\n\n---\n\n"
+
+
+def preprocess_week3_markdown(content, fname):
+    # Normalize legacy top-level module filename references cleanly for Web Week 3
+    content = content.replace("`kmeans_core.sv`", "`top_kmeans.sv` (lõi `kmeans_core`)")
+    content = content.replace("kmeans_core.sv", "top_kmeans.sv (lõi kmeans_core)")
+    content = content.replace("trong `kmeans_core`", "trong `top_kmeans` (`kmeans_core`)")
+
+    # Inject interactive 10,000-bit vector accumulator simulator at end of Section 1 in majority_accum_bank
+    if fname == "BAO_CAO_KY_THUAT_MAJORITY_ACCUM_BANK.md" and "## 2. Sơ đồ Khối Kiến trúc" in content:
+        content = content.replace(
+            "---\n\n## 2. Sơ đồ Khối Kiến trúc",
+            '<div id="accum-vector-sim"></div>\n\n---\n\n## 2. Sơ đồ Khối Kiến trúc',
+            1
+        )
+
+    # Place the WaveDrom timing diagram as Section 1 of every RTL topic (02..09) and renumber following sections
+    if fname in TIMING_MAP:
+        content = re.sub(r'(?m)^## (\d+)\.', lambda m: f"## {int(m.group(1)) + 1}.", content)
+        content = re.sub(r'(?m)^### (\d+)\.(\d+)\.', lambda m: f"### {int(m.group(1)) + 1}.{m.group(2)}.", content)
+        first_h2 = re.search(r'(?m)^## ', content)
+        if first_h2:
+            content = content[:first_h2.start()] + build_timing_section(fname) + content[first_h2.start():]
+
+    # 1. Transform markdown SVG images into interactive diagram cards
+    def wrap_svg_image(match):
+        alt_text = match.group(1).strip()
+        raw_url = match.group(2).strip()
+        base_name = raw_url.split('/')[-1]
+        img_url = f"images/{base_name}"
+
+        badge_sub = 'KIẾN TRÚC PHẦN CỨNG BINARY K-MEANS • INTEL CYCLONE V'
+        wrap_bg = "#ffffff" if ('horizontal' in base_name or 'top_kmeans_pinbox' in base_name) else "#060c18"
+        if 'kmeans_closed_loop_datapath_horizontal' in base_name:
+            badge_sub = 'SƠ ĐỒ KHỐI DATAPATH KHÉP KÍN (BỐ CỤC NGANG • 50 MHZ • 0 DSP)'
+        elif 'top_kmeans_pinbox' in base_name:
+            badge_sub = 'TOP-LEVEL TOP_KMEANS.SV (KMEANS_CORE) • PIN-BOX RTL • 2.487 ALMS • 187 M10K • 60.74 MHZ'
+        elif 'sample_ram' in base_name:
+            badge_sub = 'MODULE SAMPLE_RAM.SV • SINGLE-BANK M10K (128 KHỐI • 17.6 ALMS)'
+        elif 'centroid_ram' in base_name:
+            badge_sub = 'MODULE CENTROID_RAM.SV • PING-PONG DUAL-BANK M10K (14 KHỐI • 58.3 ALMS)'
+        elif 'distance_engine' in base_name:
+            badge_sub = 'MODULE DISTANCE_ENGINE.SV • XOR 128-BIT + WALLACE TREE (218.9 ALMS • 0 DSP)'
+        elif 'min_comparator' in base_name:
+            badge_sub = 'MODULE MIN_COMPARATOR.SV • CÂY NHỊ PHÂN ARGMIN K=4 (49.2 ALMS • 0 REGS)'
+        elif 'majority_accum_bank' in base_name:
+            badge_sub = 'MODULE MAJORITY_ACCUM_BANK.SV • 128 LÀN RMW SONG SONG (45 M10K • 962.9 ALMS)'
+        elif 'majority_voter' in base_name:
+            badge_sub = 'MODULE MAJORITY_VOTER.SV • TỔ HỢP 0-CYCLE (257.0 ALMS • WORD 78 ZERO-PADDING)'
+        elif 'kmeans_fsm_state_diagram' in base_name:
+            badge_sub = 'BIỂU ĐỒ CHUYỂN TRẠNG THÁI 11-STATE KMEANS_FSM.SV'
+        elif 'kmeans_fsm' in base_name:
+            badge_sub = 'MODULE KMEANS_FSM.SV • BỘ ĐIỀU KHIỂN TRUNG TÂM (754.1 ALMS • 378 REGS)'
+        elif 'xor_wallace' in base_name:
+            badge_sub = 'DISTANCE ENGINE • TẦNG 1 XOR 128-BIT + TẦNG 2 WALLACE TREE 7 TẦNG'
+        elif 'wallace_tree_schematic' in base_name:
+            badge_sub = 'WALLACE 7:3 COMPRESSOR CELL • FULL ADDER CASCADE'
+
+        return f"""
+<div class="interactive-diagram-card" style="margin: 28px 0;">
+  <div class="diagram-card-header">
+    <span class="badge-tech">SƠ ĐỒ NGUYÊN LÝ PHẦN CỨNG FPGA (VECTOR SVG)</span>
+    <span class="badge-status">{badge_sub}</span>
+  </div>
+  <div class="diagram-img-wrap" style="text-align: center; background: {wrap_bg}; padding: 14px; border-radius: 8px; overflow: hidden; border: 1px solid #e6e4dd;">
+    <img src="{img_url}" alt="{alt_text}" class="responsive-diagram-img" style="width: 100%; max-width: 100% !important; height: auto; display: block; margin: 0 auto; border-radius: 6px;" />
+  </div>
+  <div class="diagram-card-footer">
+    <span><strong>{alt_text}</strong> <em>(Nhấp chuột vào sơ đồ để phóng to toàn màn hình)</em></span>
+    <span>Cyclone V SoC (5CSEBA6U23I7)</span>
+  </div>
+</div>
+"""
+
+    content = re.sub(r'!\[(.*?)\]\((.*?\.svg)\)', wrap_svg_image, content)
+
+    # 2. Rewrite cross-report doc links cleanly and strip workstation file:/// paths & standalone interactive/*.html links
+    cross_doc_anchors = {
+        "KMEANS_HARDWARE_SPEC.md": ("tuan03-01", 0),
+        "BAO_CAO_KY_THUAT_SAMPLE_RAM.md": ("tuan03-02", 1),
+        "BAO_CAO_KY_THUAT_CENTROID_RAM.md": ("tuan03-03", 2),
+        "BAO_CAO_KY_THUAT_DISTANCE_ENGINE.md": ("tuan03-04", 3),
+        "BAO_CAO_KY_THUAT_MIN_COMPARATOR.md": ("tuan03-05", 4),
+        "BAO_CAO_KY_THUAT_MAJORITY_ACCUM_BANK.md": ("tuan03-06", 5),
+        "BAO_CAO_KY_THUAT_MAJORITY_VOTER.md": ("tuan03-07", 6),
+        "BAO_CAO_KY_THUAT_KMEANS_FSM.md": ("tuan03-08", 7),
+        "BAO_CAO_KY_THUAT_TOP_KMEANS.md": ("tuan03-09", 8),
+        "BAO_CAO_KY_THUAT_KMEANS_CORE.md": ("tuan03-09", 8),
+        "BAO_CAO_CO_SIM_GLASGOW.md": ("tuan03-10", 9),
+    }
+
+    def rewrite_md_link(match):
+        label = match.group(1)
+        url = match.group(2).strip()
+        if not url.startswith("file:///") and not url.startswith("./"):
+            return match.group(0)
+
+        clean_label = label.replace("`", "").strip()
+        url_no_hash = url.split("#")[0]
+        base_name = url_no_hash.rstrip("/").split("/")[-1]
+
+        if base_name in cross_doc_anchors:
+            anchor, topic_idx = cross_doc_anchors[base_name]
+            return f'<a href="#chapter-{anchor}" onclick="WebReport.selectTopic({topic_idx}); return false;" style="color:#1D4ED8; font-weight:600; text-decoration:underline; text-underline-offset:3px;">{clean_label}</a>'
+        if base_name.endswith(".svg"):
+            return f'<a href="images/{base_name}" target="_blank" rel="noopener" style="color:#0f766e; font-weight:600; text-decoration:underline; text-underline-offset:3px;">{clean_label}</a>'
+
+        return f'<code>{clean_label}</code>'
+
+    content = re.sub(r'(?<!!)\[([^\]]+)\]\(([^)]+)\)', rewrite_md_link, content)
+
+    # 3. Convert indented fenced code blocks (inside list items) into explicit HTML <pre><code> blocks so python-markdown renders them cleanly
+    def render_indented_fence(match):
+        indent = match.group(1)
+        lang = match.group(2).strip()
+        body = textwrap.dedent(match.group(3)).strip('\n')
+        escaped = html.escape(body)
+        if lang == 'mermaid':
+            return f'\n{indent}<pre class="mermaid">\n{escaped}\n</pre>\n'
+        cls = f' class="language-{lang}"' if lang else ''
+        return f'\n{indent}<pre><code{cls}>{escaped}</code></pre>\n'
+
+    content = re.sub(
+        r'(?m)^([ \t]+)```([^\n]*)\n([\s\S]*?)^[ \t]+```[ \t]*$',
+        render_indented_fence,
+        content
+    )
+
+    # 4. Ensure blank line before Markdown list blocks when preceded directly by a paragraph line
+    lines = content.split('\n')
+    fixed_lines = []
+    in_fence = False
+    for line in lines:
+        s = line.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            fixed_lines.append(line)
+            continue
+        if not in_fence and fixed_lines:
+            prev_s = fixed_lines[-1].strip()
+            is_list_start = bool(re.match(r'^([-*]|\d+\.)\s+', s)) and not line.startswith('  ')
+            prev_is_para = (
+                prev_s != ''
+                and not prev_s.startswith('#')
+                and not prev_s.startswith('>')
+                and not prev_s.startswith('|')
+                and not prev_s.startswith('---')
+                and not prev_s.startswith('```')
+                and not prev_s.startswith('<')
+                and not re.match(r'^([-*]|\d+\.)\s+', prev_s)
+            )
+            if is_list_start and prev_is_para:
+                fixed_lines.append('')
+        fixed_lines.append(line)
+
+    return '\n'.join(fixed_lines)
+
+def process_file(fpath, fname, week_num=1):
+    with open(fpath, encoding='utf-8') as fp:
+        raw_content = fp.read().replace('\r\n', '\n')
+
+    meta = TOPIC_META[fname]
+    topic_id = meta["id"]
+
+    if week_num == 2:
+        raw_content = preprocess_week2_markdown(raw_content, fname)
+    elif week_num == 3:
+        raw_content = preprocess_week3_markdown(raw_content, fname)
+    else:
+        # Week 1: Diagram placeholders if configured
+        raw_content = inject_placeholders_and_callouts(topic_id, raw_content)
+
+    # Sanitize math
+    raw_content = sanitize_latex(raw_content)
+
+    # Extract TOC
+    toc = extract_toc(raw_content, topic_id)
+
+    # Protect fenced code blocks & <pre>...</pre> blocks temporarily so Verilog system tasks ($display, $urandom) inside code are never treated as math
+    code_blocks = []
+    def save_code_block(m):
+        code_blocks.append(m.group(0))
+        return f"CODEBLOCKPROTECTED{len(code_blocks)-1}END"
+
+    protected_content = re.sub(r'```[\s\S]*?```|<pre>[\s\S]*?</pre>|<pre\s[^>]*>[\s\S]*?</pre>', save_code_block, raw_content)
+
+    # Protect math blocks BEFORE callout parsing and markdown conversion
+    math_blocks = []
+    def save_math(m):
+        math_blocks.append(m.group(0))
+        return f"MATHBLOCKPROTECTED{len(math_blocks)-1}END"
+
+    protected_content = re.sub(r'\$\$[\s\S]*?\$\$', save_math, protected_content)
+    protected_content = re.sub(r'\$[^\$\n]+?\$', save_math, protected_content)
+
+    # Restore fenced code blocks before callout & markdown parsing
+    for idx, cb in enumerate(code_blocks):
+        protected_content = protected_content.replace(f"CODEBLOCKPROTECTED{idx}END", cb)
+
+    # Replace blockquote alerts ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION])
+    processed_content = re.sub(
+        r'>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][^\n]*(?:\n[ \t]*>[^\n]*)*',
+        callout_replacer,
+        protected_content
+    )
+
+    # Convert to HTML
+    md_converter.reset()
+    html_body = md_converter.convert(processed_content)
+
+    # Restore math blocks
+    for idx, mb in enumerate(math_blocks):
+        html_body = html_body.replace(f"MATHBLOCKPROTECTED{idx}END", mb)
+
+    # Assign heading IDs based on TOC
+    html_body = assign_heading_ids(html_body, toc)
+
+    # Wrap tables in responsive div
+    html_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', html_body, flags=re.DOTALL)
+
+    # Highlight terms
+    html_body = highlight_terms(html_body)
+
+    return {
+        "id": topic_id,
+        "code": meta["code"],
+        "menuTitle": meta["menuTitle"],
+        "shortTitle": meta["shortTitle"],
+        "category": meta["category"],
+        "readTime": meta["readTime"],
+        "icon": meta["icon"],
+        "summary": meta["summary"],
+        "toc": toc,
+        "placeholders": DIAGRAM_CONFIG.get(topic_id, []),
+        "htmlContent": html_body
+    }
+
+print("Processing Week 1 topics...")
+week1_topics = []
+for fname in files_order_w1:
+    fpath = os.path.join(docs_dir_w1, fname)
+    if os.path.exists(fpath):
+        week1_topics.append(process_file(fpath, fname, week_num=1))
+
+print(f"Processed {len(week1_topics)} topics for Week 1.")
+
+print("Processing Week 2 topics...")
+week2_topics = []
+for fname in files_order_w2:
+    fpath = os.path.join(docs_dir_w2, fname)
+    if os.path.exists(fpath):
+        week2_topics.append(process_file(fpath, fname, week_num=2))
+
+print(f"Processed {len(week2_topics)} topics for Week 2.")
+
+print("Processing Week 3 topics...")
+week3_topics = []
+for fname in files_order_w3:
+    web_override = os.path.join(docs_dir_w3_web, fname)
+    fpath = web_override if os.path.exists(web_override) else os.path.join(docs_dir_w3, fname)
+    if os.path.exists(fpath):
+        week3_topics.append(process_file(fpath, fname, week_num=3))
+    else:
+        print(f"WARNING: Missing Week 3 file: {fpath}")
+
+print(f"Processed {len(week3_topics)} topics for Week 3.")
+
+weeks_data = [
+    {
+        "id": "tuan-01",
+        "badge": "TUẦN 01",
+        "tabTitle": "TUẦN 01: NỀN TẢNG THUẬT TOÁN & KIẾN TRÚC PHẦN CỨNG",
+        "shortTitle": "Tuần 01: Nền tảng Thuật toán & Kiến trúc",
+        "date": "10/10/2026 - 15/10/2026",
+        "icon": "🧠",
+        "summary": "7 báo cáo chuyên đề nền tảng: So sánh Deep Learning vs ImageHD, Chiến lược 4 pha Golden Model, Hiện thực hóa phần cứng FPGA ZCU104, Giải mã CNN & Lượng tử hóa INT8, Nghịch lý năng lượng & Bức tường bộ nhớ, Dải ngưỡng tương đồng & Xử lý dị biệt HDC, và So sánh BRAM FPGA vs SRAM ASIC Tape-out.",
+        "kpis": [
+            { "label": "Công suất thực tế", "value": "3.7 W", "sub": "Tiết kiệm 98.5% so với GPU", "color": "#0f766e" },
+            { "label": "Độ trễ suy luận", "value": "<= 0.48 ms", "sub": "Thời gian thực thời khắc té ngã", "color": "#111827" },
+            { "label": "Bộ nhớ BRAM khống chế", "value": "<= 126.6 KB", "sub": "Bounded Memory Top-M kMeans++", "color": "#9a3412" },
+            { "label": "Tăng độ chính xác Acc", "value": "+0.0120", "sub": "Lượng tử hóa INT8 + HDC", "color": "#1d4ed8" }
+        ],
+        "topics": week1_topics
+    },
+    {
+        "id": "tuan-02",
+        "badge": "TUẦN 02",
+        "tabTitle": "TUẦN 02: DỮ LIỆU THỰC TẾ, ĐỐI CHUẨN QUỐC TẾ & VI DOPPLER",
+        "shortTitle": "Tuần 02: Dữ liệu Thực tế & Đối chuẩn Quốc tế",
+        "date": "16/10/2026 - 21/10/2026",
+        "icon": "📡",
+        "summary": "5 báo cáo đột phá thực nghiệm: Mổ xẻ 1.752 file .dat radar Ancortek 5.8 GHz của ĐH Glasgow, giải mã độ chính xác 17%–27% của USC, nghịch lý sống còn trong bài toán té ngã (tấm khiên chống báo động giả), kế hoạch kiểm thử toàn diện Dataset_848, đối chuẩn 3 bên ĐH Glasgow 2022 vs USC 2024, và giải mã thuật toán phổ vi Doppler chuẩn hóa phần cứng INT8.",
+        "kpis": [
+            { "label": "Bộ dữ liệu chuẩn vàng", "value": "1.752 Files", "sub": "Dataset_848 Glasgow (106 người)", "color": "#111827" },
+            { "label": "Phục hồi độ chính xác", "value": "> 92.0%", "sub": "Vượt trội mức 56.19% của Glasgow", "color": "#047857" },
+            { "label": "Công suất DE10-Nano", "value": "< 2.5 W", "sub": "Tiết kiệm 32% so với ZCU104", "color": "#0f766e" },
+            { "label": "Dung lượng phổ INT8", "value": "16 KB", "sub": "128x128 ma trận (giảm 37x bộ nhớ)", "color": "#9a3412" }
+        ],
+        "topics": week2_topics
+    },
+    {
+        "id": "tuan-03",
+        "badge": "TUẦN 03",
+        "tabTitle": "TUẦN 03: ĐẶC TẢ, 7 MODULE RTL, TÍCH HỢP TOP_KMEANS & CO-SIMULATION GLASGOW",
+        "shortTitle": "Tuần 03: Hoàn Thiện Khối K-Means Trên FPGA",
+        "date": "08/11/2026 - 15/11/2026",
+        "icon": "⚙️",
+        "summary": "10 chuyên đề kỹ thuật hoàn chỉnh khép kín vòng đời thiết kế lõi Binary K-Means (D=10.000 bit, K=4 cụm, Bus 128-bit) trên DE10-Nano Cyclone V: Đặc tả V3.1, 7 Module RTL (sample_ram, centroid_ram, distance_engine, min_comparator, majority_accum_bank, majority_voter, kmeans_fsm), Tích hợp Top-Level top_kmeans.sv (lõi kmeans_core) đạt Fmax 60.74 MHz @ 100°C và Co-Simulation thực tế Radar Glasgow (24/24 Prototypes Bit-Exact, 81.25% Hybrid Acc trên 96 khung P57/P58).",
+        "kpis": [
+            { "label": "Tần số tối đa (Fmax)", "value": "60.74 MHz", "sub": "Cyclone V 100°C (57.92 MHz @ -40°C)", "color": "#111827" },
+            { "label": "Tài nguyên BRAM M10K", "value": "187 Khối", "sub": "1.011.200 bits (34% Cyclone V)", "color": "#9a3412" },
+            { "label": "Diện tích Silicon Logic", "value": "2.487 ALMs", "sub": "6% ALMs · 594 Regs (<1%) · 0 DSP", "color": "#0f766e" },
+            { "label": "Kiểm chứng ModelSim", "value": "803 Tests + 38 Assert", "sub": "24/24 Co-Sim Bit-Exact · 0 Errors", "color": "#047857" }
+        ],
+        "topics": week3_topics
+    }
+]
+
+# Write to report_data.js
+js_content = f"""// ==============================================================================
+// KHO DỮ LIỆU BÁO CÁO TOÀN DIỆN NCKH: IMAGEHD TRÊN FPGA & ASIC TAPEOUT
+// Tự động tổng hợp từ D:\\NCKH\\docs (Tuần 1 & Tuần 2) và D:\\NCKH\\FPGA\\01_DOCS (Tuần 3)
+// ==============================================================================
+
+window.WEEKS_DATA = {json.dumps(weeks_data, ensure_ascii=False, indent=2)};
+
+// Backward compatibility: Default active topics (Week 3 by default or switched dynamically)
+window.REPORT_DATABASE = window.WEEKS_DATA[2].topics;
+var REPORT_DATABASE = window.REPORT_DATABASE;
+
+window.GLOBAL_PROJECT_INFO = {{
+  title: "BÁO CÁO KHOA HỌC TOÀN DIỆN: HỆ THỐNG IMAGEHD TRÊN FPGA",
+  subtitle: "Học Liên Tục Trên Thiết Bị Biên (Continual Learning) Dựa Trên Cảm Biến Radar FMCW 5.8 GHz & Vi Mạch FPGA Cyclone V / Zynq UltraScale+",
+  author: "Trương Công Việt Hoàng (Lead System Architect)",
+  academicYear: "2026",
+  targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
+  totalWeeks: 3,
+  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics)}
+}};
+"""
+
+with open(output_js, 'w', encoding='utf-8') as fp:
+    fp.write(js_content)
+
+print(f"Successfully generated {output_js} with 3 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} topics)!")

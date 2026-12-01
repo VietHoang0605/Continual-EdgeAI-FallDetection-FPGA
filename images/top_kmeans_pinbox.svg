@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2303" height="1148" viewBox="-4 -4 2303 1148" style="background:#FFFFFF;">
+<rect x="-4" y="-4" width="2303" height="1148" fill="#FFFFFF"/>
+<rect data-cid="top_core" x="340.0" y="20.0" width="1620.0" height="1100.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#1B365D" stroke-width="2.0"/>
+<rect x="340.0" y="20.0" width="1620.0" height="40.0" rx="8.0" ry="8.0" fill="#E2E8F0" stroke="#1B365D" stroke-width="2.0"/>
+<rect x="341.0" y="52.0" width="1618.0" height="8.0" fill="#E2E8F0" stroke="none"/>
+<line x1="340.0" y1="60.0" x2="1960.0" y2="60.0" stroke="#1B365D" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="top_core" x="354.0" y="40.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">top_kmeans (kmeans_core)</text>
+<rect data-cid="clk_dom" x="370.0" y="76.0" width="1560.0" height="1020.0" rx="8.0" ry="8.0" fill="#FAFCFF" stroke="#64748B" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text data-role="container-title" data-cid="clk_dom" x="384.0" y="96.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#334155">CLK_CORE: clk (50 MHz), rst_n</text>
+<rect data-cid="if_clk" x="20.0" y="58.0" width="175.0" height="110.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<rect x="20.0" y="58.0" width="175.0" height="34.0" rx="8.0" ry="8.0" fill="#F1F5F9" stroke="#334155" stroke-width="2.0"/>
+<rect x="21.0" y="84.0" width="173.0" height="8.0" fill="#F1F5F9" stroke="none"/>
+<line x1="20.0" y1="92.0" x2="195.0" y2="92.0" stroke="#334155" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="if_clk" x="107.5" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">IF-CLK-RST</text>
+<rect data-cid="if_ingest" x="20.0" y="210.0" width="195.0" height="138.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<rect x="20.0" y="210.0" width="195.0" height="34.0" rx="8.0" ry="8.0" fill="#F1F5F9" stroke="#334155" stroke-width="2.0"/>
+<rect x="21.0" y="236.0" width="193.0" height="8.0" fill="#F1F5F9" stroke="none"/>
+<line x1="20.0" y1="244.0" x2="215.0" y2="244.0" stroke="#334155" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="if_ingest" x="117.5" y="227.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">IF-INGEST</text>
+<rect data-cid="if_ctrl_in" x="20.0" y="420.0" width="195.0" height="138.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<rect x="20.0" y="420.0" width="195.0" height="34.0" rx="8.0" ry="8.0" fill="#F1F5F9" stroke="#334155" stroke-width="2.0"/>
+<rect x="21.0" y="446.0" width="193.0" height="8.0" fill="#F1F5F9" stroke="none"/>
+<line x1="20.0" y1="454.0" x2="215.0" y2="454.0" stroke="#334155" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="if_ctrl_in" x="117.5" y="437.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">IF-CTRL (In)</text>
+<rect data-cid="u_sram" x="455.0" y="180.0" width="325.0" height="222.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="455.0" y="180.0" width="325.0" height="34.0" rx="8.0" ry="8.0" fill="#EBF4FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="456.0" y="206.0" width="323.0" height="8.0" fill="#EBF4FF" stroke="none"/>
+<line x1="455.0" y1="214.0" x2="780.0" y2="214.0" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_sram" x="617.5" y="197.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">sample_ram</text>
+<rect data-cid="u_cram" x="455.0" y="480.0" width="325.0" height="222.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="455.0" y="480.0" width="325.0" height="34.0" rx="8.0" ry="8.0" fill="#EBF4FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="456.0" y="506.0" width="323.0" height="8.0" fill="#EBF4FF" stroke="none"/>
+<line x1="455.0" y1="514.0" x2="780.0" y2="514.0" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_cram" x="617.5" y="497.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">centroid_ram</text>
+<rect data-cid="u_accb" x="455.0" y="795.0" width="345.0" height="194.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="455.0" y="795.0" width="345.0" height="34.0" rx="8.0" ry="8.0" fill="#EBF4FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<rect x="456.0" y="821.0" width="343.0" height="8.0" fill="#EBF4FF" stroke="none"/>
+<line x1="455.0" y1="829.0" x2="800.0" y2="829.0" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_accb" x="627.5" y="812.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">majority_accum_bank</text>
+<rect data-cid="u_dist" x="945.0" y="180.0" width="325.0" height="194.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
+<rect x="945.0" y="180.0" width="325.0" height="34.0" rx="8.0" ry="8.0" fill="#ECFDF5" stroke="#047857" stroke-width="2.0"/>
+<rect x="946.0" y="206.0" width="323.0" height="8.0" fill="#ECFDF5" stroke="none"/>
+<line x1="945.0" y1="214.0" x2="1270.0" y2="214.0" stroke="#047857" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_dist" x="1107.5" y="197.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">distance_engine</text>
+<rect data-cid="u_minc" x="945.0" y="440.0" width="325.0" height="110.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
+<rect x="945.0" y="440.0" width="325.0" height="34.0" rx="8.0" ry="8.0" fill="#ECFDF5" stroke="#047857" stroke-width="2.0"/>
+<rect x="946.0" y="466.0" width="323.0" height="8.0" fill="#ECFDF5" stroke="none"/>
+<line x1="945.0" y1="474.0" x2="1270.0" y2="474.0" stroke="#047857" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_minc" x="1107.5" y="457.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">min_comparator</text>
+<rect data-cid="u_vote" x="945.0" y="795.0" width="325.0" height="138.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
+<rect x="945.0" y="795.0" width="325.0" height="34.0" rx="8.0" ry="8.0" fill="#ECFDF5" stroke="#047857" stroke-width="2.0"/>
+<rect x="946.0" y="821.0" width="323.0" height="8.0" fill="#ECFDF5" stroke="none"/>
+<line x1="945.0" y1="829.0" x2="1270.0" y2="829.0" stroke="#047857" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_vote" x="1107.5" y="812.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">majority_voter</text>
+<rect data-cid="u_fsm" x="1485.0" y="290.0" width="360.0" height="418.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.0"/>
+<rect x="1485.0" y="290.0" width="360.0" height="34.0" rx="8.0" ry="8.0" fill="#FEF3C7" stroke="#B45309" stroke-width="2.0"/>
+<rect x="1486.0" y="316.0" width="358.0" height="8.0" fill="#FEF3C7" stroke="none"/>
+<line x1="1485.0" y1="324.0" x2="1845.0" y2="324.0" stroke="#B45309" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="u_fsm" x="1665.0" y="307.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">kmeans_fsm</text>
+<rect data-cid="if_ctrl_out" x="2065.0" y="290.0" width="210.0" height="166.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<rect x="2065.0" y="290.0" width="210.0" height="34.0" rx="8.0" ry="8.0" fill="#F1F5F9" stroke="#334155" stroke-width="2.0"/>
+<rect x="2066.0" y="316.0" width="208.0" height="8.0" fill="#F1F5F9" stroke="none"/>
+<line x1="2065.0" y1="324.0" x2="2275.0" y2="324.0" stroke="#334155" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="if_ctrl_out" x="2170.0" y="307.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">IF-CTRL (Out)</text>
+<rect data-cid="if_proto" x="2065.0" y="480.0" width="210.0" height="166.0" rx="8.0" ry="8.0" fill="#FFFFFF" stroke="#334155" stroke-width="2.0"/>
+<rect x="2065.0" y="480.0" width="210.0" height="34.0" rx="8.0" ry="8.0" fill="#F1F5F9" stroke="#334155" stroke-width="2.0"/>
+<rect x="2066.0" y="506.0" width="208.0" height="8.0" fill="#F1F5F9" stroke="none"/>
+<line x1="2065.0" y1="514.0" x2="2275.0" y2="514.0" stroke="#334155" stroke-width="2.0"/>
+<text data-role="container-title" data-cid="if_proto" x="2170.0" y="497.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" fill="#0F172A">IF-PROTO</text>
+<polyline data-role="wire" data-cid="w_clk" points="195.0,116.0 370.0,116.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="6,4"/>
+<polygon points="370.0,116.0 361.5,119.7 361.5,112.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_rst" points="195.0,144.0 370.0,144.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square" stroke-dasharray="6,4"/>
+<polygon points="370.0,144.0 361.5,147.7 361.5,140.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_swd" points="215.0,268.0 302.0,268.0 302.0,238.0 455.0,238.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,238.0 444.5,242.6 444.5,233.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_swa" points="215.0,296.0 316.0,296.0 316.0,266.0 455.0,266.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,266.0 444.5,270.6 444.5,261.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_swe" points="215.0,324.0 330.0,324.0 330.0,294.0 455.0,294.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,294.0 446.5,297.7 446.5,290.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_start" points="215.0,478.0 248.0,478.0 248.0,114.0 1388.0,114.0 1388.0,348.0 1485.0,348.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,348.0 1476.5,351.7 1476.5,344.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_nsamp" points="215.0,506.0 264.0,506.0 264.0,150.0 1370.0,150.0 1370.0,376.0 1485.0,376.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,376.0 1474.5,380.6 1474.5,371.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_reseed" points="215.0,534.0 280.0,534.0 280.0,166.0 1354.0,166.0 1354.0,404.0 1485.0,404.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,404.0 1476.5,407.7 1476.5,400.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sw_main" points="780.0,238.0 945.0,238.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,238.0 934.5,242.6 934.5,233.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_sw_br" points="850.0,238.0 850.0,752.0 410.0,752.0 410.0,853.0 455.0,853.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,853.0 444.5,857.6 444.5,848.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_cw_main" points="780.0,538.0 898.0,538.0 898.0,585.0 1418.0,585.0 1418.0,516.0 1485.0,516.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,516.0 1474.5,520.6 1474.5,511.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_cw_br" points="870.0,538.0 870.0,266.0 945.0,266.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,266.0 934.5,270.6 934.5,261.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_stby" points="780.0,566.0 835.0,566.0 835.0,610.0 1434.0,610.0 1434.0,544.0 1485.0,544.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,544.0 1474.5,548.6 1474.5,539.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_tdist" points="1270.0,238.0 1335.0,238.0 1335.0,432.0 1485.0,432.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,432.0 1474.5,436.6 1474.5,427.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_win" points="1270.0,498.0 1356.0,498.0 1356.0,460.0 1485.0,460.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,460.0 1474.5,464.6 1474.5,455.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_mdist" points="1270.0,526.0 1378.0,526.0 1378.0,488.0 1485.0,488.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,488.0 1474.5,492.6 1474.5,483.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_bcb" points="800.0,853.0 945.0,853.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,853.0 934.5,857.6 934.5,848.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_nk" points="800.0,881.0 945.0,881.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,881.0 934.5,885.6 934.5,876.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_cdone" points="800.0,909.0 815.0,909.0 815.0,772.0 1448.0,772.0 1448.0,628.0 1485.0,628.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,628.0 1476.5,631.7 1476.5,624.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_ncw" points="1270.0,853.0 1400.0,853.0 1400.0,572.0 1485.0,572.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,572.0 1474.5,576.6 1474.5,567.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_emp" points="1270.0,881.0 1420.0,881.0 1420.0,600.0 1485.0,600.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,600.0 1476.5,603.7 1476.5,596.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_co1" points="1845.0,348.0 2065.0,348.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,348.0 2056.5,351.7 2056.5,344.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_co2" points="1845.0,376.0 2065.0,376.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,376.0 2056.5,379.7 2056.5,372.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_co3" points="1845.0,404.0 2065.0,404.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,404.0 2054.5,408.6 2054.5,399.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_co4" points="1845.0,432.0 2065.0,432.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,432.0 2054.5,436.6 2054.5,427.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_po1" points="1845.0,460.0 1918.0,460.0 1918.0,538.0 2065.0,538.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,538.0 2054.5,542.6 2054.5,533.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_po2" points="1845.0,488.0 1902.0,488.0 1902.0,566.0 2065.0,566.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,566.0 2054.5,570.6 2054.5,561.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_po3" points="1845.0,516.0 1886.0,516.0 1886.0,594.0 2065.0,594.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="2065.0,594.0 2056.5,597.7 2056.5,590.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_prdy" points="2065.0,622.0 1940.0,622.0 1940.0,748.0 1464.0,748.0 1464.0,656.0 1485.0,656.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1485.0,656.0 1476.5,659.7 1476.5,652.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_fb_srd" points="1845.0,544.0 1862.0,544.0 1862.0,1002.0 382.0,1002.0 382.0,378.0 455.0,378.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,378.0 446.5,381.7 446.5,374.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_fb_d4" points="1845.0,572.0 1876.0,572.0 1876.0,726.0 922.0,726.0 922.0,498.0 945.0,498.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,498.0 934.5,502.6 934.5,493.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_fb_dc" points="1845.0,600.0 1892.0,600.0 1892.0,982.0 912.0,982.0 912.0,294.0 945.0,294.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="945.0,294.0 936.5,297.7 936.5,290.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_fb_cwd" points="1845.0,628.0 1912.0,628.0 1912.0,1022.0 396.0,1022.0 396.0,538.0 455.0,538.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,538.0 444.5,542.6 444.5,533.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_fb_cc" points="1845.0,656.0 1898.0,656.0 1898.0,1052.0 420.0,1052.0 420.0,678.0 455.0,678.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,678.0 446.5,681.7 446.5,674.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_fb_ac" points="1845.0,684.0 1880.0,684.0 1880.0,1072.0 390.0,1072.0 390.0,909.0 455.0,909.0" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="455.0,909.0 446.5,912.7 446.5,905.3" fill="#EA580C"/>
+<circle data-role="junction-dot" data-cid="dot_sw" cx="850.0" cy="238.0" r="4.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+<circle data-role="junction-dot" data-cid="dot_cw" cx="870.0" cy="538.0" r="4.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+<text data-role="signal-label" data-cid="leg_blue" x="1430.0" y="40.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">━━  Data Bus [N:0]</text>
+<text data-role="signal-label" data-cid="leg_orange" x="1685.0" y="40.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#EA580C">━━  Control / Signal</text>
+<text data-role="signal-label" data-cid="if_clk_R0" x="187.0" y="116.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">clk (50M)</text>
+<text data-role="signal-label" data-cid="if_clk_R1" x="187.0" y="144.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">rst_n</text>
+<text data-role="signal-label" data-cid="if_ingest_R0" x="207.0" y="268.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_wr_data</text>
+<text data-role="signal-label" data-cid="if_ingest_R1" x="207.0" y="296.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_wr_addr</text>
+<text data-role="signal-label" data-cid="if_ingest_R2" x="207.0" y="324.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">sample_wr_en</text>
+<text data-role="signal-label" data-cid="if_ctrl_in_R0" x="207.0" y="478.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">start</text>
+<text data-role="signal-label" data-cid="if_ctrl_in_R1" x="207.0" y="506.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">num_samples</text>
+<text data-role="signal-label" data-cid="if_ctrl_in_R2" x="207.0" y="534.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">auto_reseed_en</text>
+<text data-role="signal-label" data-cid="u_sram_L0" x="463.0" y="238.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_wr_data</text>
+<text data-role="signal-label" data-cid="u_sram_L1" x="463.0" y="266.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_wr_addr</text>
+<text data-role="signal-label" data-cid="u_sram_L2" x="463.0" y="294.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">sample_wr_en</text>
+<text data-role="signal-label" data-cid="u_sram_L3" x="463.0" y="322.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_rd_id</text>
+<text data-role="signal-label" data-cid="u_sram_L4" x="463.0" y="350.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_rd_widx</text>
+<text data-role="signal-label" data-cid="u_sram_L5" x="463.0" y="378.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">sample_rd_en</text>
+<text data-role="signal-label" data-cid="u_sram_R0" x="772.0" y="238.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_word</text>
+<text data-role="signal-label" data-cid="u_sram_R1" x="772.0" y="266.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">sample_rd_valid</text>
+<text data-role="signal-label" data-cid="u_cram_L0" x="463.0" y="538.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_wr_data</text>
+<text data-role="signal-label" data-cid="u_cram_L1" x="463.0" y="566.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_wr_addr</text>
+<text data-role="signal-label" data-cid="u_cram_L2" x="463.0" y="594.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">centroid_wr_en</text>
+<text data-role="signal-label" data-cid="u_cram_L3" x="463.0" y="622.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_rd_addr</text>
+<text data-role="signal-label" data-cid="u_cram_L4" x="463.0" y="650.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">centroid_rd_en</text>
+<text data-role="signal-label" data-cid="u_cram_L5" x="463.0" y="678.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">bank_swap</text>
+<text data-role="signal-label" data-cid="u_cram_R0" x="772.0" y="538.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_word</text>
+<text data-role="signal-label" data-cid="u_cram_R1" x="772.0" y="566.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">standby_rd_data</text>
+<text data-role="signal-label" data-cid="u_cram_R2" x="772.0" y="594.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">centroid_rd_valid</text>
+<text data-role="signal-label" data-cid="u_accb_L0" x="463.0" y="853.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_word</text>
+<text data-role="signal-label" data-cid="u_accb_L1" x="463.0" y="881.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">cluster_widx</text>
+<text data-role="signal-label" data-cid="u_accb_L2" x="463.0" y="909.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_en</text>
+<text data-role="signal-label" data-cid="u_accb_L3" x="463.0" y="937.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_clear_start</text>
+<text data-role="signal-label" data-cid="u_accb_L4" x="463.0" y="965.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_read_en</text>
+<text data-role="signal-label" data-cid="u_accb_R0" x="792.0" y="853.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">bit_counts_bus</text>
+<text data-role="signal-label" data-cid="u_accb_R1" x="792.0" y="881.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">cluster_N_k</text>
+<text data-role="signal-label" data-cid="u_accb_R2" x="792.0" y="909.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_clear_done</text>
+<text data-role="signal-label" data-cid="u_accb_R3" x="792.0" y="937.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_read_valid</text>
+<text data-role="signal-label" data-cid="u_dist_L0" x="953.0" y="238.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">sample_word</text>
+<text data-role="signal-label" data-cid="u_dist_L1" x="953.0" y="266.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_word</text>
+<text data-role="signal-label" data-cid="u_dist_L2" x="953.0" y="294.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">dist_accum_en</text>
+<text data-role="signal-label" data-cid="u_dist_L3" x="953.0" y="322.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">dist_accum_clr</text>
+<text data-role="signal-label" data-cid="u_dist_L4" x="953.0" y="350.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">dist_is_last</text>
+<text data-role="signal-label" data-cid="u_dist_R0" x="1262.0" y="238.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">total_dist</text>
+<text data-role="signal-label" data-cid="u_minc_L0" x="953.0" y="498.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">dist_0..dist_3</text>
+<text data-role="signal-label" data-cid="u_minc_R0" x="1262.0" y="498.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">winner_id</text>
+<text data-role="signal-label" data-cid="u_minc_R1" x="1262.0" y="526.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">min_dist</text>
+<text data-role="signal-label" data-cid="u_vote_L0" x="953.0" y="853.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">bit_counts_bus</text>
+<text data-role="signal-label" data-cid="u_vote_L1" x="953.0" y="881.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">cluster_N_k</text>
+<text data-role="signal-label" data-cid="u_vote_L2" x="953.0" y="909.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">voter_is_last</text>
+<text data-role="signal-label" data-cid="u_vote_R0" x="1262.0" y="853.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">new_centroid</text>
+<text data-role="signal-label" data-cid="u_vote_R1" x="1262.0" y="881.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">empty_cluster</text>
+<text data-role="signal-label" data-cid="u_fsm_L0" x="1493.0" y="348.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">start</text>
+<text data-role="signal-label" data-cid="u_fsm_L1" x="1493.0" y="376.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">num_samples</text>
+<text data-role="signal-label" data-cid="u_fsm_L2" x="1493.0" y="404.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">auto_reseed_en</text>
+<text data-role="signal-label" data-cid="u_fsm_L3" x="1493.0" y="432.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">total_dist</text>
+<text data-role="signal-label" data-cid="u_fsm_L4" x="1493.0" y="460.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">winner_id</text>
+<text data-role="signal-label" data-cid="u_fsm_L5" x="1493.0" y="488.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">min_dist</text>
+<text data-role="signal-label" data-cid="u_fsm_L6" x="1493.0" y="516.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_word</text>
+<text data-role="signal-label" data-cid="u_fsm_L7" x="1493.0" y="544.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">standby_rd_data</text>
+<text data-role="signal-label" data-cid="u_fsm_L8" x="1493.0" y="572.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">new_centroid</text>
+<text data-role="signal-label" data-cid="u_fsm_L9" x="1493.0" y="600.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">empty_cluster</text>
+<text data-role="signal-label" data-cid="u_fsm_L10" x="1493.0" y="628.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_clear_done</text>
+<text data-role="signal-label" data-cid="u_fsm_L11" x="1493.0" y="656.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">proto_ready</text>
+<text data-role="signal-label" data-cid="u_fsm_R0" x="1837.0" y="348.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">busy / done / irq</text>
+<text data-role="signal-label" data-cid="u_fsm_R1" x="1837.0" y="376.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">empty_flag</text>
+<text data-role="signal-label" data-cid="u_fsm_R2" x="1837.0" y="404.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">iter_count</text>
+<text data-role="signal-label" data-cid="u_fsm_R3" x="1837.0" y="432.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">final_inertia</text>
+<text data-role="signal-label" data-cid="u_fsm_R4" x="1837.0" y="460.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">proto_word_data</text>
+<text data-role="signal-label" data-cid="u_fsm_R5" x="1837.0" y="488.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">proto_id / widx</text>
+<text data-role="signal-label" data-cid="u_fsm_R6" x="1837.0" y="516.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">proto_valid</text>
+<text data-role="signal-label" data-cid="u_fsm_R7" x="1837.0" y="544.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">sample_rd_ctrl</text>
+<text data-role="signal-label" data-cid="u_fsm_R8" x="1837.0" y="572.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">dist_0..dist_3</text>
+<text data-role="signal-label" data-cid="u_fsm_R9" x="1837.0" y="600.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">dist_ctrl</text>
+<text data-role="signal-label" data-cid="u_fsm_R10" x="1837.0" y="628.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">centroid_wr_data</text>
+<text data-role="signal-label" data-cid="u_fsm_R11" x="1837.0" y="656.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">centroid_ctrl</text>
+<text data-role="signal-label" data-cid="u_fsm_R12" x="1837.0" y="684.0" text-anchor="end" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">accum_ctrl</text>
+<text data-role="signal-label" data-cid="if_ctrl_out_L0" x="2073.0" y="348.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">busy / done / irq</text>
+<text data-role="signal-label" data-cid="if_ctrl_out_L1" x="2073.0" y="376.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">empty_cluster_flag</text>
+<text data-role="signal-label" data-cid="if_ctrl_out_L2" x="2073.0" y="404.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">iter_count</text>
+<text data-role="signal-label" data-cid="if_ctrl_out_L3" x="2073.0" y="432.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">final_inertia</text>
+<text data-role="signal-label" data-cid="if_proto_L0" x="2073.0" y="538.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">proto_word_data</text>
+<text data-role="signal-label" data-cid="if_proto_L1" x="2073.0" y="566.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#1D4ED8">proto_id / widx</text>
+<text data-role="signal-label" data-cid="if_proto_L2" x="2073.0" y="594.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">proto_valid</text>
+<text data-role="signal-label" data-cid="if_proto_L3" x="2073.0" y="622.0" text-anchor="start" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="400" fill="#EA580C">proto_ready (In)</text>
+<text data-role="signal-label" data-cid="lbl_swd" x="412.0" y="223.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_swa" x="409.0" y="279.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[12:0]</text>
+<text data-role="signal-label" data-cid="lbl_nsamp" x="1327.5" y="131.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[7:0]</text>
+<text data-role="signal-label" data-cid="lbl_sw" x="850.0" y="224.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_cw" x="1145.0" y="568.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_stby" x="1145.0" y="625.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_tdist" x="1305.0" y="224.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_win" x="1309.0" y="484.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[1:0]</text>
+<text data-role="signal-label" data-cid="lbl_mdist" x="1314.0" y="540.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_bcb" x="850.0" y="839.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[895:0]</text>
+<text data-role="signal-label" data-cid="lbl_nk" x="842.5" y="895.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[6:0]</text>
+<text data-role="signal-label" data-cid="lbl_ncw" x="1339.0" y="839.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_iter" x="2007.5" y="390.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[3:0]</text>
+<text data-role="signal-label" data-cid="lbl_iner" x="2012.5" y="418.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[31:0]</text>
+<text data-role="signal-label" data-cid="lbl_pwd" x="2015.0" y="524.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+<text data-role="signal-label" data-cid="lbl_pid" x="2015.0" y="552.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[4:0]/[6:0]</text>
+<text data-role="signal-label" data-cid="lbl_d4" x="1147.5" y="708.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">4x[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_fb_cwd" x="1145.0" y="1037.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[127:0]</text>
+</svg>

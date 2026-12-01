@@ -1,0 +1,613 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 1250" width="100%" height="100%" style="background-color: #080c14; font-family: 'Consolas', 'Fira Code', 'Segoe UI', monospace;">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="eda-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#172033"/>
+    </pattern>
+
+    <!-- Arrow Markers -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+
+    <!-- Block Shadow -->
+    <filter id="block-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#080c14"/>
+  <rect width="100%" height="100%" fill="url(#eda-grid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <rect x="25" y="20" width="1810" height="75" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.8" filter="url(#block-shadow)"/>
+  <text x="45" y="52" font-size="20" font-weight="bold" fill="#38bdf8" letter-spacing="1">
+    SƠ ĐỒ NGUYÊN LÝ VI MẠCH (TRUE RTL SCHEMATIC): ĐỘNG CƠ TÍNH KHOẢNG CÁCH HAMMING
+  </text>
+  <text x="45" y="75" font-size="12" fill="#94a3b8">
+    MODULE: distance_engine.sv (Cyclone V SoC) | TẦNG 1: XOR COMPARATOR ARRAY + TẦNG 2: 7-LEVEL WALLACE ADDER TREE + ACCUMULATOR
+  </text>
+  <g transform="translate(1420, 35)">
+    <rect x="0" y="0" width="120" height="26" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="60" y="17" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">f_clk = 50 MHz</text>
+    <rect x="130" y="0" width="120" height="26" rx="4" fill="#1e293b" stroke="#4ade80"/>
+    <text x="190" y="17" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">0 DSP USED</text>
+    <rect x="260" y="0" width="130" height="26" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+    <text x="325" y="17" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Trễ nén: ~2.1 ns</text>
+  </g>
+
+  <!-- ==================================================================== -->
+  <!-- COLUMN 1: SIGNAL SOURCES & MEMORY BLOCKS (X: 25 -> 380)              -->
+  <!-- ==================================================================== -->
+  <g id="col-sources" transform="translate(25, 115)">
+    <!-- Column Title -->
+    <rect x="0" y="0" width="350" height="30" rx="5" fill="#1e293b" stroke="#475569"/>
+    <text x="15" y="20" font-size="12" font-weight="bold" fill="#f8fafc">1. NGUỒN TÍN HIỆU ĐẦU VÀO (SOURCES)</text>
+
+    <!-- BLOCK 1: SAMPLE_RAM -->
+    <g transform="translate(0, 50)">
+      <rect x="0" y="0" width="350" height="240" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="350" height="28" rx="8" fill="#0369a1"/>
+      <text x="175" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">BRAM: sample_ram (M10K Bank)</text>
+
+      <!-- Input Pins -->
+      <g transform="translate(15, 45)">
+        <text x="0" y="15" font-size="11" fill="#94a3b8">CLK ────────► clk</text>
+        <text x="0" y="45" font-size="11" fill="#94a3b8">RD_EN ──────► sample_rd_en</text>
+        <text x="0" y="75" font-size="11" fill="#94a3b8">ADDR[12:0] ─► sample_addr[12:0]</text>
+        <text x="10" y="100" font-size="10" fill="#64748b">(Từ FSM: Mẫu i × 79 + word_idx)</text>
+      </g>
+
+      <!-- Internal memory icon -->
+      <rect x="20" y="150" width="140" height="65" rx="5" fill="#1e293b" stroke="#334155"/>
+      <text x="90" y="175" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">64 Mẫu × 79 Words</text>
+      <text x="90" y="195" font-size="10" fill="#94a3b8" text-anchor="middle">(128-bit Bus Width)</text>
+
+      <!-- Output Port Pin -->
+      <g transform="translate(190, 150)">
+        <rect x="0" y="0" width="150" height="65" rx="5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="15" y="25" font-size="10" fill="#7dd3fc">OUTPUT PORT:</text>
+        <text x="15" y="45" font-size="12" font-weight="bold" fill="#ffffff">sample_data</text>
+        <text x="110" y="45" font-size="11" font-weight="bold" fill="#38bdf8">[127:0]</text>
+      </g>
+    </g>
+
+    <!-- BLOCK 2: CENTROID_RAM -->
+    <g transform="translate(0, 315)">
+      <rect x="0" y="0" width="350" height="240" rx="8" fill="#0f172a" stroke="#fb923c" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="350" height="28" rx="8" fill="#c2410c"/>
+      <text x="175" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">BRAM: centroid_ram (Ping-Pong)</text>
+
+      <!-- Input Pins -->
+      <g transform="translate(15, 45)">
+        <text x="0" y="15" font-size="11" fill="#94a3b8">CLK ────────► clk</text>
+        <text x="0" y="45" font-size="11" fill="#94a3b8">BANK_SEL ───► active_bank</text>
+        <text x="0" y="75" font-size="11" fill="#94a3b8">ADDR[8:0] ──► centroid_addr[8:0]</text>
+        <text x="10" y="100" font-size="10" fill="#64748b">(Từ FSM: Tâm k × 79 + word_idx)</text>
+      </g>
+
+      <!-- Internal memory icon -->
+      <rect x="20" y="150" width="140" height="65" rx="5" fill="#1e293b" stroke="#334155"/>
+      <text x="90" y="175" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">4 Tâm Cụm (K=4)</text>
+      <text x="90" y="195" font-size="10" fill="#94a3b8" text-anchor="middle">2 Banks Đệm Kép</text>
+
+      <!-- Output Port Pin -->
+      <g transform="translate(190, 150)">
+        <rect x="0" y="0" width="150" height="65" rx="5" fill="#7c2d12" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="15" y="25" font-size="10" fill="#fed7aa">OUTPUT PORT:</text>
+        <text x="15" y="45" font-size="12" font-weight="bold" fill="#ffffff">centroid_data</text>
+        <text x="110" y="45" font-size="11" font-weight="bold" fill="#fb923c">[127:0]</text>
+      </g>
+    </g>
+
+    <!-- BLOCK 3: FSM CONTROL & MASK LOGIC -->
+    <g transform="translate(0, 580)">
+      <rect x="0" y="0" width="350" height="230" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="350" height="28" rx="8" fill="#b45309"/>
+      <text x="175" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">FSM CONTROLLER &amp; MASK LOGIC</text>
+
+      <!-- Content -->
+      <g transform="translate(15, 45)">
+        <text x="0" y="15" font-size="11" fill="#94a3b8">IN: word_idx[6:0] (0 .. 78)</text>
+        
+        <!-- Comparator circuit box -->
+        <rect x="0" y="30" width="320" height="55" rx="5" fill="#1e293b" stroke="#475569"/>
+        <text x="15" y="52" font-size="11" fill="#f8fafc">is_word78 = (word_idx == 7'd78)</text>
+        <text x="15" y="72" font-size="10" fill="#f59e0b">Mặt nạ Word 78: 112 bit cao = 0</text>
+
+        <!-- Control lines out -->
+        <text x="0" y="115" font-size="11" fill="#f59e0b">OUT ──► mask_word78_en</text>
+        <text x="0" y="135" font-size="11" fill="#f59e0b">OUT ──► accum_en (Nhịp tính)</text>
+        <text x="0" y="155" font-size="11" fill="#f59e0b">OUT ──► clr_accum (Đầu vector)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================================================================== -->
+  <!-- COLUMN 2: STAGE 1 - 128-BIT PARALLEL XOR & MASKING (X: 430 -> 840)   -->
+  <!-- ==================================================================== -->
+  <g id="col-stage1" transform="translate(430, 115)">
+    <!-- Column Title -->
+    <rect x="0" y="0" width="410" height="30" rx="5" fill="#1e293b" stroke="#475569"/>
+    <text x="15" y="20" font-size="12" font-weight="bold" fill="#f8fafc">2. TẦNG 1: MẢNG 128 CỔNG XOR &amp; MẶT NẠ</text>
+
+    <!-- Main Container Box -->
+    <rect x="0" y="50" width="410" height="760" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="50" width="410" height="28" rx="8" fill="#0369a1"/>
+    <text x="205" y="69" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">BITWISE XOR COMPARATOR ARRAY [127:0]</text>
+
+    <!-- ==================== BIT SLICES WITH SCHEMATIC GATES ==================== -->
+    
+    <!-- SLICE 0 -->
+    <g transform="translate(15, 95)">
+      <rect x="0" y="0" width="380" height="115" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="10" y="18" font-size="11" font-weight="bold" fill="#38bdf8">BIT-SLICE 0 (Hàng đơn vị LSB):</text>
+
+      <!-- XOR Gate 0 -->
+      <g transform="translate(100, 30)">
+        <path d="M 0 5 Q 12 22 0 40 M 6 5 Q 18 22 6 40 Q 45 40 55 22 Q 45 5 6 5 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="18" y="26" font-size="10" font-weight="bold" fill="#ffffff">XOR</text>
+      </g>
+      <!-- Wires in to XOR0 -->
+      <line x1="10" y1="42" x2="105" y2="42" stroke="#38bdf8" stroke-width="2"/>
+      <text x="10" y="38" font-size="9" fill="#38bdf8">sample[0]</text>
+      <line x1="10" y1="62" x2="105" y2="62" stroke="#fb923c" stroke-width="2"/>
+      <text x="10" y="74" font-size="9" fill="#fb923c">centroid[0]</text>
+
+      <!-- Wire from XOR to AND (Mask) -->
+      <line x1="155" y1="52" x2="200" y2="52" stroke="#f8fafc" stroke-width="2"/>
+      <text x="160" y="46" font-size="8" fill="#94a3b8">raw[0]</text>
+
+      <!-- AND Gate 0 (Masking) -->
+      <g transform="translate(200, 33)">
+        <path d="M 0 0 L 20 0 Q 38 19 20 38 L 0 38 Z" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+        <text x="8" y="24" font-size="10" font-weight="bold" fill="#4ade80">&amp;</text>
+      </g>
+      <!-- Mask line into AND -->
+      <line x1="210" y1="18" x2="210" y2="33" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="215" y="25" font-size="8" fill="#f59e0b">mask[0]=1</text>
+
+      <!-- Output Wire diff[0] -->
+      <line x1="238" y1="52" x2="330" y2="52" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <rect x="270" y="38" width="95" height="26" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="317" y="55" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">diff_bits[0]</text>
+      
+      <text x="10" y="102" font-size="9" fill="#94a3b8">Chân trị: Sample[0] != Centroid[0] ──► diff[0] = 1</text>
+    </g>
+
+    <!-- SLICE 1 -->
+    <g transform="translate(15, 225)">
+      <rect x="0" y="0" width="380" height="115" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="10" y="18" font-size="11" font-weight="bold" fill="#38bdf8">BIT-SLICE 1:</text>
+
+      <!-- XOR Gate 1 -->
+      <g transform="translate(100, 30)">
+        <path d="M 0 5 Q 12 22 0 40 M 6 5 Q 18 22 6 40 Q 45 40 55 22 Q 45 5 6 5 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="18" y="26" font-size="10" font-weight="bold" fill="#ffffff">XOR</text>
+      </g>
+      <line x1="10" y1="42" x2="105" y2="42" stroke="#38bdf8" stroke-width="2"/>
+      <text x="10" y="38" font-size="9" fill="#38bdf8">sample[1]</text>
+      <line x1="10" y1="62" x2="105" y2="62" stroke="#fb923c" stroke-width="2"/>
+      <text x="10" y="74" font-size="9" fill="#fb923c">centroid[1]</text>
+
+      <line x1="155" y1="52" x2="200" y2="52" stroke="#f8fafc" stroke-width="2"/>
+
+      <!-- AND Gate 1 -->
+      <g transform="translate(200, 33)">
+        <path d="M 0 0 L 20 0 Q 38 19 20 38 L 0 38 Z" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+        <text x="8" y="24" font-size="10" font-weight="bold" fill="#4ade80">&amp;</text>
+      </g>
+      <line x1="210" y1="18" x2="210" y2="33" stroke="#f59e0b" stroke-width="1.5"/>
+
+      <line x1="238" y1="52" x2="330" y2="52" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <rect x="270" y="38" width="95" height="26" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="317" y="55" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">diff_bits[1]</text>
+      <text x="10" y="102" font-size="9" fill="#94a3b8">Chân trị: Sample[1] != Centroid[1] ──► diff[1] = 1</text>
+    </g>
+
+    <!-- ELLIPSIS REPEAT -->
+    <g transform="translate(15, 355)">
+      <rect x="0" y="0" width="380" height="40" rx="4" fill="#0f172a" stroke="#475569" stroke-dasharray="4 4"/>
+      <text x="190" y="25" font-size="13" font-weight="bold" fill="#38bdf8" text-anchor="middle">. . . (CÁC BIT-SLICE TỪ 2 ĐẾN 14 SONG SONG) . . .</text>
+    </g>
+
+    <!-- SLICE 15 (LAST REAL BIT IN WORD 78) -->
+    <g transform="translate(15, 410)">
+      <rect x="0" y="0" width="380" height="115" rx="6" fill="#1e293b" stroke="#334155"/>
+      <text x="10" y="18" font-size="11" font-weight="bold" fill="#4ade80">BIT-SLICE 15 (BIT DỮ LIỆU THẬT CUỐI CÙNG Ở TỪ 78):</text>
+
+      <g transform="translate(100, 30)">
+        <path d="M 0 5 Q 12 22 0 40 M 6 5 Q 18 22 6 40 Q 45 40 55 22 Q 45 5 6 5 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="18" y="26" font-size="10" font-weight="bold" fill="#ffffff">XOR</text>
+      </g>
+      <line x1="10" y1="42" x2="105" y2="42" stroke="#38bdf8" stroke-width="2"/>
+      <text x="10" y="38" font-size="9" fill="#38bdf8">sample[15]</text>
+      <line x1="10" y1="62" x2="105" y2="62" stroke="#fb923c" stroke-width="2"/>
+      <text x="10" y="74" font-size="9" fill="#fb923c">centroid[15]</text>
+
+      <line x1="155" y1="52" x2="200" y2="52" stroke="#f8fafc" stroke-width="2"/>
+
+      <g transform="translate(200, 33)">
+        <path d="M 0 0 L 20 0 Q 38 19 20 38 L 0 38 Z" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>
+        <text x="8" y="24" font-size="10" font-weight="bold" fill="#4ade80">&amp;</text>
+      </g>
+      <line x1="210" y1="18" x2="210" y2="33" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="215" y="25" font-size="8" fill="#f59e0b">mask[15]=1</text>
+
+      <line x1="238" y1="52" x2="330" y2="52" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <rect x="270" y="38" width="95" height="26" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="317" y="55" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">diff_bits[15]</text>
+      <text x="10" y="102" font-size="9" fill="#94a3b8">Bit thứ 10.000 của toàn bộ vector siêu chiều!</text>
+    </g>
+
+    <!-- SLICE 16..127 (MASKED TO ZERO IN WORD 78) -->
+    <g transform="translate(15, 540)">
+      <rect x="0" y="0" width="380" height="145" rx="6" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <text x="10" y="18" font-size="11" font-weight="bold" fill="#fef08a">BIT-SLICES [127:16] (112 BITS ĐỆM ZERO-PADDING):</text>
+
+      <!-- XOR block -->
+      <g transform="translate(80, 30)">
+        <path d="M 0 5 Q 12 22 0 40 M 6 5 Q 18 22 6 40 Q 45 40 55 22 Q 45 5 6 5 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="15" y="26" font-size="9" font-weight="bold" fill="#ffffff">XOR</text>
+      </g>
+      <text x="10" y="48" font-size="9" fill="#38bdf8">sample[127:16]</text>
+      <text x="10" y="68" font-size="9" fill="#fb923c">centroid[127:16]</text>
+      <line x1="8" y1="52" x2="85" y2="52" stroke="#38bdf8" stroke-width="2"/>
+
+      <line x1="135" y1="52" x2="190" y2="52" stroke="#f8fafc" stroke-width="2"/>
+
+      <!-- AND Mask block with inverter from is_word78 -->
+      <g transform="translate(190, 33)">
+        <path d="M 0 0 L 20 0 Q 38 19 20 38 L 0 38 Z" fill="#1e293b" stroke="#eab308" stroke-width="1.8"/>
+        <text x="8" y="24" font-size="10" font-weight="bold" fill="#eab308">&amp;</text>
+      </g>
+      <!-- Control line: ~is_word78 -->
+      <line x1="200" y1="10" x2="200" y2="33" stroke="#f59e0b" stroke-width="2"/>
+      <text x="205" y="22" font-size="8" font-weight="bold" fill="#f59e0b">~is_word78</text>
+
+      <!-- Output bus -->
+      <line x1="228" y1="52" x2="310" y2="52" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <rect x="250" y="38" width="120" height="26" rx="4" fill="#064e3b" stroke="#4ade80"/>
+      <text x="310" y="55" font-size="10" font-weight="bold" fill="#4ade80" text-anchor="middle">diff_bits[127:16]</text>
+
+      <!-- Logic Note -->
+      <rect x="10" y="85" width="360" height="48" rx="4" fill="#0f172a" stroke="#475569"/>
+      <text x="15" y="103" font-size="9" fill="#fef08a">Khóa logic: Nếu word_idx == 78 → mask = 0 → Ép 112 bits = 0</text>
+      <text x="15" y="121" font-size="9" fill="#94a3b8">Nếu word_idx &lt; 78 → mask = 1 → Giữ nguyên 112 bits thật</text>
+    </g>
+
+    <!-- OUTPUT PIN OF STAGE 1: 128-bit Bus -->
+    <g transform="translate(15, 700)">
+      <rect x="0" y="0" width="380" height="45" rx="6" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+      <text x="20" y="27" font-size="11" font-weight="bold" fill="#ffffff">ĐẦU RA TẦNG 1 (BUS 128-BIT):</text>
+      <text x="235" y="28" font-size="13" font-weight="bold" fill="#4ade80">diff_bits[127:0]</text>
+      <!-- Bus slash -->
+      <line x1="345" y1="18" x2="355" y2="30" stroke="#f8fafc" stroke-width="2"/>
+      <text x="358" y="22" font-size="9" fill="#f8fafc">128</text>
+    </g>
+  </g>
+
+  <!-- ==================== BUS WIRING: STAGE 1 -> STAGE 2 ==================== -->
+  <!-- Wiring lines from Sample/Centroid RAM into Stage 1 -->
+  <path d="M 375 295 L 430 295" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <line x1="400" y1="288" x2="410" y2="302" stroke="#38bdf8" stroke-width="2"/>
+  <text x="398" y="284" font-size="9" fill="#38bdf8">128</text>
+
+  <path d="M 375 560 L 430 560" fill="none" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-orange)"/>
+  <line x1="400" y1="553" x2="410" y2="567" stroke="#fb923c" stroke-width="2"/>
+  <text x="398" y="549" font-size="9" fill="#fb923c">128</text>
+
+  <path d="M 375 725 L 430 725" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Wiring line from Stage 1 out to Stage 2 in -->
+  <path d="M 840 837 L 890 837 L 890 200 L 920 200" fill="none" stroke="#4ade80" stroke-width="3.5" marker-end="url(#arr-green)"/>
+  <line x1="860" y1="830" x2="870" y2="844" stroke="#4ade80" stroke-width="2"/>
+  <text x="860" y="826" font-size="9" font-weight="bold" fill="#4ade80">128</text>
+
+  <!-- ==================================================================== -->
+  <!-- COLUMN 3: STAGE 2 - 7-LEVEL WALLACE ADDER TREE (X: 920 -> 1360)      -->
+  <!-- ==================================================================== -->
+  <g id="col-stage2" transform="translate(920, 115)">
+    <!-- Column Title -->
+    <rect x="0" y="0" width="440" height="30" rx="5" fill="#1e293b" stroke="#475569"/>
+    <text x="15" y="20" font-size="12" font-weight="bold" fill="#f8fafc">3. TẦNG 2: CÂY CỘNG WALLACE TREE 7 TẦNG</text>
+
+    <!-- Main Container Box -->
+    <rect x="0" y="50" width="440" height="1060" rx="8" fill="#0f172a" stroke="#4ade80" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="50" width="440" height="28" rx="8" fill="#15803d"/>
+    <text x="220" y="69" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">128-INPUT PARALLEL POPCOUNT COMPRESSOR</text>
+
+    <!-- ==================== 7 LEVELS SCHEMATIC BLOCKS ==================== -->
+    
+    <!-- LEVEL 1 BLOCK -->
+    <g transform="translate(15, 95)">
+      <rect x="0" y="0" width="410" height="110" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="0" y="0" width="110" height="24" rx="6" fill="#0284c7"/>
+      <text x="55" y="16" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 1 (L1)</text>
+      
+      <!-- Input pin on left -->
+      <text x="10" y="45" font-size="11" fill="#4ade80">IN[127:0] ◄── diff_bits[127:0] (128 dây từ Tầng 1)</text>
+
+      <!-- Inside compressor structure -->
+      <rect x="10" y="55" width="180" height="42" rx="4" fill="#0f172a" stroke="#334155"/>
+      <text x="100" y="73" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">42 Bộ Full Adder (3:2)</text>
+      <text x="100" y="88" font-size="9" fill="#94a3b8" text-anchor="middle">Nén 126 bit (3 bit → 2 bit)</text>
+
+      <rect x="200" y="55" width="105" height="42" rx="4" fill="#0f172a" stroke="#334155"/>
+      <text x="252" y="73" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">1 Half Adder</text>
+      <text x="252" y="88" font-size="9" fill="#94a3b8" text-anchor="middle">Nén 2 bit còn lại</text>
+
+      <!-- Output pins on right -->
+      <g transform="translate(315, 52)">
+        <rect x="0" y="0" width="85" height="20" rx="3" fill="#0284c7"/>
+        <text x="42" y="14" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">Sum: 43 bits</text>
+        <rect x="0" y="25" width="85" height="20" rx="3" fill="#c2410c"/>
+        <text x="42" y="39" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">Carry: 43 bits</text>
+      </g>
+    </g>
+
+    <!-- Wire L1 -> L2 -->
+    <path d="M 220 205 L 220 225" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <text x="230" y="218" font-size="9" fill="#94a3b8">net_L1_outputs (86 bits còn lại)</text>
+
+    <!-- LEVEL 2 BLOCK -->
+    <g transform="translate(15, 225)">
+      <rect x="0" y="0" width="410" height="100" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="0" y="0" width="110" height="24" rx="6" fill="#0284c7"/>
+      <text x="55" y="16" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 2 (L2)</text>
+
+      <text x="10" y="42" font-size="10" fill="#cbd5e1">IN: Nhận 43 bit Sum (2⁰) và 43 bit Carry (2¹) từ Tầng L1</text>
+      <rect x="10" y="50" width="280" height="38" rx="4" fill="#0f172a" stroke="#334155"/>
+      <text x="150" y="66" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">28 Full Adders (3:2) + 2 Half Adders (2:2)</text>
+      <text x="150" y="80" font-size="9" fill="#94a3b8" text-anchor="middle">Nén dồn các cột trọng số 2⁰, 2¹, 2²</text>
+
+      <g transform="translate(305, 50)">
+        <rect x="0" y="0" width="95" height="38" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+        <text x="47" y="16" font-size="9" fill="#7dd3fc" text-anchor="middle">ĐẦU RA L2:</text>
+        <text x="47" y="30" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">58 bits còn</text>
+      </g>
+    </g>
+
+    <!-- Wire L2 -> L3 -->
+    <path d="M 220 325 L 220 345" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+    <!-- LEVEL 3 BLOCK -->
+    <g transform="translate(15, 345)">
+      <rect x="0" y="0" width="410" height="95" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="0" y="0" width="110" height="22" rx="6" fill="#0284c7"/>
+      <text x="55" y="15" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 3 (L3)</text>
+      <text x="10" y="40" font-size="10" fill="#cbd5e1">18 Full Adders (3:2) + 2 Half Adders (2:2)</text>
+      <text x="10" y="58" font-size="9" fill="#94a3b8">Nén tiếp tục các bit carry dồn lên trọng số 2³, 2⁴</text>
+      <rect x="305" y="30" width="95" height="35" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="352" y="52" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">39 bits còn</text>
+    </g>
+
+    <!-- Wire L3 -> L4 -->
+    <path d="M 220 440 L 220 460" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+    <!-- LEVEL 4 BLOCK -->
+    <g transform="translate(15, 460)">
+      <rect x="0" y="0" width="410" height="95" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="0" y="0" width="110" height="22" rx="6" fill="#0284c7"/>
+      <text x="55" y="15" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 4 (L4)</text>
+      <text x="10" y="40" font-size="10" fill="#cbd5e1">12 Full Adders (3:2) + 1 Half Adder (2:2)</text>
+      <text x="10" y="58" font-size="9" fill="#94a3b8">Nén dồn các bit carry lên trọng số 2⁴, 2⁵</text>
+      <rect x="305" y="30" width="95" height="35" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="352" y="52" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">26 bits còn</text>
+    </g>
+
+    <!-- Wire L4 -> L5 -->
+    <path d="M 220 555 L 220 575" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+    <!-- LEVEL 5 BLOCK -->
+    <g transform="translate(15, 575)">
+      <rect x="0" y="0" width="410" height="95" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="0" y="0" width="110" height="22" rx="6" fill="#0284c7"/>
+      <text x="55" y="15" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 5 (L5)</text>
+      <text x="10" y="40" font-size="10" fill="#cbd5e1">8 Full Adders (3:2) + 1 Half Adder (2:2)</text>
+      <text x="10" y="58" font-size="9" fill="#94a3b8">Cột thấp 2⁰, 2¹ đã nén xong về đúng 1 bit duy nhất</text>
+      <rect x="305" y="30" width="95" height="35" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="352" y="52" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">18 bits còn</text>
+    </g>
+
+    <!-- Wire L5 -> L6 -->
+    <path d="M 220 670 L 220 690" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+    <!-- LEVEL 6 BLOCK -->
+    <g transform="translate(15, 690)">
+      <rect x="0" y="0" width="410" height="105" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="0" y="0" width="110" height="24" rx="6" fill="#0284c7"/>
+      <text x="55" y="16" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 6 (L6)</text>
+      <text x="10" y="42" font-size="10" fill="#cbd5e1">5 Full Adders (3:2) + 2 Half Adders (2:2)</text>
+      <text x="10" y="60" font-size="9" fill="#94a3b8">Thu gọn toàn bộ về ĐÚNG 2 VECTOR CUỐI CÙNG:</text>
+      <text x="20" y="78" font-size="10" font-weight="bold" fill="#38bdf8">• final_sum_vec[7:0]</text>
+      <text x="20" y="94" font-size="10" font-weight="bold" fill="#fb923c">• final_carry_vec[7:0]</text>
+      <rect x="305" y="40" width="95" height="38" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+      <text x="352" y="63" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">12 bits còn</text>
+    </g>
+
+    <!-- Two buses out of L6 into Level 7 CPA -->
+    <path d="M 180 795 L 180 830" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="125" y="818" font-size="8" fill="#38bdf8">Sum[7:0]</text>
+    <path d="M 260 795 L 260 830" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-orange)"/>
+    <text x="265" y="818" font-size="8" fill="#fb923c">Carry[7:0]</text>
+
+    <!-- LEVEL 7 BLOCK: FINAL CARRY-PROPAGATE ADDER (CPA) -->
+    <g transform="translate(15, 830)">
+      <rect x="0" y="0" width="410" height="150" rx="8" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="410" height="28" rx="8" fill="#6d28d9"/>
+      <text x="205" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">LEVEL 7: BỘ CỘNG NHANH 8-BIT (CPA FAST ADDER)</text>
+
+      <!-- Inside Adder Gates -->
+      <g transform="translate(15, 45)">
+        <rect x="0" y="0" width="220" height="75" rx="6" fill="#2e1065" stroke="#a855f7"/>
+        <text x="110" y="25" font-size="11" font-weight="bold" fill="#f8fafc" text-anchor="middle">8-Bit Ripple/Brent-Kung</text>
+        <text x="20" y="48" font-size="10" fill="#38bdf8">A[7:0] ◄ final_sum</text>
+        <text x="20" y="65" font-size="10" fill="#fb923c">B[7:0] ◄ final_carry</text>
+
+        <!-- Plus sign -->
+        <circle cx="185" cy="45" r="14" fill="#6d28d9"/>
+        <text x="185" y="52" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">+</text>
+      </g>
+
+      <!-- Output Port Pin of Wallace Tree -->
+      <g transform="translate(255, 45)">
+        <rect x="0" y="0" width="140" height="75" rx="6" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+        <text x="10" y="22" font-size="9" fill="#a7f3d0">OUTPUT CHÍNH THỨC:</text>
+        <text x="10" y="42" font-size="12" font-weight="bold" fill="#ffffff">word_hamming_dist</text>
+        <text x="10" y="62" font-size="12" font-weight="bold" fill="#4ade80">[7:0] (0 .. 128)</text>
+      </g>
+      <text x="15" y="138" font-size="10" fill="#ddd6fe">⏱ Tổng trễ 7 tầng nén: ~2.1 ns &lt;&lt; 20 ns (Hoàn tất trong đúng 1 chu kỳ clock!)</text>
+    </g>
+
+    <!-- Timing Summary Box -->
+    <rect x="15" y="1000" width="410" height="40" rx="4" fill="#0f172a" stroke="#22c55e"/>
+    <text x="205" y="1025" font-size="11" font-weight="bold" fill="#4ade80" text-anchor="middle">
+      🚀 128 BITS IN ──► POPCOUNT XONG TRONG 1 CHU KỲ CLOCK (50 MHz)!
+    </text>
+  </g>
+
+  <!-- ==================== BUS WIRING: STAGE 2 -> COLUMN 4 ==================== -->
+  <path d="M 1345 940 L 1420 940 L 1420 220 L 1460 220" fill="none" stroke="#4ade80" stroke-width="3.5" marker-end="url(#arr-green)"/>
+  <line x1="1390" y1="933" x2="1400" y2="947" stroke="#4ade80" stroke-width="2"/>
+  <text x="1395" y="930" font-size="9" font-weight="bold" fill="#4ade80">8</text>
+
+  <!-- ==================================================================== -->
+  <!-- COLUMN 4: ACCUMULATOR & DOWNSTREAM DESTINATIONS (X: 1460 -> 1835)    -->
+  <!-- ==================================================================== -->
+  <g id="col-destinations" transform="translate(1460, 115)">
+    <!-- Column Title -->
+    <rect x="0" y="0" width="375" height="30" rx="5" fill="#1e293b" stroke="#475569"/>
+    <text x="15" y="20" font-size="12" font-weight="bold" fill="#f8fafc">4. ĐẦU RA TIẾP TỤC ĐƯỢC NỐI ĐI ĐÂU?</text>
+
+    <!-- BLOCK 1: ACCUMULATOR 16-BIT (DỒN 79 TỪ) -->
+    <g transform="translate(0, 50)">
+      <rect x="0" y="0" width="375" height="380" rx="8" fill="#0f172a" stroke="#fb923c" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="375" height="28" rx="8" fill="#c2410c"/>
+      <text x="187" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">BỘ TÍCH LŨY 16-BIT (DỒN 79 TỪ)</text>
+
+      <!-- Sub-block 1: 16-bit Adder -->
+      <g transform="translate(15, 45)">
+        <rect x="0" y="0" width="345" height="110" rx="6" fill="#1e293b" stroke="#fb923c"/>
+        <text x="15" y="22" font-size="11" font-weight="bold" fill="#fb923c">BỘ CỘNG 16-BIT (ACCUM_ADDER):</text>
+
+        <!-- Inputs to adder -->
+        <text x="15" y="48" font-size="10" fill="#4ade80">Port A[15:0] ◄── {8'h00, word_dist[7:0]}</text>
+        <text x="15" y="70" font-size="10" fill="#f59e0b">Port B[15:0] ◄── dist_accum_q[15:0] (Hồi tiếp)</text>
+        <text x="15" y="95" font-size="10" font-weight="bold" fill="#f8fafc">Port SUM[15:0] ──► next_accum[15:0]</text>
+      </g>
+
+      <!-- Wire from Adder to Register -->
+      <path d="M 187 155 L 187 185" stroke="#fb923c" stroke-width="3" marker-end="url(#arr-orange)"/>
+      <line x1="180" y1="168" x2="194" y2="175" stroke="#fb923c" stroke-width="2"/>
+      <text x="195" y="172" font-size="8" fill="#fb923c">16</text>
+
+      <!-- Sub-block 2: 16-bit Accumulator Register -->
+      <g transform="translate(15, 185)">
+        <rect x="0" y="0" width="345" height="135" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="15" y="22" font-size="11" font-weight="bold" fill="#38bdf8">THANH GHI 16-BIT (REG_DIST_ACCUM):</text>
+
+        <!-- Pins -->
+        <g transform="translate(15, 35)">
+          <text x="0" y="15" font-size="10" fill="#94a3b8">D[15:0] ◄── next_accum[15:0]</text>
+          <text x="0" y="35" font-size="10" fill="#f59e0b">CLK ─────► clk (Xung 50 MHz)</text>
+          <text x="0" y="55" font-size="10" fill="#f59e0b">EN ──────► accum_en (Từ FSM)</text>
+          <text x="0" y="75" font-size="10" fill="#f59e0b">CLR ─────► clr_accum (Reset đầu mẫu)</text>
+        </g>
+
+        <!-- Output Q -->
+        <g transform="translate(200, 35)">
+          <rect x="0" y="0" width="130" height="85" rx="4" fill="#0c4a6e" stroke="#38bdf8"/>
+          <text x="10" y="20" font-size="9" fill="#7dd3fc">OUTPUT Q:</text>
+          <text x="10" y="40" font-size="11" font-weight="bold" fill="#ffffff">total_dist</text>
+          <text x="10" y="60" font-size="11" font-weight="bold" fill="#38bdf8">[15:0]</text>
+        </g>
+      </g>
+
+      <!-- Feedback wire path -->
+      <path d="M 270 320 L 270 350 L 30 350 L 30 115 L 15 115" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arr-amber)"/>
+      <text x="150" y="345" font-size="9" fill="#f59e0b" text-anchor="middle">Đường hồi tiếp giá trị tích lũy (Feedback Loop)</text>
+
+      <text x="15" y="370" font-size="10" fill="#94a3b8">Sau 79 chu kỳ clock → Lưu đủ khoảng cách 10.000 bit (0 .. 10.000)</text>
+    </g>
+
+    <!-- Wire from Accumulator to Min-Comparator -->
+    <path d="M 187 430 L 187 475" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <line x1="180" y1="450" x2="194" y2="457" stroke="#38bdf8" stroke-width="2"/>
+    <text x="198" y="455" font-size="9" fill="#38bdf8">16</text>
+
+    <!-- BLOCK 2: MIN_COMPARATOR (BỘ SO SÁNH TÌM TÂM GẦN NHẤT) -->
+    <g transform="translate(0, 475)">
+      <rect x="0" y="0" width="375" height="240" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="375" height="28" rx="8" fill="#7e22ce"/>
+      <text x="187" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KHỐI TIẾP THEO: min_comparator</text>
+
+      <g transform="translate(15, 45)">
+        <text x="0" y="15" font-size="11" font-weight="bold" fill="#f8fafc">ĐẦU VÀO NHẬN TỪ ĐỘNG CƠ KHOẢNG CÁCH:</text>
+        <text x="15" y="35" font-size="10" fill="#38bdf8">• dist_to_centroid_k[15:0] (Lần lượt cho k = 0, 1, 2, 3)</text>
+        
+        <!-- Comparator tree box -->
+        <rect x="0" y="50" width="345" height="65" rx="5" fill="#1e293b" stroke="#a855f7"/>
+        <text x="172" y="72" font-size="11" font-weight="bold" fill="#c084fc" text-anchor="middle">Cây So Sánh 4 Nhánh (4-Way Min Tree)</text>
+        <text x="172" y="92" font-size="10" fill="#ddd6fe" text-anchor="middle">c* = ArgMin(Dist₀, Dist₁, Dist₂, Dist₃)</text>
+
+        <!-- Winner output -->
+        <g transform="translate(0, 130)">
+          <rect x="0" y="0" width="345" height="50" rx="5" fill="#2e1065" stroke="#c084fc"/>
+          <text x="15" y="20" font-size="9" fill="#ddd6fe">ĐẦU RA CỤM CHIẾN THẮNG:</text>
+          <text x="15" y="38" font-size="12" font-weight="bold" fill="#4ade80">winner_cluster_id[1:0] (0 .. 3)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- BLOCK 3: FINAL DESTINATIONS IN THE SYSTEM -->
+    <g transform="translate(0, 755)">
+      <rect x="0" y="0" width="375" height="355" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="2" filter="url(#block-shadow)"/>
+      <rect x="0" y="0" width="375" height="28" rx="8" fill="#15803d"/>
+      <text x="187" y="19" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">ĐÍCH ĐẾN CUỐI CÙNG TRONG HỆ THỐNG</text>
+
+      <!-- Wire from Min-Comparator down -->
+      <g transform="translate(15, 45)">
+        <text x="0" y="15" font-size="11" font-weight="bold" fill="#4ade80">Tín hiệu winner_cluster_id[1:0] nối đi đâu?</text>
+
+        <!-- Destination 1: FSM -->
+        <g transform="translate(0, 30)">
+          <rect x="0" y="0" width="345" height="75" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="12" y="22" font-size="11" font-weight="bold" fill="#38bdf8">1. MÁY TRẠNG THÁI FSM (kmeans_fsm.sv):</text>
+          <text x="12" y="42" font-size="10" fill="#f8fafc">• So sánh với cụm cũ của mẫu</text>
+          <text x="12" y="60" font-size="10" fill="#94a3b8">• Nếu khác → Tăng biến đếm shift_count (cờ hội tụ)</text>
+        </g>
+
+        <!-- Destination 2: Majority Accumulator -->
+        <g transform="translate(0, 120)">
+          <rect x="0" y="0" width="345" height="95" rx="6" fill="#1e293b" stroke="#fb923c"/>
+          <text x="12" y="22" font-size="11" font-weight="bold" fill="#fb923c">2. BỘ TÍCH LŨY ĐA SỐ (majority_accum_bank):</text>
+          <text x="12" y="42" font-size="10" fill="#f8fafc">• Kích hoạt địa chỉ cụm winner_cluster_id</text>
+          <text x="12" y="60" font-size="10" fill="#cbd5e1">• Cộng 128 làn bit của mẫu vào cụm chiến thắng</text>
+          <text x="12" y="78" font-size="10" fill="#94a3b8">• Tăng số lượng thành viên N_k += 1</text>
+        </g>
+
+        <!-- Destination 3: Convergence Interrupt -->
+        <g transform="translate(0, 230)">
+          <rect x="0" y="0" width="345" height="65" rx="6" fill="#1e293b" stroke="#f59e0b"/>
+          <text x="12" y="22" font-size="11" font-weight="bold" fill="#f59e0b">3. XUẤT NGẮT VẬT LÝ irq_done:</text>
+          <text x="12" y="45" font-size="10" fill="#f8fafc">Khi shift_count == 0 hoặc total_shift == 0</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+</svg>

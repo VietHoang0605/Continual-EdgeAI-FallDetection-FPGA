@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>majority_accum_bank — Sơ đồ Kiến trúc Vi mạch (8 Khối)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Theme-aware opacity & interaction helpers using host semantic variables only */
+    .wire {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+    .wire-bus {
+      stroke-width: 2.6;
+    }
+    .wire-ctrl {
+      stroke-dasharray: 5 3;
+      stroke-width: 1.75;
+    }
+    .block-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .block-card-ring {
+      transition: stroke-width 0.18s ease, filter 0.18s ease;
+    }
+    .block-group:hover .block-card-ring {
+      stroke-width: 2.6;
+    }
+    .dimmed {
+      opacity: 0.16 !important;
+    }
+    .active-glow {
+      filter: drop-shadow(0 0 6px var(--primary));
+    }
+    .phase-btn {
+      transition: all 0.16s ease;
+    }
+    svg text {
+      user-select: none;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg text.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 md:p-6">
+  <div class="max-w-[1440px] mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">
+            RTL MICRO-ARCHITECTURE
+          </span>
+          <h1 class="text-lg font-bold tracking-tight">
+            <code>majority_accum_bank</code> — Sơ đồ Khối &amp; Luồng Đường Ống (8 Khối)
+          </h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          9 Parameters &middot; 13 Ports &middot; 316 ô BRAM M10K (4 cụm &times; 79 từ &times; 128 làn &times; 7-bit) &middot; Không gợi ý mã RTL (0% Code Spoiler)
+        </p>
+      </div>
+
+      <!-- Phase Filter Buttons -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Chế độ xem pha hoạt động">
+        <button data-phase="all" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Tất cả (Tổng quan 8 Khối)
+        </button>
+        <button data-phase="clear" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Pha 1: Quét Xóa (316 nhịp)
+        </button>
+        <button data-phase="accum" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Pha 2: Tích Lũy RMW (2 nhịp)
+        </button>
+        <button data-phase="read" class="phase-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Pha 3: Đọc Biểu Quyết (1 nhịp)
+        </button>
+      </div>
+    </header>
+
+    <!-- Phase Summary Banner -->
+    <div id="phase-banner" class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div id="phase-desc" class="text-[var(--foreground)]">
+        <span class="font-semibold text-[var(--primary)]">Chế độ Tổng quan:</span>
+        Click vào bất kỳ khối <strong>K1–K8</strong> trên sơ đồ để xem ranh giới <code>[MỤC TIÊU GHI RA]</code> và vai trò đồng bộ xung nhịp, hoặc chọn một <strong>Pha</strong> ở trên để làm sáng riêng luồng dây chạy.
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-[var(--chart-1)]"></span>
+          <code>always_ff</code> (Chốt 1 nhịp clk)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-dashed border-[var(--chart-2)]"></span>
+          <code>always_comb</code> (Tổ hợp 0 nhịp)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-[var(--warning)]"></span>
+          BRAM M10K (<code>NO rst_n!</code>)
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Content: Schematic + Side Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- SVG Architecture Canvas -->
+      <div class="xl:col-span-9 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+        <svg id="arch-svg" viewBox="0 0 1184 640" class="w-full min-w-[920px] h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4)" />
+            </marker>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+            </marker>
+          </defs>
+
+          <!-- Background Timing Stage Bands (Subtle guide) -->
+          <g id="stage-guides" opacity="0.55">
+            <rect x="195" y="10" width="225" height="620" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+            <text x="307" y="618" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" font-weight="600">
+              STAGE 0 / ĐỊA CHỈ &amp; CHỐT TRỄ 1 NHỊP
+            </text>
+
+            <rect x="475" y="10" width="270" height="620" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+            <text x="610" y="618" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" font-weight="600">
+              BRAM M10K (TRỄ ĐỌC 1 CLK) &amp; SĨ SỐ N_k
+            </text>
+
+            <rect x="785" y="10" width="245" height="620" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+            <text x="907" y="618" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" font-weight="600">
+              STAGE 1: SỬA ĐỔI &amp; XUẤT ĐỒNG BỘ
+            </text>
+          </g>
+
+          <!-- Global Clock & Reset Info Strip -->
+          <g id="global-clk-bar" data-phases="all clear accum read">
+            <rect x="12" y="14" width="165" height="44" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="22" y="32" font-size="11" font-weight="700" fill="var(--foreground)" class="mono">clk (50 MHz)</text>
+            <text x="22" y="48" font-size="11" fill="var(--muted-foreground)" class="mono">rst_n (K1, K2, K3, K7)</text>
+          </g>
+
+          <!-- ==================== LEFT INPUT PORTS RAIL ==================== -->
+          <g id="inputs-rail">
+            <text x="10" y="76" font-size="11" font-weight="700" fill="var(--muted-foreground)">INPUT PORTS (9)</text>
+
+            <!-- clear_start -->
+            <g class="port-node" data-phases="all clear">
+              <rect x="10" y="96" width="144" height="28" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="18" y="114" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">clear_start</text>
+              <text x="146" y="114" text-anchor="end" font-size="10.5" fill="var(--error)" class="mono">1b</text>
+            </g>
+
+            <!-- read_en -->
+            <g class="port-node" data-phases="all read">
+              <rect x="10" y="218" width="144" height="26" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+              <text x="18" y="235" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">read_en</text>
+              <text x="146" y="235" text-anchor="end" font-size="10.5" fill="var(--chart-2)" class="mono">1b</text>
+            </g>
+
+            <!-- read_cluster_id -->
+            <g class="port-node" data-phases="all read">
+              <rect x="10" y="250" width="144" height="26" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+              <text x="18" y="267" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">read_cluster_id</text>
+              <text x="146" y="267" text-anchor="end" font-size="10.5" fill="var(--chart-2)" class="mono">2b</text>
+            </g>
+
+            <!-- word_idx -->
+            <g class="port-node" data-phases="all accum read">
+              <rect x="10" y="286" width="144" height="26" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="18" y="303" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">word_idx</text>
+              <text x="146" y="303" text-anchor="end" font-size="10.5" fill="var(--chart-1)" class="mono">7b</text>
+            </g>
+
+            <!-- target_cluster_id -->
+            <g class="port-node" data-phases="all accum">
+              <rect x="10" y="318" width="144" height="26" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="18" y="335" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">target_cluster_id</text>
+              <text x="146" y="335" text-anchor="end" font-size="10.5" fill="var(--chart-1)" class="mono">2b</text>
+            </g>
+
+            <!-- accum_en -->
+            <g class="port-node" data-phases="all accum">
+              <rect x="10" y="468" width="144" height="28" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="18" y="486" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">accum_en</text>
+              <text x="146" y="486" text-anchor="end" font-size="10.5" fill="var(--chart-1)" class="mono">1b</text>
+            </g>
+
+            <!-- sample_word -->
+            <g class="port-node" data-phases="all accum">
+              <rect x="10" y="516" width="144" height="28" rx="6" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+              <text x="18" y="534" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">sample_word</text>
+              <text x="146" y="534" text-anchor="end" font-size="10.5" fill="var(--chart-4)" class="mono">128b</text>
+            </g>
+          </g>
+
+          <!-- ==================== RIGHT OUTPUT PORTS RAIL ==================== -->
+          <g id="outputs-rail">
+            <text x="1174" y="76" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted-foreground)">OUTPUT PORTS (4)</text>
+
+            <!-- read_valid -->
+            <g class="port-node" data-phases="all read">
+              <rect x="1044" y="78" width="130" height="28" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="1053" y="96" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">read_valid</text>
+              <text x="1166" y="96" text-anchor="end" font-size="10.5" fill="var(--success)" class="mono">1b</text>
+            </g>
+
+            <!-- cluster_sample_count -->
+            <g class="port-node" data-phases="all read">
+              <rect x="1044" y="118" width="130" height="36" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="1053" y="134" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">cluster_sample_</text>
+              <text x="1053" y="148" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">count [6:0]</text>
+            </g>
+
+            <!-- clear_done -->
+            <g class="port-node" data-phases="all clear">
+              <rect x="1044" y="168" width="130" height="28" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="1053" y="186" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">clear_done</text>
+              <text x="1166" y="186" text-anchor="end" font-size="10.5" fill="var(--error)" class="mono">1b</text>
+            </g>
+
+            <!-- bit_counts_out -->
+            <g class="port-node" data-phases="all read">
+              <rect x="1044" y="274" width="130" height="38" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="1053" y="290" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">bit_counts_out</text>
+              <text x="1053" y="304" font-size="10.5" fill="var(--success)" class="mono">[127:0][6:0]</text>
+            </g>
+          </g>
+
+          <!-- ==================== WIRES & BUSES (UNDER BLOCKS) ==================== -->
+          <g id="wires-layer">
+
+            <!-- CLEAR PHASE WIRES -->
+            <!-- clear_start -> K1 -->
+            <path class="wire" data-phases="all clear" d="M 154 110 L 199 110" stroke="var(--error)" marker-end="url(#arr-red)" />
+
+            <!-- K1 -> clear_done output along y=182 corridor -->
+            <path class="wire" data-phases="all clear" d="M 408 110 L 444 110 L 444 182 L 1038 182" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <text x="580" y="177" font-size="11" font-weight="600" fill="var(--error)" class="mono wire-label" data-phases="all clear">clear_done</text>
+
+            <!-- K1 -> K4: clearing, clear_cnt [8:0] -->
+            <path class="wire" data-phases="all clear" d="M 270 156 L 270 209" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <text x="263" y="186" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--error)" class="mono wire-label" data-phases="all clear">clearing</text>
+
+            <path class="wire wire-bus" data-phases="all clear" d="M 340 156 L 340 209" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <text x="346" y="186" font-size="10.5" font-weight="600" fill="var(--error)" class="mono wire-label" data-phases="all clear">clear_cnt[8:0]</text>
+
+            <!-- READOUT CONTROL RAIL (Top Rail y=24 -> K7) -->
+            <path class="wire wire-ctrl" data-phases="all read" d="M 154 231 L 166 231 L 166 24 L 910 24 L 910 56" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <circle cx="166" cy="263" r="3" fill="var(--chart-2)" class="wire-dot" data-phases="all read" />
+            <path class="wire wire-ctrl" data-phases="all read" d="M 154 263 L 166 263" stroke="var(--chart-2)" />
+            <text x="540" y="19" font-size="11" fill="var(--chart-2)" class="mono wire-label" data-phases="all read">read_en, read_cluster_id [1:0]</text>
+
+            <!-- ACCUM -> K3 CONTROL RAIL (Top Rail y=42 -> K3) -->
+            <path class="wire wire-ctrl" data-phases="all accum" d="M 154 482 L 180 482 L 180 42 L 610 42 L 610 56" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <circle cx="180" cy="299" r="3" fill="var(--chart-1)" class="wire-dot" data-phases="all accum" />
+            <circle cx="180" cy="331" r="3" fill="var(--chart-1)" class="wire-dot" data-phases="all accum" />
+            <text x="360" y="38" font-size="11" fill="var(--chart-1)" class="mono wire-label" data-phases="all accum">accum_en, target_cluster_id, word_idx</text>
+
+            <!-- INPUTS INTO K4 (Addr & Mux) -->
+            <path class="wire" data-phases="all read" d="M 154 231 L 199 231" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <path class="wire wire-bus" data-phases="all read" d="M 154 263 L 199 263" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <path class="wire wire-bus" data-phases="all accum read" d="M 154 299 L 199 299" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <path class="wire wire-bus" data-phases="all accum" d="M 154 331 L 199 331" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+
+            <!-- INPUTS INTO K2 (Pipeline D-FF) -->
+            <path class="wire" data-phases="all accum" d="M 154 482 L 199 482" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <path class="wire wire-bus" data-phases="all accum" d="M 154 530 L 199 530" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+
+            <!-- K3 -> K7: cluster_counts [3:0][6:0] -->
+            <path class="wire wire-bus" data-phases="all accum read" d="M 730 110 L 814 110" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <text x="772" y="103" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-2)" class="mono wire-label" data-phases="all accum read">cluster_counts</text>
+            <text x="772" y="124" text-anchor="middle" font-size="10" fill="var(--muted-foreground)" class="mono wire-label" data-phases="all accum read">[3:0][6:0]</text>
+
+            <!-- K7 -> Outputs (read_valid, cluster_sample_count) -->
+            <path class="wire" data-phases="all read" d="M 1018 92 L 1038 92" stroke="var(--success)" marker-end="url(#arr-green)" />
+            <path class="wire wire-bus" data-phases="all read" d="M 1018 135 L 1038 135" stroke="var(--success)" marker-end="url(#arr-green)" />
+
+            <!-- K4 -> K6 (BRAM INTERFACE NETS) -->
+            <!-- bram_rd_addr -->
+            <path class="wire wire-bus" data-phases="all accum read" d="M 408 242 L 491 242" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <text x="450" y="235" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-2)" class="mono wire-label" data-phases="all accum read">bram_rd_addr</text>
+
+            <!-- bram_wr_en -->
+            <path class="wire" data-phases="all clear accum" d="M 408 292 L 491 292" stroke="var(--warning)" marker-end="url(#arr-amber)" />
+            <text x="450" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warning)" class="mono wire-label" data-phases="all clear accum">bram_wr_en</text>
+
+            <!-- bram_wr_addr -->
+            <path class="wire wire-bus" data-phases="all clear accum" d="M 408 322 L 491 322" stroke="var(--warning)" marker-end="url(#arr-amber)" />
+            <text x="450" y="316" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warning)" class="mono wire-label" data-phases="all clear accum">bram_wr_addr</text>
+
+            <!-- bram_wr_data -->
+            <path class="wire wire-bus" data-phases="all clear accum" d="M 408 352 L 491 352" stroke="var(--warning)" marker-end="url(#arr-amber)" />
+            <text x="450" y="346" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warning)" class="mono wire-label" data-phases="all clear accum">bram_wr_data</text>
+
+            <!-- K4 <-> K2 VERTICAL PIPELINE HANDSHAKE -->
+            <!-- K4 bottom -> K2 top: bram_rd_addr (tap to delay) -->
+            <path class="wire wire-bus" data-phases="all accum" d="M 307 386 L 307 449" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <text x="307" y="422" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-1)" class="mono wire-label" data-phases="all accum"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">bram_rd_addr</text>
+
+            <!-- K2 top -> K4 bottom: accum_en_d1 -->
+            <path class="wire" data-phases="all accum" d="M 238 455 L 238 392" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <text x="238" y="440" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-1)" class="mono wire-label" data-phases="all accum"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">accum_en_d1</text>
+
+            <!-- K2 top -> K4 bottom: bram_wr_addr_accum_d1 -->
+            <path class="wire wire-bus" data-phases="all accum" d="M 372 455 L 372 392" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <text x="378" y="438" font-size="10" font-weight="600" fill="var(--chart-1)" class="mono wire-label" data-phases="all accum"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">bram_wr_addr_accum_d1</text>
+
+            <!-- K2 -> K5: sample_word_d1 [127:0] -->
+            <path class="wire wire-bus" data-phases="all accum" d="M 408 534 L 799 534" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+            <text x="605" y="526" text-anchor="middle" font-size="11" font-weight="600" fill="var(--chart-4)" class="mono wire-label" data-phases="all accum">
+              sample_word_d1 [127:0] (Trễ 1 nhịp clk)
+            </text>
+
+            <!-- K6 -> K8 & K5: bram_rd_data [127:0][6:0] -->
+            <path class="wire wire-bus" data-phases="all accum read" d="M 718 293 L 814 293" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <text x="766" y="285" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-2)" class="mono wire-label" data-phases="all accum read">bram_rd_data</text>
+            <circle cx="755" cy="293" r="3.5" fill="var(--chart-2)" class="wire-dot" data-phases="all accum read" />
+            <path class="wire wire-bus" data-phases="all accum" d="M 755 293 L 755 486 L 799 486" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+
+            <!-- K8 -> Output: bit_counts_out -->
+            <path class="wire wire-bus" data-phases="all read" d="M 1018 293 L 1038 293" stroke="var(--success)" marker-end="url(#arr-green)" />
+
+            <!-- K5 -> K4 FEEDBACK LOOP: accum_modified_data [127:0][6:0] -->
+            <path class="wire wire-bus" data-phases="all accum" d="M 910 455 L 910 415 L 763 415 A 8 8 0 0 0 747 415 L 444 415 L 444 374 L 414 374" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+            <text x="610" y="407" text-anchor="middle" font-size="11" font-weight="600" fill="var(--chart-4)" class="mono wire-label" data-phases="all accum"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">
+              accum_modified_data [127:0][6:0] (Hồi tiếp pha Sửa → Ghi)
+            </text>
+
+          </g>
+
+          <!-- ==================== 8 FUNCTIONAL BLOCKS (K1..K8) ==================== -->
+
+          <!-- K1: CLEAR CONTROLLER -->
+          <g class="block-group" data-block="k1" data-phases="all clear">
+            <rect class="block-card-ring" x="205" y="60" width="203" height="96" rx="10" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
+            <rect x="205" y="60" width="203" height="24" rx="10" fill="var(--error)" fill-opacity="0.14" />
+            <text x="215" y="76" font-size="11.5" font-weight="700" fill="var(--error)">KHỐI 1: BỘ QUÉT XÓA SẠCH</text>
+            <text x="215" y="99" font-size="11" fill="var(--foreground)">Đếm 0..315 xóa trắng BRAM</text>
+            <text x="215" y="116" font-size="10.5" fill="var(--muted-foreground)" class="mono">always_ff (clk, rst_n)</text>
+            <rect x="215" y="126" width="84" height="20" rx="4" fill="var(--error)" fill-opacity="0.14" />
+            <text x="257" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">ƯU TIÊN CAO NHẤT</text>
+            <rect x="312" y="126" width="86" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="355" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)" class="mono">FF &middot; 316 clk</text>
+          </g>
+
+          <!-- K2: STAGE 1 PIPELINE REGISTERS -->
+          <g class="block-group" data-block="k2" data-phases="all accum clear">
+            <rect class="block-card-ring" x="205" y="455" width="203" height="110" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+            <rect x="205" y="455" width="203" height="24" rx="10" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="215" y="471" font-size="11.5" font-weight="700" fill="var(--chart-1)">KHỐI 2: PIPELINE GIỮ TRỄ</text>
+            <text x="215" y="494" font-size="11" fill="var(--foreground)">Chốt trễ tín hiệu RMW</text>
+            <text x="215" y="511" font-size="10.5" fill="var(--muted-foreground)" class="mono">accum_en_d1, sample_word_d1</text>
+            <text x="215" y="526" font-size="10.5" fill="var(--muted-foreground)" class="mono">bram_wr_addr_accum_d1</text>
+            <rect x="215" y="537" width="86" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="258" y="551" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)" class="mono">FF &middot; Trễ 1 clk</text>
+            <rect x="307" y="537" width="91" height="20" rx="4" fill="var(--error)" fill-opacity="0.12" />
+            <text x="352" y="551" text-anchor="middle" font-size="10" font-weight="600" fill="var(--error)">Xả khi Clear</text>
+          </g>
+
+          <!-- K3: CLUSTER SAMPLE COUNTERS -->
+          <g class="block-group" data-block="k3" data-phases="all accum clear read">
+            <rect class="block-card-ring" x="495" y="60" width="235" height="96" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+            <rect x="495" y="60" width="235" height="24" rx="10" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="507" y="76" font-size="11.5" font-weight="700" fill="var(--chart-1)">KHỐI 3: ĐẾM SĨ SỐ CỤM N_k</text>
+            <text x="507" y="99" font-size="11" fill="var(--foreground)">4 thanh ghi N_0..N_3 (mỗi cụm 7-bit)</text>
+            <text x="507" y="116" font-size="10.5" fill="var(--muted-foreground)" class="mono">cluster_counts[0..3] (Tăng ở từ cuối)</text>
+            <rect x="507" y="126" width="110" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="562" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)" class="mono">always_ff &middot; FF</text>
+            <rect x="625" y="126" width="94" height="20" rx="4" fill="var(--error)" fill-opacity="0.12" />
+            <text x="672" y="140" text-anchor="middle" font-size="10" font-weight="600" fill="var(--error)">Reset khi Clear</text>
+          </g>
+
+          <!-- K4: ADDRESS & WRITE PORT MUX -->
+          <g class="block-group" data-block="k4" data-phases="all clear accum read">
+            <rect class="block-card-ring" x="205" y="215" width="203" height="171" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="205" y="215" width="203" height="24" rx="10" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="215" y="231" font-size="11.5" font-weight="700" fill="var(--chart-2)">KHỐI 4: ĐỊA CHỈ &amp; MUX BRAM</text>
+
+            <rect x="215" y="246" width="183" height="44" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+            <text x="223" y="263" font-size="11" font-weight="600" fill="var(--foreground)">4A. Tính địa chỉ Đọc (CLK 0)</text>
+            <text x="223" y="280" font-size="10.5" fill="var(--muted-foreground)" class="mono">Mux: Đọc biểu quyết / Tích lũy</text>
+
+            <rect x="215" y="298" width="183" height="52" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+            <text x="223" y="315" font-size="11" font-weight="600" fill="var(--foreground)">4B. Mux cổng Ghi (Clear vs RMW)</text>
+            <text x="223" y="331" font-size="10.5" fill="var(--muted-foreground)" class="mono">bram_wr_en, wr_addr, wr_data</text>
+            <text x="223" y="344" font-size="10" fill="var(--error)">Ưu tiên tuyệt đối pha Clear</text>
+
+            <rect x="215" y="358" width="120" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="275" y="372" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+          </g>
+
+          <!-- K5: 128-LANE ADDERS -->
+          <g class="block-group" data-block="k5" data-phases="all accum">
+            <rect class="block-card-ring" x="805" y="455" width="213" height="110" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="805" y="455" width="213" height="24" rx="10" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="815" y="471" font-size="11.5" font-weight="700" fill="var(--chart-2)">KHỐI 5: 128 BỘ CỘNG LÀN</text>
+            <text x="815" y="495" font-size="11" fill="var(--foreground)">Pha Sửa (Modify) song song</text>
+            <text x="815" y="512" font-size="10.5" fill="var(--muted-foreground)">Cộng 128 bộ đếm BRAM</text>
+            <text x="815" y="527" font-size="10.5" fill="var(--muted-foreground)">với 128 bit mẫu chốt trễ</text>
+            <rect x="815" y="537" width="128" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="879" y="551" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+          </g>
+
+          <!-- K6: BRAM M10K -->
+          <g class="block-group" data-block="k6" data-phases="all clear accum read">
+            <rect class="block-card-ring" x="495" y="215" width="223" height="165" rx="10" fill="var(--card)" stroke="var(--warning)" stroke-width="2.4" />
+            <rect x="495" y="215" width="223" height="26" rx="10" fill="var(--warning)" fill-opacity="0.18" />
+            <text x="506" y="232" font-size="11.5" font-weight="700" fill="var(--warning)">KHỐI 6: BRAM M10K (ram_block)</text>
+
+            <text x="506" y="256" font-size="11" font-weight="600" fill="var(--foreground)">Mảng nhớ vật lý Dual-Access</text>
+            <text x="506" y="273" font-size="10.5" fill="var(--muted-foreground)" class="mono">316 ô &times; 128 làn &times; 7 bit (896b/ô)</text>
+
+            <!-- Sync Read Register Box inside K6 -->
+            <rect x="506" y="285" width="201" height="52" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+            <text x="515" y="302" font-size="10.5" font-weight="600" fill="var(--foreground)">Cổng Đọc Đồng Bộ → bram_rd_data</text>
+            <text x="515" y="317" font-size="10" fill="var(--chart-1)" class="mono">Độ trễ đọc phần cứng = Đúng 1 clk</text>
+            <text x="515" y="330" font-size="10" fill="var(--muted-foreground)">Cổng Ghi Đồng Bộ → ram_block</text>
+
+            <rect x="506" y="347" width="84" height="22" rx="4" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="548" y="362" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)" class="mono">posedge clk</text>
+
+            <rect x="598" y="347" width="109" height="22" rx="4" fill="var(--error)" fill-opacity="0.18" stroke="var(--error)" stroke-width="1" />
+            <text x="652" y="362" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)" class="mono">NO rst_n (M10K!)</text>
+          </g>
+
+          <!-- K7: READOUT SYNC PIPELINE -->
+          <g class="block-group" data-block="k7" data-phases="all read clear">
+            <rect class="block-card-ring" x="820" y="60" width="198" height="96" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+            <rect x="820" y="60" width="198" height="24" rx="10" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="830" y="76" font-size="11.5" font-weight="700" fill="var(--chart-1)">KHỐI 7: ĐỒNG BỘ ĐỌC</text>
+            <text x="830" y="99" font-size="11" fill="var(--foreground)">Khớp pha 1 clk với BRAM</text>
+            <text x="830" y="116" font-size="10.5" fill="var(--muted-foreground)" class="mono">read_valid, sample_count</text>
+            <rect x="830" y="126" width="86" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.14" />
+            <text x="873" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)" class="mono">FF &middot; Trễ 1 clk</text>
+            <rect x="922" y="126" width="88" height="20" rx="4" fill="var(--error)" fill-opacity="0.12" />
+            <text x="966" y="140" text-anchor="middle" font-size="10" font-weight="600" fill="var(--error)">Xóa khi Clear</text>
+          </g>
+
+          <!-- K8: OUTPUT WIRE -->
+          <g class="block-group" data-block="k8" data-phases="all read">
+            <rect class="block-card-ring" x="820" y="248" width="198" height="88" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="820" y="248" width="198" height="24" rx="10" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="830" y="264" font-size="11.5" font-weight="700" fill="var(--chart-2)">KHỐI 8: NỐI DÂY NGÕ RA</text>
+            <text x="830" y="288" font-size="11" fill="var(--foreground)">Ánh xạ trực tiếp mảng đọc</text>
+            <text x="830" y="303" font-size="10.5" fill="var(--muted-foreground)">của BRAM ra cổng output</text>
+            <rect x="830" y="310" width="128" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="894" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+          </g>
+
+        </svg>
+      </div>
+
+      <!-- Right Side Inspector Panel -->
+      <aside class="xl:col-span-3 space-y-4">
+        <div id="inspector-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <span id="ins-badge" class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">
+              INSPECTOR
+            </span>
+            <span id="ins-type" class="text-xs font-mono text-[var(--muted-foreground)]">Click khối K1–K8</span>
+          </div>
+
+          <h2 id="ins-title" class="text-sm font-bold text-[var(--foreground)]">
+            Bản đồ Kiến trúc Đọc-Sửa-Ghi
+          </h2>
+
+          <p id="ins-purpose" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Hãy click vào từng khối <strong>K1–K8</strong> trên sơ đồ để xem nhanh dòng code trong <code>majority_accum_bank.sv</code>, độ trễ clock và ranh giới các biến khối đó chịu trách nhiệm <strong>GHI RA</strong>.
+          </p>
+
+          <div id="ins-targets-wrap" class="space-y-1.5 hidden">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              Mục tiêu Ghi ra (Không tạo Multiple Drivers):
+            </div>
+            <ul id="ins-targets" class="space-y-1 text-xs font-mono bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2.5"></ul>
+          </div>
+
+          <div id="ins-timing-wrap" class="space-y-1.5 pt-2 border-t border-[var(--card-border)] hidden">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              Điểm chốt Hệ thống &amp; Đồng bộ Nhịp:
+            </div>
+            <p id="ins-timing" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Timing Alignment Cheat Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Bản đồ Khớp Nhịp (Pipeline Alignment)
+          </h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--chart-1)]">Vòng Tích Lũy (CLK 0 → CLK 1)</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                <strong>CLK 0:</strong> K4 cấp <code>bram_rd_addr</code> vào K6; đồng thời K2 chốt trễ <code>_d1</code>.<br />
+                <strong>CLK 1:</strong> K6 nhả <code>bram_rd_data</code> khớp đúng nhịp với <code>sample_word_d1</code> tại K5, vòng qua K4 ghi lại vào K6.
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--success)]">Pha Đọc Biểu Quyết (Trễ 1 CLK)</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                K6 đọc đồng bộ trễ <strong>1 clk</strong> ra <code>bit_counts_out</code> (qua K8), nên K7 cũng phải chốt trễ <strong>1 clk</strong> cho <code>read_valid</code> &amp; <code>cluster_sample_count</code> để cập bến cùng lúc!
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--error)]">Quy tắc Sống còn M10K</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                Chỉ <strong>K1, K2, K3, K7</strong> có <code>negedge rst_n</code>. Riêng <strong>K6 (BRAM)</strong> tuyệt đối <strong>KHÔNG có <code>rst_n</code></strong> để Quartus tổng hợp đúng vào BRAM M10K!
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const BLOCK_DATA = {
+      k1: {
+        badge: "KHỐI 1",
+        type: "always_ff @(posedge clk or negedge rst_n)",
+        lines: "Dòng 253–272",
+        title: "Bộ Điều Khiển Quét Xóa Sạch (Hardware Sweep Clear)",
+        purpose: "Nhận xung kích hoạt bắt đầu quét xóa, giữ cờ bận clearing và tuần tự đếm qua toàn bộ 316 ô nhớ BRAM (0..315) để ghi đè giá trị 0, sau đó bật cờ clear_done báo hoàn tất.",
+        targets: [
+          "clearing : Cờ trạng thái đang thực hiện quét xóa",
+          "clear_cnt [8:0] : Bộ đếm địa chỉ quét xóa tuần tự",
+          "clear_done : Cờ báo hoàn tất quét xóa toàn bộ BRAM"
+        ],
+        timing: "Chiếm quyền ưu tiên tối thượng ở Khối 4 trong suốt 316 chu kỳ xóa. Khi clear_cnt chạm ô cuối cùng, hạ clearing và báo clear_done để FSM chuyển pha."
+      },
+      k2: {
+        badge: "KHỐI 2",
+        type: "always_ff @(posedge clk or negedge rst_n)",
+        lines: "Dòng 276–294",
+        title: "Đường Ống Pipeline Giữ Trễ Tín Hiệu Tích Lũy",
+        purpose: "Chốt giữ trễ đúng 1 chu kỳ clock cho cờ cho phép tích lũy, dữ liệu từ mẫu 128-bit và địa chỉ ghi tích lũy để bắt kịp dữ liệu đọc đồng bộ từ BRAM ở chu kỳ tiếp theo.",
+        targets: [
+          "accum_en_d1 : Cờ cho phép tích lũy trễ 1 nhịp clk",
+          "sample_word_d1 [127:0] : Dữ liệu từ mẫu trễ 1 nhịp clk",
+          "bram_wr_addr_accum_d1 [8:0] : Địa chỉ ghi pha tích lũy trễ 1 nhịp clk"
+        ],
+        timing: "Bắt buộc reset và xả sạch đường ống khi đang quét xóa để cắt đứt hoàn toàn mọi lệnh tích lũy xen ngang, tránh ghi ma đúng nhịp kết thúc xóa."
+      },
+      k3: {
+        badge: "KHỐI 3",
+        type: "always_ff @(posedge clk or negedge rst_n)",
+        lines: "Dòng 298–313",
+        title: "Bộ Đếm Sĩ Số Mẫu Từng Cụm N_k",
+        purpose: "Lưu trữ số lượng mẫu thực tế đã gán vào từng cụm trong 4 cụm (N_0..N_3). Xóa trắng toàn bộ về 0 ở đầu vòng lặp mới và tăng sĩ số cụm mục tiêu lên 1 khi xử lý xong từ cuối cùng của mẫu.",
+        targets: [
+          "cluster_counts [0..K_CLUSTERS-1] : Mảng 4 thanh ghi sĩ số mẫu 7-bit"
+        ],
+        timing: "Sếp tự chọn các tín hiệu điều kiện đầu vào từ Bảng Tra Cứu để đảm bảo chỉ tăng sĩ số đúng 1 lần trên mỗi mẫu hợp lệ và chặn lúc đang xóa kho."
+      },
+      k4: {
+        badge: "KHỐI 4",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 317–340",
+        title: "Tính Địa Chỉ & Ghép Kênh Cổng Truy Xuất BRAM",
+        purpose: "Chia làm 2 nhánh tổ hợp song song: (4A) Tính và chọn địa chỉ đọc giữa pha đọc biểu quyết và pha tích lũy; (4B) Ghép kênh cổng ghi BRAM với quyền ưu tiên cao nhất cho pha quét xóa.",
+        targets: [
+          "bram_rd_addr [8:0] : Địa chỉ đọc cấp vào cổng BRAM",
+          "bram_wr_en : Cờ cho phép ghi cấp vào cổng BRAM",
+          "bram_wr_addr [8:0] : Địa chỉ ghi cấp vào cổng BRAM",
+          "bram_wr_data [127:0][6:0] : Mảng dữ liệu ghi cấp vào cổng BRAM"
+        ],
+        timing: "Nhánh 4A chạy ở CLK 0 (đồng thời gửi bram_rd_addr sang Khối 2 để chốt trễ cho nhịp ghi sau). Nhánh 4B nhận dữ liệu từ K1 (nếu đang xóa) hoặc K2 + K5 (nếu đang ghi RMW ở CLK 1)."
+      },
+      k5: {
+        badge: "KHỐI 5",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 344–357",
+        title: "Mảng 128 Bộ Cộng Làn Song Song (Modify Stage)",
+        purpose: "Thực hiện pha Sửa (Modify) trong chu trình Read-Modify-Write: cộng song song 128 bộ đếm đọc ra từ BRAM với 128 bit tương ứng của từ mẫu đã chốt trễ 1 nhịp.",
+        targets: [
+          "accum_modified_data [127:0][6:0] : Mảng 128 bộ đếm sau khi cộng"
+        ],
+        timing: "Hoạt động tổ hợp ngay ở CLK 1: cả bram_rd_data (từ K6) lẫn sample_word_d1 (từ K2) đều cùng đến đúng nhịp này nên kết quả cộng hồi tiếp tức thời về K4 để ghi vào BRAM ở cạnh lên clock tiếp theo."
+      },
+      k6: {
+        badge: "KHỐI 6",
+        type: "always_ff @(posedge clk) — KHÔNG rst_n!",
+        lines: "Dòng 361–376",
+        title: "Khối Bộ Nhớ BRAM M10K Thuần Túy",
+        purpose: "Mô tả mẫu RAM đồng bộ chuẩn phần cứng để Quartus Prime suy luận trực tiếp thành các khối bộ nhớ nhúng BRAM M10K trên chip Cyclone V SoC.",
+        targets: [
+          "ram_block [315:0] : Mảng nhớ 316 ô x 896-bit cập nhật khi ghi",
+          "bram_rd_data [127:0][6:0] : Thanh ghi dữ liệu đọc đồng bộ (trễ 1 clk)"
+        ],
+        timing: "CẢNH BÁO QUAN TRỌNG: Tuyệt đối KHÔNG đưa rst_n vào khối always này! Việc ghi 0 để xóa sạch toàn bộ 316 ô nhớ do Khối 1 đảm nhiệm thông qua cổng ghi bình thường."
+      },
+      k7: {
+        badge: "KHỐI 7",
+        type: "always_ff @(posedge clk or negedge rst_n)",
+        lines: "Dòng 380–396",
+        title: "Đồng Bộ Cờ Hợp Lệ & Sĩ Số Cụm Xuất Ra",
+        purpose: "Tạo độ trễ đúng 1 chu kỳ clock cho cờ read_valid và chốt giữ sĩ số mẫu của cụm đang được yêu cầu đọc để xuất đồng bộ tuyệt đối với dữ liệu BRAM.",
+        targets: [
+          "read_valid : Cờ báo dữ liệu đọc hợp lệ trễ 1 nhịp clk",
+          "cluster_sample_count [6:0] : Sĩ số N_k của cụm đang đọc xuất đồng bộ"
+        ],
+        timing: "Nếu không qua Khối 7, khi chuyển đọc sang cụm mới thì cluster_sample_count sẽ nhảy trước 1 nhịp trong khi bit_counts_out vẫn là của cụm cũ từ BRAM."
+      },
+      k8: {
+        badge: "KHỐI 8",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 400–410",
+        title: "Nối Dây Xuất Mảng Đếm Phiếu Ra Ngoài",
+        purpose: "Ánh xạ trực tiếp dữ liệu mảng 128 bộ đếm phiếu 7-bit đọc từ BRAM ra cổng output bit_counts_out cấp sang module majority_voter.",
+        targets: [
+          "bit_counts_out [127:0][6:0] : Cổng xuất 128 bộ đếm phiếu"
+        ],
+        timing: "Vì bram_rd_data đã có sẵn 1 nhịp trễ từ thanh ghi đọc của Khối 6, Khối 8 chỉ nối dây tổ hợp (0 clk) để giữ tổng độ trễ đọc của cả module đúng 1 chu kỳ clock."
+      }
+    };
+
+    const PHASE_TEXTS = {
+      all: '<span class="font-semibold text-[var(--primary)]">Chế độ Tổng quan:</span> Click vào bất kỳ khối <strong>K1–K8</strong> trên sơ đồ để xem <code>[MỤC TIÊU GHI RA]</code>, hoặc chọn một <strong>Pha</strong> ở trên để lọc riêng đường chạy tín hiệu.',
+      clear: '<span class="font-semibold text-[var(--error)]">Pha 1 — Quét Xóa (316 chu kỳ):</span> <strong>K1</strong> giữ <code>clearing</code> và chạy <code>clear_cnt</code> 0..315 qua <strong>K4</strong> (ưu tiên tuyệt đối) để ghi <code>0</code> vào <strong>K6 (BRAM)</strong>; đồng thời <strong>K2, K3, K7</strong> xả đường ống/bộ đếm về 0 trước khi <code>clear_done</code> bật lên.',
+      accum: '<span class="font-semibold text-[var(--chart-1)]">Pha 2 — Tích Lũy Đọc-Sửa-Ghi (Pipeline 2 nhịp):</span> <strong>CLK 0:</strong> <strong>K4</strong> phát <code>bram_rd_addr</code> vào <strong>K6</strong> &amp; <strong>K2</strong> chốt trễ <code>_d1</code> (<strong>K3</strong> tăng sĩ số ở từ cuối). <strong>CLK 1:</strong> <code>bram_rd_data</code> gặp <code>sample_word_d1</code> tại <strong>K5</strong>, hồi tiếp qua <strong>K4</strong> ghi vào <strong>K6</strong>.',
+      read: '<span class="font-semibold text-[var(--success)]">Pha 3 — Đọc Biểu Quyết (Độ trễ 1 nhịp):</span> <strong>Đường trên:</strong> <strong>K7</strong> chốt trễ 1 clk tạo <code>read_valid</code> và <code>cluster_sample_count</code> (từ <strong>K3</strong>). <strong>Đường giữa:</strong> <strong>K4</strong> → <strong>K6</strong> (BRAM trễ 1 clk) → <strong>K8</strong> → <code>bit_counts_out</code> cập bến cùng một nhịp!'
+    };
+
+    const phaseButtons = document.querySelectorAll(".phase-btn");
+    const phaseDesc = document.getElementById("phase-desc");
+    const svgPhaseElements = document.querySelectorAll("#arch-svg [data-phases]");
+    const blockGroups = document.querySelectorAll(".block-group");
+
+    function setPhase(phase) {
+      phaseButtons.forEach(btn => {
+        const isActive = btn.dataset.phase === phase;
+        btn.classList.toggle("bg-[var(--primary)]", isActive);
+        btn.classList.toggle("text-[var(--primary-foreground)]", isActive);
+        btn.classList.toggle("border-[var(--primary)]", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("bg-[var(--background)]", !isActive);
+        btn.classList.toggle("text-[var(--foreground)]", !isActive);
+        btn.classList.toggle("border-[var(--border)]", !isActive);
+      });
+
+      phaseDesc.innerHTML = PHASE_TEXTS[phase];
+
+      svgPhaseElements.forEach(el => {
+        const phases = (el.dataset.phases || "").split(" ");
+        const visible = phase === "all" || phases.includes(phase);
+        el.classList.toggle("dimmed", !visible);
+      });
+    }
+
+    function selectBlock(blockKey) {
+      const data = BLOCK_DATA[blockKey];
+      if (!data) return;
+
+      blockGroups.forEach(g => {
+        const ring = g.querySelector(".block-card-ring");
+        ring.classList.toggle("active-glow", g.dataset.block === blockKey);
+      });
+
+      document.getElementById("ins-badge").textContent = `${data.badge} · ${data.lines}`;
+      document.getElementById("ins-type").textContent = data.type;
+      document.getElementById("ins-title").textContent = data.title;
+      document.getElementById("ins-purpose").textContent = data.purpose;
+
+      const targetsWrap = document.getElementById("ins-targets-wrap");
+      const targetsList = document.getElementById("ins-targets");
+      targetsList.innerHTML = data.targets
+        .map(t => `<li class="text-[var(--foreground)]">&bull; ${t}</li>`)
+        .join("");
+      targetsWrap.classList.remove("hidden");
+
+      const timingWrap = document.getElementById("ins-timing-wrap");
+      document.getElementById("ins-timing").textContent = data.timing;
+      timingWrap.classList.remove("hidden");
+    }
+
+    phaseButtons.forEach(btn => {
+      btn.addEventListener("click", () => setPhase(btn.dataset.phase));
+    });
+
+    blockGroups.forEach(group => {
+      group.addEventListener("click", () => selectBlock(group.dataset.block));
+    });
+  </script>
+</body>
+</html>

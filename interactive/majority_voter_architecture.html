@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>majority_voter — Sơ đồ Kiến trúc Vi mạch (3 Khối)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Theme-aware opacity & interaction helpers using host semantic variables only */
+    .wire {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+    .wire-bus {
+      stroke-width: 2.6;
+    }
+    .wire-ctrl {
+      stroke-dasharray: 5 3;
+      stroke-width: 1.8;
+    }
+    .block-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .block-card-ring {
+      transition: stroke-width 0.18s ease, filter 0.18s ease;
+    }
+    .block-group:hover .block-card-ring {
+      stroke-width: 2.6;
+    }
+    .port-node, .wire-label, .wire-dot {
+      transition: opacity 0.22s ease;
+    }
+    .dimmed {
+      opacity: 0.16 !important;
+    }
+    .active-glow {
+      filter: drop-shadow(0 0 6px var(--primary));
+    }
+    .phase-btn {
+      transition: all 0.16s ease;
+    }
+    svg text {
+      user-select: none;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg text.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 md:p-6">
+  <div class="max-w-[1440px] mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">
+            RTL MICRO-ARCHITECTURE
+          </span>
+          <h1 class="text-lg font-bold tracking-tight">
+            <code>majority_voter</code> — Sơ đồ Khối &amp; Luồng Tín hiệu Tổ hợp (3 Khối)
+          </h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          6 Parameters &middot; 7 Ports (4 Input / 3 Output) &middot; Tổ hợp thuần 0 clk (Không <code>clk</code>/<code>rst_n</code>) &middot; Không gợi ý mã RTL (0% Code Spoiler)
+        </p>
+      </div>
+
+      <!-- Scenario Filter Buttons -->
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0" role="tablist" aria-label="Chế độ xem kịch bản hoạt động">
+        <button data-phase="all" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Tất cả (3 Khối)
+        </button>
+        <button data-phase="normal" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Từ thường (W0..W77)
+        </button>
+        <button data-phase="lastword" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Từ cuối Word 78
+        </button>
+        <button data-phase="empty" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">
+          Cụm rỗng (N_k = 0)
+        </button>
+      </div>
+    </header>
+
+    <!-- Phase Summary Banner -->
+    <div id="phase-banner" class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div id="phase-desc" class="text-[var(--foreground)]">
+        <span class="font-semibold text-[var(--primary)]">Chế độ Tổng quan:</span>
+        Click vào bất kỳ khối <strong>K1–K3</strong> trên sơ đồ để xem ranh giới <code>[MỤC TIÊU GHI RA]</code> trong <code>majority_voter.sv</code>, hoặc chọn một <strong>Kịch bản</strong> ở trên để lọc đường chạy tín hiệu.
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-dashed border-[var(--chart-2)]"></span>
+          <code>always_comb</code> (Tổ hợp 0 nhịp)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-4 h-0.5 bg-[var(--chart-4)]"></span>
+          Bus dữ liệu / Mảng 128 làn
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-4 border-t-2 border-dashed border-[var(--chart-2)]"></span>
+          Tín hiệu điều khiển / Cờ
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Content: Schematic + Side Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- SVG Architecture Canvas -->
+      <div class="xl:col-span-9 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+        <svg id="arch-svg" viewBox="0 0 1184 570" class="w-full min-w-[920px] h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning)" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4)" />
+            </marker>
+          </defs>
+
+          <!-- Background Dataflow Stage Bands (Subtle guide) -->
+          <g id="stage-guides" opacity="0.55">
+            <rect x="230" y="14" width="302" height="542" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+            <text x="381" y="542" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" font-weight="600">
+              TẦNG 1: PHÁT HIỆN RỖNG &amp; 128 SO SÁNH
+            </text>
+
+            <rect x="674" y="14" width="302" height="542" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+            <text x="825" y="542" text-anchor="middle" font-size="11" fill="var(--muted-foreground)" font-weight="600">
+              TẦNG 2: MẶT NẠ WORD 78 &amp; XUẤT TÂM MỚI
+            </text>
+          </g>
+
+          <!-- Global Timing Domain Info Strip -->
+          <g id="global-comb-bar" data-phases="all normal lastword empty">
+            <rect x="10" y="14" width="168" height="44" rx="6" fill="var(--card)" stroke="var(--border)" />
+            <text x="20" y="32" font-size="11" font-weight="700" fill="var(--chart-2)" class="mono">COMB · 0 chu kỳ</text>
+            <text x="20" y="48" font-size="10.5" fill="var(--muted-foreground)" class="mono">NO clk · NO rst_n</text>
+          </g>
+
+          <!-- ==================== LEFT INPUT PORTS RAIL ==================== -->
+          <g id="inputs-rail">
+            <text x="10" y="78" font-size="11" font-weight="700" fill="var(--muted-foreground)">INPUT PORTS (4)</text>
+
+            <!-- valid_in -->
+            <g class="port-node" data-phases="all normal lastword empty">
+              <rect x="10" y="94" width="156" height="28" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+              <text x="18" y="112" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">valid_in</text>
+              <text x="158" y="112" text-anchor="end" font-size="10.5" fill="var(--chart-2)" class="mono">1b</text>
+            </g>
+
+            <!-- cluster_sample_count -->
+            <g class="port-node" data-phases="all normal lastword empty">
+              <rect x="10" y="138" width="156" height="38" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="18" y="155" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">cluster_sample_</text>
+              <text x="18" y="169" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">count</text>
+              <text x="158" y="169" text-anchor="end" font-size="10.5" fill="var(--chart-1)" class="mono">[6:0]</text>
+            </g>
+
+            <!-- bit_counts_in -->
+            <g class="port-node" data-phases="all normal lastword">
+              <rect x="10" y="370" width="156" height="40" rx="6" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+              <text x="18" y="387" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">bit_counts_in</text>
+              <text x="18" y="402" font-size="10.5" fill="var(--chart-4)" class="mono">[127:0][6:0] (896b)</text>
+            </g>
+
+            <!-- is_last_word -->
+            <g class="port-node" data-phases="all lastword">
+              <rect x="10" y="488" width="156" height="28" rx="6" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+              <text x="18" y="506" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">is_last_word</text>
+              <text x="158" y="506" text-anchor="end" font-size="10.5" fill="var(--warning)" class="mono">1b</text>
+            </g>
+          </g>
+
+          <!-- ==================== RIGHT OUTPUT PORTS RAIL ==================== -->
+          <g id="outputs-rail">
+            <text x="1174" y="78" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted-foreground)">OUTPUT PORTS (3)</text>
+
+            <!-- empty_cluster -->
+            <g class="port-node" data-phases="all empty">
+              <rect x="1018" y="84" width="156" height="28" rx="6" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+              <text x="1026" y="102" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">empty_cluster</text>
+              <text x="1166" y="102" text-anchor="end" font-size="10.5" fill="var(--error)" class="mono">1b</text>
+            </g>
+
+            <!-- new_centroid_valid -->
+            <g class="port-node" data-phases="all normal lastword empty">
+              <rect x="1018" y="136" width="156" height="28" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="1026" y="154" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">new_centroid_valid</text>
+              <text x="1166" y="154" text-anchor="end" font-size="10.5" fill="var(--success)" class="mono">1b</text>
+            </g>
+
+            <!-- new_centroid_word -->
+            <g class="port-node" data-phases="all normal lastword">
+              <rect x="1018" y="339" width="156" height="38" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="1026" y="355" font-size="10.5" font-weight="600" fill="var(--foreground)" class="mono">new_centroid_word</text>
+              <text x="1026" y="370" font-size="10.5" fill="var(--success)" class="mono">[127:0] (128b)</text>
+            </g>
+          </g>
+
+          <!-- ==================== WIRES & BUSES (UNDER BLOCKS) ==================== -->
+          <g id="wires-layer">
+
+            <!-- valid_in -> K1 -->
+            <path class="wire wire-ctrl" data-phases="all normal lastword empty" d="M 166 108 L 240 108" stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+
+            <!-- valid_in tap -> K3 safety control along y=228 corridor (bridge hop over cluster_sample_count & is_empty_cluster) -->
+            <circle cx="186" cy="108" r="3" fill="var(--chart-2)" class="wire-dot" data-phases="all normal lastword empty" />
+            <path class="wire wire-ctrl" data-phases="all normal lastword empty"
+                  d="M 186 108 L 186 145 A 7 7 0 0 1 186 159 L 186 228 L 373 228 A 8 8 0 0 1 389 228 L 642 228 L 642 296 L 684 296"
+                  stroke="var(--chart-2)" marker-end="url(#arr-teal)" />
+            <text x="582" y="221" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-2)" class="mono wire-label" data-phases="all normal lastword empty"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">valid_in</text>
+
+            <!-- cluster_sample_count -> K1 & tap down to K2 -->
+            <path class="wire wire-bus" data-phases="all normal lastword empty" d="M 166 152 L 240 152" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <circle cx="212" cy="152" r="3" fill="var(--chart-1)" class="wire-dot" data-phases="all normal lastword" />
+            <path class="wire wire-bus" data-phases="all normal lastword" d="M 212 152 L 212 330 L 240 330" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+            <text x="204" y="295" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--chart-1)" class="mono wire-label" data-phases="all normal lastword"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">N_k [6:0]</text>
+
+            <!-- bit_counts_in -> K2 -->
+            <path class="wire wire-bus" data-phases="all normal lastword" d="M 166 390 L 240 390" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+
+            <!-- is_last_word -> K3 along bottom y=502 corridor -->
+            <path class="wire wire-ctrl" data-phases="all lastword" d="M 166 502 L 654 502 L 654 396 L 684 396" stroke="var(--warning)" marker-end="url(#arr-amber)" />
+            <text x="456" y="494" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warning)" class="mono wire-label" data-phases="all lastword"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">is_last_word (Mặt nạ Word 78)</text>
+
+            <!-- K1 -> empty_cluster output -->
+            <path class="wire wire-ctrl" data-phases="all empty" d="M 516 98 L 1012 98" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <text x="765" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--error)" class="mono wire-label" data-phases="all empty"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">empty_cluster (Khi valid_in = 1 &amp; N_k = 0)</text>
+
+            <!-- K1 -> new_centroid_valid output -->
+            <path class="wire" data-phases="all normal lastword empty" d="M 516 150 L 1012 150" stroke="var(--success)" marker-end="url(#arr-green)" />
+            <text x="765" y="142" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--success)" class="mono wire-label" data-phases="all normal lastword empty"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">new_centroid_valid (Cho phép ghi centroid_ram)</text>
+
+            <!-- K1 -> K2 & K3: is_empty_cluster -->
+            <path class="wire wire-ctrl" data-phases="all normal lastword empty" d="M 381 206 L 381 278" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <circle cx="381" cy="256" r="3" fill="var(--error)" class="wire-dot" data-phases="all normal lastword empty" />
+            <path class="wire wire-ctrl" data-phases="all normal lastword empty" d="M 381 256 L 612 256 L 612 334 L 684 334" stroke="var(--error)" marker-end="url(#arr-red)" />
+            <text x="518" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--error)" class="mono wire-label" data-phases="all normal lastword empty"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">is_empty_cluster</text>
+
+            <!-- K2 -> K3: voted_word_raw [127:0] -->
+            <path class="wire wire-bus" data-phases="all normal lastword" d="M 516 376 L 684 376" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+            <text x="600" y="368" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-4)" class="mono wire-label" data-phases="all normal lastword"
+                  paint-order="stroke" stroke="var(--card)" stroke-width="4">voted_word_raw</text>
+            <text x="600" y="390" text-anchor="middle" font-size="10" fill="var(--muted-foreground)" class="mono wire-label" data-phases="all normal lastword">[127:0]</text>
+
+            <!-- K3 -> new_centroid_word output -->
+            <path class="wire wire-bus" data-phases="all normal lastword" d="M 960 358 L 1012 358" stroke="var(--success)" marker-end="url(#arr-green)" />
+
+          </g>
+
+          <!-- ==================== 3 FUNCTIONAL BLOCKS (K1..K3) ==================== -->
+
+          <!-- K1: EMPTY CLUSTER DETECTION & VALID CONTROL -->
+          <g class="block-group" data-block="k1" data-phases="all normal lastword empty">
+            <rect class="block-card-ring" x="246" y="52" width="270" height="154" rx="10" fill="var(--card)" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="246" y="52" width="270" height="26" rx="10" fill="var(--error)" fill-opacity="0.14" />
+            <text x="256" y="69" font-size="11.5" font-weight="700" fill="var(--error)">KHỐI 1: PHÁT HIỆN RỖNG &amp; CỜ</text>
+            <text x="256" y="93" font-size="11" fill="var(--foreground)">Kiểm tra sĩ số cụm N_k == 0</text>
+            <text x="256" y="110" font-size="10.5" fill="var(--muted-foreground)">Tách đôi cờ hợp lệ &amp; cờ cụm rỗng:</text>
+            <text x="256" y="126" font-size="10.5" fill="var(--muted-foreground)" class="mono">is_empty_cluster, empty_cluster</text>
+            <text x="256" y="142" font-size="10.5" fill="var(--muted-foreground)" class="mono">new_centroid_valid</text>
+            <text x="256" y="158" font-size="10" fill="var(--muted-foreground)">Chặn ghi tâm mới nếu rỗng / !valid</text>
+            <rect x="256" y="174" width="122" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="317" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+            <rect x="386" y="174" width="118" height="20" rx="4" fill="var(--error)" fill-opacity="0.14" />
+            <text x="445" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">Khóa we=0 khi rỗng</text>
+          </g>
+
+          <!-- K2: 128-LANE PARALLEL MAJORITY COMPARATORS -->
+          <g class="block-group" data-block="k2" data-phases="all normal lastword">
+            <rect class="block-card-ring" x="246" y="284" width="270" height="168" rx="10" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="246" y="284" width="270" height="26" rx="10" fill="var(--chart-4)" fill-opacity="0.14" />
+            <text x="256" y="301" font-size="11.5" font-weight="700" fill="var(--chart-4)">KHỐI 2: 128 BỘ SO SÁNH ĐA SỐ</text>
+            <text x="256" y="326" font-size="11" fill="var(--foreground)">Biểu quyết song song 128 làn bit</text>
+            <text x="256" y="344" font-size="10.5" fill="var(--muted-foreground)">So sánh phiếu từng bit với ngưỡng</text>
+            <text x="256" y="360" font-size="10.5" fill="var(--muted-foreground)">đa số của N_k (0 Bộ chia phần cứng)</text>
+            <text x="256" y="378" font-size="10.5" fill="var(--chart-4)" class="mono">Hòa phiếu (50%): ưu tiên bit '1'</text>
+            <text x="256" y="396" font-size="10" fill="var(--muted-foreground)">An toàn khi cụm rỗng (is_empty_cluster)</text>
+            <rect x="256" y="420" width="122" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="317" y="434" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+            <rect x="386" y="420" width="118" height="20" rx="4" fill="var(--chart-4)" fill-opacity="0.14" />
+            <text x="445" y="434" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-4)">0 Divider &middot; 128 làn</text>
+          </g>
+
+          <!-- K3: WORD 78 MASKING & CENTROID OUTPUT -->
+          <g class="block-group" data-block="k3" data-phases="all normal lastword empty">
+            <rect class="block-card-ring" x="690" y="266" width="270" height="184" rx="10" fill="var(--card)" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6 3" />
+            <rect x="690" y="266" width="270" height="26" rx="10" fill="var(--warning)" fill-opacity="0.16" />
+            <text x="700" y="283" font-size="11.5" font-weight="700" fill="var(--warning)">KHỐI 3: MẶT NẠ WORD 78 &amp; XUẤT</text>
+
+            <rect x="700" y="302" width="250" height="44" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+            <text x="710" y="320" font-size="10.5" font-weight="600" fill="var(--foreground)">Từ thường (W0..W77):</text>
+            <text x="710" y="336" font-size="10" fill="var(--muted-foreground)">Xuất nguyên vẹn 128-bit đã biểu quyết</text>
+
+            <rect x="700" y="354" width="250" height="54" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+            <text x="710" y="372" font-size="10.5" font-weight="600" fill="var(--warning)">Từ cuối Word 78 (is_last_word = 1):</text>
+            <text x="710" y="388" font-size="10" fill="var(--muted-foreground)">Giữ 16 bit thật [15:0];</text>
+            <text x="710" y="401" font-size="10" fill="var(--muted-foreground)">Khóa 112 bit đệm cao [127:16] = 0</text>
+
+            <rect x="700" y="418" width="122" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.14" />
+            <text x="761" y="432" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)" class="mono">always_comb &middot; 0 clk</text>
+            <rect x="830" y="418" width="120" height="20" rx="4" fill="var(--success)" fill-opacity="0.14" />
+            <text x="890" y="432" text-anchor="middle" font-size="10" font-weight="700" fill="var(--success)">Đủ nhánh (0 Latch)</text>
+          </g>
+
+        </svg>
+      </div>
+
+      <!-- Right Side Inspector Panel -->
+      <aside class="xl:col-span-3 space-y-4">
+        <div id="inspector-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <span id="ins-badge" class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">
+              INSPECTOR
+            </span>
+            <span id="ins-type" class="text-xs font-mono text-[var(--muted-foreground)]">Click khối K1–K3</span>
+          </div>
+
+          <h2 id="ins-title" class="text-sm font-bold text-[var(--foreground)]">
+            Kiến trúc Tổ hợp 3 Khối
+          </h2>
+
+          <p id="ins-purpose" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Hãy click vào từng khối <strong>K1–K3</strong> trên sơ đồ để xem nhanh vùng dòng trong <code>majority_voter.sv</code>, mục tiêu thiết kế và danh sách biến khối đó chịu trách nhiệm <strong>GHI RA</strong>.
+          </p>
+
+          <div id="ins-targets-wrap" class="space-y-1.5 hidden">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              Mục tiêu Ghi ra (Không tạo Multiple Drivers):
+            </div>
+            <ul id="ins-targets" class="space-y-1 text-xs font-mono bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-2.5"></ul>
+          </div>
+
+          <div id="ins-timing-wrap" class="space-y-1.5 pt-2 border-t border-[var(--card-border)] hidden">
+            <div class="text-xs font-semibold text-[var(--foreground)]">
+              Điểm chốt Hệ thống &amp; An toàn Vi mạch:
+            </div>
+            <p id="ins-timing" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Behavior & Integration Cheat Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Bảng Khớp Giao Tiếp Hệ Thống
+          </h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--chart-2)]">Nối từ majority_accum_bank</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                <code>read_valid</code> → <code>valid_in</code>, <code>bit_counts_out</code> → <code>bit_counts_in</code>, và <code>cluster_sample_count</code> nối thẳng 1-1. Toàn bộ đầu vào đến trễ đúng 1 clk sau <code>read_en</code>.
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--warning)]">Đồng bộ is_last_word ở FSM</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                Do dữ liệu từ BRAM của <code>majority_accum_bank</code> trễ 1 clk, FSM cần căn cờ <code>is_last_word</code> trễ khớp cùng nhịp <code>valid_in</code> của <code>Word 78</code>.
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--error)]">Quy tắc An toàn Mạch Tổ hợp</div>
+              <p class="text-[var(--muted-foreground)] mt-0.5">
+                Mọi khối <code>always_comb</code> phải gán giá trị xác định cho tất cả ngõ ra ở mọi nhánh (kể cả khi <code>N_k = 0</code> hoặc <code>valid_in = 0</code>) để triệt tiêu hoàn toàn <strong>Latch ngầm</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const BLOCK_DATA = {
+      k1: {
+        badge: "KHỐI 1",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 186–209",
+        title: "Phát Hiện Cụm Rỗng & Điều Khiển Cờ Hợp Lệ",
+        purpose: "Xác định trạng thái cụm rỗng dựa trên sĩ số mẫu thực tế của cụm và tách đôi hai cờ đầu ra theo trạng thái hợp lệ đầu vào để bảo vệ bộ nhớ tâm cụm.",
+        targets: [
+          "is_empty_cluster : Cờ nội bộ xác nhận cụm hiện tại không có mẫu",
+          "empty_cluster : Cờ cảnh báo phát hiện cụm rỗng xuất ra FSM",
+          "new_centroid_valid : Cờ cho phép ghi tâm cụm mới sang centroid_ram"
+        ],
+        timing: "Chỉ được bật new_centroid_valid khi đầu vào hợp lệ VÀ cụm không rỗng; chỉ bật empty_cluster khi đầu vào hợp lệ nhưng cụm không có mẫu nào. Nhớ gán đủ mọi nhánh để tránh suy luận Latch."
+      },
+      k2: {
+        badge: "KHỐI 2",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 213–242",
+        title: "Mảng 128 Bộ So Sánh Biểu Quyết Đa Số Song Song",
+        purpose: "Thực hiện biểu quyết đa số đồng thời cho 128 vị trí bit của từ hiện hành mà không dùng bộ chia phần cứng, đồng thời áp dụng quy tắc phá hòa ưu tiên bit '1' khi số phiếu đạt đúng một nửa sĩ số.",
+        targets: [
+          "voted_word_raw [127:0] : Từ dữ liệu 128-bit kết quả biểu quyết thô"
+        ],
+        timing: "Phải xử lý an toàn trường hợp cụm rỗng (sĩ số bằng 0) để tránh phép so sánh ngây thơ làm bật toàn bộ 128 bit lên '1'. Tận dụng biến số chiều/đếm trong Bảng Tra Cứu sao cho đủ độ rộng bit khi so sánh."
+      },
+      k3: {
+        badge: "KHỐI 3",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 246–275",
+        title: "Khóa Mặt Nạ Từ Cuối Word 78 & Xuất Tâm Cụm Mới",
+        purpose: "Lọc từ kết quả biểu quyết thô qua tầng mặt nạ Zero-Padding tại từ cuối cùng (Word 78): giữ đúng số bit dữ liệu thật ở phần thấp và ép toàn bộ phần bit đệm cao về 0 tuyệt đối.",
+        targets: [
+          "new_centroid_word [127:0] : Cổng đầu ra từ tâm cụm mới 128-bit"
+        ],
+        timing: "Từ Word 0 đến Word 77 xuất nguyên vẹn từ biểu quyết thô; tại Word 78 giữ VALID_BITS_LAST (16) bit thấp và xóa UNUSED_BITS_LAST (112) bit cao về 0. Đảm bảo giá trị an toàn khi cụm rỗng hoặc chưa valid."
+      }
+    };
+
+    const PHASE_TEXTS = {
+      all: '<span class="font-semibold text-[var(--primary)]">Chế độ Tổng quan:</span> Click vào bất kỳ khối <strong>K1–K3</strong> trên sơ đồ để xem <code>[MỤC TIÊU GHI RA]</code> trong <code>majority_voter.sv</code>, hoặc chọn một <strong>Kịch bản</strong> ở trên để lọc đường chạy tín hiệu.',
+      normal: '<span class="font-semibold text-[var(--success)]">Kịch bản 1 — Từ thường (W0..W77, N_k &gt; 0):</span> <strong>K1</strong> bật <code>new_centroid_valid = 1</code>, giữ <code>empty_cluster = 0</code>; <strong>K2</strong> biểu quyết song song 128 làn ra <code>voted_word_raw</code>; <strong>K3</strong> thấy <code>is_last_word = 0</code> nên xuất đủ 128 bit ra <code>new_centroid_word</code>.',
+      lastword: '<span class="font-semibold text-[var(--warning)]">Kịch bản 2 — Từ cuối Word 78 (Mask 16b):</span> Luồng dữ liệu đi tương tự từ thường nhưng <strong><code>is_last_word = 1</code></strong> kích hoạt tầng mặt nạ ở <strong>K3</strong>: giữ 16 bit thật <code>[15:0]</code> và ép sạch 112 bit đệm cao <code>[127:16] = 0</code>.',
+      empty: '<span class="font-semibold text-[var(--error)]">Kịch bản 3 — Cụm rỗng (N_k = 0) hoặc !valid_in:</span> <strong>K1</strong> bật <code>is_empty_cluster = 1</code> để khóa <strong><code>new_centroid_valid = 0</code></strong> (chặn ghi đè tâm cũ ở <code>centroid_ram</code>) và báo <strong><code>empty_cluster = 1</code></strong> (khi <code>valid_in = 1</code>) về FSM; <strong>K2/K3</strong> giữ đầu ra an toàn.'
+    };
+
+    const phaseButtons = document.querySelectorAll(".phase-btn");
+    const phaseDesc = document.getElementById("phase-desc");
+    const svgPhaseElements = document.querySelectorAll("#arch-svg [data-phases]");
+    const blockGroups = document.querySelectorAll(".block-group");
+
+    function setPhase(phase) {
+      phaseButtons.forEach(btn => {
+        const isActive = btn.dataset.phase === phase;
+        btn.classList.toggle("bg-[var(--primary)]", isActive);
+        btn.classList.toggle("text-[var(--primary-foreground)]", isActive);
+        btn.classList.toggle("border-[var(--primary)]", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("bg-[var(--background)]", !isActive);
+        btn.classList.toggle("text-[var(--foreground)]", !isActive);
+        btn.classList.toggle("border-[var(--border)]", !isActive);
+      });
+
+      phaseDesc.innerHTML = PHASE_TEXTS[phase];
+
+      svgPhaseElements.forEach(el => {
+        const phases = (el.dataset.phases || "").split(" ");
+        const visible = phase === "all" || phases.includes(phase);
+        el.classList.toggle("dimmed", !visible);
+      });
+    }
+
+    function selectBlock(blockKey) {
+      const data = BLOCK_DATA[blockKey];
+      if (!data) return;
+
+      blockGroups.forEach(g => {
+        const ring = g.querySelector(".block-card-ring");
+        ring.classList.toggle("active-glow", g.dataset.block === blockKey);
+      });
+
+      document.getElementById("ins-badge").textContent = `${data.badge} · ${data.lines}`;
+      document.getElementById("ins-type").textContent = data.type;
+      document.getElementById("ins-title").textContent = data.title;
+      document.getElementById("ins-purpose").textContent = data.purpose;
+
+      const targetsWrap = document.getElementById("ins-targets-wrap");
+      const targetsList = document.getElementById("ins-targets");
+      targetsList.innerHTML = data.targets
+        .map(t => `<li class="text-[var(--foreground)]">&bull; ${t}</li>`)
+        .join("");
+      targetsWrap.classList.remove("hidden");
+
+      const timingWrap = document.getElementById("ins-timing-wrap");
+      document.getElementById("ins-timing").textContent = data.timing;
+      timingWrap.classList.remove("hidden");
+    }
+
+    phaseButtons.forEach(btn => {
+      btn.addEventListener("click", () => setPhase(btn.dataset.phase));
+    });
+
+    blockGroups.forEach(group => {
+      group.addEventListener("click", () => selectBlock(group.dataset.block));
+    });
+  </script>
+</body>
+</html>

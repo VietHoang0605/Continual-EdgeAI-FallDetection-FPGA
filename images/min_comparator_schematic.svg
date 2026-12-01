@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #334155;
+      --card-border: #1e293b;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --chart-1: #38bdf8;
+      --chart-2: #2dd4bf;
+      --chart-4: #c084fc;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+    svg { background-color: #111827; }
+    .wire { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-bus { stroke-width: 2.6; }
+    svg text { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    svg text.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <rect width="1200" height="520" fill="#111827" />
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4)" />
+    </marker>
+  </defs>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="12" y="12" width="1176" height="48" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <text x="26" y="33" font-size="14.5" font-weight="700" fill="var(--chart-1)">
+    SƠ ĐỒ KHỐI RTL: min_comparator.sv (4-Way Combinational Min Comparator Tree · 0 Clock)
+  </text>
+  <text x="26" y="50" font-size="11" fill="var(--muted-foreground)" class="mono">
+    K_CLUSTERS = 4 · DIST_WIDTH = 16b · Phá hòa ưu tiên ID nhỏ hơn (C0 &gt; C1 &gt; C2 &gt; C3) · Quartus 20.1 Fit: 49.2 ALMs · 0 Regs · 0 DSP
+  </text>
+
+  <!-- ==================== STAGE BANDS ==================== -->
+  <g opacity="0.6">
+    <rect x="210" y="72" width="308" height="432" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+    <text x="364" y="490" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">
+      TẦNG 1: SO SÁNH CẶP SONG SONG (PAIRWISE)
+    </text>
+
+    <rect x="640" y="72" width="330" height="432" rx="10" fill="var(--background)" stroke="var(--card-border)" stroke-dasharray="4 4" />
+    <text x="805" y="490" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">
+      TẦNG 2: SO SÁNH CHUNG KẾT (FINAL ARGMIN)
+    </text>
+  </g>
+
+  <!-- ==================== COMBINATIONAL DOMAIN STRIP ==================== -->
+  <rect x="12" y="72" width="166" height="42" rx="6" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+  <text x="22" y="90" font-size="11" font-weight="700" fill="var(--chart-2)" class="mono">COMB · 0 chu kỳ</text>
+  <text x="22" y="105" font-size="10" fill="var(--muted-foreground)" class="mono">NO clk · NO rst_n</text>
+
+  <!-- ==================== LEFT INPUT PORTS RAIL ==================== -->
+  <g id="inputs-rail">
+    <text x="12" y="132" font-size="11" font-weight="700" fill="var(--muted-foreground)">INPUT PORTS (4)</text>
+
+    <rect x="12" y="144" width="166" height="38" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+    <text x="22" y="161" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">dist_0</text>
+    <text x="168" y="161" text-anchor="end" font-size="10" fill="var(--chart-1)" class="mono">[15:0]</text>
+    <text x="22" y="175" font-size="9.5" fill="var(--muted-foreground)">Khoảng cách tới Cụm C0</text>
+
+    <rect x="12" y="204" width="166" height="38" rx="6" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+    <text x="22" y="221" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">dist_1</text>
+    <text x="168" y="221" text-anchor="end" font-size="10" fill="var(--chart-1)" class="mono">[15:0]</text>
+    <text x="22" y="235" font-size="9.5" fill="var(--muted-foreground)">Khoảng cách tới Cụm C1</text>
+
+    <rect x="12" y="318" width="166" height="38" rx="6" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+    <text x="22" y="335" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">dist_2</text>
+    <text x="168" y="335" text-anchor="end" font-size="10" fill="var(--chart-4)" class="mono">[15:0]</text>
+    <text x="22" y="349" font-size="9.5" fill="var(--muted-foreground)">Khoảng cách tới Cụm C2</text>
+
+    <rect x="12" y="378" width="166" height="38" rx="6" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+    <text x="22" y="395" font-size="11" font-weight="600" fill="var(--foreground)" class="mono">dist_3</text>
+    <text x="168" y="395" text-anchor="end" font-size="10" fill="var(--chart-4)" class="mono">[15:0]</text>
+    <text x="22" y="409" font-size="9.5" fill="var(--muted-foreground)">Khoảng cách tới Cụm C3</text>
+  </g>
+
+  <!-- ==================== RIGHT OUTPUT PORTS RAIL ==================== -->
+  <g id="outputs-rail">
+    <text x="1188" y="132" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted-foreground)">OUTPUT PORTS (2)</text>
+
+    <rect x="1028" y="204" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+    <text x="1038" y="223" font-size="11.5" font-weight="700" fill="var(--foreground)" class="mono">min_dist</text>
+    <text x="1178" y="223" text-anchor="end" font-size="10" fill="var(--success)" class="mono">[15:0]</text>
+    <text x="1038" y="239" font-size="9.5" fill="var(--muted-foreground)">Cực tiểu (tính Inertia)</text>
+
+    <rect x="1028" y="316" width="160" height="44" rx="6" fill="var(--card)" stroke="var(--success)" stroke-width="1.8" />
+    <text x="1038" y="335" font-size="11.5" font-weight="700" fill="var(--foreground)" class="mono">winner_id</text>
+    <text x="1178" y="335" text-anchor="end" font-size="10" fill="var(--success)" class="mono">[1:0]</text>
+    <text x="1038" y="351" font-size="9.5" fill="var(--muted-foreground)">ID cụm thắng (2'd0..2'd3)</text>
+  </g>
+
+  <!-- ==================== WIRES LAYER ==================== -->
+  <g id="wires-layer">
+    <path class="wire wire-bus" d="M 178 163 L 222 163" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <path class="wire wire-bus" d="M 178 223 L 222 223" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <path class="wire wire-bus" d="M 178 337 L 222 337" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <path class="wire wire-bus" d="M 178 397 L 222 397" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+
+    <path class="wire wire-bus" d="M 504 166 L 648 166" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <text x="578" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-1)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">min_dist_01 [15:0]</text>
+
+    <path class="wire wire-bus" d="M 504 220 L 648 220" stroke="var(--chart-1)" marker-end="url(#arr-blue)" />
+    <text x="578" y="210" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-1)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">winner_id_01 [1:0]</text>
+
+    <path class="wire wire-bus" d="M 504 340 L 648 340" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <text x="578" y="330" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-4)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">min_dist_23 [15:0]</text>
+
+    <path class="wire wire-bus" d="M 504 394 L 648 394" stroke="var(--chart-4)" marker-end="url(#arr-purple)" />
+    <text x="578" y="384" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-4)" class="mono" paint-order="stroke" stroke="var(--card)" stroke-width="4">winner_id_23 [1:0]</text>
+
+    <path class="wire wire-bus" d="M 958 226 L 1022 226" stroke="var(--success)" marker-end="url(#arr-green)" />
+    <path class="wire wire-bus" d="M 958 338 L 1022 338" stroke="var(--success)" marker-end="url(#arr-green)" />
+  </g>
+
+  <!-- ==================== BLOCK 1A: C0 vs C1 ==================== -->
+  <g id="stage-1a">
+    <rect x="228" y="114" width="276" height="148" rx="10" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+    <rect x="228" y="114" width="276" height="26" rx="10" fill="var(--chart-1)" fill-opacity="0.16" />
+    <text x="238" y="131" font-size="11" font-weight="700" fill="var(--chart-1)">TẦNG 1A: SO SÁNH CẶP C0 vs C1</text>
+
+    <rect x="238" y="148" width="256" height="78" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="248" y="168" font-size="10.5" font-weight="700" fill="var(--foreground)" class="mono">if (dist_0 &lt;= dist_1):</text>
+    <text x="248" y="185" font-size="10" fill="var(--chart-1)" class="mono">  min_dist_01 = dist_0; winner=2'd0</text>
+    <text x="248" y="202" font-size="10.5" font-weight="700" fill="var(--muted-foreground)" class="mono">else:</text>
+    <text x="248" y="217" font-size="10" fill="var(--muted-foreground)" class="mono">  min_dist_01 = dist_1; winner=2'd1</text>
+
+    <rect x="238" y="234" width="126" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="301" y="248" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · 0 clk</text>
+    <rect x="370" y="234" width="124" height="20" rx="4" fill="var(--chart-1)" fill-opacity="0.15" />
+    <text x="432" y="248" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-1)" class="mono">Hòa ưu tiên C0</text>
+  </g>
+
+  <!-- ==================== BLOCK 1B: C2 vs C3 ==================== -->
+  <g id="stage-1b">
+    <rect x="228" y="288" width="276" height="148" rx="10" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2" />
+    <rect x="228" y="288" width="276" height="26" rx="10" fill="var(--chart-4)" fill-opacity="0.16" />
+    <text x="238" y="305" font-size="11" font-weight="700" fill="var(--chart-4)">TẦNG 1B: SO SÁNH CẶP C2 vs C3</text>
+
+    <rect x="238" y="322" width="256" height="78" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="248" y="342" font-size="10.5" font-weight="700" fill="var(--foreground)" class="mono">if (dist_2 &lt;= dist_3):</text>
+    <text x="248" y="359" font-size="10" fill="var(--chart-4)" class="mono">  min_dist_23 = dist_2; winner=2'd2</text>
+    <text x="248" y="376" font-size="10.5" font-weight="700" fill="var(--muted-foreground)" class="mono">else:</text>
+    <text x="248" y="391" font-size="10" fill="var(--muted-foreground)" class="mono">  min_dist_23 = dist_3; winner=2'd3</text>
+
+    <rect x="238" y="408" width="126" height="20" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="301" y="422" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · 0 clk</text>
+    <rect x="370" y="408" width="124" height="20" rx="4" fill="var(--chart-4)" fill-opacity="0.15" />
+    <text x="432" y="422" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-4)" class="mono">Hòa ưu tiên C2</text>
+  </g>
+
+  <!-- ==================== BLOCK 2: FINAL ARGMIN ==================== -->
+  <g id="stage-2">
+    <rect x="654" y="138" width="304" height="284" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="2.2" />
+    <rect x="654" y="138" width="304" height="28" rx="10" fill="var(--success)" fill-opacity="0.16" />
+    <text x="666" y="156" font-size="11.5" font-weight="700" fill="var(--success)">TẦNG 2: SO SÁNH CHUNG KẾT (ARGMIN)</text>
+
+    <rect x="666" y="178" width="280" height="114" rx="6" fill="var(--background)" stroke="var(--card-border)" />
+    <text x="678" y="200" font-size="11" font-weight="700" fill="var(--foreground)" class="mono">if (min_dist_01 &lt;= min_dist_23):</text>
+    <text x="678" y="220" font-size="10.5" fill="var(--chart-1)" class="mono">  min_dist  = min_dist_01</text>
+    <text x="678" y="237" font-size="10.5" fill="var(--chart-1)" class="mono">  winner_id = winner_id_01</text>
+    <text x="678" y="258" font-size="11" font-weight="700" fill="var(--muted-foreground)" class="mono">else:</text>
+    <text x="678" y="276" font-size="10.5" fill="var(--chart-4)" class="mono">  min_dist  = min_dist_23; winner_id_23</text>
+
+    <rect x="666" y="302" width="280" height="72" rx="6" fill="var(--background)" stroke="var(--warning)" stroke-opacity="0.5" />
+    <text x="678" y="322" font-size="10.5" font-weight="700" fill="var(--warning)">Quy Tắc Phá Hòa Toàn Cục</text>
+    <text x="678" y="340" font-size="10" fill="var(--muted-foreground)">Toán tử &lt;= tại cả 2 tầng bảo đảm thứ tự ưu tiên:</text>
+    <text x="678" y="358" font-size="10.5" font-weight="700" fill="var(--success)" class="mono">C0  &gt;  C1  &gt;  C2  &gt;  C3</text>
+
+    <rect x="666" y="390" width="136" height="22" rx="4" fill="var(--chart-2)" fill-opacity="0.15" />
+    <text x="734" y="405" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)" class="mono">always_comb · L120–127</text>
+    <rect x="808" y="390" width="138" height="22" rx="4" fill="var(--success)" fill-opacity="0.15" />
+    <text x="877" y="405" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--success)" class="mono">0 Latch · 0 DSP · 0 Reg</text>
+  </g>
+</svg>

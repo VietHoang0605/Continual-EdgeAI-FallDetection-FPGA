@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 780" width="1320" height="780" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Nền tổng thể -->
+  <rect width="1320" height="780" fill="#f8fafc"/>
+
+  <!-- Tiêu đề chính -->
+  <rect x="20" y="14" width="1280" height="58" rx="8" fill="#0f172a"/>
+  <text x="660" y="39" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">
+    KIẾN TRÚC TẦNG ĐỈNH IP CORE: kmeans_core.sv (Binary K-Means Hardware Accelerator — 50 MHz, 0 DSP)
+  </text>
+  <text x="660" y="60" text-anchor="middle" font-size="12" fill="#94a3b8">
+    Target: Intel Cyclone V SoC 5CSEBA6U23I7 (DE10-Nano) | Quartus 20.1 Fit: 2,487 ALMs (6%) · 594 Regs (&lt;1%) · 187 M10K (34%) · 0/112 DSP (0%) · Fmax = 60.74 MHz (100°C) / 57.92 MHz (-40°C)
+  </text>
+
+  <!-- Khung bao IP Core kmeans_core (19 Ports Boundary) -->
+  <rect x="215" y="88" width="890" height="638" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <rect x="235" y="76" width="490" height="24" rx="5" fill="#1e293b"/>
+  <text x="480" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">
+    module kmeans_core (Top-Level Wrapper — 9 Inputs / 10 Outputs = 19 Ports)
+  </text>
+  <rect x="745" y="76" width="340" height="24" rx="5" fill="#059669"/>
+  <text x="915" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">
+    (* altera_attribute = "-name AUTO_DSP_RECOGNITION OFF" *)
+  </text>
+
+  <!-- ==================== 9 CỔNG ĐẦU VÀO (BÊN TRÁI) ==================== -->
+  <!-- Clock & Reset -->
+  <rect x="20" y="114" width="175" height="68" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="107" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Clock &amp; Reset (2)</text>
+  <text x="30" y="151" font-size="11" font-family="Consolas, monospace" fill="#0f172a">clk (50 MHz)</text>
+  <text x="30" y="170" font-size="11" font-family="Consolas, monospace" fill="#0f172a">rst_n (Async Low)</text>
+  <line x1="195" y1="147" x2="255" y2="147" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="195" y1="166" x2="255" y2="166" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Host Control Inputs -->
+  <rect x="20" y="200" width="175" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="107" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Host Control (3)</text>
+  <text x="30" y="239" font-size="11" font-family="Consolas, monospace" fill="#0f172a">start</text>
+  <text x="30" y="259" font-size="11" font-family="Consolas, monospace" fill="#0f172a">num_samples[7:0]</text>
+  <text x="30" y="279" font-size="11" font-family="Consolas, monospace" fill="#0f172a">auto_reseed_en</text>
+  <line x1="195" y1="235" x2="540" y2="235" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="195" y1="255" x2="540" y2="255" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="195" y1="275" x2="540" y2="275" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- DMA Sample Ingestion Inputs -->
+  <rect x="20" y="340" width="175" height="96" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="107" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">DMA Sample Write (3)</text>
+  <text x="30" y="380" font-size="11" font-family="Consolas, monospace" fill="#0f172a">sample_wr_en</text>
+  <text x="30" y="400" font-size="11" font-family="Consolas, monospace" fill="#0f172a">sample_wr_addr[12:0]</text>
+  <text x="30" y="420" font-size="11" font-family="Consolas, monospace" fill="#0f172a">sample_wr_data[127:0]</text>
+  <line x1="195" y1="376" x2="250" y2="376" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="195" y1="396" x2="250" y2="396" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="195" y1="416" x2="250" y2="416" stroke="#15803d" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+
+  <!-- Stream Backpressure Input -->
+  <rect x="20" y="545" width="175" height="58" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="107" y="563" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">Stream Handshake (1)</text>
+  <text x="30" y="586" font-size="11" font-family="Consolas, monospace" fill="#0f172a">proto_stream_ready</text>
+  <path d="M 195 582 L 495 582 L 495 292 L 540 292" fill="none" stroke="#7e22ce" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+  <!-- ==================== 7 MODULE CON BÊN TRONG ==================== -->
+
+  <!-- 7. u_kmeans_fsm (Trung tâm điều khiển ở phía trên) -->
+  <rect x="542" y="118" width="538" height="196" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <text x="811" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">
+    7. u_kmeans_fsm (11-State Control Unit · K1–K6)
+  </text>
+  <text x="811" y="158" text-anchor="middle" font-size="11" fill="#78350f">
+    754.1 ALMs · 378 Regs · 0 M10K · 0 DSP
+  </text>
+  <line x1="560" y1="168" x2="1062" y2="168" stroke="#f59e0b" stroke-width="1"/>
+  <text x="562" y="186" font-size="10.5" fill="#451a03">• K1 Init: S0, S((N-1)*171&gt;&gt;9), S((N-1)*342&gt;&gt;9), S(N-1)</text>
+  <text x="562" y="203" font-size="10.5" fill="#451a03">• K2 Dist Loop: 79 từ/mẫu x 4 cụm (S_DIST_CALC -&gt; S_MIN_ASSIGN -&gt; S_ACCUM_VOTE)</text>
+  <text x="562" y="220" font-size="10.5" fill="#451a03">• K3/K4/K5: RMW Majority Vote · Auto-Reseed (Furthest Sample) · Convergence Check (Active vs Standby)</text>
+  <text x="562" y="237" font-size="10.5" fill="#451a03">• K6 Stream Out: Valid/Ready AXI-Stream Protocol + Single-Cycle done / irq_done</text>
+  <rect x="562" y="252" width="498" height="48" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+  <text x="811" y="271" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">
+    Điều phối đồng bộ qua các kênh A (Sample), B (Centroid Ping-Pong), C (Distance), D (Accum/Voter)
+  </text>
+  <text x="811" y="289" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#78350f">
+    dist_0..3 | inertia_accum | furthest_sample_id | empty_cluster_map | centroid_bank_swap
+  </text>
+
+  <!-- 1. u_sample_ram -->
+  <rect x="252" y="346" width="230" height="114" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="367" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">1. u_sample_ram</text>
+  <text x="367" y="385" text-anchor="middle" font-size="10.5" fill="#166534">Single-Bank Simple Dual-Port</text>
+  <text x="367" y="401" text-anchor="middle" font-size="10.5" fill="#166534">5,056 x 128-bit (647,168 bits)</text>
+  <text x="367" y="420" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">128 M10K · 17.6 ALMs · 0 DSP</text>
+  <text x="367" y="438" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">rd_id * 79 + rd_word_idx</text>
+
+  <!-- 2. u_centroid_ram -->
+  <rect x="252" y="492" width="230" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="367" y="514" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. u_centroid_ram</text>
+  <text x="367" y="531" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Ping-Pong 2 Banks (Active/Standby)</text>
+  <text x="367" y="547" text-anchor="middle" font-size="10.5" fill="#1d4ed8">2 x (316 x 128-bit) = 80,896 bits</text>
+  <text x="367" y="566" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">14 M10K (7+7) · 58.3 ALMs · 0 DSP</text>
+  <text x="367" y="584" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">active_bank, standby_rd_data</text>
+
+  <!-- 3. u_distance_engine -->
+  <rect x="542" y="346" width="250" height="114" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" filter="url(#shadow)"/>
+  <text x="667" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">3. u_distance_engine</text>
+  <text x="667" y="385" text-anchor="middle" font-size="10.5" fill="#9a3412">SIMD 128-bit XOR + 7-Stage Wallace</text>
+  <text x="667" y="401" text-anchor="middle" font-size="10.5" fill="#9a3412">Tích lũy 79 nhịp + Mask Word 78 [15:0]</text>
+  <text x="667" y="420" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">218.9 ALMs · 21 Regs · 0 DSP</text>
+  <text x="667" y="438" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">total_dist[15:0] (0..10000)</text>
+
+  <!-- 4. u_min_comparator -->
+  <rect x="838" y="346" width="242" height="114" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="2" filter="url(#shadow)"/>
+  <text x="959" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">4. u_min_comparator</text>
+  <text x="959" y="385" text-anchor="middle" font-size="10.5" fill="#9d174d">Cây so sánh cực tiểu 4 nhánh</text>
+  <text x="959" y="401" text-anchor="middle" font-size="10.5" fill="#9d174d">Tổ hợp 0 chu kỳ trễ · Tie-break min ID</text>
+  <text x="959" y="420" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">49.2 ALMs · 0 Regs · 0 DSP</text>
+  <text x="959" y="438" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">winner_id[1:0], min_dist[15:0]</text>
+
+  <!-- 5. u_majority_accum_bank -->
+  <rect x="542" y="492" width="250" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+  <text x="667" y="514" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">5. u_majority_accum_bank</text>
+  <text x="667" y="531" text-anchor="middle" font-size="10.5" fill="#5b21b6">128 làn x 7-bit (316 x 896-bit)</text>
+  <text x="667" y="547" text-anchor="middle" font-size="10.5" fill="#5b21b6">RMW 2 nhịp + Cluster Counts N_k</text>
+  <text x="667" y="566" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">45 M10K · 962.9 ALMs · 191 Regs</text>
+  <text x="667" y="584" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">bit_counts_bus[127:0][6:0]</text>
+
+  <!-- 6. u_majority_voter -->
+  <rect x="838" y="492" width="242" height="118" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2" filter="url(#shadow)"/>
+  <text x="959" y="514" text-anchor="middle" font-size="13" font-weight="700" fill="#164e63">6. u_majority_voter</text>
+  <text x="959" y="531" text-anchor="middle" font-size="10.5" fill="#155e75">Biểu quyết 128 làn (2*C &gt;= N_k)</text>
+  <text x="959" y="547" text-anchor="middle" font-size="10.5" fill="#155e75">0 bộ chia · Word 78 Zero-Mask [127:16]</text>
+  <text x="959" y="566" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">257.0 ALMs · 0 Regs · 0 DSP</text>
+  <text x="959" y="584" text-anchor="middle" font-size="10" font-family="Consolas, monospace" fill="#334155">new_centroid_word, empty_cluster</text>
+
+  <!-- ==================== ĐƯỜNG KẾT NỐI DÂY NỘI BỘ ==================== -->
+  <!-- sample_word broadcast bus (từ u_sample_ram sang distance_engine, accum_bank, fsm) -->
+  <path d="M 482 390 L 538 390" fill="none" stroke="#15803d" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <path d="M 512 390 L 512 528 L 538 528" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <path d="M 512 390 L 512 220 L 538 220" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="506" y="472" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d" transform="rotate(-90 506 472)">sample_word[127:0]</text>
+
+  <!-- centroid_word từ u_centroid_ram sang u_distance_engine -->
+  <path d="M 482 542 L 526 542 L 526 432 L 538 432" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="488" y="458" font-size="9.5" font-weight="700" fill="#1d4ed8">centroid_word</text>
+
+  <!-- distance_engine <-> fsm <-> min_comparator -->
+  <path d="M 667 346 L 667 318" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="698" y="335" font-size="9.5" font-family="Consolas, monospace" fill="#92400e">total_dist</text>
+
+  <path d="M 920 314 L 920 342" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="884" y="333" font-size="9.5" font-family="Consolas, monospace" fill="#334155">dist_0..3</text>
+  <path d="M 1002 346 L 1002 318" fill="none" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1038" y="333" font-size="9.5" font-family="Consolas, monospace" fill="#9d174d">winner/min</text>
+
+  <!-- accum_bank -> majority_voter -> fsm -> centroid_ram -->
+  <line x1="792" y1="550" x2="834" y2="550" stroke="#7e22ce" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+  <text x="813" y="541" text-anchor="middle" font-size="9" font-weight="700" fill="#6b21a8">896b</text>
+
+  <path d="M 960 610 L 960 644 L 367 644 L 367 614" fill="none" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="665" y="660" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">
+    K3 Centroid Writeback: new_centroid_word -&gt; kmeans_fsm -&gt; centroid_ram (Standby Bank) &amp; Convergence Check
+  </text>
+
+  <!-- FSM điều khiển xuống Sample/Centroid RAM -->
+  <path d="M 542 150 L 367 150 L 367 342" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <text x="438" y="143" text-anchor="middle" font-size="9.5" fill="#92400e">rd_en / sample_rd_id / word_idx</text>
+
+  <!-- ==================== 10 CỔNG ĐẦU RA (BÊN PHẢI) ==================== -->
+  <!-- Host Status Outputs (6) -->
+  <rect x="1125" y="114" width="175" height="162" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1212" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Host Status &amp; IRQ (6)</text>
+  <text x="1135" y="154" font-size="11" font-family="Consolas, monospace" fill="#0f172a">busy</text>
+  <text x="1135" y="174" font-size="11" font-family="Consolas, monospace" fill="#0f172a">done</text>
+  <text x="1135" y="194" font-size="11" font-family="Consolas, monospace" fill="#0f172a">irq_done</text>
+  <text x="1135" y="214" font-size="11" font-family="Consolas, monospace" fill="#0f172a">empty_cluster_flag</text>
+  <text x="1135" y="234" font-size="11" font-family="Consolas, monospace" fill="#0f172a">iter_count[3:0]</text>
+  <text x="1135" y="254" font-size="11" font-family="Consolas, monospace" fill="#0f172a">final_inertia[31:0]</text>
+  <line x1="1080" y1="150" x2="1121" y2="150" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="170" x2="1121" y2="170" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="190" x2="1121" y2="190" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="210" x2="1121" y2="210" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="230" x2="1121" y2="230" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1080" y1="250" x2="1121" y2="250" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Prototype Stream Out Outputs (4) -->
+  <rect x="1125" y="510" width="175" height="128" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="1212" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">Prototype Stream (4)</text>
+  <text x="1135" y="551" font-size="11" font-family="Consolas, monospace" fill="#0f172a">proto_stream_valid</text>
+  <text x="1135" y="571" font-size="11" font-family="Consolas, monospace" fill="#0f172a">proto_id[4:0] (0..3)</text>
+  <text x="1135" y="591" font-size="11" font-family="Consolas, monospace" fill="#0f172a">proto_word_idx[6:0]</text>
+  <text x="1135" y="611" font-size="11" font-family="Consolas, monospace" fill="#0f172a">proto_word_data[127:0]</text>
+  <path d="M 1080 284 L 1110 284 L 1110 547 L 1121 547" fill="none" stroke="#7e22ce" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <path d="M 1110 547 L 1110 567 L 1121 567" fill="none" stroke="#7e22ce" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <path d="M 1110 567 L 1110 587 L 1121 587" fill="none" stroke="#7e22ce" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <path d="M 1110 587 L 1110 607 L 1121 607" fill="none" stroke="#7e22ce" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+
+  <!-- Chân chú thích kết quả kiểm chứng thực tế -->
+  <rect x="20" y="740" width="1280" height="30" rx="6" fill="#0f172a"/>
+  <text x="660" y="759" text-anchor="middle" font-size="11.5" font-weight="600" fill="#34d399">
+    VERIFIED SIGN-OFF: ModelSim 2020.1 (20/20 PASS · 0/186,960 vi phạm · 316/316 Bit-Exact A01 &amp; N=64) | Quartus Prime 20.1 Fit+STA PASS (+3.536 ns @ 100°C / +2.735 ns @ -40°C Slack)
+  </text>
+</svg>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>centroid_ram — Sơ đồ Kiến trúc Vi mạch Ping-Pong BRAM (5 Khối)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Theme-aware styling: respects host variables with standalone dark-slate fallbacks */
+    body {
+      background-color: var(--background, #0b1120);
+      color: var(--foreground, #f8fafc);
+    }
+    .wire {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+    .wire-bus {
+      stroke-width: 2.6;
+    }
+    .wire-ctrl {
+      stroke-dasharray: 5 3;
+      stroke-width: 1.8;
+    }
+    .block-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .block-card-ring {
+      transition: stroke-width 0.18s ease, filter 0.18s ease;
+    }
+    .block-group:hover .block-card-ring {
+      stroke-width: 2.6;
+    }
+    .port-node, .wire-label, .wire-dot {
+      transition: opacity 0.22s ease;
+    }
+    .dimmed {
+      opacity: 0.15 !important;
+    }
+    .active-glow {
+      filter: drop-shadow(0 0 6px var(--primary, #38bdf8));
+    }
+    .phase-btn {
+      transition: all 0.16s ease;
+    }
+    svg text {
+      user-select: none;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg text.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background,#0b1120)] text-[var(--foreground,#f8fafc)] antialiased min-h-screen p-4 md:p-6">
+  <div class="max-w-[1520px] mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card,#111827)] border border-[var(--border,#334155)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary,#38bdf8)] text-[var(--primary-foreground,#082f49)]">
+            CYCLONE V M10K PING-PONG ARCHITECTURE
+          </span>
+          <h1 class="text-lg font-bold tracking-tight">
+            <code>centroid_ram</code> — Sơ đồ Kỹ thuật Chuẩn &amp; Luồng Dữ liệu Đệm Kép 2 Bank (5 Khối)
+          </h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">
+          8 Tham số &middot; 14 Cổng (10 Input / 4 Output) &middot; 2 Bank × 316 ô 128-bit (632 ô · 8 M10K) &middot; ModelSim: 21/21 PASS (5928 điểm chu kỳ · 0 Lỗi)
+        </p>
+      </div>
+
+      <!-- Scenario Filter Buttons -->
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0" role="tablist" aria-label="Chế độ xem kịch bản hoạt động">
+        <button data-phase="all" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary,#38bdf8)] bg-[var(--primary,#38bdf8)] text-[var(--primary-foreground,#082f49)]">
+          Tất cả (5 Khối)
+        </button>
+        <button data-phase="read" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#334155)] bg-[var(--background,#0b1120)] text-[var(--foreground,#f8fafc)] hover:border-[var(--primary,#38bdf8)]">
+          Đọc Tâm (Distance / Xuất)
+        </button>
+        <button data-phase="update_cmp" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#334155)] bg-[var(--background,#0b1120)] text-[var(--foreground,#f8fafc)] hover:border-[var(--primary,#38bdf8)]">
+          Ghi Mới &amp; Kiểm Hội Tụ
+        </button>
+        <button data-phase="swap" class="phase-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border,#334155)] bg-[var(--background,#0b1120)] text-[var(--foreground,#f8fafc)] hover:border-[var(--primary,#38bdf8)]">
+          Đảo Bank (bank_swap)
+        </button>
+      </div>
+    </header>
+
+    <!-- Phase Summary Banner -->
+    <div id="phase-banner" class="bg-[var(--card,#111827)] border border-[var(--card-border,#1e293b)] rounded-lg px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div id="phase-desc" class="text-[var(--foreground,#f8fafc)]">
+        <span class="font-semibold text-[var(--primary,#38bdf8)]">Chế độ Tổng quan (Verified RTL · 422 dòng):</span>
+        Click từng khối <strong>K1–K5</strong> trên sơ đồ để xem chi tiết logic vi mạch trong <code>centroid_ram.sv</code> và các mốc kiểm chứng ModelSim (<code>21/21 PASS</code>).
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-[var(--muted-foreground,#94a3b8)]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-dashed border-[var(--warning,#f59e0b)]"></span>
+          <code>always_ff</code> (Đồng bộ clk)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-sm border-2 border-dashed border-[var(--chart-1,#38bdf8)]"></span>
+          <code>always_comb</code> (Tổ hợp 0 clk)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-4 h-0.5 bg-[var(--chart-4,#c084fc)]"></span>
+          Bus dữ liệu 128b / Địa chỉ
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-4 border-t-2 border-dashed border-[var(--chart-2,#2dd4bf)]"></span>
+          Tín hiệu điều khiển / Cờ
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Content: Schematic + Side Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- SVG Architecture Canvas -->
+      <div class="xl:col-span-9 bg-[var(--card,#111827)] border border-[var(--border,#334155)] rounded-xl p-3 overflow-x-auto">
+        <svg id="arch-svg" viewBox="0 0 1400 620" class="w-full min-w-[980px] h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1,#38bdf8)" />
+            </marker>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2,#2dd4bf)" />
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warning,#f59e0b)" />
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success,#10b981)" />
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error,#f43f5e)" />
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-4,#c084fc)" />
+            </marker>
+          </defs>
+
+          <!-- Background Stage Bands -->
+          <g id="stage-guides" opacity="0.55">
+            <rect x="218" y="30" width="262" height="578" rx="10" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" stroke-dasharray="4 4" />
+            <text x="349" y="598" text-anchor="middle" font-size="11" fill="var(--muted-foreground,#94a3b8)" font-weight="600">
+              TẦNG 1: ĐIỀU KHIỂN PING-PONG &amp; GIẢI MÃ ĐỊA CHỈ
+            </text>
+
+            <rect x="642" y="30" width="284" height="578" rx="10" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" stroke-dasharray="4 4" />
+            <text x="784" y="598" text-anchor="middle" font-size="11" fill="var(--muted-foreground,#94a3b8)" font-weight="600">
+              TẦNG 2: HAI NGÂN HÀNG BRAM M10K ĐỘC LẬP
+            </text>
+
+            <rect x="1010" y="30" width="214" height="578" rx="10" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" stroke-dasharray="4 4" />
+            <text x="1117" y="598" text-anchor="middle" font-size="11" fill="var(--muted-foreground,#94a3b8)" font-weight="600">
+              TẦNG 3: GHÉP KÊNH NGÕ RA
+            </text>
+          </g>
+
+          <!-- ==================== LEFT INPUT PORTS RAIL (10 PORTS) ==================== -->
+          <g id="inputs-rail">
+            <text x="12" y="34" font-size="11" font-weight="700" fill="var(--muted-foreground,#94a3b8)">SYSTEM &amp; SWAP (3)</text>
+
+            <!-- clk -->
+            <g class="port-node" data-phases="all read update_cmp swap">
+              <rect x="12" y="44" width="158" height="28" rx="6" fill="var(--card,#111827)" stroke="var(--chart-1,#38bdf8)" stroke-width="1.5" />
+              <text x="20" y="62" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">clk</text>
+              <text x="162" y="62" text-anchor="end" font-size="10.5" fill="var(--chart-1,#38bdf8)" class="mono">1b · 50MHz</text>
+            </g>
+
+            <!-- rst_n -->
+            <g class="port-node" data-phases="all swap">
+              <rect x="12" y="80" width="158" height="28" rx="6" fill="var(--card,#111827)" stroke="var(--error,#f43f5e)" stroke-width="1.5" />
+              <text x="20" y="98" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">rst_n</text>
+              <text x="162" y="98" text-anchor="end" font-size="10.5" fill="var(--error,#f43f5e)" class="mono">1b · Chỉ K1</text>
+            </g>
+
+            <!-- bank_swap -->
+            <g class="port-node" data-phases="all swap">
+              <rect x="12" y="116" width="158" height="28" rx="6" fill="var(--card,#111827)" stroke="var(--chart-2,#2dd4bf)" stroke-width="1.5" />
+              <text x="20" y="134" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">bank_swap</text>
+              <text x="162" y="134" text-anchor="end" font-size="10.5" fill="var(--chart-2,#2dd4bf)" class="mono">1b</text>
+            </g>
+
+            <!-- WRITE PORTS (4) -->
+            <text x="12" y="172" font-size="11" font-weight="700" fill="var(--muted-foreground,#94a3b8)">WRITE CHANNEL (4)</text>
+
+            <!-- wr_en -->
+            <g class="port-node" data-phases="all update_cmp">
+              <rect x="12" y="182" width="158" height="28" rx="6" fill="var(--card,#111827)" stroke="var(--warning,#f59e0b)" stroke-width="1.5" />
+              <text x="20" y="200" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">wr_en</text>
+              <text x="162" y="200" text-anchor="end" font-size="10.5" fill="var(--warning,#f59e0b)" class="mono">1b</text>
+            </g>
+
+            <!-- wr_cluster_id -->
+            <g class="port-node" data-phases="all update_cmp">
+              <rect x="12" y="218" width="158" height="30" rx="6" fill="var(--card,#111827)" stroke="var(--warning,#f59e0b)" stroke-width="1.5" />
+              <text x="20" y="237" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">wr_cluster_id</text>
+              <text x="162" y="237" text-anchor="end" font-size="10.5" fill="var(--warning,#f59e0b)" class="mono">[1:0]</text>
+            </g>
+
+            <!-- wr_word_idx -->
+            <g class="port-node" data-phases="all update_cmp">
+              <rect x="12" y="256" width="158" height="30" rx="6" fill="var(--card,#111827)" stroke="var(--warning,#f59e0b)" stroke-width="1.5" />
+              <text x="20" y="275" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">wr_word_idx</text>
+              <text x="162" y="275" text-anchor="end" font-size="10.5" fill="var(--warning,#f59e0b)" class="mono">[6:0]</text>
+            </g>
+
+            <!-- wr_data -->
+            <g class="port-node" data-phases="all update_cmp">
+              <rect x="12" y="294" width="158" height="38" rx="6" fill="var(--card,#111827)" stroke="var(--chart-4,#c084fc)" stroke-width="1.5" />
+              <text x="20" y="311" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">wr_data</text>
+              <text x="20" y="325" font-size="10.5" fill="var(--chart-4,#c084fc)" class="mono">[127:0] (128b)</text>
+            </g>
+
+            <!-- READ PORTS (3) -->
+            <text x="12" y="356" font-size="11" font-weight="700" fill="var(--muted-foreground,#94a3b8)">READ CHANNEL (3)</text>
+
+            <!-- rd_en -->
+            <g class="port-node" data-phases="all read update_cmp">
+              <rect x="12" y="366" width="158" height="28" rx="6" fill="var(--card,#111827)" stroke="var(--success,#10b981)" stroke-width="1.5" />
+              <text x="20" y="384" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">rd_en</text>
+              <text x="162" y="384" text-anchor="end" font-size="10.5" fill="var(--success,#10b981)" class="mono">1b</text>
+            </g>
+
+            <!-- rd_cluster_id -->
+            <g class="port-node" data-phases="all read update_cmp">
+              <rect x="12" y="402" width="158" height="30" rx="6" fill="var(--card,#111827)" stroke="var(--chart-1,#38bdf8)" stroke-width="1.5" />
+              <text x="20" y="421" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">rd_cluster_id</text>
+              <text x="162" y="421" text-anchor="end" font-size="10.5" fill="var(--chart-1,#38bdf8)" class="mono">[1:0]</text>
+            </g>
+
+            <!-- rd_word_idx -->
+            <g class="port-node" data-phases="all read update_cmp">
+              <rect x="12" y="440" width="158" height="30" rx="6" fill="var(--card,#111827)" stroke="var(--chart-1,#38bdf8)" stroke-width="1.5" />
+              <text x="20" y="459" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">rd_word_idx</text>
+              <text x="162" y="459" text-anchor="end" font-size="10.5" fill="var(--chart-1,#38bdf8)" class="mono">[6:0]</text>
+            </g>
+
+            <!-- Memory Capacity Info Card -->
+            <g data-phases="all read update_cmp swap">
+              <rect x="12" y="498" width="158" height="58" rx="6" fill="var(--card,#111827)" stroke="var(--card-border,#1e293b)" />
+              <text x="20" y="516" font-size="10.5" font-weight="700" fill="var(--warning,#f59e0b)" class="mono">K = 4 cụm / Bank</text>
+              <text x="20" y="532" font-size="10" fill="var(--muted-foreground,#94a3b8)" class="mono">316 ô × 128b / Bank</text>
+              <text x="20" y="547" font-size="10" fill="var(--muted-foreground,#94a3b8)" class="mono">2 Banks = 632 ô</text>
+            </g>
+          </g>
+
+          <!-- ==================== RIGHT OUTPUT PORTS RAIL (4 PORTS) ==================== -->
+          <g id="outputs-rail">
+            <text x="1388" y="34" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted-foreground,#94a3b8)">OUTPUT PORTS (4)</text>
+
+            <!-- active_bank -->
+            <g class="port-node" data-phases="all read update_cmp swap">
+              <rect x="1238" y="60" width="150" height="32" rx="6" fill="var(--card,#111827)" stroke="var(--chart-2,#2dd4bf)" stroke-width="1.5" />
+              <text x="1246" y="80" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">active_bank</text>
+              <text x="1380" y="80" text-anchor="end" font-size="10.5" fill="var(--chart-2,#2dd4bf)" class="mono">1b</text>
+            </g>
+
+            <!-- rd_valid -->
+            <g class="port-node" data-phases="all read update_cmp">
+              <rect x="1238" y="110" width="150" height="32" rx="6" fill="var(--card,#111827)" stroke="var(--success,#10b981)" stroke-width="1.5" />
+              <text x="1246" y="130" font-size="11" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">rd_valid</text>
+              <text x="1380" y="130" text-anchor="end" font-size="10.5" fill="var(--success,#10b981)" class="mono">1b · +1 clk</text>
+            </g>
+
+            <!-- centroid_word -->
+            <g class="port-node" data-phases="all read update_cmp">
+              <rect x="1238" y="298" width="150" height="42" rx="6" fill="var(--card,#111827)" stroke="var(--success,#10b981)" stroke-width="1.5" />
+              <text x="1246" y="316" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">centroid_word</text>
+              <text x="1246" y="331" font-size="10" fill="var(--success,#10b981)" class="mono">[127:0] (Bank Đọc)</text>
+            </g>
+
+            <!-- standby_rd_data -->
+            <g class="port-node" data-phases="all update_cmp">
+              <rect x="1238" y="398" width="150" height="42" rx="6" fill="var(--card,#111827)" stroke="var(--chart-4,#c084fc)" stroke-width="1.5" />
+              <text x="1246" y="416" font-size="10.5" font-weight="600" fill="var(--foreground,#f8fafc)" class="mono">standby_rd_data</text>
+              <text x="1246" y="431" font-size="10" fill="var(--chart-4,#c084fc)" class="mono">[127:0] (Bank Ghi)</text>
+            </g>
+          </g>
+
+          <!-- ==================== WIRES & BUSES ==================== -->
+          <g id="wires-layer">
+
+            <!-- clk -> K1 & top corridor -> K3, K4 -->
+            <path class="wire wire-ctrl" data-phases="all read update_cmp swap" d="M 170 58 L 222 58" stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <circle cx="188" cy="58" r="3" fill="var(--chart-1,#38bdf8)" class="wire-dot" data-phases="all read update_cmp swap" />
+            <path class="wire wire-ctrl" data-phases="all read update_cmp" d="M 188 58 L 188 20 L 634 20 L 634 198 L 648 198" stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <circle cx="634" cy="198" r="3" fill="var(--chart-1,#38bdf8)" class="wire-dot" data-phases="all read update_cmp" />
+            <!-- clk drops down to K4 along x=634 jumping bank0_wr_en(222), bram_wr_addr(262), wr_data(294), bram_rd_addr(326) -->
+            <path class="wire wire-ctrl" data-phases="all read update_cmp"
+                  d="M 634 198 L 634 215 A 7 7 0 0 1 634 229 L 634 255 A 7 7 0 0 1 634 269 L 634 287 A 7 7 0 0 1 634 301 L 634 319 A 7 7 0 0 1 634 333 L 634 392 L 648 392"
+                  stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <text x="410" y="13" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-1,#38bdf8)" class="mono wire-label" data-phases="all read update_cmp">clk (K1, K3, K4)</text>
+
+            <!-- rst_n -> K1 ONLY -->
+            <path class="wire wire-ctrl" data-phases="all swap" d="M 170 94 L 222 94" stroke="var(--error,#f43f5e)" marker-end="url(#arr-red)" />
+
+            <!-- bank_swap -> K1 -->
+            <path class="wire wire-ctrl" data-phases="all swap" d="M 170 130 L 222 130" stroke="var(--chart-2,#2dd4bf)" marker-end="url(#arr-teal)" />
+
+            <!-- rd_en -> K1 via vertical track x=208 (bridge hops over wr_en, wr_cluster_id, wr_word_idx, wr_data) -->
+            <path class="wire wire-ctrl" data-phases="all read update_cmp"
+                  d="M 170 380 L 181 380 A 7 7 0 0 1 195 380 L 208 380 L 208 320 A 7 7 0 0 1 208 306 L 208 278 A 7 7 0 0 1 208 264 L 208 240 A 7 7 0 0 1 208 226 L 208 203 A 7 7 0 0 1 208 189 L 208 156 L 222 156"
+                  stroke="var(--success,#10b981)" marker-end="url(#arr-green)" />
+
+            <!-- WRITE PORTS -> K2 -->
+            <path class="wire wire-ctrl" data-phases="all update_cmp" d="M 170 196 L 222 196" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <path class="wire wire-bus"  data-phases="all update_cmp" d="M 170 233 L 222 233" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <path class="wire wire-bus"  data-phases="all update_cmp" d="M 170 271 L 222 271" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+
+            <!-- wr_data -> bottom corridor y=566 -> K3 & K4 (at x=618) -->
+            <path class="wire wire-bus" data-phases="all update_cmp"
+                  d="M 170 313 L 188 313 L 188 566 L 618 566 L 618 525 A 7 7 0 0 1 618 511 L 618 488 L 648 488"
+                  stroke="var(--chart-4,#c084fc)" marker-end="url(#arr-purple)" />
+            <circle cx="618" cy="488" r="3" fill="var(--chart-4,#c084fc)" class="wire-dot" data-phases="all update_cmp" />
+            <!-- tap up to K3 jumping bank1_wr_en(458), bram_wr_addr(422), bram_rd_addr(326) -->
+            <path class="wire wire-bus" data-phases="all update_cmp"
+                  d="M 618 488 L 618 465 A 7 7 0 0 1 618 451 L 618 429 A 7 7 0 0 1 618 415 L 618 333 A 7 7 0 0 1 618 319 L 618 294 L 648 294"
+                  stroke="var(--chart-4,#c084fc)" marker-end="url(#arr-purple)" />
+            <text x="410" y="558" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-4,#c084fc)" class="mono wire-label" data-phases="all update_cmp"
+                  paint-order="stroke" stroke="var(--background,#0b1120)" stroke-width="4">wr_data [127:0] (cấp trực tiếp cho Bank 0 &amp; Bank 1)</text>
+
+            <!-- READ CLUSTER/WORD -> K2 (jump x=188) -->
+            <path class="wire wire-bus" data-phases="all read update_cmp"
+                  d="M 170 417 L 181 417 A 7 7 0 0 1 195 417 L 222 417"
+                  stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <path class="wire wire-bus" data-phases="all read update_cmp"
+                  d="M 170 455 L 181 455 A 7 7 0 0 1 195 455 L 222 455"
+                  stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+
+            <!-- K1 -> active_bank output (top corridor y=76) + K1->K2 direct link + K1->K5 tap at x=1117 -->
+            <path class="wire wire-ctrl" data-phases="all read update_cmp swap" d="M 470 76 L 1232 76" stroke="var(--chart-2,#2dd4bf)" marker-end="url(#arr-teal)" />
+            <!-- K1 -> K2 active_bank direct link -->
+            <path class="wire wire-ctrl" data-phases="all update_cmp swap" d="M 349 168 L 349 182" stroke="var(--chart-2,#2dd4bf)" marker-end="url(#arr-teal)" />
+            <text x="357" y="179" font-size="9" font-weight="600" fill="var(--chart-2,#2dd4bf)" class="mono wire-label" data-phases="all update_cmp swap">active_bank</text>
+            <!-- K1 -> K5 active_bank tap at x=1117 jumping rd_valid(126) -->
+            <circle cx="1117" cy="76" r="3" fill="var(--chart-2,#2dd4bf)" class="wire-dot" data-phases="all read update_cmp swap" />
+            <path class="wire wire-ctrl" data-phases="all read update_cmp swap" d="M 1117 76 L 1117 119 A 7 7 0 0 1 1117 133 L 1117 254" stroke="var(--chart-2,#2dd4bf)" marker-end="url(#arr-teal)" />
+            <text x="1125" y="216" font-size="10.5" font-weight="600" fill="var(--chart-2,#2dd4bf)" class="mono wire-label" data-phases="all read update_cmp swap"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="4">active_bank</text>
+
+            <!-- K1 -> rd_valid output (y=126) -->
+            <path class="wire wire-ctrl" data-phases="all read update_cmp" d="M 470 126 L 1232 126" stroke="var(--success,#10b981)" marker-end="url(#arr-green)" />
+            <text x="784" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--success,#10b981)" class="mono wire-label" data-phases="all read update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="4">rd_valid (Đồng bộ trễ 1 chu kỳ clk cùng BRAM)</text>
+
+            <!-- K2 -> K3 & K4 (Clean Gap 2: Labels x=478..554, Vertical Trunks x=564..634) -->
+            <!-- bank0_wr_en (y=222) -->
+            <path class="wire wire-ctrl" data-phases="all update_cmp" d="M 470 222 L 648 222" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <text x="516" y="214" text-anchor="middle" font-size="10" font-weight="600" fill="var(--warning,#f59e0b)" class="mono wire-label" data-phases="all update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="3">bank0_wr_en</text>
+
+            <!-- bram_wr_addr (y=262) -> K3 & down x=582 -> K4 (y=422) -->
+            <path class="wire wire-bus" data-phases="all update_cmp" d="M 470 262 L 648 262" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <circle cx="582" cy="262" r="3" fill="var(--warning,#f59e0b)" class="wire-dot" data-phases="all update_cmp" />
+            <path class="wire wire-bus" data-phases="all update_cmp" d="M 582 262 L 582 422 L 648 422" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <text x="516" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="var(--warning,#f59e0b)" class="mono wire-label" data-phases="all update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="3">bram_wr_addr</text>
+
+            <!-- bank1_wr_en (y=304) -> down x=564 -> K4 (y=458) -->
+            <path class="wire wire-ctrl" data-phases="all update_cmp" d="M 470 304 L 564 304 L 564 458 L 648 458" stroke="var(--warning,#f59e0b)" marker-end="url(#arr-amber)" />
+            <text x="516" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="var(--warning,#f59e0b)" class="mono wire-label" data-phases="all update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="3">bank1_wr_en</text>
+
+            <!-- bram_rd_addr (y=436) -> jumps x=564 -> splits at x=600 -> UP to K3(326) & DOWN to K4(518) -->
+            <path class="wire wire-bus" data-phases="all read update_cmp"
+                  d="M 470 436 L 557 436 A 7 7 0 0 1 571 436 L 600 436 L 600 451 A 7 7 0 0 1 600 465 L 600 518 L 648 518"
+                  stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <circle cx="600" cy="436" r="3" fill="var(--chart-1,#38bdf8)" class="wire-dot" data-phases="all read update_cmp" />
+            <path class="wire wire-bus" data-phases="all read update_cmp"
+                  d="M 600 436 L 600 429 A 7 7 0 0 1 600 415 L 600 326 L 648 326"
+                  stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <text x="516" y="428" text-anchor="middle" font-size="10" font-weight="600" fill="var(--chart-1,#38bdf8)" class="mono wire-label" data-phases="all read update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="3">bram_rd_addr</text>
+
+            <!-- K3 -> K5: bank0_rd_data [127:0] -->
+            <path class="wire wire-bus" data-phases="all read update_cmp" d="M 914 300 L 1016 300" stroke="var(--chart-1,#38bdf8)" marker-end="url(#arr-blue)" />
+            <text x="965" y="290" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-1,#38bdf8)" class="mono wire-label" data-phases="all read update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="4">bank0_rd_data</text>
+            <text x="965" y="314" text-anchor="middle" font-size="10" fill="var(--muted-foreground,#94a3b8)" class="mono wire-label" data-phases="all read update_cmp">[127:0]</text>
+
+            <!-- K4 -> K5: bank1_rd_data [127:0] -->
+            <path class="wire wire-bus" data-phases="all read update_cmp" d="M 914 434 L 1016 434" stroke="var(--chart-4,#c084fc)" marker-end="url(#arr-purple)" />
+            <text x="965" y="424" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-4,#c084fc)" class="mono wire-label" data-phases="all read update_cmp"
+                  paint-order="stroke" stroke="var(--card,#111827)" stroke-width="4">bank1_rd_data</text>
+            <text x="965" y="448" text-anchor="middle" font-size="10" fill="var(--muted-foreground,#94a3b8)" class="mono wire-label" data-phases="all read update_cmp">[127:0]</text>
+
+            <!-- K5 -> Right Outputs -->
+            <path class="wire wire-bus" data-phases="all read update_cmp" d="M 1212 319 L 1232 319" stroke="var(--success,#10b981)" marker-end="url(#arr-green)" />
+            <path class="wire wire-bus" data-phases="all update_cmp"      d="M 1212 419 L 1232 419" stroke="var(--chart-4,#c084fc)" marker-end="url(#arr-purple)" />
+
+          </g>
+
+          <!-- ==================== 5 FUNCTIONAL BLOCKS (K1..K5) ==================== -->
+
+          <!-- K1: PING-PONG BANK CONTROL & READ VALID -->
+          <g class="block-group" data-block="k1" data-phases="all read update_cmp swap">
+            <rect class="block-card-ring" x="228" y="40" width="242" height="128" rx="10" fill="var(--card,#111827)" stroke="var(--chart-2,#2dd4bf)" stroke-width="2" />
+            <rect x="228" y="40" width="242" height="24" rx="10" fill="var(--chart-2,#2dd4bf)" fill-opacity="0.16" />
+            <text x="238" y="56" font-size="11" font-weight="700" fill="var(--chart-2,#2dd4bf)">KHỐI 1: PING-PONG &amp; RD_VALID</text>
+            <text x="238" y="79" font-size="9.5" fill="var(--foreground,#f8fafc)">bank_swap=1: đảo active_bank (0 ↔ 1)</text>
+            <text x="238" y="96" font-size="9.5" fill="var(--chart-2,#2dd4bf)" class="mono">rd_valid &lt;= rd_en; (trễ 1 clk)</text>
+            <text x="238" y="112" font-size="9" fill="var(--muted-foreground,#94a3b8)" class="mono">!rst_n: active_bank&lt;=0; rd_valid&lt;=0</text>
+            <text x="238" y="128" font-size="9.5" fill="var(--chart-2,#2dd4bf)" class="mono">Out: active_bank, rd_valid</text>
+            <rect x="238" y="140" width="120" height="20" rx="4" fill="var(--warning,#f59e0b)" fill-opacity="0.14" />
+            <text x="298" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warning,#f59e0b)" class="mono">always_ff · +rst_n</text>
+            <rect x="366" y="140" width="94" height="20" rx="4" fill="var(--chart-2,#2dd4bf)" fill-opacity="0.14" />
+            <text x="413" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2,#2dd4bf)" class="mono">Dòng 260–290</text>
+          </g>
+
+          <!-- K2: LINEAR ADDRESS MAP & WRITE ROUTING -->
+          <g class="block-group" data-block="k2" data-phases="all read update_cmp swap">
+            <rect class="block-card-ring" x="228" y="188" width="242" height="292" rx="10" fill="var(--card,#111827)" stroke="var(--chart-1,#38bdf8)" stroke-width="2" />
+            <rect x="228" y="188" width="242" height="24" rx="10" fill="var(--chart-1,#38bdf8)" fill-opacity="0.16" />
+            <text x="238" y="204" font-size="10.5" font-weight="700" fill="var(--chart-1,#38bdf8)">KHỐI 2: ÁNH XẠ ĐỊA CHỈ &amp; LUỒNG GHI</text>
+
+            <!-- Sub-card Write Map -->
+            <rect x="238" y="220" width="222" height="122" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="248" y="237" font-size="10" font-weight="600" fill="var(--warning,#f59e0b)">Nhánh Ghi (Standby = ~active_bank):</text>
+            <text x="248" y="254" font-size="9.5" fill="var(--warning,#f59e0b)" class="mono">bram_wr_addr [8:0] (0..315)</text>
+            <text x="248" y="270" font-size="9" fill="var(--muted-foreground,#94a3b8)" class="mono">= wr_cluster_id*79 + wr_word_idx</text>
+            <text x="248" y="288" font-size="9.5" fill="var(--foreground,#f8fafc)">active_bank=0 → bank1_wr_en = wr_en</text>
+            <text x="248" y="305" font-size="9.5" fill="var(--foreground,#f8fafc)">active_bank=1 → bank0_wr_en = wr_en</text>
+            <text x="248" y="325" font-size="9.5" fill="var(--success,#10b981)">Khóa 100% xung đột đọc/ghi Active Bank</text>
+
+            <!-- Sub-card Read Map -->
+            <rect x="238" y="354" width="222" height="86" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="248" y="372" font-size="10" font-weight="600" fill="var(--chart-1,#38bdf8)">Nhánh Đọc (Chung Cả 2 Bank):</text>
+            <text x="248" y="389" font-size="9" fill="var(--muted-foreground,#94a3b8)" class="mono">= rd_cluster_id*79 + rd_word_idx</text>
+            <text x="248" y="406" font-size="9.5" fill="var(--muted-foreground,#94a3b8)">Cấp đồng thời tới Bank 0 &amp; Bank 1</text>
+            <text x="248" y="424" font-size="9.5" fill="var(--chart-1,#38bdf8)" class="mono">bram_rd_addr [8:0] (0..315)</text>
+
+            <rect x="238" y="450" width="118" height="20" rx="4" fill="var(--chart-1,#38bdf8)" fill-opacity="0.14" />
+            <text x="297" y="464" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-1,#38bdf8)" class="mono">always_comb · 0 clk</text>
+            <rect x="364" y="450" width="96" height="20" rx="4" fill="var(--success,#10b981)" fill-opacity="0.14" />
+            <text x="412" y="464" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--success,#10b981)" class="mono">Dòng 293–329</text>
+          </g>
+
+          <!-- K3: BRAM M10K BANK 0 -->
+          <g class="block-group" data-block="k3" data-phases="all read update_cmp">
+            <rect class="block-card-ring" x="654" y="182" width="260" height="168" rx="10" fill="var(--card,#111827)" stroke="var(--warning,#f59e0b)" stroke-width="2" />
+            <rect x="654" y="182" width="260" height="24" rx="10" fill="var(--warning,#f59e0b)" fill-opacity="0.16" />
+            <text x="664" y="198" font-size="11" font-weight="700" fill="var(--warning,#f59e0b)">KHỐI 3: BRAM M10K — BANK 0</text>
+
+            <rect x="664" y="212" width="240" height="22" rx="4" fill="var(--error,#f43f5e)" fill-opacity="0.16" stroke="var(--error,#f43f5e)" stroke-opacity="0.45" />
+            <text x="784" y="227" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error,#f43f5e)" class="mono">KHÔNG DÙNG rst_n · Simple Dual-Port</text>
+
+            <rect x="664" y="242" width="240" height="44" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="672" y="258" font-size="9.5" font-weight="600" fill="var(--foreground,#f8fafc)">Port Ghi (if bank0_wr_en @ +clk):</text>
+            <text x="672" y="275" font-size="9" fill="var(--warning,#f59e0b)" class="mono">ram_bank0[bram_wr_addr] &lt;= wr_data;</text>
+
+            <rect x="664" y="292" width="240" height="44" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="672" y="308" font-size="9.5" font-weight="600" fill="var(--chart-1,#38bdf8)">Port Đọc Đồng Bộ (1 clk) · D332–356:</text>
+            <text x="672" y="325" font-size="8.5" fill="var(--chart-1,#38bdf8)" class="mono">bank0_rd_data &lt;= ram_bank0[bram_rd_addr]</text>
+          </g>
+
+          <!-- K4: BRAM M10K BANK 1 -->
+          <g class="block-group" data-block="k4" data-phases="all read update_cmp">
+            <rect class="block-card-ring" x="654" y="376" width="260" height="168" rx="10" fill="var(--card,#111827)" stroke="var(--warning,#f59e0b)" stroke-width="2" />
+            <rect x="654" y="376" width="260" height="24" rx="10" fill="var(--warning,#f59e0b)" fill-opacity="0.16" />
+            <text x="664" y="392" font-size="11" font-weight="700" fill="var(--warning,#f59e0b)">KHỐI 4: BRAM M10K — BANK 1</text>
+
+            <rect x="664" y="406" width="240" height="22" rx="4" fill="var(--error,#f43f5e)" fill-opacity="0.16" stroke="var(--error,#f43f5e)" stroke-opacity="0.45" />
+            <text x="784" y="421" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error,#f43f5e)" class="mono">KHÔNG DÙNG rst_n · Simple Dual-Port</text>
+
+            <rect x="664" y="436" width="240" height="44" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="672" y="452" font-size="9.5" font-weight="600" fill="var(--foreground,#f8fafc)">Port Ghi (if bank1_wr_en @ +clk):</text>
+            <text x="672" y="469" font-size="9" fill="var(--warning,#f59e0b)" class="mono">ram_bank1[bram_wr_addr] &lt;= wr_data;</text>
+
+            <rect x="664" y="486" width="240" height="44" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="672" y="502" font-size="9.5" font-weight="600" fill="var(--chart-4,#c084fc)">Port Đọc Đồng Bộ (1 clk) · D359–383:</text>
+            <text x="672" y="519" font-size="8.5" fill="var(--chart-4,#c084fc)" class="mono">bank1_rd_data &lt;= ram_bank1[bram_rd_addr]</text>
+          </g>
+
+          <!-- K5: OUTPUT PING-PONG MUX -->
+          <g class="block-group" data-block="k5" data-phases="all read update_cmp">
+            <rect class="block-card-ring" x="1022" y="260" width="190" height="214" rx="10" fill="var(--card,#111827)" stroke="var(--chart-4,#c084fc)" stroke-width="2" />
+            <rect x="1022" y="260" width="190" height="24" rx="10" fill="var(--chart-4,#c084fc)" fill-opacity="0.16" />
+            <text x="1032" y="276" font-size="11" font-weight="700" fill="var(--chart-4,#c084fc)">KHỐI 5: MUX NGÕ RA</text>
+
+            <rect x="1032" y="294" width="170" height="54" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="1040" y="310" font-size="10" font-weight="600" fill="var(--success,#10b981)">Kênh Đọc Chính:</text>
+            <text x="1040" y="325" font-size="9.5" fill="var(--muted-foreground,#94a3b8)">Chọn theo active_bank (0/1)</text>
+            <text x="1040" y="340" font-size="9.5" fill="var(--success,#10b981)" class="mono">-&gt; centroid_word [127:0]</text>
+
+            <rect x="1032" y="358" width="170" height="54" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
+            <text x="1040" y="374" font-size="10" font-weight="600" fill="var(--chart-4,#c084fc)">Kênh Dự Phòng (0 M10K):</text>
+            <text x="1040" y="389" font-size="9.5" fill="var(--muted-foreground,#94a3b8)">Bank còn lại (đối diện)</text>
+            <text x="1040" y="404" font-size="9.5" fill="var(--chart-4,#c084fc)" class="mono">-&gt; standby_rd_data</text>
+
+            <text x="1032" y="432" font-size="9.5" fill="var(--muted-foreground,#94a3b8)">Mặc định 0-latch, không gate</text>
+
+            <rect x="1032" y="444" width="84" height="20" rx="4" fill="var(--chart-1,#38bdf8)" fill-opacity="0.14" />
+            <text x="1074" y="458" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1,#38bdf8)" class="mono">always_comb</text>
+            <rect x="1122" y="444" width="80" height="20" rx="4" fill="var(--chart-4,#c084fc)" fill-opacity="0.14" />
+            <text x="1162" y="458" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-4,#c084fc)" class="mono">D386–420</text>
+          </g>
+
+        </svg>
+      </div>
+
+      <!-- Right Side Inspector Panel -->
+      <aside class="xl:col-span-3 space-y-4">
+        <div id="inspector-card" class="bg-[var(--card,#111827)] border border-[var(--border,#334155)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border,#1e293b)]">
+            <span id="ins-badge" class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-[var(--primary,#38bdf8)] text-[var(--primary-foreground,#082f49)]">
+              INSPECTOR
+            </span>
+            <span id="ins-type" class="text-xs font-mono text-[var(--muted-foreground,#94a3b8)]">Click khối K1–K5</span>
+          </div>
+
+          <h2 id="ins-title" class="text-sm font-bold text-[var(--foreground,#f8fafc)]">
+            Kiến trúc Ping-Pong 5 Khối
+          </h2>
+
+          <p id="ins-purpose" class="text-xs text-[var(--muted-foreground,#94a3b8)] leading-relaxed">
+            Click vào từng khối <strong>K1–K5</strong> trên sơ đồ để xem nhanh vùng dòng đã chuẩn hóa trong <code>centroid_ram.sv</code> (422 dòng), logic vi mạch thực tế và danh sách tín hiệu ngõ ra đã kiểm chứng ModelSim <code>21/21 PASS</code>.
+          </p>
+
+          <div id="ins-targets-wrap" class="space-y-1.5 hidden">
+            <div class="text-xs font-semibold text-[var(--foreground,#f8fafc)]">
+              Mục tiêu Ghi ra (Phân ranh giới 100%):
+            </div>
+            <ul id="ins-targets" class="space-y-1 text-xs font-mono bg-[var(--background,#0b1120)] border border-[var(--card-border,#1e293b)] rounded-lg p-2.5"></ul>
+          </div>
+
+          <div id="ins-timing-wrap" class="space-y-1.5 pt-2 border-t border-[var(--card-border,#1e293b)] hidden">
+            <div class="text-xs font-semibold text-[var(--foreground,#f8fafc)]">
+              Điểm chốt Hệ thống &amp; Quy tắc M10K:
+            </div>
+            <p id="ins-timing" class="text-xs text-[var(--muted-foreground,#94a3b8)] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- System Integration Card -->
+        <div class="bg-[var(--card,#111827)] border border-[var(--border,#334155)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground,#94a3b8)]">
+            Quy chuẩn Cyclone V &amp; Tích hợp
+          </h3>
+          <div class="space-y-2 text-xs">
+            <div class="p-2 rounded-lg bg-[var(--background,#0b1120)] border border-[var(--card-border,#1e293b)]">
+              <div class="font-semibold text-[var(--error,#f43f5e)]">Quy tắc Vàng M10K (K3 &amp; K4)</div>
+              <p class="text-[var(--muted-foreground,#94a3b8)] mt-0.5">
+                Hai khối BRAM <code>ram_bank0</code> và <code>ram_bank1</code> dùng <code>always_ff @(posedge clk)</code> <strong>tuyệt đối không có <code>rst_n</code></strong>, và thao tác ghi/đọc đặt độc lập để Quartus suy diễn Simple Dual-Port M10K chuẩn xác.
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background,#0b1120)] border border-[var(--card-border,#1e293b)]">
+              <div class="font-semibold text-[var(--success,#10b981)]">Nối sang distance_engine &amp; Xuất</div>
+              <p class="text-[var(--muted-foreground,#94a3b8)] mt-0.5">
+                Ngõ ra <code>centroid_word</code> nối thẳng 1-1 tới <code>distance_engine</code> và có độ trễ <strong>1 clk</strong> đồng bộ cùng <code>rd_valid</code>.
+              </p>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background,#0b1120)] border border-[var(--card-border,#1e293b)]">
+              <div class="font-semibold text-[var(--chart-4,#c084fc)]">Đọc song song Kiểm Hội Tụ</div>
+              <p class="text-[var(--muted-foreground,#94a3b8)] mt-0.5">
+                Tận dụng cổng đọc sẵn có của Bank Ghi xuất qua <code>standby_rd_data</code> giúp so sánh tâm cũ vs tâm mới chỉ trong <strong>1 lượt quét 316 nhịp</strong> trước khi kích <code>bank_swap</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const BLOCK_DATA = {
+      k1: {
+        badge: "KHỐI 1",
+        type: "always_ff @(posedge clk or negedge rst_n)",
+        lines: "Dòng 260–290",
+        title: "Điều khiển Hoán đổi Ping-Pong & Cờ Đọc Hợp lệ",
+        purpose: "Reset bất đồng bộ về (active_bank=0, rd_valid=0). Ở mỗi posedge clk, nếu bank_swap=1 thì đảo active_bank <= ~active_bank; đồng thời chốt rd_valid <= rd_en để đồng bộ trễ 1 chu kỳ với BRAM M10K.",
+        targets: [
+          "active_bank : 1'b0 = Bank 0 Đọc / Bank 1 Ghi; 1'b1 = ngược lại",
+          "rd_valid : Đồng bộ trễ 1 clk với centroid_word & standby_rd_data"
+        ],
+        timing: "Khối duy nhất sử dụng rst_n. FSM chỉ kích bank_swap sau khi kết thúc pha đọc hiện hành (không còn giao dịch đọc chờ nhận kết quả ở nhịp kế tiếp)."
+      },
+      k2: {
+        badge: "KHỐI 2",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 293–329",
+        title: "Ánh xạ Địa chỉ Tuyến tính & Phân luồng Ghi Bank",
+        purpose: "Quy đổi 2D -> 1D với ép kiểu BRAM_ADDR_WIDTH'(9 bit): addr = cluster_id * 79 + word_idx (dải 0..315). Phân luồng ghi tuyệt đối vào ngân hàng đối diện active_bank (if/else đầy đủ cả hai nhánh).",
+        targets: [
+          "bram_wr_addr [8:0] : BRAM_ADDR_WIDTH'(wr_cluster_id)*79 + wr_word_idx",
+          "bram_rd_addr [8:0] : BRAM_ADDR_WIDTH'(rd_cluster_id)*79 + rd_word_idx",
+          "bank0_wr_en : (active_bank == 1'b1) ? wr_en : 1'b0",
+          "bank1_wr_en : (active_bank == 1'b0) ? wr_en : 1'b0"
+        ],
+        timing: "Không bao giờ bật đồng thời bank0_wr_en và bank1_wr_en; bảo vệ Active Bank tuyệt đối trước ghi đè ngoài ý muốn (0-stall)."
+      },
+      k3: {
+        badge: "KHỐI 3",
+        type: "always_ff @(posedge clk) [NO rst_n]",
+        lines: "Dòng 332–356",
+        title: "Ngân hàng Nhớ BRAM M10K Số 0 (ram_bank0)",
+        purpose: "Simple Dual-Port BRAM Bank 0 (316 x 128-bit): nếu bank0_wr_en=1 thì ghi đồng bộ wr_data vào ram_bank0[bram_wr_addr]; đồng thời luôn đọc đồng bộ bank0_rd_data <= ram_bank0[bram_rd_addr] độc lập hoàn toàn.",
+        targets: [
+          "ram_bank0 [315:0] : Lưu 4 cụm x 79 từ (dự kiến 4 M10K 256x32)",
+          "bank0_rd_data [127:0] : Thanh ghi ngõ ra cổng đọc Bank 0"
+        ],
+        timing: "Không dùng rst_n và không lồng if/else giữa đọc và ghi để Quartus suy diễn 4 khối M10K vật lý (cùng Bank 1 tổng ~8 M10K)."
+      },
+      k4: {
+        badge: "KHỐI 4",
+        type: "always_ff @(posedge clk) [NO rst_n]",
+        lines: "Dòng 359–383",
+        title: "Ngân hàng Nhớ BRAM M10K Số 1 (ram_bank1)",
+        purpose: "Simple Dual-Port BRAM Bank 1 (316 x 128-bit): nếu bank1_wr_en=1 thì ghi đồng bộ wr_data vào ram_bank1[bram_wr_addr]; đồng thời đọc đồng bộ bank1_rd_data <= ram_bank1[bram_rd_addr] phục vụ luân phiên & kiểm hội tụ.",
+        targets: [
+          "ram_bank1 [315:0] : Lưu 4 cụm x 79 từ (dự kiến 4 M10K 256x32)",
+          "bank1_rd_data [127:0] : Thanh ghi ngõ ra cổng đọc Bank 1"
+        ],
+        timing: "Sau rst_n=0 (active_bank=0), đây là ngân hàng nhận dữ liệu khởi tạo vòng 0 trước khi đảo bank_swap lần đầu. Mảng nhớ giữ nguyên dữ liệu khi reset."
+      },
+      k5: {
+        badge: "KHỐI 5",
+        type: "always_comb (Tổ hợp 0 nhịp)",
+        lines: "Dòng 386–420",
+        title: "Ghép kênh Ngõ ra Đọc Chính & Đọc Dự Phòng",
+        purpose: "Khi active_bank == 1'b0: xuất bank0_rd_data ra centroid_word và bank1_rd_data ra standby_rd_data; ngược lại khi active_bank == 1'b1 thì hoán đổi cặp ngõ ra. Gán đủ nhánh, không gate rd_valid.",
+        targets: [
+          "centroid_word [127:0] : Từ tâm cụm hiện hành -> distance_engine",
+          "standby_rd_data [127:0] : Từ tâm cụm mới đọc song song -> Kiểm Hội Tụ"
+        ],
+        timing: "MUX 2-1 thuần túy (0 clk) tối ưu ALM; FSM chỉ tiêu thụ cặp ngõ ra này ở chu kỳ có rd_valid == 1."
+      }
+    };
+
+    const PHASE_TEXTS = {
+      all: '<span class="font-semibold text-[var(--primary,#38bdf8)]">Chế độ Tổng quan (Verified RTL · 422 dòng):</span> Click từng khối <strong>K1–K5</strong> trên sơ đồ để xem chi tiết logic vi mạch trong <code>centroid_ram.sv</code> và các mốc kiểm chứng ModelSim (<code>21/21 PASS</code>).',
+      read: '<span class="font-semibold text-[var(--success,#10b981)]">Kịch bản 1 — Đọc Tâm (Tính Khoảng cách / Xuất Kết quả):</span> <strong>K1</strong> chốt <code>rd_valid</code> trễ 1 clk; <strong>K2</strong> giải mã <code>bram_rd_addr</code>; Bank Đọc nhả dữ liệu sau 1 clk và <strong>K5</strong> đưa ra <code>centroid_word</code>.',
+      update_cmp: '<span class="font-semibold text-[var(--chart-4,#c084fc)]">Kịch bản 2 — Ghi Tâm Mới &amp; Quét Kiểm Hội Tụ:</span> <strong>K2</strong> phân luồng ghi từ <code>majority_voter</code> vào <strong>Bank Ghi</strong> không làm ảnh hưởng <strong>Bank Đọc</strong>; khi đối chiếu hội tụ, <strong>K3 &amp; K4</strong> cùng xuất ra qua <strong>K5</strong> để so <code>centroid_word</code> với <code>standby_rd_data</code> trong 1 lượt quét.',
+      swap: '<span class="font-semibold text-[var(--chart-2,#2dd4bf)]">Kịch bản 3 — Đảo Bank Ping-Pong (bank_swap):</span> Khi xong nạp khởi tạo vòng 0 hoặc cuối vòng chưa hội tụ (không có đọc đang chạy), FSM kích xung <code>bank_swap</code> để <strong>K1</strong> đảo trạng thái <code>active_bank</code>, lập tức đổi vai trò ở <strong>K2</strong> và <strong>K5</strong>.'
+    };
+
+    const phaseButtons = document.querySelectorAll(".phase-btn");
+    const phaseDesc = document.getElementById("phase-desc");
+    const svgPhaseElements = document.querySelectorAll("#arch-svg [data-phases]");
+    const blockGroups = document.querySelectorAll(".block-group");
+
+    function setPhase(phase) {
+      phaseButtons.forEach(btn => {
+        const isActive = btn.dataset.phase === phase;
+        btn.classList.toggle("bg-[var(--primary,#38bdf8)]", isActive);
+        btn.classList.toggle("text-[var(--primary-foreground,#082f49)]", isActive);
+        btn.classList.toggle("border-[var(--primary,#38bdf8)]", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("bg-[var(--background,#0b1120)]", !isActive);
+        btn.classList.toggle("text-[var(--foreground,#f8fafc)]", !isActive);
+        btn.classList.toggle("border-[var(--border,#334155)]", !isActive);
+      });
+
+      phaseDesc.innerHTML = PHASE_TEXTS[phase];
+
+      svgPhaseElements.forEach(el => {
+        const phases = (el.dataset.phases || "").split(" ");
+        const visible = phase === "all" || phases.includes(phase);
+        el.classList.toggle("dimmed", !visible);
+      });
+    }
+
+    function selectBlock(blockKey) {
+      const data = BLOCK_DATA[blockKey];
+      if (!data) return;
+
+      blockGroups.forEach(g => {
+        const ring = g.querySelector(".block-card-ring");
+        ring.classList.toggle("active-glow", g.dataset.block === blockKey);
+      });
+
+      document.getElementById("ins-badge").textContent = `${data.badge} · ${data.lines}`;
+      document.getElementById("ins-type").textContent = data.type;
+      document.getElementById("ins-title").textContent = data.title;
+      document.getElementById("ins-purpose").textContent = data.purpose;
+
+      const targetsWrap = document.getElementById("ins-targets-wrap");
+      const targetsList = document.getElementById("ins-targets");
+      targetsList.innerHTML = data.targets
+        .map(t => `<li class="text-[var(--foreground,#f8fafc)]">&bull; ${t}</li>`)
+        .join("");
+      targetsWrap.classList.remove("hidden");
+
+      const timingWrap = document.getElementById("ins-timing-wrap");
+      document.getElementById("ins-timing").textContent = data.timing;
+      timingWrap.classList.remove("hidden");
+    }
+
+    phaseButtons.forEach(btn => {
+      btn.addEventListener("click", () => setPhase(btn.dataset.phase));
+    });
+
+    blockGroups.forEach(group => {
+      group.addEventListener("click", () => selectBlock(group.dataset.block));
+    });
+  </script>
+</body>
+</html>

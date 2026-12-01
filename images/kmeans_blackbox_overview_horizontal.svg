@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 440" width="1660" height="440" style="background:#ffffff; font-family:'Inter', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <filter id="boxShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="1660" height="440" fill="#ffffff"/>
+  <g id="legend-header">
+    <text x="28" y="34" font-size="17" font-weight="800" fill="#0f172a">KIẾN TRÚC TỔNG QUAN LÕI BINARY K-MEANS IP CORE (BLACKBOX DATAPATH · BỐ CỤC NGANG)</text>
+    <circle cx="34" cy="52" r="2.5" fill="#0f172a"/>
+    <line x1="44" y1="52" x2="78" y2="52" stroke="#0284c7" stroke-width="3"/>
+    <text x="86" y="56" font-size="12" font-weight="700" fill="#0f172a">Đường màu xanh nét liền đậm: Luồng Dữ Liệu Nhị Phân &amp; Khoảng Cách (Data Flow)</text>
+    <circle cx="34" cy="72" r="2.5" fill="#0f172a"/>
+    <line x1="44" y1="72" x2="78" y2="72" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="86" y="76" font-size="12" font-weight="600" fill="#334155">Đường màu cam nét đứt: Điều Khiển FSM Hội Tụ &amp; Tín Hiệu Ngắt Phần Cứng (Control / IRQ)</text>
+  </g>
+
+  <rect x="28" y="110" width="270" height="285" rx="10" fill="#fefce8" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="28" y="110" width="270" height="32" rx="10" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="28" y="130" width="270" height="12" fill="#fef3c7"/>
+  <line x1="28" y1="142" x2="298" y2="142" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="163.0" y="131" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" letter-spacing="0.3">1. DỮ LIỆU ĐẦU VÀO</text>
+
+  <rect x="395" y="110" width="885" height="285" rx="10" fill="#fefce8" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="395" y="110" width="885" height="32" rx="10" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="395" y="130" width="885" height="12" fill="#fef3c7"/>
+  <line x1="395" y1="142" x2="1280" y2="142" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="837.5" y="131" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" letter-spacing="0.3">2. LÕI PHẦN CỨNG: BINARY K-MEANS IP CORE (50 MHz · 0 DSP)</text>
+
+  <rect x="1375" y="110" width="255" height="285" rx="10" fill="#fefce8" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="1375" y="110" width="255" height="32" rx="10" fill="#fef3c7" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="1375" y="130" width="255" height="12" fill="#fef3c7"/>
+  <line x1="1375" y1="142" x2="1630" y2="142" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="1502.5" y="131" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a" letter-spacing="0.3">3. KẾT QUẢ &amp; NGẮT ĐẦU RA</text>
+<rect x="46" y="178" width="234" height="150" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="163.0" y="200" text-anchor="middle" font-size="13" font-weight="800" fill="#881337">N Vector Mẫu Nhị Phân</text>
+  <line x1="58" y1="208" x2="268" y2="208" stroke="#e11d48" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="163.0" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Tối đa MAX_SAMPLES = 64</text>
+  <text x="163.0" y="243" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Mỗi vector D = 10.000-bit</text>
+  <text x="163.0" y="260" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Bus nạp DMA: 128-bit × 79 từ</text>
+  <text x="163.0" y="277" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Word 78 giữ 16 bit [15:0]</text>
+<rect x="413" y="165" width="195" height="130" rx="8" fill="#d8ecfe" stroke="#0284c7" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="510.5" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">1. Khoảng Cách Hamming</text>
+  <line x1="425" y1="195" x2="596" y2="195" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="510.5" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">XOR 128-bit song song</text>
+  <text x="510.5" y="230" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">PopCount(X ^ C) [0 DSP]</text>
+  <text x="510.5" y="247" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Cây Wallace Tree 7 tầng</text>
+  <text x="510.5" y="264" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Tích lũy 79 chu kỳ</text>
+<rect x="635" y="165" width="195" height="130" rx="8" fill="#d8ecfe" stroke="#0284c7" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="732.5" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">2. Tìm Tâm Gần Nhất</text>
+  <line x1="647" y1="195" x2="818" y2="195" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="732.5" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">min_comparator 4 kênh</text>
+  <text x="732.5" y="230" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">c* = ArgMin(Dist_k)</text>
+  <text x="732.5" y="247" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Khoảng cách 16-bit</text>
+  <text x="732.5" y="264" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Ưu tiên cụm chỉ số nhỏ</text>
+<rect x="857" y="165" width="195" height="130" rx="8" fill="#d8ecfe" stroke="#0284c7" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="954.5" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">3. Biểu Quyết Đa Số</text>
+  <line x1="869" y1="195" x2="1040" y2="195" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="954.5" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">128 làn đếm RMW song song</text>
+  <text x="954.5" y="230" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">bit_j = 1 nếu 2*C &gt;= N_k</text>
+  <text x="954.5" y="247" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Không tốn bộ chia</text>
+  <text x="954.5" y="264" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Khóa Word 78 Mask</text>
+<rect x="1079" y="165" width="185" height="130" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="1171.5" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">4. FSM Kiểm Hội Tụ</text>
+  <line x1="1091" y1="195" x2="1252" y2="195" stroke="#d97706" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="1171.5" y="213" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">8 trạng thái AXI4-Lite</text>
+  <text x="1171.5" y="230" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">So sánh tâm mới vs cũ</text>
+  <text x="1171.5" y="247" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Đảo Bank Ping-Pong</text>
+  <text x="1171.5" y="264" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Dừng khi Shift == 0</text>
+  <g filter="url(#boxShadow)">
+    <rect x="1393" y="160" width="219" height="92" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+    <text x="1502" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">K Vector Tâm Cụm Tối Ưu</text>
+    <line x1="1408" y1="194" x2="1596" y2="194" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="1502" y="213" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">K=4 tâm × 10.000-bit</text>
+    <text x="1502" y="232" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#065f46">proto_word_data [127:0]</text>
+  </g>
+<rect x="1393" y="276" width="219" height="90" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" filter="url(#boxShadow)"/>
+  <text x="1502.5" y="298" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">Ngắt Phần Cứng irq_done</text>
+  <line x1="1405" y1="306" x2="1600" y2="306" stroke="#d97706" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="1502.5" y="324" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Báo hiệu hội tụ về SoC</text>
+  <text x="1502.5" y="341" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Cờ trạng thái AXI4-Lite</text>
+  <path d="M 280 230 L 413 230" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+<rect x="304.0" y="211.0" width="84" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
+  <text x="346.0" y="227.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Bus 128b</text>
+  <text x="346.0" y="241.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 từ/mẫu</text>
+  <path d="M 608 230 L 635 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 830 230 L 857 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 1052 230 L 1079 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 1171 295 L 1171 355 L 510 355 L 510 295" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-orange)"/>
+<rect x="617.5" y="343.0" width="445" height="24" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.1"/>
+  <text x="840.0" y="359.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">[Vòng Lặp Kế Tiếp] Nếu Total_Shift != 0: Đảo Bank Ping-Pong &amp; lặp lại</text>
+  <path d="M 1264 206 L 1393 206" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+<rect x="1282.0" y="187.0" width="92" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
+  <text x="1328.0" y="203.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Proto Stream</text>
+  <text x="1328.0" y="217.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 từ/tâm</text>
+  <path d="M 1264 265 L 1325 265 L 1325 321 L 1393 321" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-orange)"/>
+<rect x="1279.0" y="309.0" width="92" height="24" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.1"/>
+  <text x="1325.0" y="325.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">irq_done = 1</text>
+</svg>

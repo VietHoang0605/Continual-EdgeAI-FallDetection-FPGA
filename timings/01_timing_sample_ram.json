@@ -1,0 +1,73 @@
+{
+  "head": {
+    "text": "sample_ram.sv — Burst Write, Address Guard (>=5056) & Sync Read (+1 clk)"
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P........."
+    },
+    {
+      "name": "rst_n",
+      "wave": "01........"
+    },
+    {
+      "name": "wr_en",
+      "wave": "01...0...."
+    },
+    {
+      "name": "wr_addr[12:0]",
+      "wave": "x===9x....",
+      "data": [
+        "0",
+        "1",
+        "5055",
+        "5056"
+      ]
+    },
+    {
+      "name": "wr_data[127:0]",
+      "wave": "x===9x....",
+      "data": [
+        "D0",
+        "D1",
+        "D5055",
+        "IGN"
+      ]
+    },
+    {
+      "name": "rd_en",
+      "wave": "0....1..0."
+    },
+    {
+      "name": "rd_sample_id[5:0]",
+      "wave": "x....=.=x.",
+      "data": [
+        "S0",
+        "S1"
+      ]
+    },
+    {
+      "name": "rd_word_idx[6:0]",
+      "wave": "x....===x.",
+      "data": [
+        "W0",
+        "W78",
+        "W0"
+      ]
+    },
+    {
+      "name": "rd_valid",
+      "wave": "0.....1..0"
+    },
+    {
+      "name": "sample_word[127:0]",
+      "wave": "x.....333.",
+      "data": [
+        "S0[0]",
+        "S0[78]",
+        "S1[0]"
+      ]
+    }
+  ]
+}

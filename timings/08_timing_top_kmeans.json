@@ -1,0 +1,101 @@
+{
+  "head": {
+    "text": "top_kmeans.sv (kmeans_core) — Burst Ingest, Backpressure & S_DONE IRQ"
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P....|.....|..."
+    },
+    {
+      "name": "rst_n",
+      "wave": "01...|.....|..."
+    },
+    {
+      "name": "sample_wr_en",
+      "wave": "01.0.|.....|..."
+    },
+    {
+      "name": "sample_wr_addr[12:0]",
+      "wave": "x==x.|.....|...",
+      "data": [
+        "0",
+        "5055"
+      ]
+    },
+    {
+      "name": "start",
+      "wave": "0..10|10...|..."
+    },
+    {
+      "name": "num_samples[7:0]",
+      "wave": "x..=x|.....|...",
+      "data": [
+        "N"
+      ]
+    },
+    {
+      "name": "busy",
+      "wave": "0...1|.....|.0."
+    },
+    {
+      "name": "proto_stream_valid",
+      "wave": "0....|..1..|.0."
+    },
+    {
+      "name": "proto_stream_ready",
+      "wave": "0....|..101|.0."
+    },
+    {
+      "name": "proto_id[4:0]",
+      "wave": "x....|..==.|2x.",
+      "data": [
+        "0",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "name": "proto_word_idx[6:0]",
+      "wave": "x....|..==.|2x.",
+      "data": [
+        "0",
+        "1",
+        "78"
+      ]
+    },
+    {
+      "name": "proto_word_data[127:0]",
+      "wave": "x....|..33.|2x.",
+      "data": [
+        "P0[0]",
+        "P0[1]",
+        "P3[78]"
+      ]
+    },
+    {
+      "name": "done",
+      "wave": "0....|.....|.10"
+    },
+    {
+      "name": "irq_done",
+      "wave": "0....|.....|.10"
+    },
+    {
+      "name": "iter_count[3:0]",
+      "wave": "7....|.....|.3.",
+      "data": [
+        "0",
+        "I"
+      ]
+    },
+    {
+      "name": "final_inertia[31:0]",
+      "wave": "7....|.....|.3.",
+      "data": [
+        "0",
+        "INERTIA"
+      ]
+    }
+  ]
+}

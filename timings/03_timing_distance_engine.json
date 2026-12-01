@@ -1,0 +1,72 @@
+{
+  "head": {
+    "text": "distance_engine.sv — 128-bit XOR + Wallace PopCount & Word 78 Mask"
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P...|...."
+    },
+    {
+      "name": "rst_n",
+      "wave": "01..|...."
+    },
+    {
+      "name": "accum_clr",
+      "wave": "010.|...."
+    },
+    {
+      "name": "accum_en",
+      "wave": "001.|..0."
+    },
+    {
+      "name": "is_last_word",
+      "wave": "0...|010."
+    },
+    {
+      "name": "sample_word[127:0]",
+      "wave": "x===|=2x.",
+      "data": [
+        "S[0]",
+        "S[1]",
+        "S[2]",
+        "S[77]",
+        "S[78]"
+      ]
+    },
+    {
+      "name": "centroid_word[127:0]",
+      "wave": "x===|=2x.",
+      "data": [
+        "C[0]",
+        "C[1]",
+        "C[2]",
+        "C[77]",
+        "C[78]"
+      ]
+    },
+    {
+      "name": "word_dist[7:0]",
+      "wave": "x===|=2x.",
+      "data": [
+        "40",
+        "52",
+        "31",
+        "48",
+        "6*"
+      ]
+    },
+    {
+      "name": "total_dist[15:0]",
+      "wave": "3.==|==3.",
+      "data": [
+        "0",
+        "40",
+        "92",
+        "4072",
+        "4120",
+        "4126"
+      ]
+    }
+  ]
+}

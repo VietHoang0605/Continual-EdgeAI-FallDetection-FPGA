@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chọn Ảnh Mở Màn Light Mode · ImageHD Research</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #F6F8FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EDF1F5;
+      --text-heading: #0C1222;
+      --text-main: #243044;
+      --text-muted: #526075;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EEF4FF;
+      --accent-border: #C7DAFF;
+      --border: #DCE2EA;
+      --border-strong: #C2CBD6;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+      --text-h2: 1.375rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      overflow-x: clip;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================== TOP SWITCHER BAR (LIGHT MODE) ================== */
+    .switcher-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-strong);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .switcher-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 36px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      font-weight: 800;
+      font-size: var(--text-body);
+      letter-spacing: -0.02em;
+      color: var(--text-heading);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .option-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .option-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 15px 12px 13px 12px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .option-btn:hover {
+      color: var(--text-heading);
+    }
+
+    .option-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .back-report-link {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-report-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ================== HERO STAGE CONTAINER (LIGHT MODE) ================== */
+    .hero-stage {
+      display: none;
+      min-height: calc(100vh - 54px);
+      background: var(--bg-page);
+      padding: 36px 0 32px 0;
+    }
+
+    .hero-stage.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-shell {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      flex: 1 1 auto;
+    }
+
+    /* ================== 2-COLUMN SPLIT HERO (OPTION D PROPORTIONS) ================== */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 44px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .eyebrow-mono {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-heading);
+      margin-bottom: 16px;
+      max-width: 20ch;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 11px 20px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .btn-primary-cta:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary-cta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 11px 18px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-secondary-cta:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Visual Frame (Light Mode) */
+    .visual-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(12, 18, 34, 0.06);
+    }
+
+    .visual-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .visual-caption {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* Bottom Hairline 4-KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .kpi-cell {
+      padding: 15px 18px;
+    }
+
+    .kpi-cell + .kpi-cell {
+      border-left: 1px solid var(--border);
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-heading);
+      margin-bottom: 3px;
+    }
+
+    .kpi-num.accent {
+      color: var(--accent);
+    }
+
+    .kpi-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 1px;
+    }
+
+    .kpi-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* ================== BELOW-THE-FOLD WORKSPACE PREVIEW ================== */
+    .below-fold-section {
+      background: var(--bg-page);
+      border-top: 1px solid var(--border-strong);
+      padding: 40px 0 64px 0;
+    }
+
+    .below-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    .below-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .below-title {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .below-grid {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .preview-toc {
+      border-right: 1px solid var(--border);
+      padding-right: 18px;
+    }
+
+    .preview-toc-heading {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-heading);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-toc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .preview-toc li {
+      font-size: var(--text-sm);
+      padding: 6px 10px;
+      border-radius: 5px;
+      color: var(--text-main);
+    }
+
+    .preview-toc li.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 700;
+      border-left: 2.5px solid var(--accent);
+    }
+
+    .preview-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 26px;
+    }
+
+    .preview-panel h3 {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .preview-panel p {
+      font-size: var(--text-body);
+      color: var(--text-main);
+      margin-bottom: 18px;
+      max-width: 65ch;
+    }
+
+    .preview-subrows {
+      border-top: 1.5px solid var(--text-heading);
+    }
+
+    .preview-subrow {
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text-heading);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ================== RESPONSIVE ================== */
+    @media (max-width: 1020px) {
+      .split-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .below-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-toc {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 14px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .switcher-inner,
+      .hero-shell,
+      .below-shell {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .switcher-inner {
+        padding-top: 8px;
+        padding-bottom: 4px;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+      }
+      .option-btn {
+        padding: 8px 8px 7px 8px;
+      }
+      .hero-stage {
+        padding: 22px 0 24px 0;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell {
+        padding: 12px 14px;
+      }
+      .kpi-cell:nth-child(3) {
+        border-left: none;
+      }
+      .kpi-cell:nth-child(3),
+      .kpi-cell:nth-child(4) {
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-option="1">
+
+  <nav class="switcher-nav" aria-label="Chọn mẫu ảnh mở màn Light Mode">
+    <div class="switcher-inner">
+      <a href="#report-workspace-preview" class="brand-link">ImageHD Research · Bìa Light Mode</a>
+
+      <div class="option-tabs" role="tablist" aria-label="3 phương án ảnh mở màn Light Mode">
+        <button type="button" role="tab" aria-selected="true" class="option-btn active" id="opt-btn-1" onclick="IntroPreview.selectOption('1')">Mẫu 1 · Chip Titan &amp; Cobalt</button>
+        <button type="button" role="tab" aria-selected="false" class="option-btn" id="opt-btn-2" onclick="IntroPreview.selectOption('2')">Mẫu 2 · Silicon Wafer Phòng Sạch</button>
+        <button type="button" role="tab" aria-selected="false" class="option-btn" id="opt-btn-3" onclick="IntroPreview.selectOption('3')">Mẫu 3 · Mô-đun Kính &amp; Silicon</button>
+      </div>
+
+      <a href="index.html" class="back-report-link">Mở báo cáo chính →</a>
+    </div>
+  </nav>
+
+  <!-- MẪU 1: CHIP TITAN & COBALT (LIGHT MODE) -->
+  <section class="hero-stage active" id="stage-1" aria-label="Mẫu 1: Chip Titan và Cobalt trên nền sáng">
+    <div class="hero-shell">
+      <div class="split-hero">
+        <div>
+          <p class="eyebrow-mono">BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE</p>
+          <h1 class="hero-title">Hệ thống ImageHD trên FPGA &amp; ASIC</h1>
+          <p class="hero-lead">
+            Kiến trúc học liên tục siêu nhẹ dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP sẵn sàng cho Intel Cyclone V &amp; SkyWater 130nm.
+          </p>
+          <div class="hero-actions">
+            <a href="#report-workspace-preview" class="btn-primary-cta">Bắt đầu đọc báo cáo ↓</a>
+            <a href="index.html" class="btn-secondary-cta">Vào toàn bộ chuyên đề →</a>
+          </div>
+        </div>
+
+        <figure class="visual-frame">
+          <img src="images/hero_light_1_machined.png" alt="Gói chip bán dẫn vỏ titan phay CNC viền xanh cobalt trên nền sáng cleanroom" />
+          <figcaption class="visual-caption">
+            <span>Machined Titanium &amp; Cobalt Plate</span>
+            <span>60.74 MHz · 0 DSP Silicon Core</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-num accent">60.74 MHz</div>
+          <div class="kpi-label">Tần số tối đa (Fmax)</div>
+          <div class="kpi-sub">Cyclone V 100°C (mục tiêu 50 MHz)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">187 Khối</div>
+          <div class="kpi-label">Tài nguyên BRAM M10K</div>
+          <div class="kpi-sub">1.011.200 bits (34% Cyclone V)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">2.487 ALMs</div>
+          <div class="kpi-label">Diện tích Silicon Logic</div>
+          <div class="kpi-sub">6% ALMs · 594 Regs · 0 DSP</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num accent">841/841 PASS</div>
+          <div class="kpi-label">Kiểm chứng ModelSim</div>
+          <div class="kpi-sub">7 Module con + Top-Level · 0 Errors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MẪU 2: SILICON WAFER PHÒNG SẠCH (LIGHT MODE) -->
+  <section class="hero-stage" id="stage-2" aria-label="Mẫu 2: Silicon Wafer phòng sạch trên nền sáng">
+    <div class="hero-shell">
+      <div class="split-hero">
+        <div>
+          <p class="eyebrow-mono">BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE</p>
+          <h1 class="hero-title">Hệ thống ImageHD trên FPGA &amp; ASIC</h1>
+          <p class="hero-lead">
+            Kiến trúc học liên tục siêu nhẹ dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP sẵn sàng cho Intel Cyclone V &amp; SkyWater 130nm.
+          </p>
+          <div class="hero-actions">
+            <a href="#report-workspace-preview" class="btn-primary-cta">Bắt đầu đọc báo cáo ↓</a>
+            <a href="index.html" class="btn-secondary-cta">Vào toàn bộ chuyên đề →</a>
+          </div>
+        </div>
+
+        <figure class="visual-frame">
+          <img src="images/hero_light_2_wafer.png" alt="Phiến tinh thể silicon wafer và bare die ánh xanh cobalt trong khay gốm trắng phòng sạch" />
+          <figcaption class="visual-caption">
+            <span>Cleanroom Silicon Wafer</span>
+            <span>60.74 MHz · 0 DSP Silicon Core</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-num accent">60.74 MHz</div>
+          <div class="kpi-label">Tần số tối đa (Fmax)</div>
+          <div class="kpi-sub">Cyclone V 100°C (mục tiêu 50 MHz)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">187 Khối</div>
+          <div class="kpi-label">Tài nguyên BRAM M10K</div>
+          <div class="kpi-sub">1.011.200 bits (34% Cyclone V)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">2.487 ALMs</div>
+          <div class="kpi-label">Diện tích Silicon Logic</div>
+          <div class="kpi-sub">6% ALMs · 594 Regs · 0 DSP</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num accent">841/841 PASS</div>
+          <div class="kpi-label">Kiểm chứng ModelSim</div>
+          <div class="kpi-sub">7 Module con + Top-Level · 0 Errors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MẪU 3: MÔ-ĐUN KÍNH & SILICON (LIGHT MODE) -->
+  <section class="hero-stage" id="stage-3" aria-label="Mẫu 3: Mô-đun kính quang học và silicon trên nền sáng">
+    <div class="hero-shell">
+      <div class="split-hero">
+        <div>
+          <p class="eyebrow-mono">BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE</p>
+          <h1 class="hero-title">Hệ thống ImageHD trên FPGA &amp; ASIC</h1>
+          <p class="hero-lead">
+            Kiến trúc học liên tục siêu nhẹ dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP sẵn sàng cho Intel Cyclone V &amp; SkyWater 130nm.
+          </p>
+          <div class="hero-actions">
+            <a href="#report-workspace-preview" class="btn-primary-cta">Bắt đầu đọc báo cáo ↓</a>
+            <a href="index.html" class="btn-secondary-cta">Vào toàn bộ chuyên đề →</a>
+          </div>
+        </div>
+
+        <figure class="visual-frame">
+          <img src="images/hero_light_3_module.png" alt="Mô-đun phần cứng kết hợp thấu kính mờ, khung nhôm phay xước và lớp silicon cobalt trên nền sáng" />
+          <figcaption class="visual-caption">
+            <span>Optical Radar-ASIC Module</span>
+            <span>60.74 MHz · 0 DSP Silicon Core</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-num accent">60.74 MHz</div>
+          <div class="kpi-label">Tần số tối đa (Fmax)</div>
+          <div class="kpi-sub">Cyclone V 100°C (mục tiêu 50 MHz)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">187 Khối</div>
+          <div class="kpi-label">Tài nguyên BRAM M10K</div>
+          <div class="kpi-sub">1.011.200 bits (34% Cyclone V)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">2.487 ALMs</div>
+          <div class="kpi-label">Diện tích Silicon Logic</div>
+          <div class="kpi-sub">6% ALMs · 594 Regs · 0 DSP</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num accent">841/841 PASS</div>
+          <div class="kpi-label">Kiểm chứng ModelSim</div>
+          <div class="kpi-sub">7 Module con + Top-Level · 0 Errors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELOW THE FOLD: MỤC LỤC & CHUYÊN ĐỀ CHỈ HIỆN KHI KÉO XUỐNG -->
+  <section class="below-fold-section" id="report-workspace-preview" aria-label="Khu vực đọc chuyên đề khi cuộn xuống">
+    <div class="below-shell">
+      <div class="below-head">
+        <h2 class="below-title">Mục lục &amp; Chuyên đề (chỉ xuất hiện sau khi kéo xuống khỏi Intro)</h2>
+        <a href="index.html" class="btn-primary-cta">Mở trang báo cáo chính đầy đủ →</a>
+      </div>
+
+      <div class="below-grid">
+        <aside class="preview-toc">
+          <div class="preview-toc-heading">Mục lục Tuần 03 (10 chuyên đề)</div>
+          <ul>
+            <li class="active">01. Đặc Tả Phần Cứng K-Means IP Core (V3.1)</li>
+            <li>02. Đặc Tả Kiến Trúc Tổng Thể (V2.0)</li>
+            <li>03. Module sample_ram.sv</li>
+            <li>04. Module centroid_ram.sv</li>
+            <li>05. Module distance_engine.sv</li>
+            <li>06. Module min_comparator.sv</li>
+            <li>07. Module majority_accum_bank.sv</li>
+          </ul>
+        </aside>
+
+        <div class="preview-panel">
+          <h3>01. Đặc Tả Phần Cứng Chuẩn Lõi K-Means IP Core (V3.1)</h3>
+          <p>Toàn bộ phần đọc chuyên sâu giữ nền sáng Silicon Broadsheet dịu mắt, hiển thị tập trung từng chuyên đề với các mục con thu gọn để tra cứu nhanh.</p>
+          <div class="preview-subrows">
+            <div class="preview-subrow"><span>Tổng quan &amp; Tóm tắt điều hành</span><span>›</span></div>
+            <div class="preview-subrow"><span>PHẦN I: Tôn chỉ thiết kế &amp; Bản chất toán học độc lập</span><span>›</span></div>
+            <div class="preview-subrow"><span>PHẦN II: Tham số hóa RTL (SystemVerilog Parameters)</span><span>›</span></div>
+            <div class="preview-subrow"><span>PHẦN III: Đặc tả giao diện chân tín hiệu (Pinout)</span><span>›</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const IntroPreview = (function () {
+      let activeOption = '1';
+
+      function selectOption(opt) {
+        activeOption = opt;
+        document.body.setAttribute('data-option', opt);
+        ['1', '2', '3'].forEach((id) => {
+          const btn = document.getElementById('opt-btn-' + id);
+          const stage = document.getElementById('stage-' + id);
+          const isAct = id === opt;
+          if (btn) {
+            btn.classList.toggle('active', isAct);
+            btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+          }
+          if (stage) {
+            stage.classList.toggle('active', isAct);
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        selectOption('1');
+      });
+
+      return { selectOption };
+    })();
+  </script>
+</body>
+</html>

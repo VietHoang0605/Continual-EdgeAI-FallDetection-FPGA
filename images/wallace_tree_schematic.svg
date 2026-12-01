@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Consolas', 'Fira Code', 'Segoe UI', monospace;">
+  <defs>
+    <!-- Grid Pattern for CAD / EDA Look -->
+    <pattern id="eda-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1e293b"/>
+    </pattern>
+
+    <!-- Markers for Orthogonal Arrows -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fb923c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80"/>
+    </marker>
+
+    <!-- Drop Shadow for Clean Hardware Blocks -->
+    <filter id="block-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- BACKGROUND GRID -->
+  <rect width="100%" height="100%" fill="#0b0f19"/>
+  <rect width="100%" height="100%" fill="url(#eda-grid)"/>
+
+  <!-- ==================== HEADER BAR ==================== -->
+  <rect x="30" y="25" width="1140" height="65" rx="8" fill="#111827" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="50" y="55" font-size="20" font-weight="bold" fill="#38bdf8" letter-spacing="1">
+    SƠ ĐỒ NGUYÊN LÝ CHUẨN VI MẠCH: WALLACE ADDER TREE (7:3 COMPRESSOR)
+  </text>
+  <text x="50" y="76" font-size="12" fill="#94a3b8">
+    Quy tắc Đi dây Thác Nước (Cascaded Carry-Save Flow) — Mọi đường Nhớ (Carry) chỉ đi xuống, triệt tiêu 100% dây chéo
+  </text>
+
+  <!-- ==================== WEIGHT LANES BACKGROUND ==================== -->
+  <!-- Lane 0: Weight 2^0 (Top) -->
+  <rect x="30" y="105" width="1140" height="380" rx="6" fill="#0284c7" fill-opacity="0.04" stroke="#0284c7" stroke-dasharray="4 4" stroke-opacity="0.3"/>
+  <text x="45" y="130" font-size="12" font-weight="bold" fill="#38bdf8" letter-spacing="0.5">
+    LÀN TRỌNG SỐ 2⁰ (HÀNG ĐƠN VỊ: ×1) — XỬ LÝ TỔNG 7 BIT ĐẦU VÀO
+  </text>
+
+  <!-- Lane 1: Weight 2^1 (Middle) -->
+  <rect x="30" y="495" width="1140" height="190" rx="6" fill="#ea580c" fill-opacity="0.04" stroke="#ea580c" stroke-dasharray="4 4" stroke-opacity="0.3"/>
+  <text x="45" y="520" font-size="12" font-weight="bold" fill="#fb923c" letter-spacing="0.5">
+    LÀN TRỌNG SỐ 2¹ (HÀNG ĐÔI: ×2) — GOM CÁC TÍN HIỆU NHỚ (CARRY) TỪ TẦNG TRÊN
+  </text>
+
+  <!-- Lane 2: Weight 2^2 (Bottom) -->
+  <rect x="30" y="695" width="1140" height="95" rx="6" fill="#16a34a" fill-opacity="0.04" stroke="#16a34a" stroke-dasharray="4 4" stroke-opacity="0.3"/>
+  <text x="45" y="720" font-size="12" font-weight="bold" fill="#4ade80" letter-spacing="0.5">
+    LÀN TRỌNG SỐ 2² (HÀNG BỐN: ×4) — BIT NHỚ CỰC ĐẠI (MSB)
+  </text>
+
+  <!-- ==================== INPUT BUS PINS (LEFT) ==================== -->
+  <!-- X0 .. X5 Groups -->
+  <g transform="translate(60, 160)">
+    <!-- Pin X0 -->
+    <circle cx="20" cy="0" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="5" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₀</text>
+
+    <!-- Pin X1 -->
+    <circle cx="20" cy="35" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="40" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₁</text>
+
+    <!-- Pin X2 -->
+    <circle cx="20" cy="70" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="75" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₂</text>
+
+    <!-- Bracket for FA1 -->
+    <path d="M 40 -5 L 48 -5 L 48 75 L 40 75" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="56" y="38" font-size="10" fill="#94a3b8">Nhóm 1</text>
+  </g>
+
+  <g transform="translate(60, 280)">
+    <!-- Pin X3 -->
+    <circle cx="20" cy="0" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="5" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₃</text>
+
+    <!-- Pin X4 -->
+    <circle cx="20" cy="35" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="40" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₄</text>
+
+    <!-- Pin X5 -->
+    <circle cx="20" cy="70" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="75" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₅</text>
+
+    <!-- Bracket for FA2 -->
+    <path d="M 40 -5 L 48 -5 L 48 75 L 40 75" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="56" y="38" font-size="10" fill="#94a3b8">Nhóm 2</text>
+  </g>
+
+  <!-- Pin X6 (Free Pass) -->
+  <g transform="translate(60, 415)">
+    <circle cx="20" cy="0" r="13" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="5" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">x₆</text>
+    <text x="45" y="4" font-size="11" fill="#38bdf8">(Bit thứ 7 đi thẳng sang Tầng 2)</text>
+  </g>
+
+  <!-- ==================== TẦNG 1 (LEVEL 1 ADDERS) ==================== -->
+  <!-- FULL ADDER 1 (FA1) -->
+  <g id="block-fa1" transform="translate(220, 140)">
+    <rect width="180" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="180" height="26" rx="8" fill="#1e293b"/>
+    <text x="90" y="18" font-size="12" font-weight="bold" fill="#38bdf8" text-anchor="middle">FULL ADDER 1</text>
+    
+    <!-- Input pin labels -->
+    <text x="12" y="45" font-size="11" fill="#94a3b8">A</text>
+    <text x="12" y="70" font-size="11" fill="#94a3b8">B</text>
+    <text x="12" y="95" font-size="11" fill="#94a3b8">Cin</text>
+    
+    <!-- Output pin labels -->
+    <text x="145" y="52" font-size="12" font-weight="bold" fill="#38bdf8">Sum</text>
+    <text x="140" y="95" font-size="12" font-weight="bold" fill="#fb923c">Cout</text>
+  </g>
+
+  <!-- FULL ADDER 2 (FA2) -->
+  <g id="block-fa2" transform="translate(220, 260)">
+    <rect width="180" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="180" height="26" rx="8" fill="#1e293b"/>
+    <text x="90" y="18" font-size="12" font-weight="bold" fill="#38bdf8" text-anchor="middle">FULL ADDER 2</text>
+    
+    <!-- Input pin labels -->
+    <text x="12" y="45" font-size="11" fill="#94a3b8">A</text>
+    <text x="12" y="70" font-size="11" fill="#94a3b8">B</text>
+    <text x="12" y="95" font-size="11" fill="#94a3b8">Cin</text>
+    
+    <!-- Output pin labels -->
+    <text x="145" y="52" font-size="12" font-weight="bold" fill="#38bdf8">Sum</text>
+    <text x="140" y="95" font-size="12" font-weight="bold" fill="#fb923c">Cout</text>
+  </g>
+
+  <!-- WIRING: Inputs -> FA1 -->
+  <path d="M 93 160 L 220 180" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 93 195 L 220 205" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 93 230 L 220 230" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+
+  <!-- WIRING: Inputs -> FA2 -->
+  <path d="M 93 280 L 220 300" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 93 315 L 220 325" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 93 350 L 220 350" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== TẦNG 2 (LEVEL 2 ADDERS) ==================== -->
+  <!-- FULL ADDER 3 (FA3) - SITS IN LANE 0 (SUM COLLECTOR) -->
+  <g id="block-fa3" transform="translate(600, 200)">
+    <rect width="190" height="120" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="190" height="26" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="95" y="18" font-size="12" font-weight="bold" fill="#38bdf8" text-anchor="middle">FULL ADDER 3 (TẦNG 2)</text>
+    
+    <!-- Input pin labels -->
+    <text x="12" y="50" font-size="11" fill="#94a3b8">A (từ s₀)</text>
+    <text x="12" y="75" font-size="11" fill="#94a3b8">B (từ s₁)</text>
+    <text x="12" y="100" font-size="11" fill="#94a3b8">Cin (từ x₆)</text>
+    
+    <!-- Output pin labels -->
+    <text x="145" y="55" font-size="13" font-weight="bold" fill="#38bdf8">S₀</text>
+    <text x="140" y="102" font-size="12" font-weight="bold" fill="#fb923c">c₂</text>
+  </g>
+
+  <!-- FULL ADDER 4 (FA4) - SITS IN LANE 1 (CARRY COLLECTOR) -->
+  <g id="block-fa4" transform="translate(600, 530)">
+    <rect width="190" height="120" rx="8" fill="#0f172a" stroke="#fb923c" stroke-width="2.5" filter="url(#block-shadow)"/>
+    <rect x="0" y="0" width="190" height="26" rx="8" fill="#ea580c" fill-opacity="0.3"/>
+    <text x="95" y="18" font-size="12" font-weight="bold" fill="#fb923c" text-anchor="middle">FULL ADDER 4 (TẦNG 2)</text>
+    
+    <!-- Input pin labels -->
+    <text x="12" y="50" font-size="11" fill="#94a3b8">A (từ c₀)</text>
+    <text x="12" y="75" font-size="11" fill="#94a3b8">B (từ c₁)</text>
+    <text x="12" y="100" font-size="11" fill="#94a3b8">Cin (từ c₂)</text>
+    
+    <!-- Output pin labels -->
+    <text x="145" y="55" font-size="13" font-weight="bold" fill="#fb923c">S₁</text>
+    <text x="140" y="102" font-size="13" font-weight="bold" fill="#4ade80">S₂</text>
+  </g>
+
+  <!-- ==================== CABLE BUS TRACING (MANHATTAN STYLE) ==================== -->
+  
+  <!-- WIRE 1: s0 (FA1 Sum) -> FA3 Input A (Blue - Straight Horizontal) -->
+  <path d="M 400 190 L 500 190 L 500 245 L 600 245" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <circle cx="400" cy="190" r="3" fill="#38bdf8"/>
+  <rect x="420" y="178" width="60" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="450" y="191" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">s₀ (wt 1)</text>
+
+  <!-- WIRE 2: s1 (FA2 Sum) -> FA3 Input B (Blue - Straight Horizontal) -->
+  <path d="M 400 310 L 520 310 L 520 270 L 600 270" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <circle cx="400" cy="310" r="3" fill="#38bdf8"/>
+  <rect x="420" y="298" width="60" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="450" y="311" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">s₁ (wt 1)</text>
+
+  <!-- WIRE 3: x6 (Bypass Input) -> FA3 Input Cin (Blue - Clean Step Up) -->
+  <path d="M 93 415 L 540 415 L 540 295 L 600 295" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <circle cx="93" cy="415" r="3" fill="#38bdf8"/>
+  <rect x="330" y="403" width="60" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="360" y="416" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">x₆ (wt 1)</text>
+
+  <!-- WIRE 4: c0 (FA1 Carry) -> FA4 Input A (Orange - PURE DOWNWARD CASCADE) -->
+  <path d="M 400 230 L 460 230 L 460 575 L 600 575" stroke="#fb923c" stroke-width="2" fill="none" marker-end="url(#arr-orange)"/>
+  <circle cx="400" cy="230" r="3" fill="#fb923c"/>
+  <rect x="440" y="360" width="60" height="18" rx="4" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+  <text x="470" y="373" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">c₀ (wt 2)</text>
+
+  <!-- WIRE 5: c1 (FA2 Carry) -> FA4 Input B (Orange - PURE DOWNWARD CASCADE) -->
+  <path d="M 400 350 L 480 350 L 480 600 L 600 600" stroke="#fb923c" stroke-width="2" fill="none" marker-end="url(#arr-orange)"/>
+  <circle cx="400" cy="350" r="3" fill="#fb923c"/>
+  <rect x="460" y="450" width="60" height="18" rx="4" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+  <text x="490" y="463" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">c₁ (wt 2)</text>
+
+  <!-- WIRE 6: c2 (FA3 Carry) -> FA4 Input Cin (Orange - DROPS FROM FA3 DOWN TO FA4) -->
+  <path d="M 790 300 L 830 300 L 830 470 L 560 470 L 560 625 L 600 625" stroke="#fb923c" stroke-width="2.5" fill="none" marker-end="url(#arr-orange)"/>
+  <circle cx="790" cy="300" r="3" fill="#fb923c"/>
+  <rect x="800" y="380" width="65" height="18" rx="4" fill="#0f172a" stroke="#fb923c" stroke-width="1"/>
+  <text x="832" y="393" font-size="10" font-weight="bold" fill="#fb923c" text-anchor="middle">c₂ nhớ xuống</text>
+
+  <!-- ==================== OUTPUT RESULT PINS (RIGHT) ==================== -->
+  
+  <!-- S0 OUT (BIT 0 - LSB) -->
+  <g transform="translate(1000, 245)">
+    <circle cx="30" cy="0" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    <text x="30" y="6" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">S₀</text>
+    <text x="65" y="5" font-size="13" font-weight="bold" fill="#38bdf8">Bit 0 (LSB - Trọng số 2⁰ = 1)</text>
+  </g>
+  <path d="M 790 245 L 995 245" stroke="#38bdf8" stroke-width="3" fill="none" marker-end="url(#arr-blue)"/>
+
+  <!-- S1 OUT (BIT 1) -->
+  <g transform="translate(1000, 575)">
+    <circle cx="30" cy="0" r="20" fill="#0f172a" stroke="#fb923c" stroke-width="3"/>
+    <text x="30" y="6" font-size="16" font-weight="bold" fill="#fb923c" text-anchor="middle">S₁</text>
+    <text x="65" y="5" font-size="13" font-weight="bold" fill="#fb923c">Bit 1 (Trọng số 2¹ = 2)</text>
+  </g>
+  <path d="M 790 575 L 995 575" stroke="#fb923c" stroke-width="3" fill="none" marker-end="url(#arr-orange)"/>
+
+  <!-- S2 OUT (BIT 2 - MSB) -->
+  <g transform="translate(1000, 735)">
+    <circle cx="30" cy="0" r="20" fill="#0f172a" stroke="#4ade80" stroke-width="3"/>
+    <text x="30" y="6" font-size="16" font-weight="bold" fill="#4ade80" text-anchor="middle">S₂</text>
+    <text x="65" y="5" font-size="13" font-weight="bold" fill="#4ade80">Bit 2 (MSB - Trọng số 2² = 4)</text>
+  </g>
+  <!-- S2 Path drops cleanly into Lane 2 -->
+  <path d="M 790 625 L 870 625 L 870 735 L 995 735" stroke="#4ade80" stroke-width="3" fill="none" marker-end="url(#arr-green)"/>
+  <circle cx="790" cy="625" r="3" fill="#4ade80"/>
+  <rect x="880" y="670" width="75" height="18" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="1"/>
+  <text x="917" y="683" font-size="10" font-weight="bold" fill="#4ade80" text-anchor="middle">S₂ (Carry Cuối)</text>
+
+</svg>

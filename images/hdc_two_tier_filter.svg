@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%" style="background: #0b1220; border-radius: 16px; font-family: 'Inter', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="cardBg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329" />
+      <stop offset="100%" stop-color="#070b14" />
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="glowCyan2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowGreen2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Card Border -->
+  <rect x="2" y="2" width="956" height="516" rx="14" fill="url(#cardBg2)" stroke="rgba(0, 200, 255, 0.25)" stroke-width="1.5" />
+
+  <!-- Header Banner -->
+  <g transform="translate(40, 28)">
+    <rect x="0" y="0" width="168" height="24" rx="6" fill="rgba(0, 200, 255, 0.12)" stroke="#00c8ff" stroke-width="1" />
+    <text x="84" y="16" fill="#00c8ff" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="1">LOGIC PHẦN CỨNG HDC</text>
+    
+    <text x="180" y="17" fill="#f8fafc" font-size="16" font-weight="800" letter-spacing="0.5">BỘ LỌC 2 TẦNG: NGƯỠNG ĐIỂM SÀN (S₁) &amp; BIÊN ĐỘ PHÂN VÂN (Δ)</text>
+    <text x="180" y="34" fill="#94a3b8" font-size="12">Phương trình logic khối hdc_decision_arbiter: UNCERTAINTY_FLAG = (S₁ &lt; 7.500) OR ((S₁ - S₂) &lt; 500)</text>
+  </g>
+
+  <!-- ==================== FLOW NODES ==================== -->
+
+  <!-- 1. INPUT NODE (Top Center) -->
+  <g transform="translate(350, 75)">
+    <rect x="0" y="0" width="260" height="42" rx="8" fill="#1e293b" stroke="#00c8ff" stroke-width="1.5" filter="url(#glowCyan2)" />
+    <text x="130" y="26" fill="#00c8ff" font-size="12.5" font-weight="800" text-anchor="middle">📥 VECTOR TRUY VẤN q (10.000 BIT)</text>
+  </g>
+
+  <!-- Arrow down to PE Mesh -->
+  <line x1="480" y1="117" x2="480" y2="140" stroke="#00c8ff" stroke-width="2" marker-end="url(#arrowCyan)" />
+  <polygon points="480,143 475,133 485,133" fill="#00c8ff" />
+
+  <!-- 2. COMPUTATION NODE: PE Mesh -->
+  <g transform="translate(300, 145)">
+    <rect x="0" y="0" width="360" height="50" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+    <text x="180" y="22" fill="#e2e8f0" font-size="11.5" font-weight="700" text-anchor="middle">Mảng PE Mesh XOR &amp; PopCount song song</text>
+    <text x="180" y="38" fill="#38bdf8" font-size="11" font-weight="600" text-anchor="middle">Tính S₁ (Top-1 cao nhất) &amp; S₂ (Top-2 cao nhì)</text>
+  </g>
+
+  <!-- Arrow down to Tier 1 -->
+  <line x1="480" y1="195" x2="480" y2="225" stroke="#94a3b8" stroke-width="2" />
+  <polygon points="480,228 475,218 485,218" fill="#94a3b8" />
+
+  <!-- 3. TIER 1 DECISION GATE: S1 < 75%? -->
+  <g transform="translate(340, 230)">
+    <rect x="0" y="0" width="280" height="48" rx="10" fill="#312e81" stroke="#818cf8" stroke-width="1.8" />
+    <text x="140" y="20" fill="#c7d2fe" font-size="11" font-weight="700" text-anchor="middle">TẦNG 1: KIỂM TRA ĐIỂM SÀN</text>
+    <text x="140" y="38" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">S₁ &lt; 75,0% (7.500 bit)?</text>
+  </g>
+
+  <!-- Branch 1: CÓ (Left -> Rejection Box) -->
+  <line x1="340" y1="254" x2="220" y2="254" stroke="#f43f5e" stroke-width="2" />
+  <polygon points="217,254 227,249 227,259" fill="#f43f5e" />
+  <rect x="250" y="238" width="50" height="18" rx="4" fill="#881337" />
+  <text x="275" y="251" fill="#ffe4e6" font-size="10.5" font-weight="800" text-anchor="middle">CÓ</text>
+
+  <!-- Branch 1 Outcome: TỪ CHỐI TẦNG 1 (Left Box) -->
+  <g transform="translate(30, 218)">
+    <rect x="0" y="0" width="185" height="135" rx="10" fill="rgba(225, 29, 72, 0.12)" stroke="#f43f5e" stroke-width="1.8" />
+    <text x="92" y="24" fill="#fda4af" font-size="12" font-weight="800" text-anchor="middle">TỪ CHỐI NGAY LẬP TỨC</text>
+    <text x="92" y="42" fill="#fb7185" font-size="10.5" font-weight="700" text-anchor="middle">Mẫu rác / Nhiễu / OOD</text>
+    <line x1="20" y1="52" x2="165" y2="52" stroke="rgba(244, 63, 94, 0.3)" stroke-width="1" />
+    <text x="92" y="70" fill="#ffe4e6" font-size="10" font-weight="600" text-anchor="middle">• UNCERTAINTY = 1</text>
+    <text x="92" y="88" fill="#ffe4e6" font-size="10" font-weight="600" text-anchor="middle">• bram_we = 0 (Khóa BRAM)</text>
+    <text x="92" y="106" fill="#ffe4e6" font-size="10" font-weight="600" text-anchor="middle">• pred_valid = 0 (Bỏ qua)</text>
+    <text x="92" y="124" fill="#94a3b8" font-size="9" text-anchor="middle">Triệt tiêu báo động nhầm</text>
+  </g>
+
+  <!-- Branch 2: KHÔNG (Down -> Tier 2 Gate) -->
+  <line x1="480" y1="278" x2="480" y2="310" stroke="#10b981" stroke-width="2" />
+  <polygon points="480,313 475,303 485,303" fill="#10b981" />
+  <rect x="490" y="284" width="70" height="18" rx="4" fill="#064e3b" />
+  <text x="525" y="297" fill="#a7f3d0" font-size="10" font-weight="800" text-anchor="middle">KHÔNG (≥75%)</text>
+
+  <!-- 4. TIER 2 DECISION GATE: Delta = S1 - S2 < 5%? -->
+  <g transform="translate(340, 315)">
+    <rect x="0" y="0" width="280" height="50" rx="10" fill="#78350f" stroke="#f59e0b" stroke-width="1.8" />
+    <text x="140" y="20" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">TẦNG 2: KIỂM TRA PHÂN VÂN</text>
+    <text x="140" y="39" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">Δ = (S₁ - S₂) &lt; 5% (500 bit)?</text>
+  </g>
+
+  <!-- Branch 2.1: CÓ (Left -> Ambiguity Rejection Box) -->
+  <line x1="340" y1="340" x2="220" y2="340" stroke="#f59e0b" stroke-width="2" />
+  <polygon points="217,340 227,335 227,345" fill="#f59e0b" />
+  <rect x="245" y="324" width="60" height="18" rx="4" fill="#78350f" />
+  <text x="275" y="337" fill="#fef3c7" font-size="10" font-weight="800" text-anchor="middle">CÓ (&lt; 5%)</text>
+
+  <!-- Branch 2.1 Outcome: TẠM HOÃN QUYẾT ĐỊNH (Bottom Left Box) -->
+  <g transform="translate(30, 370)">
+    <rect x="0" y="0" width="280" height="120" rx="10" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1.8" />
+    <text x="140" y="24" fill="#fde68a" font-size="12" font-weight="800" text-anchor="middle">TẠM HOÃN QUYẾT ĐỊNH</text>
+    <text x="140" y="42" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle">Nhập nhằng giữa 2 lớp (Cúi vs Ngồi)</text>
+    <line x1="20" y1="52" x2="260" y2="52" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1" />
+    <text x="140" y="70" fill="#fef3c7" font-size="10" font-weight="600" text-anchor="middle">• UNCERTAINTY = 1</text>
+    <text x="140" y="88" fill="#fef3c7" font-size="10" font-weight="600" text-anchor="middle">• Khóa ghi bram_we = 0</text>
+    <text x="140" y="106" fill="#cbd5e1" font-size="10" text-anchor="middle">Tích lũy cửa sổ thời gian (Temporal 150 ms)</text>
+  </g>
+
+  <!-- Branch 2.2: KHÔNG (Right/Down -> Validation & Learning) -->
+  <line x1="620" y1="340" x2="680" y2="340" stroke="#10b981" stroke-width="2" />
+  <line x1="680" y1="340" x2="680" y2="370" stroke="#10b981" stroke-width="2" />
+  <polygon points="680,373 675,363 685,363" fill="#10b981" />
+  <rect x="635" y="324" width="75" height="18" rx="4" fill="#064e3b" />
+  <text x="672" y="337" fill="#a7f3d0" font-size="10" font-weight="800" text-anchor="middle">KHÔNG (Δ≥5%)</text>
+
+  <!-- 5. FINAL ACCEPTANCE BOX (Bottom Right) -->
+  <g transform="translate(370, 370)">
+    <rect x="0" y="0" width="550" height="120" rx="10" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="2" filter="url(#glowGreen2)" />
+    
+    <g transform="translate(20, 16)">
+      <circle cx="16" cy="16" r="16" fill="#059669" />
+      <text x="16" y="22" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle">✓</text>
+      
+      <text x="44" y="16" fill="#6ee7b7" font-size="13" font-weight="800">XÁC NHẬN NHẬN DIỆN THÀNH CÔNG (pred_valid = 1)</text>
+      <text x="44" y="34" fill="#a7f3d0" font-size="11">Phân định dứt khoát nhãn hành động với độ tin cậy vượt trội</text>
+    </g>
+
+    <line x1="20" y1="62" x2="530" y2="62" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1" />
+
+    <!-- Sub-case A: Dị biệt -->
+    <g transform="translate(30, 72)">
+      <rect x="0" y="0" width="225" height="36" rx="6" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="1" />
+      <text x="12" y="15" fill="#67e8f9" font-size="10.5" font-weight="800">75,0% ≤ S₁ &lt; 90,0% (DỊ BIỆT)</text>
+      <text x="12" y="28" fill="#e0f2fe" font-size="9.5">Cấp 1 ô nhớ BRAM trống để học</text>
+    </g>
+
+    <!-- Sub-case B: Quen thuộc -->
+    <g transform="translate(285, 72)">
+      <rect x="0" y="0" width="235" height="36" rx="6" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1" />
+      <text x="12" y="15" fill="#a7f3d0" font-size="10.5" font-weight="800">S₁ ≥ 90,0% (QUEN THUỘC)</text>
+      <text x="12" y="28" fill="#e0f2fe" font-size="9.5">Fine-tune tại chỗ bằng Bundling</text>
+    </g>
+  </g>
+</svg>

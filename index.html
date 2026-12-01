@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Nghiên Cứu Khoa Học: ImageHD trên FPGA &amp; ASIC</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'mermaid|mermaid-box'
+      },
+      startup: { typeset: false }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'default',
+        themeVariables: {
+          darkMode: false,
+          background: '#FFFFFF',
+          primaryColor: '#EEF4FF',
+          primaryBorderColor: '#1D4ED8',
+          primaryTextColor: '#0C1222',
+          lineColor: '#1D4ED8',
+          secondaryColor: '#F6F8FA',
+          tertiaryColor: '#EDF1F5',
+          clusterBkg: '#F6F8FA',
+          clusterBorder: '#C2CBD6',
+          titleColor: '#0C1222',
+          edgeLabelBackground: '#FFFFFF',
+          nodeTextColor: '#0C1222',
+          fontFamily: "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif",
+          fontSize: '14px'
+        },
+        flowchart: {
+          curve: 'basis',
+          htmlLabels: true,
+          useMaxWidth: true
+        }
+      });
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="read-progress-bar" aria-hidden="true"></div>
+
+  <header class="top-nav" id="top-nav">
+    <div class="top-nav-inner">
+      <a href="#week-2" class="nav-wordmark" onclick="WebReport.switchWeek(2); WebReport.scrollToTop(); return false;">ImageHD Research</a>
+
+      <nav class="session-tabs-container" id="session-tabs-container" role="tablist" aria-label="Điều hướng tuần nghiên cứu">
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-0" onclick="WebReport.switchWeek(0)">Tuần 01 · Thuật toán</button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-1" onclick="WebReport.switchWeek(1)">Tuần 02 · Radar Glasgow</button>
+        <button type="button" role="tab" aria-selected="true" class="session-tab-btn active" id="tab-btn-week-2" onclick="WebReport.switchWeek(2)">Tuần 03 · K-Means RTL</button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-3" onclick="WebReport.switchWeek(3)">Bài báo gốc</button>
+      </nav>
+
+      <div class="nav-utilities">
+        <span class="nav-date" id="nav-scope-tag">Cyclone V FPGA · Lộ trình Sky130</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="broadsheet-header report-hero intro-cover" id="report-intro" aria-label="Giới thiệu tổng quan đề tài">
+      <div class="intro-split">
+        <div class="intro-copy">
+          <p class="intro-eyebrow" id="intro-eyebrow">BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE</p>
+          <h1 class="main-title">Hệ thống ImageHD trên FPGA &amp; ASIC</h1>
+          <p class="intro-lead" id="active-week-meta">
+            Kiến trúc học liên tục siêu nhẹ dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP triển khai thực tế trên Intel Cyclone V FPGA (lộ trình hướng tới ASIC SkyWater 130nm).
+          </p>
+          <div class="intro-actions">
+            <button type="button" class="intro-btn-primary" id="btn-start-reading" onclick="WebReport.scrollToWorkspace()">Bắt đầu đọc báo cáo ↓</button>
+            <button type="button" class="intro-btn-secondary" id="btn-open-paper-reader" onclick="WebReport.switchWeek(3, true)">Xem bài báo gốc →</button>
+          </div>
+        </div>
+
+        <figure class="intro-visual-frame">
+          <img src="images/hero_light_2_wafer.png" alt="Phiến tinh thể silicon wafer và bare die ánh xanh cobalt trong khay gốm trắng phòng sạch" />
+          <figcaption class="intro-visual-caption">
+            <span>Cleanroom Silicon Wafer</span>
+            <span id="intro-caption-spec">60.74 MHz · 0 DSP Silicon Core</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-deck" id="kpi-deck" aria-label="Chỉ số nổi bật"></div>
+    </section>
+
+    <div class="editorial-workspace" id="editorial-workspace">
+      <aside class="master-toc-card" id="master-toc-container" aria-label="Mục lục">
+        <div class="master-toc-header">
+          <h2 class="master-toc-title" id="master-toc-title">Mục lục</h2>
+        </div>
+        <div class="master-toc-content" id="master-toc-list"></div>
+      </aside>
+
+      <div id="chapters-stream-container" class="reading-stream">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+
+    <hr class="header-divider" style="display:none;" />
+
+    <!-- BILINGUAL SCIENTIFIC PAPER READER (USC 2024 & GLASGOW 2022) -->
+    <section class="bilingual-paper-reader-section" id="bilingual-paper-reader-section" style="display: none;">
+      <div class="paper-controls-card">
+        <div class="paper-switcher-bar">
+          <div class="paper-tab-buttons" id="paper-tab-buttons"></div>
+          <div class="paper-meta-badge" id="paper-meta-badge"></div>
+        </div>
+
+        <div class="paper-toolbar-grid">
+          <div class="toolbar-nav-group">
+            <button type="button" class="paper-btn btn-nav" id="btn-paper-prev-page" onclick="WebReport.goToPrevPage()" title="Phím tắt: [←]">◀ Trước</button>
+            <div class="page-select-wrap">
+              <select id="paper-page-select" class="paper-page-select" aria-label="Chọn trang" onchange="WebReport.goToPage(parseInt(this.value))"></select>
+            </div>
+            <button type="button" class="paper-btn btn-nav" id="btn-paper-next-page" onclick="WebReport.goToNextPage()" title="Phím tắt: [→]">Tiếp ▶</button>
+            <span class="page-counter-pill" id="page-counter-pill">Trang 1 / 10</span>
+          </div>
+
+          <div class="toolbar-tools-group">
+            <button type="button" class="paper-btn btn-trigger-search" id="btn-trigger-search" onclick="WebReport.togglePdfSearch()" title="Tra cứu trong tài liệu [Ctrl+F]">Tra cứu [Ctrl+F]</button>
+
+            <div class="zoom-controls">
+              <button type="button" class="paper-btn btn-icon" onclick="WebReport.changePdfZoom(-0.15)" title="Thu nhỏ PDF" aria-label="Thu nhỏ PDF">−</button>
+              <span class="zoom-level-pill" id="zoom-level-pill" onclick="WebReport.resetPdfZoom()" title="Đặt lại 100%">100%</span>
+              <button type="button" class="paper-btn btn-icon" onclick="WebReport.changePdfZoom(0.15)" title="Phóng to PDF" aria-label="Phóng to PDF">+</button>
+            </div>
+
+            <button type="button" class="paper-btn btn-fit-preset" onclick="WebReport.fitPdfWidth()" title="Căn vừa chiều rộng màn hình">↔ Vừa rộng</button>
+            <button type="button" class="paper-btn btn-fit-preset" onclick="WebReport.fitPdfPage()" title="Căn trọn 1 trang trên màn hình">↕ Vừa trang</button>
+            <button type="button" class="paper-btn btn-toggle-hotspots active" id="btn-toggle-hotspots" onclick="WebReport.toggleHotspots()" title="Bật/Tắt viền khối chữ tương tác">Khối chữ</button>
+            <button type="button" class="paper-btn btn-fullscreen-toggle" id="btn-fullscreen-toggle" onclick="WebReport.togglePdfFullscreen()" title="Toàn màn hình [F hoặc Esc]">
+              <span id="fs-btn-icon">⛶</span> <span id="fs-btn-text">Toàn màn hình [F]</span>
+            </button>
+            <a id="btn-native-pdf-link" class="paper-btn btn-pdf-link" href="baibao.pdf" target="_blank" rel="noopener noreferrer" title="Mở tệp PDF gốc trong tab mới">PDF Gốc ↗</a>
+          </div>
+        </div>
+
+        <div class="paper-quick-chips-row">
+          <div class="quick-jump-chips" id="quick-jump-chips"></div>
+        </div>
+      </div>
+
+      <div class="pdf-viewer-main-canvas" id="pdf-viewer-main-canvas">
+        <div class="pdf-floating-search-bar" id="pdf-floating-search-bar" style="display: none;">
+          <input type="text" id="pdf-search-input" class="pdf-search-input" placeholder="Tìm trong tài liệu..." autocomplete="off" />
+          <span class="search-match-badge" id="search-match-badge">0/0</span>
+          <div class="search-bar-divider"></div>
+          <button type="button" class="search-bar-btn" id="btn-search-prev" onclick="WebReport.searchPrevMatch()" title="Kết quả trước [Shift+Enter]" aria-label="Kết quả trước">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </button>
+          <button type="button" class="search-bar-btn" id="btn-search-next" onclick="WebReport.searchNextMatch()" title="Kết quả tiếp theo [Enter]" aria-label="Kết quả tiếp theo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button type="button" class="search-bar-btn btn-close-search" id="btn-search-close" onclick="WebReport.closePdfSearch()" title="Đóng tìm kiếm [Esc]" aria-label="Đóng tìm kiếm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div class="pdf-fullscreen-island" id="pdf-fullscreen-island">
+          <div class="fs-island-group">
+            <span class="fs-island-badge" id="fs-island-paper-badge" onclick="WebReport.togglePaperSwitch()" title="Nhấp để đổi bài báo">USC 2024 ⇄</span>
+            <button type="button" class="fs-island-btn" onclick="WebReport.goToPrevPage()" title="Trang trước [←]">◀</button>
+            <span class="fs-island-page-counter" id="fs-island-page-counter">Trang 1 / 10</span>
+            <button type="button" class="fs-island-btn" onclick="WebReport.goToNextPage()" title="Trang tiếp [→]">▶</button>
+          </div>
+          <div class="fs-island-divider"></div>
+          <div class="fs-island-group">
+            <span class="fs-island-pill" id="fs-island-zoom-pill" onclick="WebReport.resetPdfZoom()" title="Đặt lại 100%">100%</span>
+            <button type="button" class="fs-island-btn" onclick="WebReport.fitPdfWidth()" title="Căn vừa chiều rộng">↔ Rộng</button>
+            <button type="button" class="fs-island-btn" onclick="WebReport.fitPdfPage()" title="Căn trọn 1 trang">↕ Trang</button>
+            <button type="button" class="fs-island-btn" onclick="WebReport.togglePdfSearch()" title="Tra cứu trong tài liệu [Ctrl+F]">Tìm</button>
+          </div>
+          <div class="fs-island-divider"></div>
+          <div class="fs-island-group">
+            <button type="button" class="fs-island-btn fs-island-exit" onclick="WebReport.exitPdfFullscreen()" title="Thoát toàn màn hình [Esc]">Thoát [Esc]</button>
+          </div>
+        </div>
+
+        <div class="pane-pdf-header">
+          <div class="pane-pdf-header-left">
+            <span class="pane-header-title">Bản gốc PDF (100% định dạng xuất bản)</span>
+            <span class="pane-header-meta" id="pdf-page-meta-info">150 DPI Vector Rasterization</span>
+          </div>
+          <div class="pane-pdf-header-right">
+            <span class="pane-header-hint">Bôi đen văn bản để mở ô dịch thuật học thuật</span>
+            <button type="button" class="paper-btn btn-exit-fs-mini" onclick="WebReport.exitPdfFullscreen()" title="Thoát toàn màn hình [Esc]">Thoát [Esc]</button>
+          </div>
+        </div>
+
+        <div class="pdf-scroll-canvas" id="pdf-scroll-canvas">
+          <div class="pdf-page-container" id="pdf-page-container">
+            <img id="pdf-page-img" class="pdf-page-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Trang bài báo gốc" loading="lazy" />
+            <div id="pdf-hotspots-layer" class="pdf-hotspots-layer"></div>
+            <div id="pdf-search-highlights-layer" class="pdf-search-highlights-layer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-pagination-strip" id="paper-pagination-strip"></div>
+    </section>
+
+    <footer class="report-final-footer">
+      <div class="footer-info">
+        <p class="footer-signoff-text">Báo cáo khoa học: Hệ thống học liên tục ImageHD trên FPGA &amp; ASIC SkyWater 130nm</p>
+      </div>
+      <button type="button" class="btn-back-to-top" onclick="WebReport.scrollToTop()">↑ Lên đầu trang</button>
+    </footer>
+  </main>
+
+  <aside class="floating-dock" aria-label="Điều khiển nhanh">
+    <button type="button" class="dock-btn" onclick="WebReport.scrollToTop()" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+    <button type="button" class="dock-btn" onclick="WebReport.openQuickTOC()" title="Mục lục" aria-label="Mở Mục lục">≡</button>
+  </aside>
+
+  <div id="quick-toc-modal" class="quick-toc-modal" onclick="WebReport.closeQuickTOC(event)">
+    <div class="quick-toc-drawer" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Mục lục chuyên đề">
+      <div class="drawer-header">
+        <div class="drawer-title">Mục lục chuyên đề</div>
+        <button type="button" class="drawer-close-btn" onclick="WebReport.closeQuickTOC()" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="drawer-body" id="quick-toc-drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="img-lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
+    <img id="lightbox-img-element" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Phóng to sơ đồ" />
+    <div class="lightbox-hint">Cuộn chuột: Phóng to / Thu nhỏ · Kéo chuột: Di chuyển sơ đồ · ESC: Đóng</div>
+  </div>
+
+  <div id="floating-translation-hud" class="floating-translation-hud" style="display: none;">
+    <div class="hud-top-bar" id="hud-header">
+      <div class="hud-top-left">
+        <span class="hud-box-label">Dịch nghĩa theo ngữ cảnh học thuật:</span>
+      </div>
+      <div class="hud-top-actions">
+        <button type="button" class="hud-btn-mini" id="hud-btn-copy" onclick="WebReport.copyHudTranslation()" title="Sao chép bản dịch">Sao chép</button>
+        <button type="button" class="hud-btn-mini hud-btn-close" onclick="WebReport.closeTranslationHud()" title="Đóng [Esc]" aria-label="Đóng">&times;</button>
+      </div>
+    </div>
+    <div class="hud-trans-text" id="hud-trans-text">...</div>
+    <div id="hud-source-text" style="display: none;"></div>
+    <div id="hud-page-tag" style="display: none;"></div>
+  </div>
+
+  <script src="report_data.js"></script>
+  <script src="papers_data.js"></script>
+  <script src="accum_sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

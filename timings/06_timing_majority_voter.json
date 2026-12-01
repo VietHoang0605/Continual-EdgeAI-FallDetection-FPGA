@@ -1,0 +1,53 @@
+{
+  "head": {
+    "text": "majority_voter.sv — 0-Cycle Voter (2*C >= N_k), Word 78 Mask & Empty"
+  },
+  "signal": [
+    {
+      "name": "valid_in",
+      "wave": "01...0"
+    },
+    {
+      "name": "is_last_word",
+      "wave": "0..10."
+    },
+    {
+      "name": "cluster_sample_count[6:0]",
+      "wave": "x==29x",
+      "data": [
+        "N=5",
+        "N=4",
+        "N=4",
+        "N=0"
+      ]
+    },
+    {
+      "name": "bit_counts_in[895:0]",
+      "wave": "x===9x",
+      "data": [
+        "C>=3",
+        "C=2*",
+        "C_W78",
+        "0"
+      ]
+    },
+    {
+      "name": "new_centroid_valid",
+      "wave": "01..0."
+    },
+    {
+      "name": "empty_cluster",
+      "wave": "0...10"
+    },
+    {
+      "name": "new_centroid_word[127:0]",
+      "wave": "x3329x",
+      "data": [
+        "V_W0",
+        "TIE=1",
+        "0..LSB16",
+        "0"
+      ]
+    }
+  ]
+}

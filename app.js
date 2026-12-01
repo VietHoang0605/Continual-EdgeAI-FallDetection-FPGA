@@ -81,7 +81,7 @@ const WebReport = (function () {
 
     const eyebrowEl = document.getElementById('intro-eyebrow');
     if (eyebrowEl) {
-      eyebrowEl.textContent = 'BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE';
+      eyebrowEl.textContent = 'BÁO CÁO NGHIÊN CỨU KHOA HỌC · EDGE AI & FPGA';
     }
 
     const introCopyMap = {
@@ -94,7 +94,7 @@ const WebReport = (function () {
         spec: 'FMCW 5.8 GHz · 88.30% Accuracy',
       },
       2: {
-        lead: 'Kiến trúc học liên tục siêu nhẹ dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP triển khai thực tế trên Intel Cyclone V FPGA (lộ trình hướng tới ASIC SkyWater 130nm).',
+        lead: 'Thiết bị AI tại biên tự học liên tục phát hiện té ngã dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP triển khai thực tế trên Intel Cyclone V FPGA (lộ trình hướng tới ASIC SkyWater 130nm).',
         spec: '60.74 MHz · 0 DSP Silicon Core',
       },
     };
@@ -122,7 +122,7 @@ const WebReport = (function () {
 
     const eyebrowEl = document.getElementById('intro-eyebrow');
     if (eyebrowEl) {
-      eyebrowEl.textContent = 'BÁO CÁO NGHIÊN CỨU KHOA HỌC · IMAGEHD HARDWARE';
+      eyebrowEl.textContent = 'BÁO CÁO NGHIÊN CỨU KHOA HỌC · EDGE AI & FPGA';
     }
 
     const metaEl = document.getElementById('active-week-meta');

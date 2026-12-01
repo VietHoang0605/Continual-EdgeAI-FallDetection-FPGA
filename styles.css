@@ -220,13 +220,14 @@ canvas {
 
 .main-title {
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--text-heading);
   margin-bottom: 16px;
-  max-width: 20ch;
+  max-width: 19ch;
+  overflow-wrap: break-word;
 }
 
 .intro-lead {
@@ -2717,7 +2718,7 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
 
 
 /* ================== RESPONSIVE BREAKPOINTS ================== */
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .top-nav-inner {
     padding: 10px 24px;
     flex-wrap: wrap;
@@ -2775,6 +2776,10 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
   }
   .top-nav-inner {
     padding: 10px 16px;
+  }
+  .nav-wordmark {
+    white-space: normal;
+    font-size: 0.9375rem;
   }
   .session-tabs-container {
     gap: 2px;

@@ -43,7 +43,7 @@
   <line x1="58" y1="208" x2="268" y2="208" stroke="#e11d48" stroke-opacity="0.35" stroke-width="1"/>
   <text x="163.0" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Tối đa MAX_SAMPLES = 64</text>
   <text x="163.0" y="243" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Mỗi vector D = 10.000-bit</text>
-  <text x="163.0" y="260" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Bus nạp DMA: 128-bit × 79 từ</text>
+  <text x="163.0" y="260" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Bus DMA: 79 word (128-bit)</text>
   <text x="163.0" y="277" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#1e293b">Word 78 giữ 16 bit [15:0]</text>
 <rect x="413" y="165" width="195" height="130" rx="8" fill="#d8ecfe" stroke="#0284c7" stroke-width="1.8" filter="url(#boxShadow)"/>
   <text x="510.5" y="187" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">1. Khoảng Cách Hamming</text>
@@ -86,9 +86,9 @@
   <text x="1502.5" y="324" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Báo hiệu hội tụ về SoC</text>
   <text x="1502.5" y="341" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Cờ trạng thái AXI4-Lite</text>
   <path d="M 280 230 L 413 230" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
-<rect x="304.0" y="211.0" width="84" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
+<rect x="300.0" y="211.0" width="92" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
   <text x="346.0" y="227.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Bus 128b</text>
-  <text x="346.0" y="241.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 từ/mẫu</text>
+  <text x="346.0" y="241.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 word/mẫu</text>
   <path d="M 608 230 L 635 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
   <path d="M 830 230 L 857 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
   <path d="M 1052 230 L 1079 230" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
@@ -98,7 +98,7 @@
   <path d="M 1264 206 L 1393 206" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
 <rect x="1282.0" y="187.0" width="92" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
   <text x="1328.0" y="203.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">Proto Stream</text>
-  <text x="1328.0" y="217.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 từ/tâm</text>
+  <text x="1328.0" y="217.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">79 word/tâm</text>
   <path d="M 1264 265 L 1325 265 L 1325 321 L 1393 321" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-orange)"/>
 <rect x="1279.0" y="309.0" width="92" height="24" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.1"/>
   <text x="1325.0" y="325.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">irq_done = 1</text>

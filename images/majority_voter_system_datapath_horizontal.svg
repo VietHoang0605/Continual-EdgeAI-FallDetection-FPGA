@@ -15,7 +15,7 @@
     <text x="28" y="34" font-size="17" font-weight="800" fill="#0f172a">VỊ TRÍ &amp; LUỒNG DỮ LIỆU TƯƠNG TÁC HỆ THỐNG: MODULE MAJORITY_VOTER.SV (BỐ CỤC NGANG)</text>
     <circle cx="34" cy="52" r="2.5" fill="#0f172a"/>
     <line x1="44" y1="52" x2="78" y2="52" stroke="#0284c7" stroke-width="3"/>
-    <text x="86" y="56" font-size="12" font-weight="700" fill="#0f172a">Đường màu xanh nét liền đậm: Mảng Đếm 896-bit Vào &amp; Từ Tâm Cụm Mới 128-bit Ra (0-Cycle)</text>
+    <text x="86" y="56" font-size="12" font-weight="700" fill="#0f172a">Đường màu xanh nét liền đậm: Mảng Đếm 896-bit Vào &amp; Word (128-bit) Tâm Cụm Mới Ra (0-Cycle)</text>
     <circle cx="34" cy="72" r="2.5" fill="#0f172a"/>
     <line x1="44" y1="72" x2="78" y2="72" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/>
     <text x="86" y="76" font-size="12" font-weight="600" fill="#334155">Đường màu cam nét đứt: Tín Hiệu Đồng Pha Word 78, Cờ Ghi (wr_en) &amp; Cảnh Báo Cụm Rỗng</text>

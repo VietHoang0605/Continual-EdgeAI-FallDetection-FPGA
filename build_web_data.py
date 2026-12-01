@@ -263,21 +263,21 @@ flowchart TD
 
 TIMING_MAP = {
     "BAO_CAO_KY_THUAT_SAMPLE_RAM.md": ("01_timing_sample_ram", "sample_ram.sv",
-        "Ghi Burst DMA <code>1</code> từ/clk; địa chỉ <code>&gt;= 5056</code> bị khóa (<code>IGN</code>). <code>rd_valid</code> và <code>sample_word[127:0]</code> xuất đồng pha sau <code>rd_en</code> đúng <code>+1 clk</code>."),
+        "Ghi Burst DMA 1 word (128-bit)/clk; địa chỉ &gt;= 5056 bị khóa (<code>IGN</code>). Hai tín hiệu <code>rd_valid</code> và <code>sample_word</code> xuất đồng pha sau <code>rd_en</code> đúng +1 clk."),
     "BAO_CAO_KY_THUAT_CENTROID_RAM.md": ("02_timing_centroid_ram", "centroid_ram.sv",
-        "Khi <code>active_bank=0</code>: ghi Bank 1, đọc song song B0 (<code>centroid_word</code>) và B1 (<code>standby_rd_data</code>) sau <code>+1 clk</code>. Xung <code>bank_swap</code> (<code>1 clk</code>) đảo <code>active_bank</code> ở cạnh lên kế tiếp."),
+        "Khi <code>active_bank</code> = 0: ghi Bank 1, đọc song song B0 (<code>centroid_word</code>) và B1 (<code>standby_rd_data</code>) sau +1 clk. Xung <code>bank_swap</code> (1 clk) đảo <code>active_bank</code> ở cạnh lên kế tiếp."),
     "BAO_CAO_KY_THUAT_DISTANCE_ENGINE.md": ("03_timing_distance_engine", "distance_engine.sv",
-        "<code>word_dist[7:0]</code> tổ hợp <code>0</code> chu kỳ; <code>accum_clr</code> nạp đè Word 0, <code>accum_en</code> cộng dồn Word 1..78. Tại Word 78 (<code>is_last_word=1</code>) che <code>112</code> bit cao; <code>total_dist</code> giữ ổn định khi <code>accum_en=0</code>."),
+        "Ngõ ra <code>word_dist</code> tổ hợp 0 chu kỳ; <code>accum_clr</code> nạp đè Word 0 (128-bit), <code>accum_en</code> cộng dồn Word 1..78 (128-bit). Tại Word 78 (128-bit) khi <code>is_last_word</code> = 1, 112 bit cao bị che về 0; <code>total_dist</code> giữ ổn định khi <code>accum_en</code> = 0."),
     "BAO_CAO_KY_THUAT_MIN_COMPARATOR.md": ("04_timing_min_comparator", "min_comparator.sv",
-        "Tổ hợp thuần <code>0</code> chu kỳ (không <code>clk</code>/<code>rst_n</code>). Các ô vàng (<code>C1*</code>, <code>C0*</code>, <code>C2*</code>) minh họa phá hòa luôn chọn cụm có chỉ số nhỏ hơn."),
+        "Mạch tổ hợp thuần 0 chu kỳ (không <code>clk</code>/<code>rst_n</code>). Các ô vàng (<code>C1*</code>, <code>C0*</code>, <code>C2*</code>) minh họa phá hòa &lt;= luôn chọn cụm có chỉ số nhỏ hơn."),
     "BAO_CAO_KY_THUAT_MAJORITY_ACCUM_BANK.md": ("05_timing_majority_accum_bank", "majority_accum_bank.sv",
-        "<code>clear_start</code> quét xóa <code>316</code> ô rồi phát <code>clear_done</code> (<code>1 clk</code>); RMW <code>1</code> từ/clk không stall. <code>read_valid</code>, <code>bit_counts_out</code>, <code>cluster_sample_count</code> xuất sau <code>read_en</code> đúng <code>+1 clk</code>."),
+        "Xung <code>clear_start</code> quét xóa 316 word (896-bit) rồi phát <code>clear_done</code> (1 clk); RMW 1 word (128-bit)/clk không stall. Các tín hiệu <code>read_valid</code>, <code>bit_counts_out</code> và <code>cluster_sample_count</code> xuất sau <code>read_en</code> đúng +1 clk."),
     "BAO_CAO_KY_THUAT_MAJORITY_VOTER.md": ("06_timing_majority_voter", "majority_voter.sv",
-        "Tổ hợp <code>0</code> chu kỳ: ngưỡng <code>2*C &gt;= N_k</code>, phá hòa <code>TIE=1</code>, che <code>112</code> bit cao tại Word 78. Cụm rỗng (<code>N=0</code>) khóa <code>new_centroid_valid=0</code> và dựng <code>empty_cluster=1</code>."),
+        "Mạch tổ hợp 0 chu kỳ: ngưỡng 2·C &gt;= N_k, phá hòa ưu tiên bit 1 (<code>TIE=1</code>), che 112 bit cao tại Word 78 (128-bit). Cụm rỗng (N_k = 0) khóa <code>new_centroid_valid</code> = 0 và dựng <code>empty_cluster</code> = 1."),
     "BAO_CAO_KY_THUAT_KMEANS_FSM.md": ("07_timing_kmeans_fsm", "kmeans_fsm.sv",
-        "<code>start</code> kích <code>busy=1</code> ở <code>INIT</code>; <code>centroid_bank_swap</code> cuối <code>INIT</code> và <code>CONV</code>; nhánh <code>EMP</code> khi <code>empty_cluster_flag=1</code>. Rời <code>DONE</code> về <code>IDLE</code>: <code>busy=0</code>, <code>done</code>/<code>irq_done</code> đúng <code>1 clk</code>."),
+        "Xung <code>start</code> kích <code>busy</code> = 1 ở <code>S_INIT_CENTROIDS</code>; hai xung <code>centroid_bank_swap</code> ở cuối pha Init và Converge; nhánh <code>S_HANDLE_EMPTY</code> khi <code>empty_cluster_flag</code> = 1. Rời <code>S_DONE</code> về <code>S_IDLE</code>: <code>busy</code> = 0, <code>done</code>/<code>irq_done</code> đúng 1 clk."),
     "BAO_CAO_KY_THUAT_TOP_KMEANS.md": ("08_timing_top_kmeans", "top_kmeans.sv (kmeans_core)",
-        "Nạp Burst, <code>start</code> chốt <code>num_samples</code> (bỏ qua <code>start</code> khi <code>busy=1</code>); Backpressure <code>proto_stream_ready=0</code> giữ nguyên <code>P0[1]</code>. Kết phiên: <code>busy=0</code>, <code>done</code>/<code>irq_done</code> <code>1 clk</code>, chốt <code>iter_count</code> và <code>final_inertia</code>."),
+        "Nạp Burst word (128-bit), <code>start</code> chốt <code>num_samples</code> (bỏ qua <code>start</code> khi <code>busy</code> = 1); Backpressure <code>proto_stream_ready</code> = 0 giữ nguyên word (128-bit) <code>P0[1]</code>. Kết phiên: <code>busy</code> = 0, <code>done</code>/<code>irq_done</code> 1 clk, chốt <code>iter_count</code> và <code>final_inertia</code>."),
 }
 
 TIMING_SRC_DIR = os.path.join(web_dir, "timings")
@@ -529,8 +529,9 @@ def process_file(fpath, fname, week_num=1):
     # Wrap tables in responsive div
     html_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', html_body, flags=re.DOTALL)
 
-    # Highlight terms
-    html_body = highlight_terms(html_body)
+    # Keep Week 3 clean of green/blue inline badge noise; preserve highlight_terms for Weeks 1-2
+    if week_num != 3:
+        html_body = highlight_terms(html_body)
 
     return {
         "id": topic_id,

@@ -494,7 +494,7 @@
     <text x="700" y="538" font-size="10" fill="var(--chart-4,#c084fc)" class="mono">furthest_sample_id  [5:0]</text>
     <text x="700" y="556" font-size="10" fill="var(--chart-4,#c084fc)" class="mono">empty_cluster_map   [3:0]</text>
     <text x="700" y="574" font-size="10" fill="var(--chart-4,#c084fc)" class="mono">centroid_changed    (1b)</text>
-    <text x="700" y="596" font-size="9" fill="var(--muted-foreground,#94a3b8)">Đo lệch 316 từ: Active vs Standby Bank</text>
+    <text x="700" y="596" font-size="9" fill="var(--muted-foreground,#94a3b8)">Đo lệch 316 word (128-bit): Active vs Standby</text>
     <text x="700" y="614" font-size="9" fill="var(--muted-foreground,#94a3b8)">Theo dõi mẫu xa nhất phục vụ Auto-Reseed</text>
 
     <rect x="690" y="642" width="244" height="136" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
@@ -561,7 +561,7 @@
     <text x="1008" y="654" font-size="9.5" fill="var(--success,#10b981)" class="mono">stream_rd_pending  (1b nội bộ)</text>
     <text x="1008" y="671" font-size="9.5" fill="var(--success,#10b981)" class="mono">proto_stream_valid, proto_id[4:0]</text>
     <text x="1008" y="688" font-size="9.5" fill="var(--success,#10b981)" class="mono">proto_word_idx[6:0], _data[127:0]</text>
-    <text x="1008" y="705" font-size="9" fill="var(--muted-foreground,#94a3b8)">Xuất đủ 4×79 = 316 từ rồi sang S_DONE</text>
+    <text x="1008" y="705" font-size="9" fill="var(--muted-foreground,#94a3b8)">Xuất đủ 4×79 = 316 word (128-bit) → S_DONE</text>
 
     <rect x="998" y="722" width="120" height="22" rx="4" fill="var(--warning,#f59e0b)" fill-opacity="0.14" />
     <text x="1058" y="737" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warning,#f59e0b)" class="mono">always_ff · +rst_n</text>

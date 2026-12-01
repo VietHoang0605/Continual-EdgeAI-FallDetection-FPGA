@@ -63,7 +63,7 @@
         </div>
 
         <p style="font-size: 0.875rem; color: #526075; margin: 0 0 10px 0;">
-          Minh họa ý niệm: rút gọn hiển thị 10/10.000 bit để quan sát phép cộng từng làn; phần cứng RTL <code>majority_accum_bank.sv</code> thực thi song song 128 làn 7-bit qua pipeline RMW 2 chu kỳ trên 79 từ/mẫu.
+          Minh họa ý niệm: rút gọn hiển thị 10/10.000 bit để quan sát phép cộng từng làn; phần cứng RTL <code>majority_accum_bank.sv</code> thực thi song song 128 làn 7-bit qua pipeline RMW 2 chu kỳ trên 79 word (128-bit)/mẫu.
         </p>
 
         <div class="avsim-grid-scroll">

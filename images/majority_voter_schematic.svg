@@ -222,11 +222,11 @@
             <text x="700" y="283" font-size="11.5" font-weight="700" fill="var(--warning)">KHỐI 3: MẶT NẠ WORD 78 &amp; XUẤT</text>
 
             <rect x="700" y="302" width="250" height="44" rx="6" fill="var(--background)" stroke="var(--card-border)" />
-            <text x="710" y="320" font-size="10.5" font-weight="600" fill="var(--foreground)">Từ thường (W0..W77):</text>
+            <text x="710" y="320" font-size="10.5" font-weight="600" fill="var(--foreground)">Word (128-bit) W0..W77:</text>
             <text x="710" y="336" font-size="10" fill="var(--muted-foreground)">Xuất nguyên vẹn 128-bit đã biểu quyết</text>
 
             <rect x="700" y="354" width="250" height="54" rx="6" fill="var(--background)" stroke="var(--card-border)" />
-            <text x="710" y="372" font-size="10.5" font-weight="600" fill="var(--warning)">Từ cuối Word 78 (is_last_word = 1):</text>
+            <text x="710" y="372" font-size="10.5" font-weight="600" fill="var(--warning)">Word 78 (128-bit) (is_last_word = 1):</text>
             <text x="710" y="388" font-size="10" fill="var(--muted-foreground)">Giữ 16 bit thật [15:0];</text>
             <text x="710" y="401" font-size="10" fill="var(--muted-foreground)">Khóa 112 bit đệm cao [127:16] = 0</text>
 

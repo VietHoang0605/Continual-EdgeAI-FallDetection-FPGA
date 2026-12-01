@@ -306,7 +306,7 @@
     <!-- Port Đọc -->
     <rect x="720" y="336" width="270" height="72" rx="6" fill="var(--background,#0b1120)" stroke="var(--card-border,#1e293b)" />
     <text x="730" y="354" font-size="10.5" font-weight="600" fill="var(--chart-1,#38bdf8)">Port Đọc Đồng Bộ (1 chu kỳ clk):</text>
-    <text x="730" y="372" font-size="10" fill="var(--muted-foreground,#94a3b8)">Đọc từ mẫu tại địa chỉ bram_rd_addr</text>
+    <text x="730" y="372" font-size="10" fill="var(--muted-foreground,#94a3b8)">Đọc word (128-bit) mẫu tại bram_rd_addr</text>
     <text x="730" y="394" font-size="10" fill="var(--success,#10b981)" class="mono">Ghi ra: sample_word [127:0]</text>
 
     <!-- Bottom Badges -->

@@ -144,7 +144,7 @@
         <text x="12" y="24" font-size="11.5" font-weight="800" fill="#334155">THÔNG SỐ KỸ THUẬT:</text>
         <text x="12" y="46" font-size="10.5" fill="#475569">• Vector: <tspan font-weight="bold" fill="#0284c7">10.000 bit nhị phân</tspan></text>
         <text x="12" y="66" font-size="10.5" fill="#475569">• Bus rộng: <tspan font-weight="bold">128-bit/word</tspan></text>
-        <text x="12" y="86" font-size="10.5" fill="#475569">• Số từ: <tspan font-weight="bold">79 words</tspan> (0..78)</text>
+        <text x="12" y="86" font-size="10.5" fill="#475569">• Số word: <tspan font-weight="bold">79 words</tspan> (0..78)</text>
         <text x="12" y="106" font-size="10.5" fill="#475569">• Word 78: <tspan font-weight="bold" fill="#ea580c">16 bit thật + 112 bit 0</tspan></text>
         <text x="12" y="126" font-size="10.5" fill="#475569">• Cây Wallace: <tspan font-weight="bold" fill="#059669">7 tầng nén</tspan></text>
         <text x="12" y="146" font-size="10.5" fill="#475569">• Trễ Wallace: <tspan font-weight="bold">~2.1 ns</tspan></text>
@@ -220,7 +220,7 @@
         <rect x="0" y="0" width="300" height="120" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#node-shadow)"/>
         <text x="150" y="26" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">Bộ Điều Khiển Quét Địa Chỉ FSM</text>
         <line x1="20" y1="36" x2="280" y2="36" stroke="#e0f2fe" stroke-width="1.5"/>
-        <text x="150" y="56" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">• Bộ đếm từ: word_idx[6:0] (0 .. 78)</text>
+        <text x="150" y="56" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">• Bộ đếm word: word_idx[6:0] (0 .. 78)</text>
         <text x="150" y="76" font-size="11" fill="#475569" text-anchor="middle">• Phát địa chỉ đọc đồng bộ đến 2 BRAM</text>
         <text x="150" y="96" font-size="11" fill="#475569" text-anchor="middle">• Thời gian quét: Đúng 79 chu kỳ clock</text>
     </g>
@@ -237,12 +237,12 @@
     <!-- Timing diagram mini box -->
     <g transform="translate(10, 525)">
         <rect x="0" y="0" width="300" height="215" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1"/>
-        <text x="15" y="25" font-size="11.5" font-weight="800" fill="#0369a1">TIMING ĐỌC DỮ LIỆU TỪNG TỪ:</text>
+        <text x="15" y="25" font-size="11.5" font-weight="800" fill="#0369a1">TIMING ĐỌC TỪNG WORD (128-BIT):</text>
         <text x="15" y="52" font-size="11" fill="#0f172a">Nhịp 0: <tspan font-weight="bold" fill="#0284c7">Nạp Word 0</tspan> (Bits 0..127)</text>
         <text x="15" y="77" font-size="11" fill="#0f172a">Nhịp 1: <tspan font-weight="bold" fill="#0284c7">Nạp Word 1</tspan> (Bits 128..255)</text>
-        <text x="15" y="102" font-size="11" fill="#64748b">... Quét tuần tự 77 từ tiếp theo ...</text>
+        <text x="15" y="102" font-size="11" fill="#64748b">... Quét tuần tự 77 word (128-bit) ...</text>
         <text x="15" y="127" font-size="11" fill="#0f172a">Nhịp 77: <tspan font-weight="bold" fill="#0284c7">Nạp Word 77</tspan> (Bits 9856..9983)</text>
-        <text x="15" y="152" font-size="11" fill="#ea580c" font-weight="bold">Nhịp 78: Nạp Word 78 (Từ cuối cùng!)</text>
+        <text x="15" y="152" font-size="11" fill="#ea580c" font-weight="bold">Nhịp 78: Nạp Word 78 (Word cuối cùng!)</text>
         <text x="25" y="172" font-size="10.5" fill="#b45309">Chứa 16 bit thật (9984..9999)</text>
         <text x="25" y="190" font-size="10.5" fill="#b45309">+ 112 bit đệm rác ở [127:16]</text>
     </g>

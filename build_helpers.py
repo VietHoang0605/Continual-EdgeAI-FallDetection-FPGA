@@ -136,7 +136,7 @@ TOPIC_META = {
         "category": "PHẦN 1: ĐẶC TẢ KIẾN TRÚC HỆ THỐNG (SPECIFICATION)",
         "readTime": "14 phút",
         "icon": "📐",
-        "summary": "Đặc tả Phần cứng V3.1 cho lõi IP Binary K-Means độc lập top_kmeans.sv (D=10.000 bit, Bus 128-bit, MAX_SAMPLES=64, K=4 cụm, 50 MHz, 0 DSP): Phân tách 2 giai đoạn Lab Pre-training vs. Field Streaming HDC, đối chuẩn 6 lớp Glasgow (24 cụm, 0 cụm rỗng), Word 78 Masking, Datapath khép kín và Cây cộng Wallace Tree 7 tầng."
+        "summary": "Đặc tả Phần cứng V3.1 cho lõi IP Binary K-Means độc lập top_kmeans.sv (D=10.000 bit, Bus 128-bit, MAX_SAMPLES=64, K=4 cụm, 50 MHz, 0 DSP): Phân tách 2 giai đoạn Lab Pre-training vs. Field Streaming HDC, đối chuẩn 6 lớp Glasgow (24 cụm, 0 cụm rỗng), mặt nạ Word 78 (128-bit), Datapath khép kín và Cây cộng Wallace Tree 7 tầng."
     },
     "BAO_CAO_KY_THUAT_SAMPLE_RAM.md": {
         "id": "tuan03-02",
@@ -146,7 +146,7 @@ TOPIC_META = {
         "category": "PHẦN 2: CHI TIẾT THIẾT KẾ & KIỂM CHỨNG MODULE RTL",
         "readTime": "8 phút",
         "icon": "💾",
-        "summary": "Bộ đệm mẫu đầu vào Single-Bank Simple Dual-Port BRAM (5.056 từ 128-bit = 64 mẫu × 79 từ): Cổng ghi tuyến tính Burst DMA, cổng đọc 2D→1D đồng bộ FSM. Tổng hợp Quartus Cyclone V: 17.6 ALMs, 35 ALUTs, 1 Register, 128 M10K (647.168 bits), 0 DSP; ModelSim đạt 19/19 PASSED."
+        "summary": "Bộ đệm mẫu đầu vào Single-Bank Simple Dual-Port BRAM (5.056 word (128-bit) = 64 mẫu × 79 word (128-bit)): Cổng ghi tuyến tính Burst DMA, cổng đọc 2D→1D đồng bộ FSM. Tổng hợp Quartus Cyclone V: 17.6 ALMs, 35 ALUTs, 1 Register, 128 M10K (647.168 bits), 0 DSP; ModelSim đạt 19/19 PASSED."
     },
     "BAO_CAO_KY_THUAT_CENTROID_RAM.md": {
         "id": "tuan03-03",
@@ -156,7 +156,7 @@ TOPIC_META = {
         "category": "PHẦN 2: CHI TIẾT THIẾT KẾ & KIỂM CHỨNG MODULE RTL",
         "readTime": "8 phút",
         "icon": "🔄",
-        "summary": "Kho lưu trữ K=4 tâm cụm kiến trúc Ping-Pong Dual-Bank: Đảo ngân hàng chỉ với 1 chu kỳ bank_swap, đọc song song kiểm tra hội tụ 316 từ/lượt. Tổng hợp Quartus Cyclone V: 58.3 ALMs, 158 ALUTs, 3 Registers, 14 (7+7) M10K (80.896 bits), 0 DSP; ModelSim đạt 21/21 PASSED."
+        "summary": "Kho lưu trữ K=4 tâm cụm kiến trúc Ping-Pong Dual-Bank: Đảo ngân hàng chỉ với 1 chu kỳ bank_swap, đọc song song kiểm tra hội tụ 316 word (128-bit)/lượt. Tổng hợp Quartus Cyclone V: 58.3 ALMs, 158 ALUTs, 3 Registers, 14 (7+7) M10K (80.896 bits), 0 DSP; ModelSim đạt 21/21 PASSED."
     },
     "BAO_CAO_KY_THUAT_DISTANCE_ENGINE.md": {
         "id": "tuan03-04",
@@ -196,7 +196,7 @@ TOPIC_META = {
         "category": "PHẦN 2: CHI TIẾT THIẾT KẾ & KIỂM CHỨNG MODULE RTL",
         "readTime": "8 phút",
         "icon": "⚖️",
-        "summary": "Mạch biểu quyết đa số tổ hợp thuần túy 0 chu kỳ trễ (2·C_{k,j} >= N_k), phá hòa ưu tiên bit 1, khóa cứng Word 78 Zero-Padding [127:16]=0, tách đôi cờ new_centroid_valid & empty_cluster. Tổng hợp Quartus Cyclone V: 257.0 ALMs, 514 ALUTs, 0 Registers, 0 M10K, 0 DSP; ModelSim đạt 465/465 PASSED."
+        "summary": "Mạch biểu quyết đa số tổ hợp thuần túy 0 chu kỳ trễ (2·C_{k,j} >= N_k), phá hòa ưu tiên bit 1, khóa cứng Word 78 (128-bit) Zero-Padding [127:16]=0, tách đôi cờ new_centroid_valid & empty_cluster. Tổng hợp Quartus Cyclone V: 257.0 ALMs, 514 ALUTs, 0 Registers, 0 M10K, 0 DSP; ModelSim đạt 465/465 PASSED."
     },
     "BAO_CAO_KY_THUAT_KMEANS_FSM.md": {
         "id": "tuan03-08",

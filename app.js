@@ -361,7 +361,7 @@ const WebReport = (function () {
 
       unit.nodes.forEach((n) => {
         const clone = n.cloneNode(true);
-        if (clone.tagName === 'P') {
+        if (clone.tagName === 'P' && !clone.closest('.module-datasheet-fn')) {
           const structured = structureLongParagraphHtml(clone.innerHTML);
           if (structured !== clone.innerHTML) {
             const holder = document.createElement('div');
@@ -399,8 +399,10 @@ const WebReport = (function () {
       if (hasImg) cues.push('Sơ đồ / Hình ảnh');
       if (hasTable) cues.push('Bảng số liệu');
 
+      const dsCard = wrap.querySelector('.module-datasheet-fn');
+      const customTeaser = dsCard ? (dsCard.getAttribute('data-teaser') || '') : '';
       const firstPara = wrap.querySelector('p, li');
-      const preview = firstPara ? cleanText(firstPara.textContent) : '';
+      const preview = customTeaser || (firstPara ? cleanText(firstPara.textContent) : '');
       const teaser = cues.length > 0 ? `[${cues.join(' · ')}] ${preview}` : preview;
 
       return { bodyHtml: wrap.innerHTML, teaser };

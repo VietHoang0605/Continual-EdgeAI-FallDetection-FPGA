@@ -510,7 +510,7 @@
         
         <text x="30" y="30" font-size="14" font-weight="900" fill="#0f172a">word_hamming_dist[7:0] = final_sum_vec[7:0] + final_carry_vec[7:0]</text>
         <text x="30" y="55" font-size="12" fill="#475569">• Toàn bộ 128 bit lệch đã được nén và cộng xong thành 1 số nguyên nhị phân 8-bit duy nhất</text>
-        <text x="30" y="74" font-size="12" font-weight="800" fill="#059669">• Miền giá trị thực tế: 0 .. 128 (Khoảng cách Hamming của 1 từ 128-bit)</text>
+        <text x="30" y="74" font-size="12" font-weight="800" fill="#059669">• Miền giá trị thực tế: 0 .. 128 (Khoảng cách Hamming của 1 word (128-bit))</text>
     </g>
 </g>
 <!-- Final Output Destination -->

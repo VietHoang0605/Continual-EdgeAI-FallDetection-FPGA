@@ -1,6 +1,6 @@
 // ==============================================================================
 // KHO DỮ LIỆU BÁO CÁO TOÀN DIỆN NCKH: IMAGEHD TRÊN FPGA & ASIC TAPEOUT
-// Tự động tổng hợp từ D:\NCKH\docs (Tuần 1 & Tuần 2) và D:\NCKH\FPGA\01_DOCS (Tuần 3)
+// Tự động tổng hợp từ D:\NCKH\docs (Tuần 1, 2, 4) và D:\NCKH\FPGA\01_DOCS (Tuần 3)
 // ==============================================================================
 
 window.WEEKS_DATA = [
@@ -1711,11 +1711,541 @@ window.WEEKS_DATA = [
         "htmlContent": "<h1 id=\"tuan03-10-báo-cáo-co-simulation-rtl-thực-tế-trên-dữ-liệu-radar-glasgow-a01a06\" class=\"report-heading\">Báo Cáo Co-Simulation RTL Thực Tế Trên Dữ Liệu Radar Glasgow (<code>A01</code>..<code>A06</code>)</h1>\n<div class=\"callout-box callout-intuition\"><div class=\"callout-title\"><span class=\"callout-icon\">🧠</span> TRỰC GIÁC & TRẠNG THÁI XÁC MINH</div><div class=\"callout-body\"><p><strong>Nguồn chân lý Thực nghiệm (ModelSim RTL Co-Simulation + Python Golden Reference):</strong><br />\n- <strong>Cấu hình khép kín:</strong> Dữ liệu Radar <code>.dat</code> thực tế (36 tệp Train <code>P36/P37</code> + 36 tệp Test <code>P57/P58</code>) $\\longrightarrow$ <strong>Bước 1 (Python)</strong>: DSP + Mã hóa HDC 10.000-bit $\\longrightarrow$ <strong>Bước 2 (ModelSim RTL <code>top_kmeans.sv</code> — Lõi IP <code>kmeans_core</code>)</strong>: Gom cụm 6 lớp <code>A01</code>..<code>A06</code> xuất <strong>24 tâm cụm nền</strong> $\\longrightarrow$ <strong>Bước 3 (Thích ứng HDC 2 tầng)</strong>: Củng cố (<code>Refine</code>) &amp; mở rộng slot (<code>Spawn</code> tối đa 6 ô/lớp) trên <strong>96 khung người lạ (<code>P57</code>, <code>P58</code>)</strong>.<br />\n- <strong>Kết quả Bit-Exact &amp; Tốc độ:</strong> Khớp <strong>24 / 24 Prototypes (240.000 / 240.000 bits, 0 bit sai khác)</strong> giữa RTL trên ModelSim và Python Golden Model; tổng thời gian huấn luyện 6 lớp = <strong>123.276 chu kỳ (2.466 ms @ 50 MHz)</strong>.</p></div></div>\n\n<hr />\n<h2 id=\"tuan03-10-1-giai-đoạn-1-huấn-luyện-24-tâm-nền-qua-rtl-topkmeanssv-trên-modelsim\" class=\"report-heading\">1. Giai đoạn 1 — Huấn luyện 24 Tâm Nền Qua RTL <code>top_kmeans.sv</code> trên ModelSim</h2>\n<p>Toàn bộ 6 lớp hành động từ dữ liệu huấn luyện <code>P36/P37</code> được nạp tuần tự qua giao diện DMA của <code>top_kmeans.sv</code>, đối chiếu từng word (128-bit) (316 word (128-bit)/lớp) với mô hình chuẩn Python:</p>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: center;\">Lớp</th>\n<th style=\"text-align: left;\">Hành động</th>\n<th style=\"text-align: center;\">Số mẫu ($N$)</th>\n<th style=\"text-align: center;\">Vòng lặp (RTL / Py)</th>\n<th style=\"text-align: center;\"><code>final_inertia</code> (RTL / Py)</th>\n<th style=\"text-align: center;\">Thời gian RTL (50 MHz)</th>\n<th style=\"text-align: center;\">Khớp word (128-bit)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: center;\"><strong>A01</strong></td>\n<td style=\"text-align: left;\">Walking</td>\n<td style=\"text-align: center;\">36</td>\n<td style=\"text-align: center;\">3 / 3</td>\n<td style=\"text-align: center;\">79,934 / 79,934</td>\n<td style=\"text-align: center;\">47,978 chu kỳ (0.960 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>A02</strong></td>\n<td style=\"text-align: left;\">Sitting</td>\n<td style=\"text-align: center;\">16</td>\n<td style=\"text-align: center;\">3 / 3</td>\n<td style=\"text-align: center;\">31,518 / 31,518</td>\n<td style=\"text-align: center;\">23,618 chu kỳ (0.472 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>A03</strong></td>\n<td style=\"text-align: left;\">Standing</td>\n<td style=\"text-align: center;\">12</td>\n<td style=\"text-align: center;\">2 / 2</td>\n<td style=\"text-align: center;\">16,058 / 16,058</td>\n<td style=\"text-align: center;\">12,920 chu kỳ (0.258 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>A04</strong></td>\n<td style=\"text-align: left;\">Bending</td>\n<td style=\"text-align: center;\">12</td>\n<td style=\"text-align: center;\">2 / 2</td>\n<td style=\"text-align: center;\">21,306 / 21,306</td>\n<td style=\"text-align: center;\">12,920 chu kỳ (0.258 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>A05</strong></td>\n<td style=\"text-align: left;\">Drinking</td>\n<td style=\"text-align: center;\">12</td>\n<td style=\"text-align: center;\">2 / 2</td>\n<td style=\"text-align: center;\">18,769 / 18,769</td>\n<td style=\"text-align: center;\">12,920 chu kỳ (0.258 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>A06</strong></td>\n<td style=\"text-align: left;\">FallEvt</td>\n<td style=\"text-align: center;\">12</td>\n<td style=\"text-align: center;\">2 / 2</td>\n<td style=\"text-align: center;\">23,526 / 23,526</td>\n<td style=\"text-align: center;\">12,920 chu kỳ (0.258 ms)</td>\n<td style=\"text-align: center;\"><strong>316 / 316</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>Tổng cộng</strong></td>\n<td style=\"text-align: left;\"><strong>6 Lớp</strong></td>\n<td style=\"text-align: center;\"><strong>100 mẫu</strong></td>\n<td style=\"text-align: center;\"><strong>2–3 vòng</strong></td>\n<td style=\"text-align: center;\"><strong>Khớp 100%</strong></td>\n<td style=\"text-align: center;\"><strong>123.276 chu kỳ (2.466 ms)</strong></td>\n<td style=\"text-align: center;\"><strong>24 / 24 Prototypes Bit-Exact</strong></td>\n</tr>\n</tbody>\n</table></div>\n<hr />\n<h2 id=\"tuan03-10-2-giai-đoạn-2-mô-hình-lai-24-tâm-rtl-hdc-2-tầng-trên-96-khung-người-lạ-p57-p58\" class=\"report-heading\">2. Giai đoạn 2 — Mô Hình Lai (24 Tâm RTL + HDC 2 Tầng) trên 96 Khung Người Lạ (<code>P57</code>, <code>P58</code>)</h2>\n<h3 id=\"tuan03-10-21-tổng-hợp-chỉ-số-phân-loại-tiêu-thụ-bram-cuối-phiên\" class=\"report-heading\">2.1. Tổng hợp Chỉ số Phân loại &amp; Tiêu thụ BRAM Cuối Phiên</h3>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Chỉ số đánh giá (96 khung người lạ <code>P57</code>, <code>P58</code>)</th>\n<th style=\"text-align: center;\">Giá trị (RTL + HDC 2 tầng)</th>\n<th style=\"text-align: left;\">Ghi chú kỹ thuật</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Overall Accuracy (Độ chính xác toàn cục)</strong></td>\n<td style=\"text-align: center;\"><strong>81.25% (78/96)</strong></td>\n<td style=\"text-align: left;\">Trùng khớp 100% Python Golden Ref (81.25%).</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Macro Avg Recall (Trung bình 6 lớp)</strong></td>\n<td style=\"text-align: center;\"><strong>75.00%</strong></td>\n<td style=\"text-align: left;\">Đánh giá cân bằng trên toàn bộ 6 hành động.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Walking Recall (<code>A01</code>)</strong></td>\n<td style=\"text-align: center;\"><strong>100.00% (36/36)</strong></td>\n<td style=\"text-align: left;\">Nhận diện tuyệt đối mọi sải bước đi bộ.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Fall Detection Recall (<code>A06</code>)</strong></td>\n<td style=\"text-align: center;\"><strong>91.67% (11/12)</strong></td>\n<td style=\"text-align: left;\">Bắt té ngã nhạy bén trên người chưa từng gặp.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Báo động giả Ngồi $\\to$ Ngã (<code>A02</code> $\\to$ <code>A06</code>)</strong></td>\n<td style=\"text-align: center;\"><strong>0.00% (0/12)</strong></td>\n<td style=\"text-align: left;\">Triệt tiêu hoàn toàn báo động giả khi ngồi xuống.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Tiến hóa BRAM (24 tâm RTL $\\to$ HDC)</strong></td>\n<td style=\"text-align: center;\"><strong>24 $\\to$ 36 Prototypes</strong></td>\n<td style=\"text-align: left;\">Spawn: <strong>+12</strong> ô, Refine (&gt;=75%): <strong>32</strong>, Refine_Adapt (60–75%): <strong>52</strong>, Reject (&lt;60%): <strong>0</strong>.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>BRAM Cyclone V tiêu thụ cuối phiên</strong></td>\n<td style=\"text-align: center;\"><strong>393.07 KiB / 696.25 KiB (56.46%)</strong></td>\n<td style=\"text-align: left;\">Còn trống <strong>303.18 KiB</strong> trên kit DE10-Nano.</td>\n</tr>\n</tbody>\n</table></div>\n<h3 id=\"tuan03-10-22-ma-trận-nhầm-lẫn-66-mô-hình-lai-topkmeanssv-hdc-2-tầng\" class=\"report-heading\">2.2. Ma trận Nhầm lẫn 6×6 — Mô Hình Lai (<code>top_kmeans.sv</code> + HDC 2 Tầng)</h3>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Thực tế \\ Dự đoán</th>\n<th style=\"text-align: center;\">A01</th>\n<th style=\"text-align: center;\">A02</th>\n<th style=\"text-align: center;\">A03</th>\n<th style=\"text-align: center;\">A04</th>\n<th style=\"text-align: center;\">A05</th>\n<th style=\"text-align: center;\">A06</th>\n<th style=\"text-align: center;\">Recall</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>A01 (Walking)</strong></td>\n<td style=\"text-align: center;\">36</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\"><strong>100.00% (36/36)</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>A02 (Sitting)</strong></td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">8</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\"><strong>66.67% (8/12)</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>A03 (Standing)</strong></td>\n<td style=\"text-align: center;\">1</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">9</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\"><strong>75.00% (9/12)</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>A04 (Bending)</strong></td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">1</td>\n<td style=\"text-align: center;\">6</td>\n<td style=\"text-align: center;\">3</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\"><strong>50.00% (6/12)</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>A05 (Drinking)</strong></td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">2</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">8</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\"><strong>66.67% (8/12)</strong></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>A06 (FallEvt)</strong></td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">1</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">0</td>\n<td style=\"text-align: center;\">11</td>\n<td style=\"text-align: center;\"><strong>91.67% (11/12)</strong></td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"callout-box callout-warning\"><div class=\"callout-title\"><span class=\"callout-icon\">⚠️</span> CẠM BẪY KỸ THUẬT & LƯU Ý SỐNG CÒN</div><div class=\"callout-body\"><p><strong>Làm rõ Phạm vi Đối chiếu giữa Tuần 2 và Tuần 3:</strong><br />\nCon số <strong>81.25% (78/96)</strong> ở bảng trên là kết quả Co-Simulation RTL + HDC 2 tầng đo trên tập con đối tượng người lạ <code>P57</code>, <code>P58</code> (96 khung kiểm chứng chéo) khi nạp thẳng 24 tâm cụm từ ModelSim. Trong khi đó, mục tiêu <strong>&gt; 92.0%</strong> nêu ở Tuần 2 là ngưỡng mục tiêu chuẩn hóa cho toàn bộ tập dữ liệu mở rộng <code>Dataset_848</code> (1.752 tệp <code>.dat</code>). Độ chính xác tổng thể khi mở rộng trên toàn <code>Dataset_848</code> sẽ tiếp tục được tối ưu hóa ở giai đoạn tích hợp hệ thống hoàn chỉnh.</p></div></div>"
       }
     ]
+  },
+  {
+    "id": "tuan-04",
+    "badge": "TUẦN 04",
+    "tabTitle": "TUẦN 04: TÌM HIỂU VỀ VECTOR, MA TRẬN VÀ MÔ HÌNH AI TRUYỀN THỐNG",
+    "shortTitle": "Tuần 04: Vector, Ma trận & Toàn tuyến DSP Grid512",
+    "date": "25/11/2026 - 02/12/2026",
+    "icon": "🎬",
+    "summary": "2 gói học liệu trọng tâm Tuần 4: Video hoạt họa xuyên suốt toàn dự án 29 phân đoạn (08:22.05) với mục lục nhảy mốc tương tác, cùng Bản trình bày 5 chương giải mã toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), 5 đồ thị 300 DPI chuẩn IEEE và 2 clip mô phỏng thực nghiệm.",
+    "kpis": [
+      {
+        "label": "Video xuyên suốt dự án",
+        "value": "29 Phân đoạn",
+        "sub": "08:22.05 (502.05 s) · Nhảy mốc tức thì",
+        "color": "#1d4ed8"
+      },
+      {
+        "label": "Biên phân tách 6 lớp",
+        "value": "Margin Δ +19.1%",
+        "sub": "Gấp 4.0× MobileNetV2 ONNX (+4.8%)",
+        "color": "#047857"
+      },
+      {
+        "label": "Khác biệt Đi bộ vs Ngã",
+        "value": "22.7% Cosine",
+        "sub": "MobileNetV2 GAP bị nhòa 75.6%",
+        "color": "#0f766e"
+      },
+      {
+        "label": "Bảo toàn DSP → HDC 10k",
+        "value": "r = 0.927",
+        "sub": "Grid 16×16 dịch bit · 0 bộ chia FPGA",
+        "color": "#9a3412"
+      }
+    ],
+    "topics": [
+      {
+        "id": "tuan04-01",
+        "code": "VIDEO HOẠT HỌA TOÀN DỰ ÁN (TUẦN 4)",
+        "menuTitle": "01. Video Thuyết Trình Xuyên Suốt 29 Phân Đoạn (08:22 · 1080p→Web)",
+        "shortTitle": "Video Xuyên Suốt 29 Phân Đoạn",
+        "category": "GÓI 1: VIDEO HOẠT HỌA TOÀN CẢNH VECTOR, MA TRẬN & HDC",
+        "readTime": "9 phút",
+        "icon": "🎬",
+        "summary": "Video hoạt họa xuyên suốt 29 phân đoạn (502.05 s) kết nối từ Vector, Ma trận, 13.002 trọng số Neural Network, Gradient Descent, DSP Radar Grid512, Permutation HDC 10.000-bit, Binary K-Means đến Thích ứng 2 tầng & Cyclone V FPGA — tích hợp mục lục nhảy thẳng từng mốc thời gian.",
+        "toc": [
+          {
+            "level": 1,
+            "title": "Video Hoạt họa Xuyên suốt Toàn Dự án: Từ Vector, Ma trận & AI Truyền thống đến Radar Grid512 → Permutation HDC → Intel Cyclone V FPGA",
+            "anchor": "tuan04-01-video-hoạt-họa-xuyên-suốt-toàn-dự-án-từ-vector-ma-trận-ai-truyền-thống-đến-radar-grid512-permutation-hdc-intel-cyclone-v-fpga"
+          },
+          {
+            "level": 2,
+            "title": "1. Trình phát Video Thuyết trình Xuyên suốt & Mục lục 29 Phân đoạn",
+            "anchor": "tuan04-01-1-trình-phát-video-thuyết-trình-xuyên-suốt-mục-lục-29-phân-đoạn"
+          },
+          {
+            "level": 2,
+            "title": "2. Cấu trúc 5 Phần Xuyên suốt Kiến trúc Toán – Vật lý – Phần cứng",
+            "anchor": "tuan04-01-2-cấu-trúc-5-phần-xuyên-suốt-kiến-trúc-toán-vật-lý-phần-cứng"
+          }
+        ],
+        "placeholders": [],
+        "htmlContent": "<h1 id=\"tuan04-01-video-hoạt-họa-xuyên-suốt-toàn-dự-án-từ-vector-ma-trận-ai-truyền-thống-đến-radar-grid512-permutation-hdc-intel-cyclone-v-fpga\" class=\"report-heading\">Video Hoạt họa Xuyên suốt Toàn Dự án: Từ Vector, Ma trận &amp; AI Truyền thống đến Radar Grid512 → Permutation HDC → Intel Cyclone V FPGA</h1>\n<blockquote>\n<p><strong>Nguồn chân lý &amp; Thông số Kiểm chứng (<code>master_timeline.json</code>):</strong><br />\n- <strong>Thời lượng tổng thể:</strong> <strong>08:22.05 (<code>502.05 s</code>)</strong> gồm đúng <strong><code>29</code> phân đoạn</strong> ghép nối liền mạch theo 5 Phần kiến trúc.<br />\n- <strong>Chất lượng gốc &amp; Tối ưu Web:</strong> Bản gốc <code>1080p60</code> (<code>H.264</code>, <code>87.3 MB</code>, <code>SHA-256 = 6533531F...13EB80C9</code>) được nén tối ưu chuẩn phát trực tuyến cho web (<code>1280×720</code>, <code>H.264 +faststart</code>, <code>32.84 MB</code>) giúp tua nhảy ngay lập tức tới từng phân đoạn.</p>\n</blockquote>\n<hr />\n<h2 id=\"tuan04-01-1-trình-phát-video-thuyết-trình-xuyên-suốt-mục-lục-29-phân-đoạn\" class=\"report-heading\">1. Trình phát Video Thuyết trình Xuyên suốt &amp; Mục lục 29 Phân đoạn</h2>\n<div id=\"master-video-player-root\"></div>\n\n<hr />\n<h2 id=\"tuan04-01-2-cấu-trúc-5-phần-xuyên-suốt-kiến-trúc-toán-vật-lý-phần-cứng\" class=\"report-heading\">2. Cấu trúc 5 Phần Xuyên suốt Kiến trúc Toán – Vật lý – Phần cứng</h2>\n<p>Toàn bộ video được tổ chức chặt chẽ thành <strong>5 Phần (<code>29</code> phân đoạn)</strong> liên kết trực tiếp kiến thức Toán học (<strong>Vector, Ma trận, Đạo hàm, Tích vô hướng</strong>) với bản chất vật lý <strong>Radar FMCW 5.8 GHz</strong> và phần cứng <strong>FPGA Cyclone V</strong>:</p>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Phần</th>\n<th style=\"text-align: center;\">Phân đoạn (<code>idx</code>)</th>\n<th style=\"text-align: center;\">Khoảng thời gian</th>\n<th style=\"text-align: center;\">Thời lượng</th>\n<th style=\"text-align: left;\">Nội dung cốt lõi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Mở đầu</strong></td>\n<td style=\"text-align: center;\"><code>1 – 2</code></td>\n<td style=\"text-align: center;\"><code>00:00.00 → 00:07.80</code></td>\n<td style=\"text-align: center;\"><code>7.8 s</code></td>\n<td style=\"text-align: left;\">Giới thiệu hệ thống <code>Radar FMCW – Permutation HDC – Cyclone V</code> &amp; mở đầu Phần I</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Phần I — Bài toán AI &amp; Tầng Xử lý Tín hiệu Radar (DSP)</strong></td>\n<td style=\"text-align: center;\"><code>3 – 11</code></td>\n<td style=\"text-align: center;\"><code>00:07.80 → 02:30.60</code></td>\n<td style=\"text-align: center;\"><code>142.8 s</code></td>\n<td style=\"text-align: left;\">Nơ-ron, tầng ẩn CNN vs DSP Radar, trọng số/bias/ma trận $\\sigma(W\\cdot a + b)$ (<code>13.002</code> tham số), Gradient Descent <code>C(w)</code>, tiền xử lý Glasgow <code>1(a)→1(d)</code>, thực nghiệm <code>MobileNetV2 ONNX</code>, trượt cửa sổ chứng minh <code>CVD</code> bất biến pha, giải phẫu lưới <code>16×16 → 512D</code>, và kiểm chứng 6 lớp <code>Margin Δ = +19.1%</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Phần II — Mã hóa Permutation HDC 10.000-bit</strong></td>\n<td style=\"text-align: center;\"><code>12 – 14</code></td>\n<td style=\"text-align: center;\"><code>02:30.60 → 03:21.40</code></td>\n<td style=\"text-align: center;\"><code>50.8 s</code></td>\n<td style=\"text-align: left;\">Chia phần II, 4 bước mã hóa <code>feat_512 → q_hv</code>, vector cơ sở <code>(i, j)</code> &amp; mẹo dịch vòng <code>P0</code> cứu BRAM</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Phần III — So khớp Đối xứng &amp; Binary K-Means</strong></td>\n<td style=\"text-align: center;\"><code>15 – 18</code></td>\n<td style=\"text-align: center;\"><code>03:21.40 → 04:31.10</code></td>\n<td style=\"text-align: center;\"><code>69.7 s</code></td>\n<td style=\"text-align: left;\">Tích vô hướng <code>Dot Product = XOR + PopCount</code>, tính đối xứng <code>q·p = p·q</code> &amp; <code>min_comparator</code>, <code>4</code> tâm <code>C0..C3</code> lớp Đi bộ (<code>A01</code>) &amp; Binary K-Means (<code>24</code> tâm)</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Phần IV — Thích ứng 2 tầng Thực địa &amp; Khiên 4-bit</strong></td>\n<td style=\"text-align: center;\"><code>19 – 26</code></td>\n<td style=\"text-align: center;\"><code>04:31.10 → 07:49.85</code></td>\n<td style=\"text-align: center;\"><code>198.75 s</code></td>\n<td style=\"text-align: left;\">So khớp <code>q_hv ⊕ C_k</code> &amp; 3 mức quyết định, trích dẫn PDF <code>ImageHD</code> (<code>III-A</code>, <code>VI-C</code>, <code>VI-D</code>, <code>VI-E-c</code> &amp; <code>majority_voter.sv</code>), Spawn <code>24→36</code> prototypes, tinh chỉnh lưỡng cực &amp; tối ưu không dấu tái sử dụng K-Means, khiên chống nhiễu <code>[-8, +7]</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Phần V — Tổng kết Kiến trúc &amp; Kết quả Thực nghiệm</strong></td>\n<td style=\"text-align: center;\"><code>27 – 29</code></td>\n<td style=\"text-align: center;\"><code>07:49.85 → 08:22.05</code></td>\n<td style=\"text-align: center;\"><code>32.2 s</code></td>\n<td style=\"text-align: left;\">Đối chiếu <code>13.002</code> núm trọng số GPU vs <code>24–36</code> tâm BRAM Cyclone V &amp; <code>5</code> Con số Vàng trên <code>DE10-Nano</code></td>\n</tr>\n</tbody>\n</table></div>"
+      },
+      {
+        "id": "tuan04-02",
+        "code": "GIẢI MÃ DSP & GRID512 (TUẦN 4)",
+        "menuTitle": "02. Toàn Tuyến Xử Lý Tín Hiệu Radar FMCW → Vector 512 Chiều [0, 1]",
+        "shortTitle": "Radar FMCW → Dual-Branch Grid512",
+        "category": "GÓI 2: TOÀN TUYẾN XỬ LÝ TÍN HIỆU RADAR & 5 ẢNH IEEE 300 DPI",
+        "readTime": "14 phút",
+        "icon": "📐",
+        "summary": "Báo cáo 5 chương chuẩn IEEE: kế thừa chuỗi Glasgow 1(a)→1(d) (Shrestha 2020 & Shah 2022), thực nghiệm MobileNetV2 ONNX lý giải vì sao Conv 2D + GAP làm mờ dấu vận tốc (75.6% dính chùm), giải phẫu 2 nhánh Spectrogram Log-dB + CVD bất biến pha, bản đồ 4 vùng Vector 512D (0..511) và kiểm chứng 6 lớp Margin Δ = +19.1% kèm 5 đồ thị 300 DPI & 2 clip hoạt họa thực nghiệm.",
+        "toc": [
+          {
+            "level": 1,
+            "title": "GIẢI MÃ TOÀN TUYẾN QUY TRÌNH XỬ LÝ TÍN HIỆU RADAR FMCW 5.8 GHz → VECTOR 512 CHIỀU [0, 1] (DUAL-BRANCH GRID512)",
+            "anchor": "tuan04-02-giải-mã-toàn-tuyến-quy-trình-xử-lý-tín-hiệu-radar-fmcw-58-ghz-vector-512-chiều-0-1-dual-branch-grid512"
+          },
+          {
+            "level": 2,
+            "title": "CHƯƠNG 1. TIỀN XỬ LÝ TÍN HIỆU RADAR CHUẨN TỪ 1(a) → 1(d) (TRÍCH DẪN NGUYÊN VĂN NHÓM RADAR GLASGOW)",
+            "anchor": "tuan04-02-chương-1-tiền-xử-lý-tín-hiệu-radar-chuẩn-từ-1a-1d-trích-dẫn-nguyên-văn-nhóm-radar-glasgow"
+          },
+          {
+            "level": 3,
+            "title": "Ánh xạ trực tiếp trích dẫn gốc sang 4 ô thực nghiệm trên Hình 1",
+            "anchor": "tuan04-02-ánh-xạ-trực-tiếp-trích-dẫn-gốc-sang-4-ô-thực-nghiệm-trên-hình-1"
+          },
+          {
+            "level": 2,
+            "title": "CHƯƠNG 2. THÍ NGHIỆM THẬT TRÊN MOBILENETV2 — VÌ SAO TÍCH CHẬP 2D & GAP LÀM HỎNG ĐẶC TRƯNG RADAR? (HÌNH 2)",
+            "anchor": "tuan04-02-chương-2-thí-nghiệm-thật-trên-mobilenetv2-vì-sao-tích-chập-2d-gap-làm-hỏng-đặc-trưng-radar-hình-2"
+          },
+          {
+            "level": 3,
+            "title": "Giải thích trực quan từng cột từ trái sang phải trên Hình 2:",
+            "anchor": "tuan04-02-giải-thích-trực-quan-từng-cột-từ-trái-sang-phải-trên-hình-2"
+          },
+          {
+            "level": 2,
+            "title": "CHƯƠNG 3. GIẢI PHẪU 2 NHÁNH VẬT LÝ DUAL-BRANCH (SPECTROGRAM LOG-dB & CVD) (HÌNH 3)",
+            "anchor": "tuan04-02-chương-3-giải-phẫu-2-nhánh-vật-lý-dual-branch-spectrogram-log-db-cvd-hình-3"
+          },
+          {
+            "level": 3,
+            "title": "3.1. Nhánh 1 — Spectrogram Log-dB (Cắt dải động 32 dB $\\rightarrow$ [0, 1]) — Hàng trên Hình 3",
+            "anchor": "tuan04-02-31-nhánh-1-spectrogram-log-db-cắt-dải-động-32-db-rightarrow-0-1-hàng-trên-hình-3"
+          },
+          {
+            "level": 3,
+            "title": "3.2. Nhánh 2 — Biểu đồ Vận tốc Nhịp bước CVD + Lọc cổng nhiễu Noise Gating ≥ 5% — Hàng dưới Hình 3",
+            "anchor": "tuan04-02-32-nhánh-2-biểu-đồ-vận-tốc-nhịp-bước-cvd-lọc-cổng-nhiễu-noise-gating-5-hàng-dưới-hình-3"
+          },
+          {
+            "level": 2,
+            "title": "CHƯƠNG 4. TỪ 2 PHỔ 2D SANG VECTOR 512 CHIỀU [0, 1] — ĐỌC VỊ VÙNG GIA TỐC & NHỊP BƯỚC (HÌNH 4)",
+            "anchor": "tuan04-02-chương-4-từ-2-phổ-2d-sang-vector-512-chiều-0-1-đọc-vị-vùng-gia-tốc-nhịp-bước-hình-4"
+          },
+          {
+            "level": 3,
+            "title": "4.1. Cơ chế Grid Pooling 16 × 16 thân thiện tuyệt đối với FPGA",
+            "anchor": "tuan04-02-41-cơ-chế-grid-pooling-16-16-thân-thiện-tuyệt-đối-với-fpga"
+          },
+          {
+            "level": 3,
+            "title": "4.2. Bản đồ giải mã chính xác 4 vùng trên biểu đồ 512 chiều (Hình 4e)",
+            "anchor": "tuan04-02-42-bản-đồ-giải-mã-chính-xác-4-vùng-trên-biểu-đồ-512-chiều-hình-4e"
+          },
+          {
+            "level": 2,
+            "title": "CHƯƠNG 5. KIỂM CHỨNG ĐỊNH LƯỢNG & CÁCH SẾP TỰ KIỂM CHỨNG BẤT KỲ TÍN HIỆU NÀO (HÌNH 5)",
+            "anchor": "tuan04-02-chương-5-kiểm-chứng-định-lượng-cách-sếp-tự-kiểm-chứng-bất-kỳ-tín-hiệu-nào-hình-5"
+          },
+          {
+            "level": 3,
+            "title": "5.1. Bằng chứng đối đầu trên 24 tệp Radar thật (6 lớp A01..A06 × 4 tệp)",
+            "anchor": "tuan04-02-51-bằng-chứng-đối-đầu-trên-24-tệp-radar-thật-6-lớp-a01a06-4-tệp"
+          },
+          {
+            "level": 3,
+            "title": "5.2. Bốn phép tự kiểm chứng chuẩn khoa học (để Sếp kiểm tra & bảo vệ trước Hội đồng)",
+            "anchor": "tuan04-02-52-bốn-phép-tự-kiểm-chứng-chuẩn-khoa-học-để-sếp-kiểm-tra-bảo-vệ-trước-hội-đồng"
+          }
+        ],
+        "placeholders": [],
+        "htmlContent": "<h1 id=\"tuan04-02-giải-mã-toàn-tuyến-quy-trình-xử-lý-tín-hiệu-radar-fmcw-58-ghz-vector-512-chiều-0-1-dual-branch-grid512\" class=\"report-heading\">GIẢI MÃ TOÀN TUYẾN QUY TRÌNH XỬ LÝ TÍN HIỆU RADAR FMCW 5.8 GHz → VECTOR 512 CHIỀU <code>[0, 1]</code> (DUAL-BRANCH GRID512)</h1>\n<blockquote>\n<p><strong>Mục tiêu tài liệu:</strong> Giải thích từng bước bằng bản chất vật lý sóng và phép biến đổi toán học để bất kỳ ai đọc xong đều hiểu <strong>vì sao từ tín hiệu Radar 1D ban đầu lại tạo ra được đúng 5 bức ảnh thực nghiệm 300 DPI</strong>, vì sao <code>MobileNetV2</code> thất bại khi áp lên phổ Radar, vùng nào trong 512 chiều đặc trưng cho <strong>gia tốc</strong> hay <strong>nhịp bước</strong>, và <strong>quy trình tự kiểm chứng định lượng</strong>.<br />\n<strong>Nguồn dữ liệu tính toán 100% thực tế:</strong> Bộ dữ liệu Radar FMCW 5.8 GHz Đại học Glasgow (<code>Dataset_848</code>, tệp <code>.dat</code> thật) và mô hình <code>mobilenetv2_spatial.onnx</code> thật; mã nguồn tái lập tại <code>generate_radar_physics_figures.py</code>.</p>\n</blockquote>\n<hr />\n<h2 id=\"tuan04-02-chương-1-tiền-xử-lý-tín-hiệu-radar-chuẩn-từ-1a-1d-trích-dẫn-nguyên-văn-nhóm-radar-glasgow\" class=\"report-heading\">CHƯƠNG 1. TIỀN XỬ LÝ TÍN HIỆU RADAR CHUẨN TỪ 1(a) → 1(d) (TRÍCH DẪN NGUYÊN VĂN NHÓM RADAR GLASGOW)</h2>\n<p>Toàn bộ chuỗi biến đổi từ tín hiệu I/Q thô đến phổ vi Doppler <code>128 × 128</code> (<strong>Hình 1a → 1d</strong>) là <strong>quy trình tiền xử lý chuẩn đã được nhóm tác giả bộ dữ liệu Đại học Glasgow công bố</strong> — hệ thống của ta <strong>kế thừa trực tiếp không viết lại lý thuyết</strong>, trích dẫn nguyên văn từ 2 bài báo gốc của chính nhóm tác giả trong thư mục <code>02_Radar_FMCW</code>:</p>\n<blockquote>\n<p><strong>Thứ tự đúng chuỗi <code>1(a) → 1(b) → 1(c) → 1(d)</code> — Shrestha et al. (2020), <em>IEEE Sensors Journal</em>, Vol. 20, No. 22, Sec. II.D, p. 13610 (<code>Continuous_Human_Activity_Classification_FMCW_Radar_BiLSTM_2020.pdf</code>, trang 4):</strong><br />\n<em>\"For radar data to be used as inputs to the classifier, firstly, a Fourier transform is performed on the matrix of raw radar returns to generate range-time profiles (RP). To remove static clutter, a moving target indicator (notch filter) is then applied, and then using specific range bins where the target is performing the activities, a Short-Time Fourier Transform (STFT) is applied to find the Doppler-time pattern to characterize the micro-Doppler signatures [40].\"</em></p>\n<p><strong>Thông số phần cứng &amp; định nghĩa từng bước — Shah et al. (2022), <em>Neural Computing and Applications</em>, 34:7933–7953 (<code>Radar_MicroDoppler_Portability_Shah_2022.pdf</code>, trang 5–6 / 7937–7938):</strong><br />\n<em>\"The Ancortek radar transmitted RF signals with 400 MHz bandwidth at 1 kHz pulse repetition frequency (PRF)... The radar operated in C-band with signal centered at 5.8 GHz. [...] The range-time-intensity plots can initially be obtained by stacking the received radar signals in matrix form and applying fast Fourier transform (FFT) algorithm along the fast-time direction to generate range profiles. STFT is then applied on the range cells containing the signatures of the targets, in this case people moving, to characterize their micro-Doppler signatures. STFT applies a sequence of FFTs with short, overlapping windows along the total duration of the recorded data; the square absolute value of the complex result is the so-called spectrogram, a plot of velocities of moving body parts (measured through the Doppler effect) as a function of time. A notch MTI filter is applied to eliminate the contribution of static targets near 0 Hz such as furniture, walls, ceiling, and floor.\"</em></p>\n<p><em>\"The positive values of Doppler components correspond with the movements toward the radar sensor, while any movement away from radar generates negative Doppler values. This is evident in Fig. 2 where the person performs walking activity: the main contribution (in red) comes from torso as the subject moves back and forth in front of radar, resulting in alternate values between positive and negative. Examining the fall activity, a strong forward acceleration toward ground is observed.\"</em></p>\n</blockquote>\n<h3 id=\"tuan04-02-ánh-xạ-trực-tiếp-trích-dẫn-gốc-sang-4-ô-thực-nghiệm-trên-hình-1\" class=\"report-heading\">Ánh xạ trực tiếp trích dẫn gốc sang 4 ô thực nghiệm trên Hình 1</h3>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: center;\">Ô trên Hình 1</th>\n<th style=\"text-align: left;\">Trích dẫn tương ứng từ nhóm Glasgow (<code>Shrestha 2020</code> &amp; <code>Shah 2022</code>)</th>\n<th style=\"text-align: left;\">Tham số triển khai trong mã nguồn nhóm</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: center;\"><strong>(a)</strong></td>\n<td style=\"text-align: left;\"><em>Matrix of raw radar returns</em> (<code>5.8 GHz</code>, <code>B = 400 MHz</code>, <code>PRF = 1 kHz</code>)</td>\n<td style=\"text-align: left;\">Tệp thật <code>1P36A01R01.dat</code>, <code>128</code> mẫu phức <code>I + jQ</code> / chirp</td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>(b)</strong></td>\n<td style=\"text-align: left;\"><em>FFT along fast-time direction → range-time profiles (RP)</em></td>\n<td style=\"text-align: left;\"><code>Range-FFT</code> 128 điểm ($\\Delta R = 0.375\\text{ m/bin}$); vạch tĩnh <code>0 Hz</code> sáng chói che người</td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>(c)</strong></td>\n<td style=\"text-align: left;\"><em>MTI (notch filter) to remove static clutter near 0 Hz (walls, furniture)</em></td>\n<td style=\"text-align: left;\">Lọc thông cao <strong>MTI Butterworth bậc 4 (<code>4 Hz</code>)</strong>; chọn vùng người <code>bin 3..20</code> (<code>1.12–7.49 m</code>)</td>\n</tr>\n<tr>\n<td style=\"text-align: center;\"><strong>(d)</strong></td>\n<td style=\"text-align: left;\"><em>STFT on specific target range bins → Spectrogram (<code>+</code>: tiến gần, <code>−</code>: lùi xa)</em></td>\n<td style=\"text-align: left;\">STFT cửa sổ <strong>Hann</strong> (<code>256/512</code>), giữ 128 bin giữa ($v_r \\in [-3.23, +3.23]\\text{ m/s}$)</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"ieee-figure-card\">\n  <div class=\"ieee-figure-header\">\n    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>\n    <span class=\"ieee-figure-badge\">100% Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"ieee-figure-stage\">\n    <img src=\"images/w4/fig1_dsp_preprocessing_real.png\" alt=\"Hình 1: Chuỗi Tiền xử lý Vật lý Radar FMCW 5.8 GHz thật\" loading=\"lazy\" />\n  </div>\n  <div class=\"ieee-figure-footer\">\n    <span><strong>Hình 1: Chuỗi Tiền xử lý Vật lý Radar FMCW 5.8 GHz thật</strong></span>\n    <span>Nhấp ảnh để phóng to toàn màn hình</span>\n  </div>\n</div>\n\n<hr />\n<h2 id=\"tuan04-02-chương-2-thí-nghiệm-thật-trên-mobilenetv2-vì-sao-tích-chập-2d-gap-làm-hỏng-đặc-trưng-radar-hình-2\" class=\"report-heading\">CHƯƠNG 2. THÍ NGHIỆM THẬT TRÊN <code>MOBILENETV2</code> — VÌ SAO TÍCH CHẬP 2D &amp; GAP LÀM HỎNG ĐẶC TRƯNG RADAR? (HÌNH 2)</h2>\n<p>Bài báo gốc <code>ImageHD</code> dùng mạng CNN tiền huấn luyện <strong>MobileNetV2</strong> để trích đặc trưng ảnh camera RGB. Để kiểm chứng xem điều gì xảy ra khi bê nguyên MobileNetV2 sang Radar, ta cho <strong>chính 2 phổ thật</strong> (<code>A01 Đi bộ 1P36A01R01.dat</code> và <code>A06 Té ngã 6P36A06R01.dat</code>) chạy trực tiếp qua mô hình <code>mobilenetv2_spatial.onnx</code> và ghi lại bản đồ kích hoạt trung bình ở 4 độ sâu khác nhau:</p>\n<div class=\"ieee-figure-card\">\n  <div class=\"ieee-figure-header\">\n    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>\n    <span class=\"ieee-figure-badge\">100% Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"ieee-figure-stage\">\n    <img src=\"images/w4/fig2_mobilenetv2_real_activations.png\" alt=\"Hình 2: Bản đồ kích hoạt thật của MobileNetV2 ONNX trên phổ Radar\" loading=\"lazy\" />\n  </div>\n  <div class=\"ieee-figure-footer\">\n    <span><strong>Hình 2: Bản đồ kích hoạt thật của MobileNetV2 ONNX trên phổ Radar</strong></span>\n    <span>Nhấp ảnh để phóng to toàn màn hình</span>\n  </div>\n</div>\n\n<h3 id=\"tuan04-02-giải-thích-trực-quan-từng-cột-từ-trái-sang-phải-trên-hình-2\" class=\"report-heading\">Giải thích trực quan từng cột từ trái sang phải trên Hình 2:</h3>\n<ol>\n<li><strong>Cột 1 — Đầu vào (<code>224 × 224</code>):</strong> Hai hành động khác nhau một trời một vực. <code>A01 Đi bộ</code> là dải sóng sin kéo dài đều suốt 2.56 s; <code>A06 Té ngã</code> là cột xung gia tốc thẳng đứng rất gắt vọt tới <code>+2.5 m/s</code> ngay ở <code>t = 0 – 0.4 s</code> rồi xẹp về <code>0 m/s</code>.</li>\n<li><strong>Cột 2 — Tầng đầu <code>Conv1 3×3, stride=2</code> (<code>112 × 112</code>, 32 kênh):</strong> Các bộ lọc <code>3×3</code> học từ ảnh tự nhiên ImageNet (chó, mèo, xe hơi) đóng vai trò dò biên sáng–tối theo mọi hướng như nhau — chúng không phân biệt được trục dọc là <strong>vận tốc có dấu</strong> và trục ngang là <strong>thời gian</strong>.</li>\n<li><strong>Cột 3 — Tầng giữa <code>linearbottleneck3</code> (<code>28 × 28</code>, 144 kênh):</strong> Sau nhiều lần tích chập <code>3×3</code> và giảm độ phân giải (<code>stride = 2</code>), các vệt tay chân mảnh khảnh bắt đầu <strong>bị làm mờ nhòe</strong> như qua bộ lọc thông thấp (low-pass blur).</li>\n<li><strong>Cột 4 — Tầng tích chập cuối <code>Conv 1×1</code> (<code>7 × 7</code>, 1.280 kênh):</strong> Không gian <code>224 × 224</code> bị nén xuống chỉ còn <strong>lưới <code>7 × 7</code> ô khối mờ</strong>! Quan sát kỹ ở cả 2 hàng: các ô vàng kích hoạt mạnh <strong>trải vắt ngang qua đường nét đứt <code>v_r = 0</code></strong>, trộn nhòa vùng tiến gần (<code>+v_r</code>) với vùng lùi xa (<code>−v_r</code>), xóa sạch cấu trúc mảnh của vệt chân tay.</li>\n<li><strong>Cột 5a &amp; 5b — Sau <code>Global Average Pooling (GAP)</code> (<code>1 × 1 × 1.280</code>):</strong><br />\n   - Phép GAP lấy trung bình cộng toàn bộ <code>7 × 7 = 49</code> ô của mỗi kênh thành <strong>1 con số duy nhất</strong>:<br />\n     $$g_c = \\frac{1}{7 \\times 7} \\sum_{u=1}^{7} \\sum_{v=1}^{7} F_c(u, v)$$<br />\n   - Trên ảnh camera, GAP có ích vì con mèo nằm góc trên hay góc dưới vẫn là con mèo (<strong>bất biến tịnh tiến 2D</strong>). Nhưng trên phổ Radar, <strong>xóa tọa độ trục tung là xóa sạch dấu vận tốc tiến/lùi và độ lớn tốc độ</strong>!<br />\n   - <strong>Bằng chứng thực nghiệm ngay trên Hình 2 (5a &amp; 5b):</strong> Đường kích hoạt Top-40 kênh sau GAP của <code>A01 Đi bộ</code> (xanh) và <code>A06 Té ngã</code> (đỏ) <strong>bám dính sát vào nhau</strong>, đẩy độ tương đồng Cosine giữa 2 hành động hoàn toàn trái ngược này lên tới <strong><code>75.6%</code></strong>! Trong khi trên đúng 2 khung hình đó, thiết kế vật lý <code>Dual-Branch Grid512</code> tách chúng xuống chỉ còn <strong><code>22.7%</code></strong>.</li>\n</ol>\n<hr />\n<h2 id=\"tuan04-02-chương-3-giải-phẫu-2-nhánh-vật-lý-dual-branch-spectrogram-log-db-cvd-hình-3\" class=\"report-heading\">CHƯƠNG 3. GIẢI PHẪU 2 NHÁNH VẬT LÝ <code>DUAL-BRANCH</code> (<code>SPECTROGRAM LOG-dB</code> &amp; <code>CVD</code>) (HÌNH 3)</h2>\n<p>Để thay thế hoàn toàn khối CNN nặng nề mà vẫn giữ trọn thông tin sinh cơ học, tín hiệu phổ tuyến tính $S_{\\text{lin}}(v_r, t)$ được tách thành <strong>2 nhánh vật lý bổ sung lẫn nhau</strong>:</p>\n<div class=\"ieee-figure-card\">\n  <div class=\"ieee-figure-header\">\n    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>\n    <span class=\"ieee-figure-badge\">100% Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"ieee-figure-stage\">\n    <img src=\"images/w4/fig3_dual_branch_spec_vs_cvd.png\" alt=\"Hình 3: Đối chiếu 2 nhánh Spectrogram Log-dB và CVD trên 3 tín hiệu thật\" loading=\"lazy\" />\n  </div>\n  <div class=\"ieee-figure-footer\">\n    <span><strong>Hình 3: Đối chiếu 2 nhánh Spectrogram Log-dB và CVD trên 3 tín hiệu thật</strong></span>\n    <span>Nhấp ảnh để phóng to toàn màn hình</span>\n  </div>\n</div>\n\n<div class=\"inline-anim-card\">\n  <div class=\"inline-anim-header\">\n    <span class=\"inline-anim-title\">▶ Hoạt họa Minh họa Hình 3: Trượt Cửa sổ 2.56 s Chứng minh Nhánh 2 (CVD) Bất biến Pha</span>\n    <span class=\"inline-anim-meta\">1080p60 H.264 · 14.0 s · 1.09 MB · Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"inline-anim-viewport\">\n    <video controls playsinline preload=\"metadata\">\n      <source src=\"media/canh_dsp_1_cvd_bat_bien_pha_thuc_te.mp4\" type=\"video/mp4\" />\n      Trình duyệt không hỗ trợ thẻ video HTML5.\n    </video>\n  </div>\n  <div class=\"inline-anim-caption\">Quan sát trực tiếp: dù dịch cửa sổ thời gian sang trái/phải làm phổ Spectrogram dịch pha, phổ nhịp bước CVD (Nhánh 2) giữ nguyên đỉnh tần số sải bước.</div>\n</div>\n\n<h3 id=\"tuan04-02-31-nhánh-1-spectrogram-log-db-cắt-dải-động-32-db-rightarrow-0-1-hàng-trên-hình-3\" class=\"report-heading\">3.1. Nhánh 1 — <code>Spectrogram Log-dB</code> (Cắt dải động <code>32 dB</code> $\\rightarrow$ <code>[0, 1]</code>) — Hàng trên Hình 3</h3>\n<ul>\n<li>\n<p><strong>Phép biến đổi:</strong><br />\n  $$P_{\\text{dB}} = 10 \\log_{10}(S_{\\text{lin}} + 10^{-9}), \\qquad P_{\\max} = \\text{Percentile}_{99.5}(P_{\\text{dB}}), \\qquad \\tilde{S}_{\\text{log}} = \\frac{\\text{clip}(P_{\\text{dB}},\\, P_{\\max}-32,\\, P_{\\max}) - (P_{\\max}-32)}{32} \\in [0, 1]$$</p>\n</li>\n<li>\n<p><strong>Tại sao phải chuyển Log-dB và cắt đúng <code>32 dB</code>?</strong></p>\n</li>\n<li>Phản xạ từ cánh tay/bàn chân nhỏ yếu hơn thân người <code>15 – 25 dB</code>; nếu giữ thang tuyến tính, ảnh chỉ thấy vệt thân còn tay chân bị tối đen. Phép $\\log_{10}$ nâng độ tương phản của các vệt tay chân yếu.</li>\n<li>Chọn mốc đỉnh ở phân vị <code>99.5%</code> (thay vì <code>max</code> tuyệt đối) giúp tránh 1 điểm nhiễu xung lẻ kéo sập toàn bộ độ sáng ảnh.</li>\n<li>Mọi mức thấp hơn <code>-32 dB</code> dưới đỉnh chủ yếu là nhiễu nền nhiệt $\\rightarrow$ cắt sàn <code>-32 dB</code> giúp nền chuyển sang đen sạch (<code>= 0.0</code>) và chia <code>32.0</code> đưa gọn toàn bộ ảnh về <code>[0, 1]</code>.</li>\n<li><strong>Ý nghĩa trên Hình 3 (Hàng trên):</strong> Nhánh 1 bảo toàn <strong>diễn biến theo thời gian và gia tốc tức thời</strong>. Nhìn cột 3 (<code>A06 Té ngã</code>), cú ngã hiện ra như một <strong>bức tường năng lượng thẳng đứng bung rộng từ <code>+2.5 m/s</code> xuống <code>-2.0 m/s</code></strong> trong đúng <code>0.4 s</code> rồi tắt hẳn — khác hoàn toàn đường uốn lượn liên tục của Đi bộ (cột 1, 2).</li>\n</ul>\n<h3 id=\"tuan04-02-32-nhánh-2-biểu-đồ-vận-tốc-nhịp-bước-cvd-lọc-cổng-nhiễu-noise-gating-5-hàng-dưới-hình-3\" class=\"report-heading\">3.2. Nhánh 2 — Biểu đồ Vận tốc Nhịp bước <code>CVD</code> + Lọc cổng nhiễu <code>Noise Gating ≥ 5%</code> — Hàng dưới Hình 3</h3>\n<ul>\n<li><strong>Vấn đề nếu chỉ có Nhánh 1:</strong> Cùng một hành động Đi bộ, nếu cắt cửa sổ <code>2.56 s</code> sớm hay trễ nửa bước chân (lệch pha), các vòm hình sin trên <code>Spectrogram</code> sẽ dịch ngang sang trái/phải làm giảm độ khớp trực tiếp.</li>\n<li>\n<p><strong>Phép biến đổi CVD (FFT lần 2 theo trục thời gian):</strong> Trừ giá trị trung bình của từng hàng Doppler (khử thành phần không đổi), nhân cửa sổ Hann rồi lấy biên độ FFT dọc trục thời gian $t$:<br />\n  $$\\text{CVD}(v_r, f_C) = \\left|\\,\\text{FFT}_t\\Big\\{ \\big(S_{\\text{lin}}(v_r, t) - \\bar{S}_{\\text{lin}}(v_r)\\big) \\cdot w_{\\text{Hann}}(t) \\Big\\}\\,\\right|_{k=1..32}$$<br />\n  Với độ dài cửa sổ $T = 2.56\\text{ s}$, độ phân giải tần số nhịp bước là $\\Delta f_C = \\frac{1}{2.56} \\approx 0.39\\text{ Hz/bin}$, nên 32 bin đầu quét dải nhịp bước <strong><code>0.39 – 12.50 Hz</code></strong>. Dù cắt cửa sổ ở bất kỳ pha chân trái hay chân phải nào, <strong>biên độ FFT <code>|FFT|</code> luôn bất biến với dịch thời gian</strong>!</p>\n</li>\n<li>\n<p><strong>Tại sao bắt buộc có <code>Noise Gating ≥ 5%</code>?</strong></p>\n</li>\n<li>Tính tổng năng lượng mỗi hàng vận tốc $E(v_r) = \\sum_{f_C} \\text{CVD}(v_r, f_C)^2$. Mọi hàng có $E(v_r) < 0.05 \\cdot \\max(E)$ (chỉ chứa nhiễu nền, không có chuyển động) bị <strong>khóa về <code>0.0</code> tuyệt đối</strong>, sau đó chia cho đỉnh $\\max(\\text{CVD})$ về <code>[0, 1]</code>.</li>\n<li><strong>Ý nghĩa trên Hình 3 (Hàng dưới):</strong></li>\n<li>Toàn bộ nền ngoài dải vận tốc chuyển động sạch tím phẳng (<code>0.0</code>, chỉ giữ <code>16 – 23 / 128</code> hàng hoạt động).</li>\n<li><strong>Thanh niên &amp; Người cao tuổi Đi bộ</strong> (cột 1 &amp; 2) có dải năng lượng tuần hoàn trải rõ dọc trục tần số nhịp bước (trọng tâm <code>1.71 – 1.85 Hz</code>, đặc biệt ở người già P57 lộ đỉnh bước rất rõ tại <code>f_C = 0.78 Hz</code> ở dải vận tốc chậm <code>−1 m/s</code>).</li>\n<li><strong>Té ngã A06</strong> (cột 3) không lặp lại chu kỳ $\\rightarrow$ năng lượng co cụm thành một chấm xung ngắn tắt rất nhanh (trọng tâm chỉ <code>0.49 Hz</code>).</li>\n</ul>\n<hr />\n<h2 id=\"tuan04-02-chương-4-từ-2-phổ-2d-sang-vector-512-chiều-0-1-đọc-vị-vùng-gia-tốc-nhịp-bước-hình-4\" class=\"report-heading\">CHƯƠNG 4. TỪ 2 PHỔ 2D SANG VECTOR <code>512</code> CHIỀU <code>[0, 1]</code> — ĐỌC VỊ VÙNG GIA TỐC &amp; NHỊP BƯỚC (HÌNH 4)</h2>\n<h3 id=\"tuan04-02-41-cơ-chế-grid-pooling-16-16-thân-thiện-tuyệt-đối-với-fpga\" class=\"report-heading\">4.1. Cơ chế <code>Grid Pooling 16 × 16</code> thân thiện tuyệt đối với FPGA</h3>\n<p>Thay vì <code>Global Average Pooling</code> trộn mất hướng của CNN, ta phủ một <strong>lưới cố định <code>16 × 16 = 256</code> ô</strong> lên từng nhánh và lấy trung bình mỗi ô:</p>\n<ul>\n<li><strong>Nhánh 1 (<code>128 × 128</code> $\\rightarrow$ <code>16 × 16</code>):</strong> Mỗi ô gộp trung bình khối <code>8 × 8 = 64</code> điểm ảnh. Trên phần cứng FPGA, phép chia <code>64</code> chỉ là <strong>dịch phải 6 bit (<code>&gt;&gt; 6</code>) — 0 bộ chia</strong>!</li>\n<li><strong>Nhánh 2 (<code>128 × 32</code> $\\rightarrow$ <code>16 × 16</code>):</strong> Mỗi ô gộp trung bình khối <code>8 × 2 = 16</code> điểm. Trên FPGA, phép chia <code>16</code> chỉ là <strong>dịch phải 4 bit (<code>&gt;&gt; 4</code>) — 0 bộ chia</strong>!</li>\n<li><strong>Ghép nối 2 nhánh trải phẳng theo hàng:</strong> $256 + 256 = \\mathbf{512}$ giá trị thực nằm gọn trong <strong><code>[0, 1]</code></strong> (mỗi giá trị đóng vai trò tương tự <strong>độ kích hoạt <code>[0, 1]</code> của 1 nơ-ron đầu vào</strong>, sẵn sàng lượng tử hóa thành $L = 64$ mức để đưa vào bộ mã hóa <code>Permutation HDC 10.000-bit</code>, trong đó mọi ô bằng <code>0</code> bị bỏ qua không tham gia bỏ phiếu để chống cộng nhiễu nền).</li>\n</ul>\n<div class=\"ieee-figure-card\">\n  <div class=\"ieee-figure-header\">\n    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>\n    <span class=\"ieee-figure-badge\">100% Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"ieee-figure-stage\">\n    <img src=\"images/w4/fig4_grid512_anatomy_real.png\" alt=\"Hình 4: Giải phẫu từ phổ 2D qua lưới 16x16 sang vector 512 chiều [0, 1] thật\" loading=\"lazy\" />\n  </div>\n  <div class=\"ieee-figure-footer\">\n    <span><strong>Hình 4: Giải phẫu từ phổ 2D qua lưới 16x16 sang vector 512 chiều [0, 1] thật</strong></span>\n    <span>Nhấp ảnh để phóng to toàn màn hình</span>\n  </div>\n</div>\n\n<div class=\"inline-anim-card\">\n  <div class=\"inline-anim-header\">\n    <span class=\"inline-anim-title\">▶ Hoạt họa Minh họa Hình 4: Giải phẫu Ánh xạ Lưới 16×16 → Vector 512 Chiều [0, 1] Thật</span>\n    <span class=\"inline-anim-meta\">1080p60 H.264 · 18.0 s · 1.29 MB · Dual-Branch Grid512</span>\n  </div>\n  <div class=\"inline-anim-viewport\">\n    <video controls playsinline preload=\"metadata\">\n      <source src=\"media/canh_dsp_2_luoi_16x16_sang_512d_thuc_te.mp4\" type=\"video/mp4\" />\n      Trình duyệt không hỗ trợ thẻ video HTML5.\n    </video>\n  </div>\n  <div class=\"inline-anim-caption\">Trực quan hóa quá trình quét 256 ô Spec + 256 ô CVD bằng dịch bit phải (0 bộ chia FPGA) tách biệt vùng gia tốc Té ngã (192..255) và vùng nhịp bước Đi bộ (384..511).</div>\n</div>\n\n<h3 id=\"tuan04-02-42-bản-đồ-giải-mã-chính-xác-4-vùng-trên-biểu-đồ-512-chiều-hình-4e\" class=\"report-heading\">4.2. Bản đồ giải mã chính xác 4 vùng trên biểu đồ 512 chiều (Hình 4e)</h3>\n<p>Vì ma trận <code>16 × 16</code> được trải phẳng theo từng hàng Doppler $r = 0, 1, \\dots, 15$ (từ vận tốc âm nhất <code>-3.23 m/s</code> lên dương nhất <code>+3.23 m/s</code>), <strong>vị trí chỉ số $i \\in \\{0..511\\}$ mã hóa cứng tọa độ vật lý không bao giờ bị xáo trộn</strong>:</p>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Khoảng chỉ số <code>i</code></th>\n<th style=\"text-align: left;\">Nhánh nguồn &amp; Nửa vận tốc</th>\n<th style=\"text-align: left;\">Ý nghĩa vật lý trực tiếp</th>\n<th style=\"text-align: left;\">Bằng chứng thấy ngay trên Hình 4(e)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong><code>0 .. 127</code></strong></td>\n<td style=\"text-align: left;\">Nhánh 1 (<code>Spec</code>), hàng <code>0..7</code> (<strong><code>v_r &lt; 0</code></strong>)</td>\n<td style=\"text-align: left;\">Chuyển động <strong>lùi xa / rơi ngược hướng</strong> theo thời gian; rìa <code>0..47</code> là tốc độ âm mạnh</td>\n<td style=\"text-align: left;\">Năng lượng nền gần 0 ở tốc độ cao, nổi lên khi người đi lùi hoặc rơi ngược</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong><code>128 .. 255</code></strong></td>\n<td style=\"text-align: left;\">Nhánh 1 (<code>Spec</code>), hàng <code>8..15</code> (<strong><code>v_r &gt; 0</code></strong>)</td>\n<td style=\"text-align: left;\">Chuyển động <strong>tiến gần</strong> theo thời gian; rìa <strong><code>192..255</code></strong> là <strong>vùng đỉnh gia tốc / vận tốc dương đột biến</strong></td>\n<td style=\"text-align: left;\"><strong>Té ngã A06 (đỏ) vọt đỉnh <code>0.89</code> ngay tại <code>idx = 192</code></strong>, trong khi <strong>Đi bộ A01 (xanh) tại đúng vị trí đó = <code>0.00</code></strong>!</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong><code>256 .. 383</code></strong></td>\n<td style=\"text-align: left;\">Nhánh 2 (<code>CVD</code>), hàng <code>0..7</code> (<strong><code>v_r &lt; 0</code></strong>)</td>\n<td style=\"text-align: left;\">Tần số <strong>nhịp bước tuần hoàn $f_C$</strong> khi đang đi lùi xa radar</td>\n<td style=\"text-align: left;\">Tách rõ các bước chân đều khi đi lùi</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong><code>384 .. 511</code></strong></td>\n<td style=\"text-align: left;\">Nhánh 2 (<code>CVD</code>), hàng <code>8..15</code> (<strong><code>v_r &gt; 0</code></strong>)</td>\n<td style=\"text-align: left;\">Tần số <strong>nhịp bước tuần hoàn $f_C$</strong> khi đang đi tiến lại gần radar</td>\n<td style=\"text-align: left;\"><strong>Đi bộ A01 (xanh) nổi bật đỉnh nhịp bước <code>0.61</code> tại <code>idx = 401</code></strong>, trong khi <strong>Té ngã A06 (đỏ) = <code>0.00</code></strong>!</td>\n</tr>\n</tbody>\n</table></div>\n<p>$\\Longrightarrow$ <strong>Kết luận trực quan từ Hình 4(e):</strong> Hai hành động <strong>chiếm lĩnh các vùng chỉ số khác hẳn nhau</strong> trên trục <code>0..511</code> (Té ngã đánh mạnh vào vùng gia tốc tốc độ cao <code>192..255</code>, Đi bộ đánh mạnh vào vùng nhịp bước CVD <code>384..511</code>) $\\rightarrow$ đó chính là lý do bản chất vì sao <code>Dual-Branch Grid512</code> phân tách hành động sắc nét mà không cần bất kỳ tầng mạng nơ-ron tích chập nặng nề nào!</p>\n<hr />\n<h2 id=\"tuan04-02-chương-5-kiểm-chứng-định-lượng-cách-sếp-tự-kiểm-chứng-bất-kỳ-tín-hiệu-nào-hình-5\" class=\"report-heading\">CHƯƠNG 5. KIỂM CHỨNG ĐỊNH LƯỢNG &amp; CÁCH SẾP TỰ KIỂM CHỨNG BẤT KỲ TÍN HIỆU NÀO (HÌNH 5)</h2>\n<h3 id=\"tuan04-02-51-bằng-chứng-đối-đầu-trên-24-tệp-radar-thật-6-lớp-a01a06-4-tệp\" class=\"report-heading\">5.1. Bằng chứng đối đầu trên 24 tệp Radar thật (<code>6</code> lớp <code>A01..A06</code> × <code>4</code> tệp)</h3>\n<p>Chạy đối đầu cả <code>MobileNetV2 (GAP 1.280D)</code> và <code>Dual-Branch Grid512 (512D)</code> trên đúng cùng một tập 24 tệp <code>.dat</code> thật của cả 6 hành động:</p>\n<div class=\"ieee-figure-card\">\n  <div class=\"ieee-figure-header\">\n    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>\n    <span class=\"ieee-figure-badge\">100% Dữ liệu thật Glasgow</span>\n  </div>\n  <div class=\"ieee-figure-stage\">\n    <img src=\"images/w4/fig5_quantitative_verification_real.png\" alt=\"Hình 5: Kiểm chứng định lượng 6 lớp thật MobileNetV2 vs Dual-Branch Grid512\" loading=\"lazy\" />\n  </div>\n  <div class=\"ieee-figure-footer\">\n    <span><strong>Hình 5: Kiểm chứng định lượng 6 lớp thật MobileNetV2 vs Dual-Branch Grid512</strong></span>\n    <span>Nhấp ảnh để phóng to toàn màn hình</span>\n  </div>\n</div>\n\n<ul>\n<li><strong>Hình 5(a) — <code>MobileNetV2 (GAP)</code>:</strong> Toàn bộ ma trận sáng rực một màu vàng lục từ <code>75%</code> đến <code>92%</code>! Trung bình <strong>cùng lớp = <code>88.7%</code></strong>, nhưng <strong>khác lớp cũng lên tới <code>83.9%</code></strong> $\\implies$ biên phân tách chỉ còn vỏn vẹn <strong><code>Margin Δ = +4.8%</code></strong> (2 hộp phân bố trên Hình 5c chồng lấn nặng vào nhau!). Riêng cặp sống còn <strong>Đi bộ (<code>A01</code>) vs. Té ngã (<code>A06</code>)</strong> vẫn giống nhau tới <strong><code>75%</code></strong>.</li>\n<li><strong>Hình 5(b) — <code>Dual-Branch Grid512</code>:</strong> Đường chéo chính nổi sáng tách bạch hoàn toàn khỏi vùng nền tối ngoài chéo! Trung bình <strong>cùng lớp = <code>62.8%</code></strong> so với <strong>khác lớp = <code>43.8%</code></strong> $\\implies$ biên phân tách đạt <strong><code>Margin Δ = +19.1%</code></strong> (<strong>rộng gấp <code>4.0</code> lần MobileNetV2</strong>!), và độ giống giữa <strong>Đi bộ vs. Té ngã</strong> hạ mạnh xuống còn <strong><code>32%</code></strong>.</li>\n</ul>\n<h3 id=\"tuan04-02-52-bốn-phép-tự-kiểm-chứng-chuẩn-khoa-học-để-sếp-kiểm-tra-bảo-vệ-trước-hội-đồng\" class=\"report-heading\">5.2. Bốn phép tự kiểm chứng chuẩn khoa học (để Sếp kiểm tra &amp; bảo vệ trước Hội đồng)</h3>\n<p>Khi nhận thêm dữ liệu Radar mới hoặc chỉnh bất kỳ tham số DSP nào (<code>nfft</code>, <code>32 dB</code>, <code>Noise Gating 5%</code>, kích thước lưới <code>16×16</code>), Sếp kiểm chứng tính đúng đắn qua đúng <strong>4 bài test độc lập</strong> sau:</p>\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Phép kiểm chứng</th>\n<th style=\"text-align: left;\">Cách thực hiện trực tiếp</th>\n<th style=\"text-align: left;\">Kết quả kỳ vọng nếu thuật toán ĐÚNG bản chất vật lý</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>1. Sign-Flip Test</strong> <em>(Kiểm chứng bảo toàn hướng vận tốc)</em></td>\n<td style=\"text-align: left;\">Đảo ngược trục dọc phổ (<code>spec[::-1, :]</code>, tức biến tiến thành lùi), đo <code>Cosine(gốc, bản lật)</code></td>\n<td style=\"text-align: left;\"><code>Grid512</code> tụt mạnh độ tương đồng (chứng minh bảo toàn hướng <code>+v_r / −v_r</code>); <code>MobileNetV2 GAP</code> vẫn rất cao (chứng minh mất dấu)</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>2. Time-Shift Test</strong> <em>(Kiểm chứng bất biến pha bước chân)</em></td>\n<td style=\"text-align: left;\">Dịch cửa sổ đi bộ sang phải <code>0.3 s</code> và <code>0.6 s</code> (lệch pha chân trái/phải), đo độ ổn định riêng từng nhánh</td>\n<td style=\"text-align: left;\">Nhánh 2 <code>CVD (256..511)</code> giữ độ tương đồng cao vượt trội so với Nhánh 1 <code>Spec (0..255)</code></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>3. Ablation Study</strong> <em>(Đo đóng góp từng nhánh)</em></td>\n<td style=\"text-align: left;\">Chạy phân loại riêng <strong>chỉ Nhánh 1 (<code>0..255</code>)</strong>, <strong>chỉ Nhánh 2 (<code>256..511</code>)</strong>, và <strong>Gộp 2 nhánh (<code>0..511</code>)</strong></td>\n<td style=\"text-align: left;\">Nhánh 1 mạnh ở hành động xung đột biến (<code>A06 Té ngã</code>, <code>A02/A03</code>), Nhánh 2 mạnh ở hành động tuần hoàn (<code>A01 Đi bộ</code>), gộp 2 nhánh cho tổng <code>Accuracy</code> &amp; <code>Recall</code> cao nhất</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>4. DSP → HDC Preservation Test</strong> <em>(Kiểm chứng mã hóa 10k-bit)</em></td>\n<td style=\"text-align: left;\">Tính tương quan Pearson $r$ giữa <code>Cosine(512D)</code> và <code>Hamming(10.000-bit)</code> trên mọi cặp mẫu</td>\n<td style=\"text-align: left;\">Hệ số tương quan phải cao ($r > 0.90$, hiện đo đạt $r = 0.927$) để khẳng định tầng <code>Permutation HDC</code> giữ nguyên cấu trúc phân cụm của tầng DSP</td>\n</tr>\n</tbody>\n</table></div>"
+      }
+    ]
   }
 ];
 
-// Backward compatibility: Default active topics (Week 3 by default or switched dynamically)
-window.REPORT_DATABASE = window.WEEKS_DATA[2].topics;
+window.WEEK4_MASTER_TIMELINE = [
+  {
+    "idx": 1,
+    "seg_id": "01",
+    "title": "Intro: Hệ thống Radar FMCW – Permutation HDC – Cyclone V",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\IntroTitleCard.mp4",
+    "duration": 5.0,
+    "start": 0.0,
+    "end": 5.0,
+    "start_mmss": "00:00",
+    "end_mmss": "00:05",
+    "start_exact": "00:00.00",
+    "end_exact": "00:05.00"
+  },
+  {
+    "idx": 2,
+    "seg_id": "02",
+    "title": "Chuyển phần I: Bài toán AI & Tầng Xử lý Tín hiệu Radar (DSP)",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\Part1Divider.mp4",
+    "duration": 2.8,
+    "start": 5.0,
+    "end": 7.8,
+    "start_mmss": "00:05",
+    "end_mmss": "00:08",
+    "start_exact": "00:05.00",
+    "end_exact": "00:07.80"
+  },
+  {
+    "idx": 3,
+    "seg_id": "03",
+    "title": "Phần I.1: Nơ-ron là Ô chứa số & Luồng Đầu vào → Đầu ra",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_dl_ch1\\dl1_canh_1_neuron_va_dau_vao_dau_ra.mp4",
+    "duration": 22.0,
+    "start": 7.8,
+    "end": 29.8,
+    "start_mmss": "00:08",
+    "end_mmss": "00:30",
+    "start_exact": "00:07.80",
+    "end_exact": "00:29.80"
+  },
+  {
+    "idx": 4,
+    "seg_id": "04",
+    "title": "Phần I.2: Tại sao AI cần Tầng ẩn? — Deep CNN vs. DSP Radar",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_dl_ch1\\dl1_canh_2_tang_an_cnn_vs_dsp_radar.mp4",
+    "duration": 23.0,
+    "start": 29.8,
+    "end": 52.8,
+    "start_mmss": "00:30",
+    "end_mmss": "00:53",
+    "start_exact": "00:29.80",
+    "end_exact": "00:52.80"
+  },
+  {
+    "idx": 5,
+    "seg_id": "05",
+    "title": "Phần I.3: Trọng số (w), Bias (−10), Ma trận σ(W·a + b) & 13.002 Tham số",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\ai_truyen_thong_1_bias_ma_tran_13002.mp4",
+    "duration": 19.0,
+    "start": 52.8,
+    "end": 71.8,
+    "start_mmss": "00:53",
+    "end_mmss": "01:12",
+    "start_exact": "00:52.80",
+    "end_exact": "01:11.80"
+  },
+  {
+    "idx": 6,
+    "seg_id": "06",
+    "title": "Phần I.4: Hàm Chi phí (Cost = 3.37) & Hạ Đạo hàm Gradient Descent C(w)",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\ai_truyen_thong_2_cost_va_gradient_descent.mp4",
+    "duration": 24.8,
+    "start": 71.8,
+    "end": 96.6,
+    "start_mmss": "01:12",
+    "end_mmss": "01:37",
+    "start_exact": "01:11.80",
+    "end_exact": "01:36.60"
+  },
+  {
+    "idx": 7,
+    "seg_id": "07a",
+    "title": "Phần I.5a: Tiền xử lý Radar chuẩn Glasgow 1(a)→1(d) (Shrestha 2020 & Shah 2022)",
+    "file": "D:\\NCKH\\docs\\tuan_5\\03_conv_bnn_notes\\animations\\slide_dsp_fig1_tien_xu_ly_glasgow.mp4",
+    "duration": 6.0,
+    "start": 96.6,
+    "end": 102.6,
+    "start_mmss": "01:37",
+    "end_mmss": "01:43",
+    "start_exact": "01:36.60",
+    "end_exact": "01:42.60"
+  },
+  {
+    "idx": 8,
+    "seg_id": "07b",
+    "title": "Phần I.5b: Thí nghiệm thật MobileNetV2 ONNX — Vì sao GAP hỏng đặc trưng Radar?",
+    "file": "D:\\NCKH\\docs\\tuan_5\\03_conv_bnn_notes\\animations\\slide_dsp_fig2_mobilenetv2_that.mp4",
+    "duration": 8.0,
+    "start": 102.6,
+    "end": 110.6,
+    "start_mmss": "01:43",
+    "end_mmss": "01:51",
+    "start_exact": "01:42.60",
+    "end_exact": "01:50.60"
+  },
+  {
+    "idx": 9,
+    "seg_id": "07c",
+    "title": "Phần I.5c: Thực nghiệm Trượt Cửa sổ 2.56 s — Chứng minh Nhánh 2 (CVD) Bất biến Pha",
+    "file": "D:\\NCKH\\docs\\tuan_5\\03_conv_bnn_notes\\animations\\canh_dsp_1_cvd_bat_bien_pha_thuc_te.mp4",
+    "duration": 14.0,
+    "start": 110.6,
+    "end": 124.6,
+    "start_mmss": "01:51",
+    "end_mmss": "02:05",
+    "start_exact": "01:50.60",
+    "end_exact": "02:04.60"
+  },
+  {
+    "idx": 10,
+    "seg_id": "07d",
+    "title": "Phần I.5d: Giải phẫu Ánh xạ Lưới 16×16 → Vector 512 Chiều [0, 1] thật",
+    "file": "D:\\NCKH\\docs\\tuan_5\\03_conv_bnn_notes\\animations\\canh_dsp_2_luoi_16x16_sang_512d_thuc_te.mp4",
+    "duration": 18.0,
+    "start": 124.6,
+    "end": 142.6,
+    "start_mmss": "02:05",
+    "end_mmss": "02:23",
+    "start_exact": "02:04.60",
+    "end_exact": "02:22.60"
+  },
+  {
+    "idx": 11,
+    "seg_id": "07e",
+    "title": "Phần I.5e: Kiểm chứng Định lượng 6 lớp thật (Margin Δ = +19.1% vs +4.8%)",
+    "file": "D:\\NCKH\\docs\\tuan_5\\03_conv_bnn_notes\\animations\\slide_dsp_fig5_kiem_chung_6_lop.mp4",
+    "duration": 8.0,
+    "start": 142.6,
+    "end": 150.6,
+    "start_mmss": "02:23",
+    "end_mmss": "02:31",
+    "start_exact": "02:22.60",
+    "end_exact": "02:30.60"
+  },
+  {
+    "idx": 12,
+    "seg_id": "08",
+    "title": "Chuyển phần II: Mã hóa Permutation HDC 10.000-bit",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\Part2Divider.mp4",
+    "duration": 2.8,
+    "start": 150.6,
+    "end": 153.4,
+    "start_mmss": "02:31",
+    "end_mmss": "02:33",
+    "start_exact": "02:30.60",
+    "end_exact": "02:33.40"
+  },
+  {
+    "idx": 13,
+    "seg_id": "09",
+    "title": "Phần II.1 (Bổ sung #3): 4 bước Mã hóa Permutation HDC (feat_512 → q_hv)",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\NewScene3_HDCEncode4Steps.mp4",
+    "duration": 26.0,
+    "start": 153.4,
+    "end": 179.4,
+    "start_mmss": "02:33",
+    "end_mmss": "02:59",
+    "start_exact": "02:33.40",
+    "end_exact": "02:59.40"
+  },
+  {
+    "idx": 14,
+    "seg_id": "10",
+    "title": "Phần II.2: Vector cơ sở (i, j) & Mẹo dịch vòng P0 cứu BRAM",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_ch3\\ch3_canh_3_vector_co_so_va_p0.mp4",
+    "duration": 22.0,
+    "start": 179.4,
+    "end": 201.4,
+    "start_mmss": "02:59",
+    "end_mmss": "03:21",
+    "start_exact": "02:59.40",
+    "end_exact": "03:21.40"
+  },
+  {
+    "idx": 15,
+    "seg_id": "13",
+    "title": "Chuyển phần III: So khớp Đối xứng & Binary K-Means Lab",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\Part3Divider.mp4",
+    "duration": 2.8,
+    "start": 201.4,
+    "end": 204.2,
+    "start_mmss": "03:21",
+    "end_mmss": "03:24",
+    "start_exact": "03:21.40",
+    "end_exact": "03:24.20"
+  },
+  {
+    "idx": 16,
+    "seg_id": "14",
+    "title": "Phần III.1: Tích vô hướng (Dot Product) = XOR + PopCount",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_ch9\\ch9_canh_1_dot_product_va_xor_popcount.mp4",
+    "duration": 23.7,
+    "start": 204.2,
+    "end": 227.9,
+    "start_mmss": "03:24",
+    "end_mmss": "03:48",
+    "start_exact": "03:24.20",
+    "end_exact": "03:47.90"
+  },
+  {
+    "idx": 17,
+    "seg_id": "15",
+    "title": "Phần III.2: Tính đối xứng (q·p = p·q) & min_comparator BRAM",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_ch9\\ch9_canh_3_doi_xung_va_so_khop_bram.mp4",
+    "duration": 22.0,
+    "start": 227.9,
+    "end": 249.9,
+    "start_mmss": "03:48",
+    "end_mmss": "04:10",
+    "start_exact": "03:47.90",
+    "end_exact": "04:09.90"
+  },
+  {
+    "idx": 18,
+    "seg_id": "16",
+    "title": "Phần III.3: 4 tâm C0..C3 lớp Đi bộ (A01) & Binary K-Means (24 tâm)",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le\\canh_1_kmeans_va_truc_giao.mp4",
+    "duration": 21.2,
+    "start": 249.9,
+    "end": 271.1,
+    "start_mmss": "04:10",
+    "end_mmss": "04:31",
+    "start_exact": "04:09.90",
+    "end_exact": "04:31.10"
+  },
+  {
+    "idx": 19,
+    "seg_id": "18",
+    "title": "Chuyển phần IV: Thích ứng 2 tầng Thực địa & Khiên 4-bit",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\Part4Divider.mp4",
+    "duration": 2.8,
+    "start": 271.1,
+    "end": 273.9,
+    "start_mmss": "04:31",
+    "end_mmss": "04:34",
+    "start_exact": "04:31.10",
+    "end_exact": "04:33.90"
+  },
+  {
+    "idx": 20,
+    "seg_id": "19",
+    "title": "Phần IV.1: So khớp q_hv ⊕ C_k (XOR + PopCount) & 3 Mức Quyết định",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\so_khop_xor_va_3_muc_quyet_dinh.mp4",
+    "duration": 22.1,
+    "start": 273.9,
+    "end": 296.0,
+    "start_mmss": "04:34",
+    "end_mmss": "04:56",
+    "start_exact": "04:33.90",
+    "end_exact": "04:56.00"
+  },
+  {
+    "idx": 21,
+    "seg_id": "20",
+    "title": "Phần IV.2: Trích dẫn PDF ImageHD (Trang 3 & 5 — Mục III-A & VI-D)",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\trich_dan_pdf_imagehd_hamming.mp4",
+    "duration": 23.1,
+    "start": 296.0,
+    "end": 319.1,
+    "start_mmss": "04:56",
+    "end_mmss": "05:19",
+    "start_exact": "04:56.00",
+    "end_exact": "05:19.10"
+  },
+  {
+    "idx": 22,
+    "seg_id": "21",
+    "title": "Phần IV.3: Trích dẫn PDF ImageHD (Trang 5–6 — Mục VI-C, VI-E-c & majority_voter.sv)",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\trich_dan_pdf_imagehd_cat_nguong.mp4",
+    "duration": 34.05,
+    "start": 319.1,
+    "end": 353.15,
+    "start_mmss": "05:19",
+    "end_mmss": "05:53",
+    "start_exact": "05:19.10",
+    "end_exact": "05:53.15"
+  },
+  {
+    "idx": 23,
+    "seg_id": "22",
+    "title": "Phần IV.4: Cơ chế Thích ứng 2 tầng — Spawn C24 (24→36) & Tinh chỉnh",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le\\canh_3_spawn_va_tinh_chinh_dong.mp4",
+    "duration": 31.25,
+    "start": 353.15,
+    "end": 384.4,
+    "start_mmss": "05:53",
+    "end_mmss": "06:24",
+    "start_exact": "05:53.15",
+    "end_exact": "06:24.40"
+  },
+  {
+    "idx": 24,
+    "seg_id": "23",
+    "title": "Phần IV.5: Giải phẫu Tinh chỉnh động — {0,1} → {−1,+1} → Cộng dồn → {0,1}",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\tinh_chinh_luong_cuc_bit_01_sang_cong_tru_1.mp4",
+    "duration": 32.65,
+    "start": 384.4,
+    "end": 417.05,
+    "start_mmss": "06:24",
+    "end_mmss": "06:57",
+    "start_exact": "06:24.40",
+    "end_exact": "06:57.05"
+  },
+  {
+    "idx": 25,
+    "seg_id": "24",
+    "title": "Phần IV.6: Tối ưu FPGA — Tinh chỉnh Không dấu & Tái sử dụng Khối K-Means",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_bo_sung\\tinh_chinh_khong_dau_tai_su_dung_kmeans.mp4",
+    "duration": 29.1,
+    "start": 417.05,
+    "end": 446.15,
+    "start_mmss": "06:57",
+    "end_mmss": "07:26",
+    "start_exact": "06:57.05",
+    "end_exact": "07:26.15"
+  },
+  {
+    "idx": 26,
+    "seg_id": "25",
+    "title": "Phần IV.7: Khiên chống nhiễu thanh ghi 4-bit [-8, +7]",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le\\canh_4_khien_chong_nhieu_4bit.mp4",
+    "duration": 23.7,
+    "start": 446.15,
+    "end": 469.85,
+    "start_mmss": "07:26",
+    "end_mmss": "07:50",
+    "start_exact": "07:26.15",
+    "end_exact": "07:49.85"
+  },
+  {
+    "idx": 27,
+    "seg_id": "26",
+    "title": "Chuyển phần V: Tổng kết Kiến trúc & Kết quả Thực nghiệm",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\Part5Divider.mp4",
+    "duration": 2.8,
+    "start": 469.85,
+    "end": 472.65,
+    "start_mmss": "07:50",
+    "end_mmss": "07:53",
+    "start_exact": "07:49.85",
+    "end_exact": "07:52.65"
+  },
+  {
+    "idx": 28,
+    "seg_id": "27",
+    "title": "Phần V.1: 13.002 Núm Trọng số GPU vs. 24–36 Tâm BRAM Cyclone V",
+    "file": "D:\\NCKH\\docs\\tuan_4\\canh_le_dl_ch1\\dl1_canh_4_13002_num_van_vs_bram_hdc.mp4",
+    "duration": 22.9,
+    "start": 472.65,
+    "end": 495.55,
+    "start_mmss": "07:53",
+    "end_mmss": "08:16",
+    "start_exact": "07:52.65",
+    "end_exact": "08:15.55"
+  },
+  {
+    "idx": 29,
+    "seg_id": "28",
+    "title": "Outro: 5 Con số Vàng trên Intel Cyclone V DE10-Nano",
+    "file": "D:\\NCKH\\video_minh_hoa_hinh_hoc_manim\\media\\videos\\master_presentation_scenes\\1080p60\\OutroSummaryCard.mp4",
+    "duration": 6.5,
+    "start": 495.55,
+    "end": 502.05,
+    "start_mmss": "08:16",
+    "end_mmss": "08:22",
+    "start_exact": "08:15.55",
+    "end_exact": "08:22.05"
+  }
+];
+
+// Backward compatibility: Default active topics (Week 4 by default or switched dynamically)
+window.REPORT_DATABASE = window.WEEKS_DATA[3].topics;
 var REPORT_DATABASE = window.REPORT_DATABASE;
 
 window.GLOBAL_PROJECT_INFO = {
@@ -1724,6 +2254,6 @@ window.GLOBAL_PROJECT_INFO = {
   author: "Trương Công Việt Hoàng (Lead System Architect)",
   academicYear: "2026",
   targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
-  totalWeeks: 3,
-  totalTopics: 22
+  totalWeeks: 4,
+  totalTopics: 24
 };

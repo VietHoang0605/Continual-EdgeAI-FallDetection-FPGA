@@ -227,6 +227,27 @@ TOPIC_META = {
         "readTime": "9 phút",
         "icon": "📡",
         "summary": "Kiểm chứng khép kín top_kmeans.sv trên ModelSim với dữ liệu Radar FMCW Glasgow: Khớp Bit-Exact 24/24 Prototypes (240.000 bits, 0 sai khác) trong 123.276 chu kỳ (2.466 ms @ 50 MHz). Kết hợp HDC 2 tầng trên 96 khung người lạ (P57, P58) đạt 81.25% Accuracy, 100.00% Walking Recall, 91.67% Fall Recall và 0.00% báo động giả Ngồi→Ngã."
+    },
+    # ========================== TUẦN 04 ==========================
+    "01_video_thuyet_trinh_xuyen_suot_29_phan_doan.md": {
+        "id": "tuan04-01",
+        "code": "VIDEO HOẠT HỌA TOÀN DỰ ÁN (TUẦN 4)",
+        "menuTitle": "01. Video Thuyết Trình Xuyên Suốt 29 Phân Đoạn (08:22 · 1080p→Web)",
+        "shortTitle": "Video Xuyên Suốt 29 Phân Đoạn",
+        "category": "GÓI 1: VIDEO HOẠT HỌA TOÀN CẢNH VECTOR, MA TRẬN & HDC",
+        "readTime": "9 phút",
+        "icon": "🎬",
+        "summary": "Video hoạt họa xuyên suốt 29 phân đoạn (502.05 s) kết nối từ Vector, Ma trận, 13.002 trọng số Neural Network, Gradient Descent, DSP Radar Grid512, Permutation HDC 10.000-bit, Binary K-Means đến Thích ứng 2 tầng & Cyclone V FPGA — tích hợp mục lục nhảy thẳng từng mốc thời gian."
+    },
+    "01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md": {
+        "id": "tuan04-02",
+        "code": "GIẢI MÃ DSP & GRID512 (TUẦN 4)",
+        "menuTitle": "02. Toàn Tuyến Xử Lý Tín Hiệu Radar FMCW → Vector 512 Chiều [0, 1]",
+        "shortTitle": "Radar FMCW → Dual-Branch Grid512",
+        "category": "GÓI 2: TOÀN TUYẾN XỬ LÝ TÍN HIỆU RADAR & 5 ẢNH IEEE 300 DPI",
+        "readTime": "14 phút",
+        "icon": "📐",
+        "summary": "Báo cáo 5 chương chuẩn IEEE: kế thừa chuỗi Glasgow 1(a)→1(d) (Shrestha 2020 & Shah 2022), thực nghiệm MobileNetV2 ONNX lý giải vì sao Conv 2D + GAP làm mờ dấu vận tốc (75.6% dính chùm), giải phẫu 2 nhánh Spectrogram Log-dB + CVD bất biến pha, bản đồ 4 vùng Vector 512D (0..511) và kiểm chứng 6 lớp Margin Δ = +19.1% kèm 5 đồ thị 300 DPI & 2 clip hoạt họa thực nghiệm."
     }
 }
 

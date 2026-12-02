@@ -10,6 +10,9 @@ docs_dir_w1 = r"D:\NCKH\docs\tuần 1"
 docs_dir_w2 = r"D:\NCKH\docs\tuần 2"
 docs_dir_w3 = r"D:\NCKH\FPGA\01_DOCS"
 docs_dir_w3_web = r"D:\NCKH\Web_Report\docs_w3"
+docs_dir_w4_web = r"D:\NCKH\Web_Report\docs_w4"
+docs_dir_w4_dsp = r"D:\NCKH\docs\tuan_5\03_conv_bnn_notes"
+master_timeline_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\output_master\master_timeline.json"
 web_dir = r"D:\NCKH\Web_Report"
 output_js = os.path.join(web_dir, "report_data.js")
 
@@ -43,6 +46,12 @@ files_order_w3 = [
     "BAO_CAO_KY_THUAT_KMEANS_FSM.md",
     "BAO_CAO_KY_THUAT_TOP_KMEANS.md",
     "BAO_CAO_CO_SIM_GLASGOW.md"
+]
+
+# Tuần 4: Video Hoạt họa 29 phân đoạn & Toàn tuyến DSP Radar → Vector 512 chiều [0, 1]
+files_order_w4 = [
+    ("01_video_thuyet_trinh_xuyen_suot_29_phan_doan.md", docs_dir_w4_web),
+    ("01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md", docs_dir_w4_dsp)
 ]
 
 md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
@@ -466,6 +475,98 @@ def preprocess_week3_markdown(content, fname):
 
     return '\n'.join(fixed_lines)
 
+def preprocess_week4_markdown(content, fname):
+    # Clean relative link to python script that isn't bundled in Web_Report
+    content = content.replace(
+        "[generate_radar_physics_figures.py](./generate_radar_physics_figures.py)",
+        "`generate_radar_physics_figures.py`"
+    )
+
+    # Transform IEEE 300 DPI figure images (safely handles [0, 1] inside alt text) + inject paired animations for Fig 3 & Fig 4
+    anim_after_figure = {
+        "fig3_dual_branch_spec_vs_cvd.png": {
+            "src": "media/canh_dsp_1_cvd_bat_bien_pha_thuc_te.mp4",
+            "title": "Hoạt họa Minh họa Hình 3: Trượt Cửa sổ 2.56 s Chứng minh Nhánh 2 (CVD) Bất biến Pha",
+            "meta": "1080p60 H.264 · 14.0 s · 1.09 MB · Dữ liệu thật Glasgow",
+            "caption": "Quan sát trực tiếp: dù dịch cửa sổ thời gian sang trái/phải làm phổ Spectrogram dịch pha, phổ nhịp bước CVD (Nhánh 2) giữ nguyên đỉnh tần số sải bước."
+        },
+        "fig4_grid512_anatomy_real.png": {
+            "src": "media/canh_dsp_2_luoi_16x16_sang_512d_thuc_te.mp4",
+            "title": "Hoạt họa Minh họa Hình 4: Giải phẫu Ánh xạ Lưới 16×16 → Vector 512 Chiều [0, 1] Thật",
+            "meta": "1080p60 H.264 · 18.0 s · 1.29 MB · Dual-Branch Grid512",
+            "caption": "Trực quan hóa quá trình quét 256 ô Spec + 256 ô CVD bằng dịch bit phải (0 bộ chia FPGA) tách biệt vùng gia tốc Té ngã (192..255) và vùng nhịp bước Đi bộ (384..511)."
+        }
+    }
+
+    def wrap_w4_figure(match):
+        alt_text = match.group(1).strip()
+        raw_url = match.group(2).strip()
+        base_name = raw_url.split('/')[-1]
+        img_url = f"images/w4/{base_name}"
+
+        fig_card = f"""
+<div class="ieee-figure-card">
+  <div class="ieee-figure-header">
+    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>
+    <span class="ieee-figure-badge">100% Dữ liệu thật Glasgow</span>
+  </div>
+  <div class="ieee-figure-stage">
+    <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
+  </div>
+  <div class="ieee-figure-footer">
+    <span><strong>{html.escape(alt_text)}</strong></span>
+    <span>Nhấp ảnh để phóng to toàn màn hình</span>
+  </div>
+</div>
+"""
+        anim = anim_after_figure.get(base_name)
+        if anim:
+            fig_card += f"""
+<div class="inline-anim-card">
+  <div class="inline-anim-header">
+    <span class="inline-anim-title">▶ {html.escape(anim['title'])}</span>
+    <span class="inline-anim-meta">{html.escape(anim['meta'])}</span>
+  </div>
+  <div class="inline-anim-viewport">
+    <video controls playsinline preload="metadata">
+      <source src="{anim['src']}" type="video/mp4" />
+      Trình duyệt không hỗ trợ thẻ video HTML5.
+    </video>
+  </div>
+  <div class="inline-anim-caption">{html.escape(anim['caption'])}</div>
+</div>
+"""
+        return fig_card
+
+    content = re.sub(r'!\[([^\n]+)\]\(([^)\s]+\.png)\)', wrap_w4_figure, content)
+
+    # Ensure blank lines before Markdown tables and after headings when missing so python-markdown renders all tables cleanly
+    lines = content.split('\n')
+    fixed_lines = []
+    for line in lines:
+        s = line.strip()
+        if fixed_lines:
+            prev_s = fixed_lines[-1].strip()
+            # Blank line before table header row
+            if s.startswith('|') and prev_s != '' and not prev_s.startswith('|'):
+                fixed_lines.append('')
+            # Blank line before top-level/nested list following paragraph or heading
+            is_list_start = bool(re.match(r'^([-*]|\d+\.)\s+', s)) and not line.startswith('  ')
+            prev_is_para = (
+                prev_s != ''
+                and not prev_s.startswith('#')
+                and not prev_s.startswith('>')
+                and not prev_s.startswith('|')
+                and not prev_s.startswith('---')
+                and not prev_s.startswith('<')
+                and not re.match(r'^([-*]|\d+\.)\s+', prev_s)
+            )
+            if is_list_start and prev_is_para:
+                fixed_lines.append('')
+        fixed_lines.append(line)
+
+    return '\n'.join(fixed_lines)
+
 def process_file(fpath, fname, week_num=1):
     with open(fpath, encoding='utf-8') as fp:
         raw_content = fp.read().replace('\r\n', '\n')
@@ -477,6 +578,8 @@ def process_file(fpath, fname, week_num=1):
         raw_content = preprocess_week2_markdown(raw_content, fname)
     elif week_num == 3:
         raw_content = preprocess_week3_markdown(raw_content, fname)
+    elif week_num == 4:
+        raw_content = preprocess_week4_markdown(raw_content, fname)
     else:
         # Week 1: Diagram placeholders if configured
         raw_content = inject_placeholders_and_callouts(topic_id, raw_content)
@@ -529,8 +632,8 @@ def process_file(fpath, fname, week_num=1):
     # Wrap tables in responsive div
     html_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', html_body, flags=re.DOTALL)
 
-    # Keep Week 3 clean of green/blue inline badge noise; preserve highlight_terms for Weeks 1-2
-    if week_num != 3:
+    # Keep Weeks 3-4 clean of green/blue inline badge noise; preserve highlight_terms for Weeks 1-2
+    if week_num in (1, 2):
         html_body = highlight_terms(html_body)
 
     return {
@@ -576,6 +679,24 @@ for fname in files_order_w3:
         print(f"WARNING: Missing Week 3 file: {fpath}")
 
 print(f"Processed {len(week3_topics)} topics for Week 3.")
+
+print("Processing Week 4 topics...")
+week4_topics = []
+for fname, base_dir in files_order_w4:
+    fpath = os.path.join(base_dir, fname)
+    if os.path.exists(fpath):
+        week4_topics.append(process_file(fpath, fname, week_num=4))
+    else:
+        print(f"WARNING: Missing Week 4 file: {fpath}")
+
+print(f"Processed {len(week4_topics)} topics for Week 4.")
+
+week4_timeline = []
+if os.path.exists(master_timeline_json):
+    with open(master_timeline_json, encoding='utf-8') as tfp:
+        mt_data = json.load(tfp)
+        week4_timeline = mt_data.get("timeline", [])
+print(f"Loaded Week 4 master timeline: {len(week4_timeline)} segments.")
 
 weeks_data = [
     {
@@ -625,19 +746,37 @@ weeks_data = [
             { "label": "Kiểm chứng ModelSim", "value": "803 Tests + 38 Assert", "sub": "24/24 Co-Sim Bit-Exact · 0 Errors", "color": "#047857" }
         ],
         "topics": week3_topics
+    },
+    {
+        "id": "tuan-04",
+        "badge": "TUẦN 04",
+        "tabTitle": "TUẦN 04: TÌM HIỂU VỀ VECTOR, MA TRẬN VÀ MÔ HÌNH AI TRUYỀN THỐNG",
+        "shortTitle": "Tuần 04: Vector, Ma trận & Toàn tuyến DSP Grid512",
+        "date": "25/11/2026 - 02/12/2026",
+        "icon": "🎬",
+        "summary": "2 gói học liệu trọng tâm Tuần 4: Video hoạt họa xuyên suốt toàn dự án 29 phân đoạn (08:22.05) với mục lục nhảy mốc tương tác, cùng Bản trình bày 5 chương giải mã toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), 5 đồ thị 300 DPI chuẩn IEEE và 2 clip mô phỏng thực nghiệm.",
+        "kpis": [
+            { "label": "Video xuyên suốt dự án", "value": "29 Phân đoạn", "sub": "08:22.05 (502.05 s) · Nhảy mốc tức thì", "color": "#1d4ed8" },
+            { "label": "Biên phân tách 6 lớp", "value": "Margin Δ +19.1%", "sub": "Gấp 4.0× MobileNetV2 ONNX (+4.8%)", "color": "#047857" },
+            { "label": "Khác biệt Đi bộ vs Ngã", "value": "22.7% Cosine", "sub": "MobileNetV2 GAP bị nhòa 75.6%", "color": "#0f766e" },
+            { "label": "Bảo toàn DSP → HDC 10k", "value": "r = 0.927", "sub": "Grid 16×16 dịch bit · 0 bộ chia FPGA", "color": "#9a3412" }
+        ],
+        "topics": week4_topics
     }
 ]
 
 # Write to report_data.js
 js_content = f"""// ==============================================================================
 // KHO DỮ LIỆU BÁO CÁO TOÀN DIỆN NCKH: IMAGEHD TRÊN FPGA & ASIC TAPEOUT
-// Tự động tổng hợp từ D:\\NCKH\\docs (Tuần 1 & Tuần 2) và D:\\NCKH\\FPGA\\01_DOCS (Tuần 3)
+// Tự động tổng hợp từ D:\\NCKH\\docs (Tuần 1, 2, 4) và D:\\NCKH\\FPGA\\01_DOCS (Tuần 3)
 // ==============================================================================
 
 window.WEEKS_DATA = {json.dumps(weeks_data, ensure_ascii=False, indent=2)};
 
-// Backward compatibility: Default active topics (Week 3 by default or switched dynamically)
-window.REPORT_DATABASE = window.WEEKS_DATA[2].topics;
+window.WEEK4_MASTER_TIMELINE = {json.dumps(week4_timeline, ensure_ascii=False, indent=2)};
+
+// Backward compatibility: Default active topics (Week 4 by default or switched dynamically)
+window.REPORT_DATABASE = window.WEEKS_DATA[3].topics;
 var REPORT_DATABASE = window.REPORT_DATABASE;
 
 window.GLOBAL_PROJECT_INFO = {{
@@ -646,12 +785,12 @@ window.GLOBAL_PROJECT_INFO = {{
   author: "Trương Công Việt Hoàng (Lead System Architect)",
   academicYear: "2026",
   targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
-  totalWeeks: 3,
-  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics)}
+  totalWeeks: 4,
+  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics)}
 }};
 """
 
 with open(output_js, 'w', encoding='utf-8') as fp:
     fp.write(js_content)
 
-print(f"Successfully generated {output_js} with 3 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} topics)!")
+print(f"Successfully generated {output_js} with 4 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} + {len(week4_topics)} topics)!")

@@ -4,17 +4,18 @@
 // ==============================================================================
 
 const WebReport = (function () {
+  const PAPER_READER_INDEX = 4;
   let bookmarkedPlaceholders = {};
-  let currentWeekIndex = 2;
+  let currentWeekIndex = 3;
   let currentTopicIndex = 0;
   let mermaidRenderSeq = 0;
 
   try {
-    const savedWeek = localStorage.getItem('nckh_active_week');
+    const savedWeek = localStorage.getItem('nckh_active_week_v2');
     if (savedWeek !== null && !isNaN(parseInt(savedWeek))) {
       currentWeekIndex = parseInt(savedWeek);
-      if (currentWeekIndex < 0 || currentWeekIndex > 3) {
-        currentWeekIndex = 2;
+      if (currentWeekIndex < 0 || currentWeekIndex > PAPER_READER_INDEX) {
+        currentWeekIndex = 3;
       }
     }
   } catch (e) {
@@ -97,8 +98,12 @@ const WebReport = (function () {
         lead: 'Thiết bị AI tại biên tự học liên tục phát hiện té ngã dựa trên Cảm biến Radar FMCW 5.8 GHz, lượng tử hóa INT8 và lõi Binary K-Means 0-DSP triển khai thực tế trên Intel Cyclone V FPGA (lộ trình hướng tới ASIC SkyWater 130nm).',
         spec: '60.74 MHz · 0 DSP Silicon Core',
       },
+      3: {
+        lead: 'Video hoạt họa xuyên suốt 29 phân đoạn (08:22) cùng toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), đối chiếu MobileNetV2 ONNX và 5 đồ thị 300 DPI chuẩn IEEE.',
+        spec: '29 Phân đoạn · Grid512 · Δ +19.1%',
+      },
     };
-    const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[2];
+    const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[3] || introCopyMap[2];
 
     const metaEl = document.getElementById('active-week-meta');
     if (metaEl) {
@@ -115,7 +120,7 @@ const WebReport = (function () {
 
   function updateReaderHeroCard() {
     document.querySelectorAll('.session-tab-btn').forEach((btn, idx) => {
-      const isSelected = idx === 3;
+      const isSelected = idx === PAPER_READER_INDEX;
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     });
@@ -144,13 +149,13 @@ const WebReport = (function () {
   }
 
   function switchWeek(weekIdx, scrollToContent = false) {
-    if (weekIdx !== 3 && PaperReader.isFullscreen) {
+    if (weekIdx !== PAPER_READER_INDEX && PaperReader.isFullscreen) {
       PaperReader.exitPdfFullscreen();
     }
     currentWeekIndex = weekIdx;
     currentTopicIndex = 0;
     try {
-      localStorage.setItem('nckh_active_week', weekIdx);
+      localStorage.setItem('nckh_active_week_v2', weekIdx);
     } catch (e) {}
 
     document.querySelectorAll('.session-tab-btn').forEach((btn, idx) => {
@@ -165,7 +170,7 @@ const WebReport = (function () {
     const divider = document.querySelector('.header-divider');
     const readerContainer = document.getElementById('bilingual-paper-reader-section');
 
-    if (weekIdx === 3) {
+    if (weekIdx === PAPER_READER_INDEX) {
       if (workspaceEl) workspaceEl.style.display = 'none';
       if (tocContainer) tocContainer.style.display = 'none';
       if (chaptersContainer) chaptersContainer.style.display = 'none';
@@ -201,8 +206,8 @@ const WebReport = (function () {
 
   function init() {
     PaperReader.init();
-    if (currentWeekIndex === 3) {
-      switchWeek(3);
+    if (currentWeekIndex === PAPER_READER_INDEX) {
+      switchWeek(PAPER_READER_INDEX);
     } else {
       if (window.WEEKS_DATA && window.WEEKS_DATA[currentWeekIndex]) {
         REPORT_DATABASE = window.WEEKS_DATA[currentWeekIndex].topics;
@@ -483,11 +488,185 @@ const WebReport = (function () {
       </article>
     `;
 
-    activateDetailContent(container.querySelector('.active-topic-panel'));
+    const panelEl = container.querySelector('.active-topic-panel');
+    activateDetailContent(panelEl);
+
+    // Tự động mở phần Video / Chương 1 đối với các chuyên đề Tuần 4 để hiển thị ngay nội dung trực quan
+    if (panelEl && topic.id === 'tuan04-01') {
+      const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
+      subs.forEach((s) => {
+        if (s.querySelector('#master-video-player-root') || s === subs[0]) {
+          setSubExpanded(s, true);
+        }
+      });
+    } else if (panelEl && topic.id === 'tuan04-02') {
+      const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
+      if (subs[0]) setSubExpanded(subs[0], true);
+      if (subs[1]) setSubExpanded(subs[1], true);
+    }
   }
 
   function isElementVisibleInStream(node) {
     return !node.closest('[hidden]');
+  }
+
+  function scheduleMathJaxTypeset(detailEl, attempt = 0) {
+    if (!detailEl || !document.body.contains(detailEl) || !isElementVisibleInStream(detailEl)) return;
+    if (detailEl.dataset.mathTypeset === 'true') return;
+
+    const mathTargets = Array.from(detailEl.querySelectorAll('.sub-dispatch-detail:not([hidden]), .chapter-body-content')).filter(isElementVisibleInStream);
+    const targetList = mathTargets.length > 0 ? mathTargets : [detailEl];
+
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+      detailEl.dataset.mathTypeset = 'true';
+      window.MathJax.typesetPromise(targetList).catch((err) => {
+        console.warn('MathJax typeset warning:', err);
+      });
+      return;
+    }
+
+    if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+      window.MathJax.startup.promise = window.MathJax.startup.promise.then(() => {
+        if (window.MathJax.typesetPromise && detailEl.dataset.mathTypeset !== 'true') {
+          detailEl.dataset.mathTypeset = 'true';
+          return window.MathJax.typesetPromise(targetList).catch((err) => {
+            console.warn('MathJax typeset warning:', err);
+          });
+        }
+      }).catch((err) => {
+        console.warn('MathJax startup warning:', err);
+      });
+      return;
+    }
+
+    if (attempt < 20) {
+      setTimeout(() => scheduleMathJaxTypeset(detailEl, attempt + 1), 250);
+    }
+  }
+
+  function initMasterVideoPlayer(rootEl) {
+    if (!rootEl || rootEl.dataset.playerInit === 'true') return;
+    const timeline = Array.isArray(window.WEEK4_MASTER_TIMELINE) ? window.WEEK4_MASTER_TIMELINE : [];
+    rootEl.dataset.playerInit = 'true';
+
+    const getPartKey = (title) => {
+      if (/phần\s+IV(?:\b|:|\.)/i.test(title)) return 'P4';
+      if (/phần\s+V(?:\b|:|\.)|Outro/i.test(title)) return 'P5';
+      if (/phần\s+III(?:\b|:|\.)/i.test(title)) return 'P3';
+      if (/phần\s+II(?:\b|:|\.)/i.test(title)) return 'P2';
+      if (/phần\s+I(?:\b|:|\.)/i.test(title)) return 'P1';
+      return 'INTRO';
+    };
+
+    const filterDefs = [
+      { key: 'ALL', label: `Tất cả (${timeline.length})` },
+      { key: 'P1', label: 'I · AI & DSP' },
+      { key: 'P2', label: 'II · HDC 10k' },
+      { key: 'P3', label: 'III · K-Means' },
+      { key: 'P4', label: 'IV · Thích ứng' },
+      { key: 'P5', label: 'V · Tổng kết' },
+    ];
+
+    rootEl.innerHTML = `
+      <div class="master-video-shell">
+        <div class="master-video-topbar">
+          <div class="master-video-now">
+            <span class="master-now-badge" id="mv-now-badge">00:00.00</span>
+            <span class="master-now-title" id="mv-now-title">${timeline[0] ? escapeHtml(timeline[0].title) : 'Video Thuyết Trình Xuyên Suốt Toàn Dự Án'}</span>
+          </div>
+          <div class="master-video-controls-bar">
+            <div class="master-speed-group" role="group" aria-label="Tốc độ phát video">
+              <button type="button" class="master-speed-btn active" data-rate="1">1.0×</button>
+              <button type="button" class="master-speed-btn" data-rate="1.25">1.25×</button>
+              <button type="button" class="master-speed-btn" data-rate="1.5">1.5×</button>
+            </div>
+          </div>
+        </div>
+        <div class="master-video-stage">
+          <video id="master-presentation-video" controls playsinline preload="metadata">
+            <source src="media/Radar_HDC_Thuyet_Trinh_Xuyen_Suot_Du_An_web.mp4" type="video/mp4" />
+            Trình duyệt không hỗ trợ phát thẻ video HTML5.
+          </video>
+        </div>
+        <div class="master-timeline-panel">
+          <div class="master-timeline-header">
+            <span class="master-timeline-heading">Mục lục 29 phân đoạn tương tác (Bấm để nhảy mốc)</span>
+            <div class="master-timeline-filters" id="mv-timeline-filters">
+              ${filterDefs.map((f, i) => `<button type="button" class="timeline-filter-pill ${i === 0 ? 'active' : ''}" data-part="${f.key}">${escapeHtml(f.label)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="master-timeline-grid" id="mv-timeline-grid">
+            ${timeline.map((seg, i) => `
+              <button type="button" class="timeline-seg-btn ${i === 0 ? 'is-active' : ''}" data-idx="${i}" data-start="${seg.start}" data-end="${seg.end}" data-part="${getPartKey(seg.title)}">
+                <span class="timeline-seg-time">${escapeHtml(seg.start_exact)}</span>
+                <span class="timeline-seg-body">
+                  <span class="timeline-seg-title">${escapeHtml(seg.title)}</span>
+                  <span class="timeline-seg-meta">#${escapeHtml(String(seg.seg_id))} · ${escapeHtml(seg.start_exact)} → ${escapeHtml(seg.end_exact)} (${Number(seg.duration).toFixed(1)} s)</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const videoEl = rootEl.querySelector('#master-presentation-video');
+    const nowBadge = rootEl.querySelector('#mv-now-badge');
+    const nowTitle = rootEl.querySelector('#mv-now-title');
+    const segButtons = Array.from(rootEl.querySelectorAll('.timeline-seg-btn'));
+    const filterButtons = Array.from(rootEl.querySelectorAll('.timeline-filter-pill'));
+    const speedButtons = Array.from(rootEl.querySelectorAll('.master-speed-btn'));
+
+    speedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate || '1');
+        if (videoEl) videoEl.playbackRate = rate;
+        speedButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const part = btn.dataset.part || 'ALL';
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        segButtons.forEach((sb) => {
+          const match = part === 'ALL' || sb.dataset.part === part || (part === 'P1' && sb.dataset.part === 'INTRO');
+          sb.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    const setActiveIdx = (activeIdx) => {
+      segButtons.forEach((b, idx) => b.classList.toggle('is-active', idx === activeIdx));
+      const activeSeg = timeline[activeIdx];
+      if (activeSeg && nowBadge && nowTitle) {
+        nowBadge.textContent = `${activeSeg.start_exact} → ${activeSeg.end_exact}`;
+        nowTitle.textContent = activeSeg.title;
+      }
+    };
+
+    segButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx || '0', 10);
+        const startSec = parseFloat(btn.dataset.start || '0');
+        setActiveIdx(idx);
+        if (videoEl) {
+          videoEl.currentTime = startSec;
+          const p = videoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      });
+    });
+
+    if (videoEl) {
+      videoEl.addEventListener('timeupdate', () => {
+        const t = videoEl.currentTime || 0;
+        const foundIdx = timeline.findIndex((seg) => t >= seg.start - 0.05 && t < seg.end);
+        if (foundIdx >= 0) {
+          setActiveIdx(foundIdx);
+        }
+      });
+    }
   }
 
   function activateDetailContent(detailEl) {
@@ -510,26 +689,8 @@ const WebReport = (function () {
       }
     });
 
-    // 2. Deferred MathJax typesetting on visible subtrees
-    if (window.MathJax && !detailEl.dataset.mathTypeset) {
-      const mathTargets = Array.from(detailEl.querySelectorAll('.sub-dispatch-detail:not([hidden]), .chapter-body-content')).filter(isElementVisibleInStream);
-      const targetList = mathTargets.length > 0 ? mathTargets : [detailEl];
-      detailEl.dataset.mathTypeset = 'true';
-      const doTypeset = () => {
-        if (window.MathJax.typesetPromise) {
-          return window.MathJax.typesetPromise(targetList).catch((err) => {
-            console.warn('MathJax typeset warning:', err);
-          });
-        }
-      };
-      if (window.MathJax.startup && window.MathJax.startup.promise) {
-        window.MathJax.startup.promise = window.MathJax.startup.promise.then(doTypeset).catch((err) => {
-          console.warn('MathJax startup warning:', err);
-        });
-      } else {
-        doTypeset();
-      }
-    }
+    // 2. Deferred MathJax typesetting on visible subtrees (retries safely while MathJax CDN loads)
+    scheduleMathJaxTypeset(detailEl);
 
     // 3. Lightbox zoom click binding on images
     detailEl.querySelectorAll('img').forEach((img) => {
@@ -550,7 +711,7 @@ const WebReport = (function () {
       }
     });
 
-    // 5. Deferred canvas simulators (PlinkoSim, HDCSurveySim, AccumVectorSim)
+    // 5. Deferred canvas simulators & Week 4 Master Video Player
     const plinkoCanvas = detailEl.querySelector('#plinko-canvas');
     if (plinkoCanvas && isElementVisibleInStream(plinkoCanvas) && !plinkoCanvas.dataset.simInit) {
       plinkoCanvas.dataset.simInit = 'true';
@@ -573,6 +734,11 @@ const WebReport = (function () {
       requestAnimationFrame(() => {
         if (window.AccumVectorSim && window.AccumVectorSim.init) window.AccumVectorSim.init();
       });
+    }
+
+    const masterVideoRoot = detailEl.querySelector('#master-video-player-root');
+    if (masterVideoRoot && isElementVisibleInStream(masterVideoRoot) && !masterVideoRoot.dataset.playerInit) {
+      initMasterVideoPlayer(masterVideoRoot);
     }
   }
 
@@ -664,7 +830,7 @@ const WebReport = (function () {
   }
 
   function scrollToWorkspace() {
-    const targetId = currentWeekIndex === 3 ? 'bilingual-paper-reader-section' : 'editorial-workspace';
+    const targetId = currentWeekIndex === PAPER_READER_INDEX ? 'bilingual-paper-reader-section' : 'editorial-workspace';
     const targetEl = document.getElementById(targetId);
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2143,7 +2309,7 @@ const WebReport = (function () {
 
   function setupSelectionTranslate() {
     document.addEventListener('mouseup', (e) => {
-      if (currentWeekIndex !== 3) return;
+      if (currentWeekIndex !== PAPER_READER_INDEX) return;
       const hud = document.getElementById('floating-translation-hud');
       const searchBar = document.getElementById('pdf-floating-search-bar');
       if (hud && hud.contains(e.target)) return;
@@ -2179,7 +2345,7 @@ const WebReport = (function () {
   function setupKeyboardShortcuts() {
     document.addEventListener('keydown', (e) => {
       // Check Ctrl+F in Paper Reader mode
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && currentWeekIndex === 3) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && currentWeekIndex === PAPER_READER_INDEX) {
         e.preventDefault();
         PaperReader.openPdfSearch();
         return;
@@ -2197,7 +2363,7 @@ const WebReport = (function () {
 
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
-      if (currentWeekIndex === 3) {
+      if (currentWeekIndex === PAPER_READER_INDEX) {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
           PaperReader.goToPrevPage();

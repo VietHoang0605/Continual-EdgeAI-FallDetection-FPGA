@@ -232,12 +232,12 @@ TOPIC_META = {
     "01_video_thuyet_trinh_xuyen_suot_29_phan_doan.md": {
         "id": "tuan04-01",
         "code": "VIDEO HOẠT HỌA TOÀN DỰ ÁN (TUẦN 4)",
-        "menuTitle": "01. Video Thuyết Trình Xuyên Suốt 29 Phân Đoạn (08:22 · 1080p→Web)",
-        "shortTitle": "Video Xuyên Suốt 29 Phân Đoạn",
+        "menuTitle": "01. Video Thuyết Trình Xuyên Suốt 31 Phân Đoạn (09:04 · 1080p→Web)",
+        "shortTitle": "Video Xuyên Suốt 31 Phân Đoạn",
         "category": "GÓI 1: VIDEO HOẠT HỌA TOÀN CẢNH VECTOR, MA TRẬN & HDC",
-        "readTime": "9 phút",
+        "readTime": "10 phút",
         "icon": "🎬",
-        "summary": "Video hoạt họa xuyên suốt 29 phân đoạn (502.05 s) kết nối từ Vector, Ma trận, 13.002 trọng số Neural Network, Gradient Descent, DSP Radar Grid512, Permutation HDC 10.000-bit, Binary K-Means đến Thích ứng 2 tầng & Cyclone V FPGA — tích hợp mục lục nhảy thẳng từng mốc thời gian."
+        "summary": "Video hoạt họa xuyên suốt 31 phân đoạn (544.05 s) kết nối từ Vector, Ma trận, 13.002 trọng số Neural Network, Gradient Descent, chuỗi trích dẫn PDF gốc Glasgow (Shrestha 2020 & Shah 2022), 4 bước xử lý phổ → 512D, Permutation HDC 10.000-bit, Binary K-Means đến Thích ứng 2 tầng & Cyclone V FPGA — tích hợp mục lục nhảy thẳng từng mốc thời gian."
     },
     "01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md": {
         "id": "tuan04-02",

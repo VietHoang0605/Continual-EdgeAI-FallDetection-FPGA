@@ -48,7 +48,7 @@ files_order_w3 = [
     "BAO_CAO_CO_SIM_GLASGOW.md"
 ]
 
-# Tuần 4: Video Hoạt họa 29 phân đoạn & Toàn tuyến DSP Radar → Vector 512 chiều [0, 1]
+# Tuần 4: Video Hoạt họa 31 phân đoạn & Toàn tuyến DSP Radar → Vector 512 chiều [0, 1]
 files_order_w4 = [
     ("01_video_thuyet_trinh_xuyen_suot_29_phan_doan.md", docs_dir_w4_web),
     ("01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md", docs_dir_w4_dsp)
@@ -754,9 +754,9 @@ weeks_data = [
         "shortTitle": "Tuần 04: Vector, Ma trận & Toàn tuyến DSP Grid512",
         "date": "25/11/2026 - 02/12/2026",
         "icon": "🎬",
-        "summary": "2 gói học liệu trọng tâm Tuần 4: Video hoạt họa xuyên suốt toàn dự án 29 phân đoạn (08:22.05) với mục lục nhảy mốc tương tác, cùng Bản trình bày 5 chương giải mã toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), 5 đồ thị 300 DPI chuẩn IEEE và 2 clip mô phỏng thực nghiệm.",
+        "summary": "2 gói học liệu trọng tâm Tuần 4: Video hoạt họa xuyên suốt toàn dự án 31 phân đoạn (09:04.05) với mục lục nhảy mốc tương tác, cùng Bản trình bày 5 chương giải mã toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), 5 đồ thị 300 DPI chuẩn IEEE và 2 clip mô phỏng thực nghiệm.",
         "kpis": [
-            { "label": "Video xuyên suốt dự án", "value": "29 Phân đoạn", "sub": "08:22.05 (502.05 s) · Nhảy mốc tức thì", "color": "#1d4ed8" },
+            { "label": "Video xuyên suốt dự án", "value": "31 Phân đoạn", "sub": "09:04.05 (544.05 s) · Nhảy mốc tức thì", "color": "#1d4ed8" },
             { "label": "Biên phân tách 6 lớp", "value": "Margin Δ +19.1%", "sub": "Gấp 4.0× MobileNetV2 ONNX (+4.8%)", "color": "#047857" },
             { "label": "Khác biệt Đi bộ vs Ngã", "value": "22.7% Cosine", "sub": "MobileNetV2 GAP bị nhòa 75.6%", "color": "#0f766e" },
             { "label": "Bảo toàn DSP → HDC 10k", "value": "r = 0.927", "sub": "Grid 16×16 dịch bit · 0 bộ chia FPGA", "color": "#9a3412" }

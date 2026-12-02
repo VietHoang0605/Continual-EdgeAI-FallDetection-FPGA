@@ -99,8 +99,8 @@ const WebReport = (function () {
         spec: '60.74 MHz · 0 DSP Silicon Core',
       },
       3: {
-        lead: 'Video hoạt họa xuyên suốt 29 phân đoạn (08:22) cùng toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), đối chiếu MobileNetV2 ONNX và 5 đồ thị 300 DPI chuẩn IEEE.',
-        spec: '29 Phân đoạn · Grid512 · Δ +19.1%',
+        lead: 'Video hoạt họa xuyên suốt 31 phân đoạn (09:04) cùng toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), đối chiếu MobileNetV2 ONNX và 5 đồ thị 300 DPI chuẩn IEEE.',
+        spec: '31 Phân đoạn · Grid512 · Δ +19.1%',
       },
     };
     const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[3] || introCopyMap[2];
@@ -590,7 +590,7 @@ const WebReport = (function () {
         </div>
         <div class="master-timeline-panel">
           <div class="master-timeline-header">
-            <span class="master-timeline-heading">Mục lục 29 phân đoạn tương tác (Bấm để nhảy mốc)</span>
+            <span class="master-timeline-heading">Mục lục ${timeline.length} phân đoạn tương tác (Bấm để nhảy mốc)</span>
             <div class="master-timeline-filters" id="mv-timeline-filters">
               ${filterDefs.map((f, i) => `<button type="button" class="timeline-filter-pill ${i === 0 ? 'active' : ''}" data-part="${f.key}">${escapeHtml(f.label)}</button>`).join('')}
             </div>

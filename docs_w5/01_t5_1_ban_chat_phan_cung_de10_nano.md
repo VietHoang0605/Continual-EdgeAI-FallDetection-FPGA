@@ -92,14 +92,16 @@ Trong dự án Radar FMCW 5.8 GHz (Glasgow quét 1.000 chirp/s × 128 mẫu I/Q 
 </table>
 </div>
 
-### 2.3. Trích dẫn nguyên văn `ImageHD` (`baibao.pdf`) & Kiểm chứng 100% số liệu `Table IV / Table VII`
+### 2.3. Đối chiếu `ImageHD` (`baibao.pdf`): Đo `Batch-1` (Section VII-D) & Kiểm chứng `Throughput` tại `TABLE VII`
 
-Vì chốt **Trường hợp 1 (`Non-Overlapped Batch-1`)**, toàn bộ hệ thống sử dụng trực tiếp bộ công thức chuẩn hóa của công trình gốc `ImageHD` (*Arockiaraj et al., USC — `baibao.pdf`, Section VII-D p. 6, Table IV p. 7 & Table VII p. 8*):
+Để bảo đảm so sánh `1-đối-1` công bằng với công trình gốc `ImageHD` (*Arockiaraj et al., USC — `baibao.pdf`*):
+
+- **Trong Section VII-D (*Evaluation Metrics*, trang 6):** Bài báo chỉ định nghĩa `4` chỉ số (`ACC/Purity/NMI`, **`Latency` ở chế độ `batch size 1`**, `Power`, và **`Energy = Power × Latency`**) — đoạn văn bản này **chưa nhắc tới `Throughput`**:
 
 > **Nguyên văn `ImageHD` — Section VII-D (`Evaluation Metrics`, trang 6):**
 > *"(ii) Latency (ms/img): average per-image end-to-end training latency during continual learning at batch size 1, including feature extraction, HDC encoding, cluster prototype update, and cluster merging. We use the integrated analyzer in the AMD Vitis Unified IDE v2024.2 toolchain for FPGA measurements and PyTorch’s built-in timing library for CPU/GPU measurements; (iii) Power (W): average device power during steady-state continual learning at batch size 1, including static and dynamic components... (iv) Energy Efficiency (mJ/img): average energy consumed per image during continual learning, computed as the product of measured power and per-image latency."*
 
-Kiểm chứng toàn bộ cột `Throughput (img/s)` và `Energy Efficiency (mJ/img)` mà `ImageHD` công bố trong `Table VII` đều khớp tuyệt đối với $\text{Throughput} = 1 / L_{\text{avg}}$ và $\text{Energy} = P_{\text{avg}} \times L_{\text{avg}}$:
+- **Trong `TABLE VII` (trang 8 — vị trí duy nhất có `Throughput`):** Bảng tổng hợp hiệu năng bổ sung cột **`Throughput (img/s)`**. Đối chiếu số liệu cả `3` tập dữ liệu xác nhận tác giả tính cột này bằng đúng **`1000 / Latency (ms)`** (tức $\text{Throughput} = 1 / L_{\text{avg}}$ nhờ kiến trúc chạy **`batch size 1`**, `Non-Overlapped`):
 
 | Tập dữ liệu (`ImageHD Table VII`) | Nền tảng | `Latency` công bố (ms) | `Throughput` công bố (img/s) | Kiểm chứng `1000 / L` (img/s) | `Energy` công bố (`P × L`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |

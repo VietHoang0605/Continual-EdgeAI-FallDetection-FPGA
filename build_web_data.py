@@ -12,6 +12,7 @@ docs_dir_w3 = r"D:\NCKH\FPGA\01_DOCS"
 docs_dir_w3_web = r"D:\NCKH\Web_Report\docs_w3"
 docs_dir_w4_web = r"D:\NCKH\Web_Report\docs_w4"
 docs_dir_w4_dsp = r"D:\NCKH\docs\tuan_5\03_conv_bnn_notes"
+docs_dir_w5_web = r"D:\NCKH\Web_Report\docs_w5"
 master_timeline_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\output_master\master_timeline.json"
 web_dir = r"D:\NCKH\Web_Report"
 output_js = os.path.join(web_dir, "report_data.js")
@@ -52,6 +53,11 @@ files_order_w3 = [
 files_order_w4 = [
     ("01_video_thuyet_trinh_xuyen_suot_29_phan_doan.md", docs_dir_w4_web),
     ("01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md", docs_dir_w4_dsp)
+]
+
+# Tuần 5: Task T5.1 — Bản chất Phần cứng FPGA/ASIC & Đánh đổi Area–Delay
+files_order_w5 = [
+    ("01_t5_1_ban_chat_phan_cung_de10_nano.md", docs_dir_w5_web)
 ]
 
 md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
@@ -567,6 +573,61 @@ def preprocess_week4_markdown(content, fname):
 
     return '\n'.join(fixed_lines)
 
+def preprocess_week5_markdown(content, fname):
+    def wrap_w5_figure(match):
+        alt_text = match.group(1).strip()
+        raw_url = match.group(2).strip()
+        base_name = raw_url.split('/')[-1]
+        img_url = f"images/w5/{base_name}"
+        is_wavedrom = "timing_" in base_name
+        header_title = (
+            "GIẢN ĐỒ TIMING WAVEDROM CHUẨN CHU KỲ · NỀN TRẮNG #FFFFFF"
+            if is_wavedrom
+            else "SƠ ĐỒ MẠCH / KIẾN TRÚC DRAW.IO CHUẨN IEEE · NỀN TRẮNG #FFFFFF"
+        )
+        badge_txt = "WaveDrom · Total Issues: 0" if is_wavedrom else "Cyclone V DE10-Nano · 0 Lỗi hình học"
+        return f"""
+<div class="ieee-figure-card">
+  <div class="ieee-figure-header">
+    <span>{header_title}</span>
+    <span class="ieee-figure-badge">{badge_txt}</span>
+  </div>
+  <div class="ieee-figure-stage">
+    <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
+  </div>
+  <div class="ieee-figure-footer">
+    <span><strong>{html.escape(alt_text)}</strong></span>
+    <span>Nhấp ảnh để phóng to rõ từng ký hiệu</span>
+  </div>
+</div>
+"""
+
+    content = re.sub(r'!\[([^\n]+)\]\(([^)\s]+\.png)\)', wrap_w5_figure, content)
+
+    lines = content.split('\n')
+    fixed_lines = []
+    for line in lines:
+        s = line.strip()
+        if fixed_lines:
+            prev_s = fixed_lines[-1].strip()
+            if s.startswith('|') and prev_s != '' and not prev_s.startswith('|'):
+                fixed_lines.append('')
+            is_list_start = bool(re.match(r'^([-*]|\d+\.)\s+', s)) and not line.startswith('  ')
+            prev_is_para = (
+                prev_s != ''
+                and not prev_s.startswith('#')
+                and not prev_s.startswith('>')
+                and not prev_s.startswith('|')
+                and not prev_s.startswith('---')
+                and not prev_s.startswith('<')
+                and not re.match(r'^([-*]|\d+\.)\s+', prev_s)
+            )
+            if is_list_start and prev_is_para:
+                fixed_lines.append('')
+        fixed_lines.append(line)
+
+    return '\n'.join(fixed_lines)
+
 def process_file(fpath, fname, week_num=1):
     with open(fpath, encoding='utf-8') as fp:
         raw_content = fp.read().replace('\r\n', '\n')
@@ -580,6 +641,8 @@ def process_file(fpath, fname, week_num=1):
         raw_content = preprocess_week3_markdown(raw_content, fname)
     elif week_num == 4:
         raw_content = preprocess_week4_markdown(raw_content, fname)
+    elif week_num == 5:
+        raw_content = preprocess_week5_markdown(raw_content, fname)
     else:
         # Week 1: Diagram placeholders if configured
         raw_content = inject_placeholders_and_callouts(topic_id, raw_content)
@@ -698,6 +761,16 @@ if os.path.exists(master_timeline_json):
         week4_timeline = mt_data.get("timeline", [])
 print(f"Loaded Week 4 master timeline: {len(week4_timeline)} segments.")
 
+print("Processing Week 5 topics...")
+week5_topics = []
+for fname, base_dir in files_order_w5:
+    fpath = os.path.join(base_dir, fname)
+    if os.path.exists(fpath):
+        week5_topics.append(process_file(fpath, fname, week_num=5))
+    else:
+        print(f"WARNING: Missing Week 5 file: {fpath}")
+print(f"Processed {len(week5_topics)} topics for Week 5.")
+
 weeks_data = [
     {
         "id": "tuan-01",
@@ -762,21 +835,37 @@ weeks_data = [
             { "label": "Bảo toàn DSP → HDC 10k", "value": "r = 0.927", "sub": "Grid 16×16 dịch bit · 0 bộ chia FPGA", "color": "#9a3412" }
         ],
         "topics": week4_topics
+    },
+    {
+        "id": "tuan-05",
+        "badge": "TUẦN 05",
+        "tabTitle": "TUẦN 05: KIẾN TRÚC PHẦN CỨNG FPGA/ASIC — TASK T5.1",
+        "shortTitle": "Tuần 05: Bản chất Phần cứng & Đánh đổi Area–Delay",
+        "date": "03/12/2026 - 05/12/2026",
+        "icon": "🔬",
+        "summary": "Task T5.1 hoàn thiện: phân biệt rạch ròi f_clk vs. F_max (50 MHz vs. 60.74 MHz), Pipeline 4 tầng gấp 3× Throughput trên cùng xung 50 MHz kèm WaveDrom, chuẩn đo II Avalon-ST, chốt công thức Throughput = 1 / L_avg khớp 100% ImageHD Section VII-D & Table VII, DSE nhân ma trận 4×4 INT8, 3 chế độ BRAM M10K (SP/SDP/TDP) và nghiệm thu Area–Delay cho h = a + b + 5.",
+        "kpis": [
+            { "label": "Pipeline 4 tầng @ 50 MHz", "value": "3× Throughput", "sub": "16.67 → 50.0 MS/s (F_max 95.24 MHz)", "color": "#1d4ed8" },
+            { "label": "Batch-1 Radar Glasgow", "value": "Throughput = 1/L_avg", "sub": "~290 FPS (khớp ImageHD Table VII)", "color": "#047857" },
+            { "label": "Chống tràn MAC 4×4 INT8", "value": "18-bit signed", "sub": "17-bit tràn tại +65.536 → 2×Scalar 136.9 MHz", "color": "#9a3412" },
+            { "label": "Tài nguyên h = a + b + 5", "value": "2 ADD · 20 ns", "sub": "Thắng tuyệt đối @ 50 MHz (243.9 MHz)", "color": "#0f766e" }
+        ],
+        "topics": week5_topics
     }
 ]
 
 # Write to report_data.js
 js_content = f"""// ==============================================================================
 // KHO DỮ LIỆU BÁO CÁO TOÀN DIỆN NCKH: IMAGEHD TRÊN FPGA & ASIC TAPEOUT
-// Tự động tổng hợp từ D:\\NCKH\\docs (Tuần 1, 2, 4) và D:\\NCKH\\FPGA\\01_DOCS (Tuần 3)
+// Tự động tổng hợp từ D:\\NCKH\\docs (Tuần 1, 2, 4, 5) và D:\\NCKH\\FPGA\\01_DOCS (Tuần 3)
 // ==============================================================================
 
 window.WEEKS_DATA = {json.dumps(weeks_data, ensure_ascii=False, indent=2)};
 
 window.WEEK4_MASTER_TIMELINE = {json.dumps(week4_timeline, ensure_ascii=False, indent=2)};
 
-// Backward compatibility: Default active topics (Week 4 by default or switched dynamically)
-window.REPORT_DATABASE = window.WEEKS_DATA[3].topics;
+// Backward compatibility: Default active topics (Week 5 by default or switched dynamically)
+window.REPORT_DATABASE = window.WEEKS_DATA[4].topics;
 var REPORT_DATABASE = window.REPORT_DATABASE;
 
 window.GLOBAL_PROJECT_INFO = {{
@@ -785,12 +874,12 @@ window.GLOBAL_PROJECT_INFO = {{
   author: "Trương Công Việt Hoàng (Lead System Architect)",
   academicYear: "2026",
   targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
-  totalWeeks: 4,
-  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics)}
+  totalWeeks: 5,
+  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics) + len(week5_topics)}
 }};
 """
 
 with open(output_js, 'w', encoding='utf-8') as fp:
     fp.write(js_content)
 
-print(f"Successfully generated {output_js} with 4 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} + {len(week4_topics)} topics)!")
+print(f"Successfully generated {output_js} with 5 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} + {len(week4_topics)} + {len(week5_topics)} topics)!")

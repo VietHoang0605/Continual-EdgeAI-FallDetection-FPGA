@@ -103,14 +103,14 @@ canvas {
 }
 
 .top-nav-inner {
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 36px;
+  padding: 0 28px;
   min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
 }
 
 .nav-wordmark {
@@ -131,7 +131,7 @@ canvas {
 .session-tabs-container {
   display: flex;
   align-items: stretch;
-  gap: 4px;
+  gap: 2px;
   flex-shrink: 0;
 }
 
@@ -140,9 +140,9 @@ canvas {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 15px 10px 13px 10px;
+  padding: 15px 8px 13px 8px;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -3002,6 +3002,10 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
   .module-spec-strip {
     grid-template-columns: 1fr;
   }
+  .dse-table th,
+  .dse-table td {
+    min-width: 120px;
+  }
   .lightbox-hint {
     max-width: 92vw;
     white-space: normal;
@@ -3363,6 +3367,27 @@ mjx-container[display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 2px;
+}
+
+/* Week 5 Hardware DSE Table Winning Row Highlight */
+.dse-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.dse-table tbody tr.dse-win-row td {
+  background: #f0fdf4 !important;
+  color: #064e3b;
+}
+
+.dse-table tbody tr.dse-win-row td:first-child {
+  box-shadow: inset 3px 0 0 #059669;
+}
+
+@media (max-width: 1420px) {
+  .nav-wordmark {
+    font-size: 0.9375rem;
+  }
 }
 
 @media (max-width: 900px) {

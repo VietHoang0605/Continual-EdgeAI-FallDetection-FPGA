@@ -248,6 +248,17 @@ TOPIC_META = {
         "readTime": "14 phút",
         "icon": "📐",
         "summary": "Báo cáo 5 chương chuẩn IEEE: kế thừa chuỗi Glasgow 1(a)→1(d) (Shrestha 2020 & Shah 2022), thực nghiệm MobileNetV2 ONNX lý giải vì sao Conv 2D + GAP làm mờ dấu vận tốc (75.6% dính chùm), giải phẫu 2 nhánh Spectrogram Log-dB + CVD bất biến pha, bản đồ 4 vùng Vector 512D (0..511) và kiểm chứng 6 lớp Margin Δ = +19.1% kèm 5 đồ thị 300 DPI & 2 clip hoạt họa thực nghiệm."
+    },
+    # ========================== TUẦN 05 ==========================
+    "01_t5_1_ban_chat_phan_cung_de10_nano.md": {
+        "id": "tuan05-01",
+        "code": "TASK T5.1 · KIẾN TRÚC PHẦN CỨNG (TUẦN 5)",
+        "menuTitle": "01. Task T5.1: Latency, Throughput, PE 4×4, BRAM M10K & Area–Delay",
+        "shortTitle": "Task T5.1: Bản chất Phần cứng FPGA/ASIC",
+        "category": "TUẦN 5 · KHUNG PHÂN TÍCH KIẾN TRÚC HỆ THỐNG FPGA",
+        "readTime": "12 phút",
+        "icon": "🔬",
+        "summary": "Khung phân tích phần cứng T5.1 trên Cyclone V DE10-Nano (50 MHz): tách bạch f_clk vs. F_max qua Pipeline 4 tầng & WaveDrom (3× Throughput), chốt chuẩn đo II Avalon-ST và công thức Throughput = 1 / L_avg khớp 100% ImageHD Section VII-D & Table VII, DSE nhân ma trận 4×4 INT8 (18-bit chống tràn), 3 chế độ BRAM M10K (SP/SDP/TDP) và nghiệm thu đánh đổi Area–Delay cho h = a + b + 5."
     }
 }
 

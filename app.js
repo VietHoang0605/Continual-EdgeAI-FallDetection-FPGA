@@ -4,18 +4,18 @@
 // ==============================================================================
 
 const WebReport = (function () {
-  const PAPER_READER_INDEX = 4;
+  const PAPER_READER_INDEX = 5;
   let bookmarkedPlaceholders = {};
-  let currentWeekIndex = 3;
+  let currentWeekIndex = 4;
   let currentTopicIndex = 0;
   let mermaidRenderSeq = 0;
 
   try {
-    const savedWeek = localStorage.getItem('nckh_active_week_v2');
+    const savedWeek = localStorage.getItem('nckh_active_week_v3');
     if (savedWeek !== null && !isNaN(parseInt(savedWeek))) {
       currentWeekIndex = parseInt(savedWeek);
       if (currentWeekIndex < 0 || currentWeekIndex > PAPER_READER_INDEX) {
-        currentWeekIndex = 3;
+        currentWeekIndex = 4;
       }
     }
   } catch (e) {
@@ -102,8 +102,12 @@ const WebReport = (function () {
         lead: 'Video hoạt họa xuyên suốt 31 phân đoạn (09:04) cùng toàn tuyến Xử lý Tín hiệu Radar FMCW 5.8 GHz → Vector 512 chiều [0, 1] (Dual-Branch Grid512), đối chiếu MobileNetV2 ONNX và 5 đồ thị 300 DPI chuẩn IEEE.',
         spec: '31 Phân đoạn · Grid512 · Δ +19.1%',
       },
+      4: {
+        lead: 'Khung tính toán kiến trúc phần cứng DE10-Nano Cyclone V (50 MHz): phân biệt f_clk vs. F_max, chốt Throughput = 1 / L_avg đồng nhất ImageHD Table VII, DSE nhân ma trận 4×4 INT8, 3 chế độ BRAM M10K và đánh đổi Area–Delay cho h = a + b + 5.',
+        spec: 'T5.1 · F_max · Area–Delay Sign-Off',
+      },
     };
-    const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[3] || introCopyMap[2];
+    const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[4] || introCopyMap[3];
 
     const metaEl = document.getElementById('active-week-meta');
     if (metaEl) {
@@ -155,7 +159,7 @@ const WebReport = (function () {
     currentWeekIndex = weekIdx;
     currentTopicIndex = 0;
     try {
-      localStorage.setItem('nckh_active_week_v2', weekIdx);
+      localStorage.setItem('nckh_active_week_v3', weekIdx);
     } catch (e) {}
 
     document.querySelectorAll('.session-tab-btn').forEach((btn, idx) => {
@@ -491,7 +495,7 @@ const WebReport = (function () {
     const panelEl = container.querySelector('.active-topic-panel');
     activateDetailContent(panelEl);
 
-    // Tự động mở phần Video / Chương 1 đối với các chuyên đề Tuần 4 để hiển thị ngay nội dung trực quan
+    // Tự động mở phần đầu tiên đối với các chuyên đề Tuần 4 & Tuần 5 để hiển thị ngay nội dung trực quan
     if (panelEl && topic.id === 'tuan04-01') {
       const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
       subs.forEach((s) => {
@@ -499,7 +503,7 @@ const WebReport = (function () {
           setSubExpanded(s, true);
         }
       });
-    } else if (panelEl && topic.id === 'tuan04-02') {
+    } else if (panelEl && (topic.id === 'tuan04-02' || topic.id === 'tuan05-01')) {
       const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
       if (subs[0]) setSubExpanded(subs[0], true);
       if (subs[1]) setSubExpanded(subs[1], true);

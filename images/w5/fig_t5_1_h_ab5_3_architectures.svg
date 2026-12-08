@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1428" height="900" viewBox="6 -12 1428 900" style="background:#FFFFFF;">
+<rect x="6" y="-12" width="1428" height="900" fill="#FFFFFF"/>
+<rect data-role="box" data-cid="hdr1" x="30.0" y="58.0" width="1380.0" height="34.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr1" x="720.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#991B1B">(1) Phương án 1 — Tổ hợp 1 chu kỳ: 2 Bộ cộng (ADD1, ADD2) nối tiếp giữa FF_in và FF_out</text>
+<rect data-role="box" data-cid="p1_a" x="30.0" y="114.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p1_a" x="80.0" y="130.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a[15:0]</text>
+<rect data-role="box" data-cid="p1_b" x="30.0" y="174.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p1_b" x="80.0" y="190.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b[15:0]</text>
+<rect data-role="box" data-cid="p1_ffin" x="190.0" y="110.0" width="110.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p1_ffin" x="245.0" y="151.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">FF_in</text>
+<text data-role="box-label" data-cid="p1_ffin" x="245.0" y="169.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p1_add1" x="380.0" y="110.0" width="140.0" height="100.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p1_add1" x="450.0" y="142.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">ADD1 (+)</text>
+<text data-role="box-label" data-cid="p1_add1" x="450.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">a + b</text>
+<text data-role="box-label" data-cid="p1_add1" x="450.0" y="177.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">1.8 ns</text>
+<rect data-role="box" data-cid="p1_c5" x="590.0" y="174.0" width="70.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p1_c5" x="625.0" y="190.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">5</text>
+<rect data-role="box" data-cid="p1_add2" x="730.0" y="110.0" width="140.0" height="100.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p1_add2" x="800.0" y="142.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">ADD2 (+)</text>
+<text data-role="box-label" data-cid="p1_add2" x="800.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">s1 + 5</text>
+<text data-role="box-label" data-cid="p1_add2" x="800.0" y="177.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">1.8 ns</text>
+<rect data-role="box" data-cid="p1_ffout" x="960.0" y="110.0" width="110.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p1_ffout" x="1015.0" y="151.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">FF_out</text>
+<text data-role="box-label" data-cid="p1_ffout" x="1015.0" y="169.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p1_h" x="1150.0" y="144.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p1_h" x="1205.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">h[17:0]</text>
+<rect data-role="box" data-cid="p1_clk" x="30.0" y="220.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p1_clk" x="85.0" y="236.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk 50MHz</text>
+<rect data-role="box" data-cid="hdr2" x="30.0" y="274.0" width="1380.0" height="34.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr2" x="720.0" y="291.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#166534">(2) Phương án 2 — Pipeline 2 tầng: Chèn DFF_mid cắt đôi ADD1 và ADD2 thành 2 tầng độc lập</text>
+<rect data-role="box" data-cid="p2_a" x="30.0" y="330.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p2_a" x="80.0" y="346.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a[15:0]</text>
+<rect data-role="box" data-cid="p2_b" x="30.0" y="390.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p2_b" x="80.0" y="406.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b[15:0]</text>
+<rect data-role="box" data-cid="p2_ffin" x="190.0" y="326.0" width="110.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p2_ffin" x="245.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">FF_in</text>
+<text data-role="box-label" data-cid="p2_ffin" x="245.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p2_add1" x="370.0" y="326.0" width="130.0" height="100.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p2_add1" x="435.0" y="358.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">ADD1 (+)</text>
+<text data-role="box-label" data-cid="p2_add1" x="435.0" y="376.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">a + b</text>
+<text data-role="box-label" data-cid="p2_add1" x="435.0" y="393.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1.8 ns</text>
+<rect data-role="box" data-cid="p2_ffmid" x="570.0" y="326.0" width="110.0" height="100.0" rx="0.0" ry="0.0" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text data-role="box-label" data-cid="p2_ffmid" x="625.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#14532D">DFF_mid</text>
+<text data-role="box-label" data-cid="p2_ffmid" x="625.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#14532D">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p2_c5" x="735.0" y="390.0" width="70.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p2_c5" x="770.0" y="406.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">5</text>
+<rect data-role="box" data-cid="p2_add2" x="860.0" y="326.0" width="130.0" height="100.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p2_add2" x="925.0" y="358.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">ADD2 (+)</text>
+<text data-role="box-label" data-cid="p2_add2" x="925.0" y="376.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">s1 + 5</text>
+<text data-role="box-label" data-cid="p2_add2" x="925.0" y="393.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1.8 ns</text>
+<rect data-role="box" data-cid="p2_ffout" x="1060.0" y="326.0" width="110.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p2_ffout" x="1115.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">FF_out</text>
+<text data-role="box-label" data-cid="p2_ffout" x="1115.0" y="385.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p2_h" x="1240.0" y="360.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p2_h" x="1295.0" y="376.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">h[17:0]</text>
+<rect data-role="box" data-cid="p2_clk" x="30.0" y="436.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p2_clk" x="85.0" y="452.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk 50MHz</text>
+<rect data-role="box" data-cid="hdr3" x="30.0" y="492.0" width="1380.0" height="34.0" rx="8.0" ry="8.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr3" x="720.0" y="509.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#5B21B6">(3) Phương án 3 — Resource Sharing: Gấp xuống 1 Bộ cộng (ADD) dùng chung qua 2 chu kỳ + 2 MUX 2:1 + Reg_tmp + FSM</text>
+<rect data-role="box" data-cid="p3_a" x="30.0" y="624.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p3_a" x="80.0" y="640.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a[15:0]</text>
+<rect data-role="box" data-cid="p3_b" x="30.0" y="732.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p3_b" x="80.0" y="748.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b[15:0]</text>
+<rect data-role="box" data-cid="p3_c5" x="30.0" y="780.0" width="100.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p3_c5" x="80.0" y="796.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">5</text>
+<rect data-role="box" data-cid="p3_mux1" x="260.0" y="576.0" width="140.0" height="80.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p3_mux1" x="330.0" y="598.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">MUX1 (2:1)</text>
+<text data-role="box-label" data-cid="p3_mux1" x="330.0" y="616.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">1: tmp | 0: a</text>
+<text data-role="box-label" data-cid="p3_mux1" x="330.0" y="633.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">0.6 ns</text>
+<rect data-role="box" data-cid="p3_fsm" x="260.0" y="676.0" width="140.0" height="36.0" rx="8.0" ry="8.0" fill="#FEF3C7" stroke="#D97706" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p3_fsm" x="330.0" y="694.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#92400E">FSM (sel: 0→1)</text>
+<rect data-role="box" data-cid="p3_mux2" x="260.0" y="732.0" width="140.0" height="80.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p3_mux2" x="330.0" y="754.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">MUX2 (2:1)</text>
+<text data-role="box-label" data-cid="p3_mux2" x="330.0" y="772.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">0: b | 1: 5</text>
+<text data-role="box-label" data-cid="p3_mux2" x="330.0" y="789.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">0.6 ns</text>
+<rect data-role="box" data-cid="p3_add" x="520.0" y="576.0" width="170.0" height="236.0" rx="8.0" ry="8.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+<text data-role="box-label" data-cid="p3_add" x="605.0" y="658.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#4C1D95">1 × ADD (+)</text>
+<text data-role="box-label" data-cid="p3_add" x="605.0" y="676.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#4C1D95">Dùng chung 2 clk</text>
+<text data-role="box-label" data-cid="p3_add" x="605.0" y="694.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#4C1D95">clk1: a + b</text>
+<text data-role="box-label" data-cid="p3_add" x="605.0" y="711.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#4C1D95">clk2: tmp + 5</text>
+<text data-role="box-label" data-cid="p3_add" x="605.0" y="729.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#4C1D95">1.8 ns</text>
+<rect data-role="box" data-cid="p3_regtmp" x="820.0" y="634.0" width="150.0" height="120.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="p3_regtmp" x="895.0" y="685.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Reg_tmp / FF_out</text>
+<text data-role="box-label" data-cid="p3_regtmp" x="895.0" y="703.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="p3_h" x="1080.0" y="678.0" width="140.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p3_h" x="1150.0" y="694.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">h[17:0] (clk2)</text>
+<rect data-role="box" data-cid="p3_clk" x="30.0" y="832.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="p3_clk" x="85.0" y="848.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk 50MHz</text>
+<polyline data-role="wire" data-cid="w1_a" points="130.0,130.0 190.0,130.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="190.0,130.0 181.5,133.7 181.5,126.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w1_b" points="130.0,190.0 190.0,190.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="190.0,190.0 181.5,193.7 181.5,186.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w1_fa" points="300.0,130.0 380.0,130.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w1_fb" points="300.0,190.0 380.0,190.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w1_s1" points="520.0,130.0 730.0,130.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w1_c5" points="660.0,190.0 730.0,190.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w1_out" points="870.0,160.0 960.0,160.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="960.0,160.0 951.5,163.7 951.5,156.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w1_h" points="1070.0,160.0 1150.0,160.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1150.0,160.0 1141.5,163.7 1141.5,156.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w1_clkm" points="140.0,236.0 1015.0,236.0 1015.0,210.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w1_clk1" points="245.0,236.0 245.0,210.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_a" points="130.0,346.0 190.0,346.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="190.0,346.0 181.5,349.7 181.5,342.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w2_b" points="130.0,406.0 190.0,406.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="190.0,406.0 181.5,409.7 181.5,402.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w2_fa" points="300.0,346.0 370.0,346.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_fb" points="300.0,406.0 370.0,406.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_m1" points="500.0,346.0 570.0,346.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="570.0,346.0 561.5,349.7 561.5,342.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w2_m2" points="680.0,346.0 860.0,346.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_c5" points="805.0,406.0 860.0,406.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_out" points="990.0,376.0 1060.0,376.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1060.0,376.0 1051.5,379.7 1051.5,372.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w2_h" points="1170.0,376.0 1240.0,376.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1240.0,376.0 1231.5,379.7 1231.5,372.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w2_clkm" points="140.0,452.0 1115.0,452.0 1115.0,426.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_clk1" points="245.0,452.0 245.0,426.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w2_clk2" points="625.0,452.0 625.0,426.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_a" points="130.0,640.0 260.0,640.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_b" points="130.0,748.0 260.0,748.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_c5" points="130.0,796.0 260.0,796.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_fsm1" points="330.0,676.0 330.0,656.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_fsm2" points="330.0,712.0 330.0,732.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_m1a" points="400.0,616.0 520.0,616.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_m2a" points="400.0,772.0 520.0,772.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_areg" points="690.0,694.0 820.0,694.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="820.0,694.0 811.5,697.7 811.5,690.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w3_h" points="970.0,694.0 1080.0,694.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1080.0,694.0 1071.5,697.7 1071.5,690.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w3_fb" points="895.0,634.0 895.0,548.0 200.0,548.0 200.0,592.0 260.0,592.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w3_clk" points="140.0,848.0 895.0,848.0 895.0,754.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<circle data-role="junction-dot" data-cid="dot1_1" cx="245.0" cy="236.0" r="5.0" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<circle data-role="junction-dot" data-cid="dot2_1" cx="245.0" cy="452.0" r="5.0" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<circle data-role="junction-dot" data-cid="dot2_2" cx="625.0" cy="452.0" r="5.0" fill="#EA580C" stroke="#EA580C" stroke-width="1"/>
+<text data-role="signal-label" data-cid="title" x="720.0" y="29.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">SƠ ĐỒ MẠCH 3 PHƯƠNG ÁN CHO h = a + b + 5  (t_ADD = 1.8 ns | t_MUX = 0.6 ns | t_FF = 0.5 ns | f_clk = 50 MHz)</text>
+</svg>

@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-12-04T23:06:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="bram_sp_vs_sdp" name="BRAM_M10K_SP_vs_SDP">
+    <mxGraphModel dx="1480" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="640" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="SO SÁNH 1 KHỐI BRAM M10K (CYCLONE V, 256 × 40-BIT): SINGLE-PORT (SP) vs. SIMPLE DUAL-PORT (SDP)" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1420" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hdr_sp" value="(a) Single-Port (SP) — 1 Bus Địa Chỉ Chung (Đọc HOẶC Ghi)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="64" width="670" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp_addr" value="addr[7:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="155" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp_din" value="din[39:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="230" width="155" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp_we" value="we (0:R, 1:W)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="30" y="310" width="155" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp_clk" value="clk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="30" y="382" width="155" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp_ram" value="M10K Single-Port&#xa;256 × 40-bit&#xa;1 Bộ giải mã địa chỉ&#xa;Đọc HOẶC Ghi" style="rounded=0;whiteSpace=wrap;html=1;spacing=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="270" height="320" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp_dout" value="dout[39:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="565" y="230" width="135" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w_sp_addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.15;" edge="1" source="sp_addr" target="sp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sp_din" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1D4ED8;strokeWidth=2.5;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" source="sp_din" target="sp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sp_we" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" edge="1" source="sp_we" target="sp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sp_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.875;" edge="1" source="sp_clk" target="sp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sp_dout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1D4ED8;strokeWidth=2.5;endArrow=classic;exitX=1;exitY=0.4;entryX=0;entryY=0.5;" edge="1" source="sp_ram" target="sp_dout" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="sp_note" value="1 Chu kỳ CLK chỉ thao tác được 1 ĐỊA CHỈ (addr):&#xa;ĐỌC tại addr (we=0)  HOẶC  GHI tại addr (we=1)&#xa;→ KHÔNG thể vừa Ghi ô X vừa Đọc ô Y trong cùng 1 chu kỳ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="468" width="670" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hdr_sdp" value="(b) Simple Dual-Port (SDP) — 2 Bus Địa Chỉ Độc Lập (Đọc + Ghi CÙNG LÚC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="750" y="64" width="700" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sdp_waddr" value="wr_addr[7:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="750" y="135" width="160" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdp_wdata" value="wr_data[39:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="183" width="160" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdp_wen" value="wr_en" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="750" y="231" width="160" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdp_raddr" value="rd_addr[7:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="750" y="295" width="160" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdp_ren" value="rd_en" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="750" y="343" width="160" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="sdp_clk" value="clk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#C2410C;" vertex="1" parent="1">
+          <mxGeometry x="750" y="391" width="160" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sdp_ram" value="M10K Simple Dual-Port&#xa;256 × 40-bit&#xa;2 Bộ giải mã độc lập&#xa;Port A: GHI | Port B: ĐỌC" style="rounded=0;whiteSpace=wrap;html=1;spacing=12;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="975" y="120" width="285" height="320" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sdp_rdata" value="rd_data[39:0]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="1315" y="294" width="135" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="w_sdp_waddr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.1;" edge="1" source="sdp_waddr" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_wdata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1D4ED8;strokeWidth=2.5;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" source="sdp_wdata" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_wen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" edge="1" source="sdp_wen" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_raddr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" edge="1" source="sdp_raddr" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_ren" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" source="sdp_ren" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_clk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#EA580C;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.9;" edge="1" source="sdp_clk" target="sdp_ram" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="w_sdp_rdata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#1D4ED8;strokeWidth=2.5;endArrow=classic;exitX=1;exitY=0.6;entryX=0;entryY=0.5;" edge="1" source="sdp_ram" target="sdp_rdata" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="sdp_note" value="1 Chu kỳ CLK làm ĐỒNG THỜI 2 ĐỊA CHỈ KHÁC NHAU:&#xa;GHI dữ liệu mới vào wr_addr = X  +  ĐỌC dữ liệu cũ từ rd_addr = Y&#xa;→ Chuẩn cho FIFO, Ping-Pong Buffer, Streaming DSP / K-Means" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="750" y="468" width="700" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="footer" value="Cả SP và SDP cùng dùng đúng 40 dây vào + 40 dây ra cố định  |  Khác nhau ở SỐ BUS ĐỊA CHỈ: SP chỉ có 1 addr vs. SDP có 2 addr độc lập (Ghi + Đọc song song)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="564" width="1420" height="46" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

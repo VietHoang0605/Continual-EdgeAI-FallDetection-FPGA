@@ -549,19 +549,33 @@ def preprocess_week4_markdown(content, fname):
     return '\n'.join(fixed_lines)
 
 def preprocess_week5_markdown(content, fname):
+    # Rewrite relative ./figures/<asset> links (.drawio, .json, .svg) to images/w5/<asset>
+    content = re.sub(
+        r'(?<!!)\[([^\]]+)\]\(\./figures/([^)\s]+)\)',
+        r'[\1](images/w5/\2)',
+        content
+    )
+
+    # Normalize 3-space nested sub-bullets inside numbered lists to 4-space so python-markdown keeps <ol> + nested <ul> continuous
+    content = re.sub(r'(?m)^   ([-*]\s+)', r'    \1', content)
+
     def wrap_w5_figure(match):
-        alt_text = match.group(1).strip()
-        raw_url = match.group(2).strip()
+        raw_indent = match.group(1) or ''
+        alt_text = match.group(2).strip()
+        raw_url = match.group(3).strip()
         base_name = raw_url.split('/')[-1]
         img_url = f"images/w5/{base_name}"
-        return f"""
-<figure class="figure-plate">
-  <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
-  <figcaption><strong>{html.escape(alt_text)}</strong></figcaption>
-</figure>
-"""
+        # Inside list items / nested sub-bullets, indent by 8 spaces so python-markdown embeds the figure cleanly inside the active sub-bullet without breaking <ol> numbering
+        indent = (' ' * 8) if raw_indent else ''
+        plate = (
+            f'<figure class="figure-plate">'
+            f'<img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />'
+            f'<figcaption><strong>{html.escape(alt_text)}</strong></figcaption>'
+            f'</figure>'
+        )
+        return f"{indent}{plate}" if indent else f"\n{plate}\n"
 
-    content = re.sub(r'!\[([^\n]+)\]\(([^)\s]+\.png)\)', wrap_w5_figure, content)
+    content = re.sub(r'(?m)^([ \t]*)!\[([^\n]+)\]\(([^)\s]+\.png)\)[ \t]*$', wrap_w5_figure, content)
 
     lines = content.split('\n')
     fixed_lines = []
@@ -571,6 +585,17 @@ def preprocess_week5_markdown(content, fname):
             prev_s = fixed_lines[-1].strip()
             if s.startswith('|') and prev_s != '' and not prev_s.startswith('|'):
                 fixed_lines.append('')
+            # Inside blockquotes (> ...), separate bullet lists and standalone display math so nl2br + sane_lists render clean <ul> and math blocks
+            if s.startswith('>'):
+                inner_s = re.sub(r'^>\s*', '', s)
+                prev_inner = re.sub(r'^>\s*', '', prev_s) if prev_s.startswith('>') else ''
+                if prev_s.startswith('>') and prev_inner != '':
+                    if re.match(r'^[-*]\s+', inner_s) and not re.match(r'^[-*]\s+', prev_inner) and not prev_s.startswith('>   '):
+                        fixed_lines.append('>')
+                    elif inner_s.startswith('$$') and not prev_inner.startswith('$$'):
+                        fixed_lines.append('>')
+                    elif prev_inner.endswith('$$') and inner_s != '' and not inner_s.startswith('$$') and not re.match(r'^[-*]\s+', inner_s):
+                        fixed_lines.append('>')
             is_list_start = bool(re.match(r'^([-*]|\d+\.)\s+', s)) and not line.startswith('  ')
             prev_is_para = (
                 prev_s != ''
@@ -586,6 +611,48 @@ def preprocess_week5_markdown(content, fname):
         fixed_lines.append(line)
 
     return '\n'.join(fixed_lines)
+
+def highlight_throughput_clk_columns(html_body):
+    def process_table(m):
+        table_html = m.group(0)
+        thead_m = re.search(r'<thead>([\s\S]*?)</thead>', table_html)
+        if not thead_m:
+            return table_html
+        ths = list(re.finditer(r'<th([^>]*)>([\s\S]*?)</th>', thead_m.group(1)))
+        hl_indices = set()
+        for idx, th_m in enumerate(ths):
+            plain_th = re.sub(r'<[^>]+>', '', th_m.group(2))
+            if 'Throughput_clk' in plain_th:
+                hl_indices.add(idx)
+        if not hl_indices:
+            return table_html
+
+        def add_col_class(tag_open_attrs):
+            if 'class="' in tag_open_attrs:
+                return re.sub(r'class="([^"]*)"', r'class="\1 col-throughput-clk"', tag_open_attrs, count=1)
+            return f'{tag_open_attrs} class="col-throughput-clk"'
+
+        def rebuild_row(row_m, cell_tag):
+            row_inner = row_m.group(1)
+            cell_idx = [-1]
+            def repl_cell(cm):
+                cell_idx[0] += 1
+                attrs, inner = cm.group(1), cm.group(2)
+                if cell_idx[0] in hl_indices:
+                    attrs = add_col_class(attrs)
+                return f'<{cell_tag}{attrs}>{inner}</{cell_tag}>'
+            new_inner = re.sub(rf'<{cell_tag}([^>]*)>([\s\S]*?)</{cell_tag}>', repl_cell, row_inner)
+            return f'<tr>{new_inner}</tr>'
+
+        new_thead = re.sub(r'<tr>([\s\S]*?)</tr>', lambda rm: rebuild_row(rm, 'th'), thead_m.group(0))
+        table_html = table_html[:thead_m.start()] + new_thead + table_html[thead_m.end():]
+        tbody_m = re.search(r'<tbody>([\s\S]*?)</tbody>', table_html)
+        if tbody_m:
+            new_tbody = re.sub(r'<tr>([\s\S]*?)</tr>', lambda rm: rebuild_row(rm, 'td'), tbody_m.group(0))
+            table_html = table_html[:tbody_m.start()] + new_tbody + table_html[tbody_m.end():]
+        return table_html
+
+    return re.sub(r'<table>[\s\S]*?</table>', process_table, html_body)
 
 def process_file(fpath, fname, week_num=1):
     with open(fpath, encoding='utf-8') as fp:
@@ -651,6 +718,9 @@ def process_file(fpath, fname, week_num=1):
     # Assign heading IDs based on TOC
     html_body = assign_heading_ids(html_body, toc)
 
+    # Highlight Throughput_clk column across all engineering tables
+    html_body = highlight_throughput_clk_columns(html_body)
+
     # Wrap tables in responsive div
     html_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', html_body, flags=re.DOTALL)
 
@@ -675,10 +745,17 @@ def process_file(fpath, fname, week_num=1):
         )
     html_body = re.sub(r'<p>\s*(\$\$[\s\S]*?\$\$)\s*</p>', _wrap_eq_stage, html_body)
 
-    # 3) Wrap standard Markdown blockquotes into .literature-quote cards
+    # 3) Wrap standard Markdown blockquotes: upright .core-takeaway-card for "Trọng tâm" summaries, .literature-quote for citations
+    def _wrap_blockquote(m):
+        inner_bq = m.group(1).strip()
+        plain_head = re.sub(r'<[^>]+>', '', inner_bq[:160]).strip()
+        if plain_head.startswith('Trọng tâm'):
+            return f'<div class="core-takeaway-card">{inner_bq}</div>'
+        return f'<figure class="literature-quote"><blockquote>{inner_bq}</blockquote></figure>'
+
     html_body = re.sub(
         r'<blockquote>\s*([\s\S]*?)\s*</blockquote>',
-        r'<figure class="literature-quote"><blockquote>\1</blockquote></figure>',
+        _wrap_blockquote,
         html_body
     )
 
@@ -840,12 +917,12 @@ weeks_data = [
         "shortTitle": "Tuần 05: Bản chất Phần cứng, Tích chập CNN & FPGA",
         "date": "03/12/2026 - 08/12/2026",
         "icon": "🔬",
-        "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 xác lập khung định lượng f_clk vs. F_max, Throughput = 1 / L_avg khớp ImageHD Table VII, PE 4×4 INT8, BRAM M10K & Area–Delay; nối tiếp Task T5.3 với Video báo cáo 24:14 (1080p60 · 5 chương · 46 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
+        "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 chuẩn hóa trực diện 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL) · 4. Area–Delay; nối tiếp Task T5.3 với Video báo cáo 24:14 (1080p60 · 5 chương · 46 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
         "kpis": [
-            { "label": "Pipeline 4 tầng & Batch-1", "value": "3× · 1/L_avg", "sub": "50.0 MS/s @ 50 MHz · Khớp Table VII", "color": "#1d4ed8" },
+            { "label": "Thông lượng thuần RTL", "value": "P / II mẫu/clk", "sub": "Pipeline 4 tầng: 1 mẫu/clk (3× @ 50 MHz)", "color": "#1d4ed8" },
+            { "label": "DSE Mảng PE 4×4 (64 MAC)", "value": "1/64 → 1/16", "sub": "4 sơ đồ RTL: Scalar · Dot-2 · 2×Scalar · Dot-4", "color": "#0f766e" },
             { "label": "Video Báo cáo T5.3 (1080p60)", "value": "24:14 · 46 Cảnh", "sub": "5 chương Conv2D · W · DCU/PCU · FPGA", "color": "#047857" },
-            { "label": "Tách kênh ImageHD & BNN", "value": "Giảm 8–9× MAC", "sub": "DCU 3×3 + PCU 1×1 · XNOR BNN 0 DSP", "color": "#9a3412" },
-            { "label": "Chống tràn MAC & Row Buffer", "value": "18-bit · 3 Dòng", "sub": "Window 3×3 mỗi clk · 0.48 ms ZCU104", "color": "#0f766e" }
+            { "label": "Tách kênh ImageHD & BNN", "value": "Giảm 8–9× MAC", "sub": "DCU 3×3 + PCU 1×1 · 18-bit acc · 3 Row Buffer", "color": "#9a3412" }
         ],
         "topics": week5_topics
     }

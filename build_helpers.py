@@ -253,12 +253,12 @@ TOPIC_META = {
     "01_t5_1_ban_chat_phan_cung_de10_nano.md": {
         "id": "tuan05-01",
         "code": "TASK T5.1 · KIẾN TRÚC PHẦN CỨNG (TUẦN 5)",
-        "menuTitle": "01. Task T5.1: Latency, Throughput, PE 4×4, BRAM M10K & Area–Delay",
-        "shortTitle": "Task T5.1: Bản chất Phần cứng FPGA/ASIC",
+        "menuTitle": "01. Task T5.1: Latency · Throughput · PE · Area–Delay",
+        "shortTitle": "Task T5.1 — Latency · Throughput · PE · Area–Delay",
         "category": "TUẦN 5 · KHUNG PHÂN TÍCH KIẾN TRÚC HỆ THỐNG FPGA",
-        "readTime": "12 phút",
+        "readTime": "10 phút",
         "icon": "🔬",
-        "summary": "Khung phân tích phần cứng T5.1 trên Cyclone V DE10-Nano (50 MHz): tách bạch f_clk vs. F_max qua Pipeline 4 tầng & WaveDrom (3× Throughput), chốt chuẩn đo II Avalon-ST và công thức Throughput = 1 / L_avg khớp 100% ImageHD Section VII-D & Table VII, DSE nhân ma trận 4×4 INT8 (18-bit chống tràn), 3 chế độ BRAM M10K (SP/SDP/TDP) và nghiệm thu đánh đổi Area–Delay cho h = a + b + 5."
+        "summary": "Báo cáo trọng tâm T5.1 trên Cyclone V DE10-Nano (50 MHz): 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) đối chiếu Pipeline 4 tầng & ImageHD Table VII · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL từ Scalar MAC đến Dot-4 PE, 18-bit acc & BRAM M10K SP/SDP/TDP) · 4. Đánh đổi Area–Delay cho h = a + b + 5."
     },
     "02_t5_3_tich_chap_cnn_trong_so_va_kien_truc_fpga.md": {
         "id": "tuan05-02",
@@ -311,9 +311,9 @@ def extract_toc(markdown_text, topic_id="chuyende"):
         if m:
             level = len(m.group(1))
             title = m.group(2).strip()
-            # Clean title
-            clean_title = re.sub(r'[*_`]', '', title).strip()
-            base_slug = slugify(clean_title)
+            # Clean title (keep underscores inside identifiers like f_clk, F_max, Throughput_clk)
+            clean_title = re.sub(r'[*`]', '', title).strip()
+            base_slug = slugify(re.sub(r'[*_`]', '', title).strip())
             if not base_slug:
                 base_slug = f"muc-{level}"
             

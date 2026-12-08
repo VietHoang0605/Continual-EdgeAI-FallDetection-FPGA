@@ -592,6 +592,30 @@ const WebReport = (function () {
     return !node.closest('[hidden]');
   }
 
+  function fitWideEquations(rootEl) {
+    const scope = rootEl || document;
+    const containers = scope.querySelectorAll('.equation-math > mjx-container[display="true"]');
+    const isDesktop = window.innerWidth >= 768;
+    containers.forEach((mjx) => {
+      mjx.style.fontSize = '';
+      mjx.style.overflowX = '';
+      if (!isDesktop) return;
+      const parent = mjx.parentElement;
+      if (!parent) return;
+      const availW = parent.clientWidth - 4;
+      const contentW = mjx.scrollWidth;
+      if (availW > 120 && contentW > availW) {
+        const ratio = Math.max(0.72, Math.floor(((availW - 2) / contentW) * 1000) / 1000);
+        mjx.style.fontSize = `${(ratio * 100).toFixed(1)}%`;
+        mjx.style.overflowX = 'visible';
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    fitWideEquations(document.getElementById('chapters-stream-container'));
+  });
+
   function scheduleMathJaxTypeset(detailEl, attempt = 0) {
     if (!detailEl || !document.body.contains(detailEl) || !isElementVisibleInStream(detailEl)) return;
     if (detailEl.dataset.mathTypeset === 'true') return;
@@ -601,9 +625,11 @@ const WebReport = (function () {
 
     if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
       detailEl.dataset.mathTypeset = 'true';
-      window.MathJax.typesetPromise(targetList).catch((err) => {
-        console.warn('MathJax typeset warning:', err);
-      });
+      window.MathJax.typesetPromise(targetList)
+        .then(() => fitWideEquations(detailEl))
+        .catch((err) => {
+          console.warn('MathJax typeset warning:', err);
+        });
       return;
     }
 
@@ -611,9 +637,11 @@ const WebReport = (function () {
       window.MathJax.startup.promise = window.MathJax.startup.promise.then(() => {
         if (window.MathJax.typesetPromise && detailEl.dataset.mathTypeset !== 'true') {
           detailEl.dataset.mathTypeset = 'true';
-          return window.MathJax.typesetPromise(targetList).catch((err) => {
-            console.warn('MathJax typeset warning:', err);
-          });
+          return window.MathJax.typesetPromise(targetList)
+            .then(() => fitWideEquations(detailEl))
+            .catch((err) => {
+              console.warn('MathJax typeset warning:', err);
+            });
         }
       }).catch((err) => {
         console.warn('MathJax startup warning:', err);

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1438" height="553" viewBox="6 -14 1438 553" style="background:#FFFFFF;">
+<rect x="6" y="-14" width="1438" height="553" fill="#FFFFFF"/>
+<rect data-role="box" data-cid="hdr" x="30.0" y="48.0" width="1390.0" height="32.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr" x="725.0" y="64.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#166534">Nhân đồng thời 4 tích và cộng cây nhị phân 2 tầng (0 vòng hồi tiếp acc) → Mỗi nhịp nhả 1 kết quả c_ij = 1/16 ma trận/clk (ĐẠT)</text>
+<rect data-role="box" data-cid="a0" x="30.0" y="97.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="a0" x="97.5" y="113.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a_11 [7:0]</text>
+<rect data-role="box" data-cid="b0" x="30.0" y="151.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="b0" x="97.5" y="167.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b_11 [7:0]</text>
+<rect data-role="box" data-cid="mul0" x="220.0" y="95.0" width="145.0" height="90.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mul0" x="292.5" y="122.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">MUL0 (×)</text>
+<text data-role="box-label" data-cid="mul0" x="292.5" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">DSP #0</text>
+<text data-role="box-label" data-cid="mul0" x="292.5" y="157.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">3.0 ns</text>
+<rect data-role="box" data-cid="a1" x="30.0" y="207.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="a1" x="97.5" y="223.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a_12 [7:0]</text>
+<rect data-role="box" data-cid="b1" x="30.0" y="261.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="b1" x="97.5" y="277.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b_21 [7:0]</text>
+<rect data-role="box" data-cid="mul1" x="220.0" y="205.0" width="145.0" height="90.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mul1" x="292.5" y="232.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">MUL1 (×)</text>
+<text data-role="box-label" data-cid="mul1" x="292.5" y="250.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">DSP #1</text>
+<text data-role="box-label" data-cid="mul1" x="292.5" y="267.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">3.0 ns</text>
+<rect data-role="box" data-cid="a2" x="30.0" y="317.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="a2" x="97.5" y="333.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a_13 [7:0]</text>
+<rect data-role="box" data-cid="b2" x="30.0" y="371.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="b2" x="97.5" y="387.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b_31 [7:0]</text>
+<rect data-role="box" data-cid="mul2" x="220.0" y="315.0" width="145.0" height="90.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mul2" x="292.5" y="342.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">MUL2 (×)</text>
+<text data-role="box-label" data-cid="mul2" x="292.5" y="360.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">DSP #2</text>
+<text data-role="box-label" data-cid="mul2" x="292.5" y="377.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">3.0 ns</text>
+<rect data-role="box" data-cid="a3" x="30.0" y="427.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="a3" x="97.5" y="443.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a_14 [7:0]</text>
+<rect data-role="box" data-cid="b3" x="30.0" y="481.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="b3" x="97.5" y="497.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b_41 [7:0]</text>
+<rect data-role="box" data-cid="mul3" x="220.0" y="425.0" width="145.0" height="90.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mul3" x="292.5" y="452.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">MUL3 (×)</text>
+<text data-role="box-label" data-cid="mul3" x="292.5" y="470.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">DSP #3</text>
+<text data-role="box-label" data-cid="mul3" x="292.5" y="487.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">3.0 ns</text>
+<rect data-role="box" data-cid="add_l1_0" x="465.0" y="115.0" width="155.0" height="160.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="add_l1_0" x="542.5" y="168.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">ADD_L1_0 (+)</text>
+<text data-role="box-label" data-cid="add_l1_0" x="542.5" y="186.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">Tầng cộng 1</text>
+<text data-role="box-label" data-cid="add_l1_0" x="542.5" y="204.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">p0 + p1</text>
+<text data-role="box-label" data-cid="add_l1_0" x="542.5" y="221.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1.8 ns</text>
+<rect data-role="box" data-cid="add_l1_1" x="465.0" y="335.0" width="155.0" height="160.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="add_l1_1" x="542.5" y="388.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">ADD_L1_1 (+)</text>
+<text data-role="box-label" data-cid="add_l1_1" x="542.5" y="406.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">Tầng cộng 1</text>
+<text data-role="box-label" data-cid="add_l1_1" x="542.5" y="424.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">p2 + p3</text>
+<text data-role="box-label" data-cid="add_l1_1" x="542.5" y="441.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1.8 ns</text>
+<rect data-role="box" data-cid="add_l2" x="735.0" y="180.0" width="160.0" height="250.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="add_l2" x="815.0" y="278.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">ADD_L2 (+)</text>
+<text data-role="box-label" data-cid="add_l2" x="815.0" y="296.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">Tầng cộng 2</text>
+<text data-role="box-label" data-cid="add_l2" x="815.0" y="314.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">s01 + s23</text>
+<text data-role="box-label" data-cid="add_l2" x="815.0" y="331.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1.8 ns</text>
+<rect data-role="box" data-cid="out_ff" x="1005.0" y="255.0" width="150.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="out_ff" x="1080.0" y="287.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">OUT_FF [17:0]</text>
+<text data-role="box-label" data-cid="out_ff" x="1080.0" y="305.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Chốt ngõ ra</text>
+<text data-role="box-label" data-cid="out_ff" x="1080.0" y="322.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="clk" x="920.0" y="444.0" width="120.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="clk" x="980.0" y="460.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk 50MHz</text>
+<rect data-role="box" data-cid="out" x="1225.0" y="289.0" width="195.0" height="32.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#15803D" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="out" x="1322.5" y="305.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">c_11 [17:0] (1 ô/clk)</text>
+<polyline data-role="wire" data-cid="wa0" points="165.0,113.0 220.0,113.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wb0" points="165.0,167.0 220.0,167.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wa1" points="165.0,223.0 220.0,223.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wb1" points="165.0,277.0 220.0,277.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wa2" points="165.0,333.0 220.0,333.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wb2" points="165.0,387.0 220.0,387.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wa3" points="165.0,443.0 220.0,443.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wb3" points="165.0,497.0 220.0,497.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wp0" points="365.0,140.0 465.0,140.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wp1" points="365.0,250.0 465.0,250.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wp2" points="365.0,360.0 465.0,360.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wp3" points="365.0,470.0 465.0,470.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="ws01" points="620.0,195.0 735.0,195.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="ws23" points="620.0,415.0 735.0,415.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wsum4" points="895.0,305.0 1005.0,305.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1005.0,305.0 996.5,308.7 996.5,301.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="wclk" points="1040.0,460.0 1080.0,460.0 1080.0,355.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="wout" points="1155.0,305.0 1225.0,305.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1225.0,305.0 1216.5,308.7 1216.5,301.3" fill="#1D4ED8"/>
+<text data-role="signal-label" data-cid="title" x="725.0" y="26.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">PHƯƠNG ÁN 2 — 1 × Dot-4 PE Cây Cộng Nhị Phân (1 PE × 4 MAC/PE = 4 DSP | Xong c_11 trong 1 clk → II = 16 clk)</text>
+<text data-role="signal-label" data-cid="lbl_p0" x="414.5" y="124.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">p0[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_p1" x="414.5" y="234.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">p1[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_p2" x="414.5" y="344.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">p2[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_p3" x="414.5" y="454.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">p3[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_s01" x="679.5" y="179.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">s01[16:0]</text>
+<text data-role="signal-label" data-cid="lbl_s23" x="679.5" y="399.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">s23[16:0]</text>
+<text data-role="signal-label" data-cid="lbl_sum4" x="948.0" y="289.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">sum4[17:0]</text>
+</svg>

@@ -949,8 +949,13 @@ canvas {
   text-wrap: balance;
 }
 
+.chapter-body-content > .sr-only-heading + hr {
+  display: none;
+}
+
 .chapter-body-content > h2:first-of-type,
 .chapter-body-content > .sr-only-heading + h2,
+.chapter-body-content > .sr-only-heading + hr + h2,
 .chapter-body-content > .sr-only-heading + p + hr + h2 {
   margin-top: 10px;
 }
@@ -1044,14 +1049,14 @@ canvas {
 /* Layer 3: Dedicated Equation Stage */
 .equation-stage {
   margin: 20px 0 22px 0;
-  padding: 16px 22px;
+  padding: 14px 16px;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
   overflow-x: auto;
 }
 
@@ -1067,6 +1072,38 @@ canvas {
   color: #64748B;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+}
+
+/* Core Section Takeaway Summary Card (Upright Engineering Focus Block) */
+.core-takeaway-card {
+  margin: 14px 0 22px 0;
+  padding: 16px 20px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 3.5px solid #1D4ED8;
+  border-radius: 8px;
+  font-style: normal;
+  color: #1E293B;
+}
+
+.core-takeaway-card p {
+  margin-bottom: 10px;
+  font-style: normal;
+  color: #1E293B;
+}
+
+.core-takeaway-card p:last-child,
+.core-takeaway-card ul:last-child {
+  margin-bottom: 0;
+}
+
+.core-takeaway-card ul {
+  margin: 8px 0 0 0;
+}
+
+.core-takeaway-card .equation-stage {
+  margin: 10px 0 12px 0;
+  background: #FFFFFF;
 }
 
 /* Layer 4: Authentic Literature Citation Card */
@@ -1180,6 +1217,27 @@ tr:last-child td {
 
 tr:hover td {
   background: #FAFBFD;
+}
+
+/* Highlighted Hardware Metric Column: Throughput_clk */
+th.col-throughput-clk {
+  background: #DBEAFE !important;
+  color: #1E3A8A !important;
+  border-bottom: 2px solid #2563EB !important;
+  border-left: 1px solid #BFDBFE;
+  border-right: 1px solid #BFDBFE;
+}
+
+td.col-throughput-clk {
+  background: #EFF6FF !important;
+  color: #1E3A8A;
+  font-weight: 600;
+  border-left: 1px solid #DBEAFE;
+  border-right: 1px solid #DBEAFE;
+}
+
+tr:hover td.col-throughput-clk {
+  background: #DBEAFE !important;
 }
 
 /* ================== CODE BLOCKS & QUIET INLINE CODE (STRIPE DOCS STYLE) ================== */

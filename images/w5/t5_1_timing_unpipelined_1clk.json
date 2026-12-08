@@ -1,0 +1,58 @@
+{
+  "head": {
+    "text": "Chưa Pipeline ở f_clk=50 MHz (F_max=24.69 MHz) — Multicycle II=3 (60 ns)"
+  },
+  "signal": [
+    {
+      "name": "clk (50 MHz)",
+      "wave": "P......."
+    },
+    {
+      "name": "Cycle (20ns)",
+      "wave": "77777777",
+      "data": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ]
+    },
+    {
+      "name": "en_in (1/3)",
+      "wave": "10.10.10"
+    },
+    {
+      "name": "FF_in.Q (hold)",
+      "wave": "=..3..2.",
+      "data": [
+        "X0 (giữ 60ns)",
+        "X1 (giữ 60ns)",
+        "X2"
+      ]
+    },
+    {
+      "name": "CL_out (40ns)",
+      "wave": "xx=xx3xx",
+      "data": [
+        "f(X0)",
+        "f(X1)"
+      ]
+    },
+    {
+      "name": "en_out (T2,T5)",
+      "wave": "0.10.10."
+    },
+    {
+      "name": "Y_out (FF_out)",
+      "wave": "xxx=..3.",
+      "data": [
+        "Y0 (II=3)",
+        "Y1"
+      ]
+    }
+  ]
+}

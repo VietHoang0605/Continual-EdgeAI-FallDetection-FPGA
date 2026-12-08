@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1468" height="644" viewBox="6 -10 1468 644" style="background:#FFFFFF;">
+<rect x="6" y="-10" width="1468" height="644" fill="#FFFFFF"/>
+<rect data-role="box" data-cid="hdr_sp" x="30.0" y="64.0" width="670.0" height="36.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr_sp" x="365.0" y="82.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#991B1B">(a) Single-Port (SP) — 1 Bus Địa Chỉ Chung (Đọc HOẶC Ghi)</text>
+<rect data-role="box" data-cid="sp_addr" x="30.0" y="150.0" width="155.0" height="36.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_addr" x="107.5" y="168.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">addr[7:0]</text>
+<rect data-role="box" data-cid="sp_din" x="30.0" y="230.0" width="155.0" height="36.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_din" x="107.5" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">din[39:0]</text>
+<rect data-role="box" data-cid="sp_we" x="30.0" y="310.0" width="155.0" height="36.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_we" x="107.5" y="328.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">we (0:R, 1:W)</text>
+<rect data-role="box" data-cid="sp_clk" x="30.0" y="382.0" width="155.0" height="36.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_clk" x="107.5" y="400.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk</text>
+<rect data-role="box" data-cid="sp_ram" x="240.0" y="120.0" width="270.0" height="320.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+<text data-role="box-label" data-cid="sp_ram" x="375.0" y="251.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">M10K Single-Port</text>
+<text data-role="box-label" data-cid="sp_ram" x="375.0" y="270.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">256 × 40-bit</text>
+<text data-role="box-label" data-cid="sp_ram" x="375.0" y="289.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">1 Bộ giải mã địa chỉ</text>
+<text data-role="box-label" data-cid="sp_ram" x="375.0" y="308.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">Đọc HOẶC Ghi</text>
+<rect data-role="box" data-cid="sp_dout" x="565.0" y="230.0" width="135.0" height="36.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_dout" x="632.5" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">dout[39:0]</text>
+<rect data-role="box" data-cid="sp_note" x="30.0" y="468.0" width="670.0" height="72.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sp_note" x="365.0" y="486.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">1 Chu kỳ CLK chỉ thao tác được 1 ĐỊA CHỈ (addr):</text>
+<text data-role="box-label" data-cid="sp_note" x="365.0" y="504.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">ĐỌC tại addr (we=0)  HOẶC  GHI tại addr (we=1)</text>
+<text data-role="box-label" data-cid="sp_note" x="365.0" y="521.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">→ KHÔNG thể vừa Ghi ô X vừa Đọc ô Y trong cùng 1 chu kỳ</text>
+<rect data-role="box" data-cid="hdr_sdp" x="750.0" y="64.0" width="700.0" height="36.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr_sdp" x="1100.0" y="82.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#166534">(b) Simple Dual-Port (SDP) — 2 Bus Địa Chỉ Độc Lập (Đọc + Ghi CÙNG LÚC)</text>
+<rect data-role="box" data-cid="sdp_waddr" x="750.0" y="135.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_waddr" x="830.0" y="152.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">wr_addr[7:0]</text>
+<rect data-role="box" data-cid="sdp_wdata" x="750.0" y="183.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_wdata" x="830.0" y="200.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">wr_data[39:0]</text>
+<rect data-role="box" data-cid="sdp_wen" x="750.0" y="231.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_wen" x="830.0" y="248.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">wr_en</text>
+<rect data-role="box" data-cid="sdp_raddr" x="750.0" y="295.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_raddr" x="830.0" y="312.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">rd_addr[7:0]</text>
+<rect data-role="box" data-cid="sdp_ren" x="750.0" y="343.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_ren" x="830.0" y="360.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">rd_en</text>
+<rect data-role="box" data-cid="sdp_clk" x="750.0" y="391.0" width="160.0" height="34.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_clk" x="830.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk</text>
+<rect data-role="box" data-cid="sdp_ram" x="975.0" y="120.0" width="285.0" height="320.0" rx="0.0" ry="0.0" fill="#F0FDF4" stroke="#15803D" stroke-width="2.5"/>
+<text data-role="box-label" data-cid="sdp_ram" x="1117.5" y="251.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">M10K Simple Dual-Port</text>
+<text data-role="box-label" data-cid="sdp_ram" x="1117.5" y="270.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">256 × 40-bit</text>
+<text data-role="box-label" data-cid="sdp_ram" x="1117.5" y="289.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">2 Bộ giải mã độc lập</text>
+<text data-role="box-label" data-cid="sdp_ram" x="1117.5" y="308.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">Port A: GHI | Port B: ĐỌC</text>
+<rect data-role="box" data-cid="sdp_rdata" x="1315.0" y="294.0" width="135.0" height="36.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_rdata" x="1382.5" y="312.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">rd_data[39:0]</text>
+<rect data-role="box" data-cid="sdp_note" x="750.0" y="468.0" width="700.0" height="72.0" rx="8.0" ry="8.0" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="sdp_note" x="1100.0" y="486.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">1 Chu kỳ CLK làm ĐỒNG THỜI 2 ĐỊA CHỈ KHÁC NHAU:</text>
+<text data-role="box-label" data-cid="sdp_note" x="1100.0" y="504.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">GHI dữ liệu mới vào wr_addr = X  +  ĐỌC dữ liệu cũ từ rd_addr = Y</text>
+<text data-role="box-label" data-cid="sdp_note" x="1100.0" y="521.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#166534">→ Chuẩn cho FIFO, Ping-Pong Buffer, Streaming DSP / K-Means</text>
+<rect data-role="box" data-cid="footer" x="30.0" y="564.0" width="1420.0" height="46.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="footer" x="740.0" y="587.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1E3A8A">Cả SP và SDP cùng dùng đúng 40 dây vào + 40 dây ra cố định  |  Khác nhau ở SỐ BUS ĐỊA CHỈ: SP chỉ có 1 addr vs. SDP có 2 addr độc lập (Ghi + Đọc song song)</text>
+<polyline data-role="wire" data-cid="w_sp_addr" points="185.0,168.0 240.0,168.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="240.0,168.0 231.5,171.7 231.5,164.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sp_din" points="185.0,248.0 240.0,248.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="240.0,248.0 229.5,252.6 229.5,243.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_sp_we" points="185.0,328.0 240.0,328.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="240.0,328.0 231.5,331.7 231.5,324.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sp_clk" points="185.0,400.0 240.0,400.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="240.0,400.0 231.5,403.7 231.5,396.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sp_dout" points="510.0,248.0 565.0,248.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="565.0,248.0 554.5,252.6 554.5,243.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_sdp_waddr" points="910.0,152.0 975.0,152.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,152.0 966.5,155.7 966.5,148.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sdp_wdata" points="910.0,200.0 975.0,200.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,200.0 964.5,204.6 964.5,195.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_sdp_wen" points="910.0,248.0 975.0,248.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,248.0 966.5,251.7 966.5,244.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sdp_raddr" points="910.0,312.0 975.0,312.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,312.0 966.5,315.7 966.5,308.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sdp_ren" points="910.0,360.0 975.0,360.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,360.0 966.5,363.7 966.5,356.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sdp_clk" points="910.0,408.0 975.0,408.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="975.0,408.0 966.5,411.7 966.5,404.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_sdp_rdata" points="1260.0,312.0 1315.0,312.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1315.0,312.0 1304.5,316.6 1304.5,307.4" fill="#1D4ED8"/>
+<text data-role="signal-label" data-cid="title" x="740.0" y="31.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">SO SÁNH 1 KHỐI BRAM M10K (CYCLONE V, 256 × 40-BIT): SINGLE-PORT (SP) vs. SIMPLE DUAL-PORT (SDP)</text>
+</svg>

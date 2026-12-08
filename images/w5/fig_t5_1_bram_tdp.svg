@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1194" height="674" viewBox="0 -10 1194 674" style="background:#FFFFFF;">
+<rect x="0" y="-10" width="1194" height="674" fill="#FFFFFF"/>
+<rect data-role="box" data-cid="hdr_tdp" x="30.0" y="58.0" width="1140.0" height="36.0" rx="8.0" ry="8.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr_tdp" x="600.0" y="76.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#5B21B6">(c) True Dual-Port (TDP) — 2 Cổng Độc Lập Đều Vừa Đọc Vừa Ghi (Chia đôi 40 dây thành 20b + 20b)</text>
+<rect data-role="box" data-cid="grp_a" x="24.0" y="190.0" width="80.0" height="36.0" rx="8.0" ry="8.0" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="grp_a" x="64.0" y="208.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#5B21B6">PORT A</text>
+<rect data-role="box" data-cid="grp_b" x="24.0" y="390.0" width="80.0" height="36.0" rx="8.0" ry="8.0" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="grp_b" x="64.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#5B21B6">PORT B</text>
+<rect data-role="box" data-cid="tdp_addra" x="120.0" y="126.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_addra" x="210.0" y="142.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">addr_a[8:0]</text>
+<rect data-role="box" data-cid="tdp_dina" x="120.0" y="170.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_dina" x="210.0" y="186.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">din_a[19:0]</text>
+<rect data-role="box" data-cid="tdp_wea" x="120.0" y="214.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_wea" x="210.0" y="230.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">we_a (0:R, 1:W)</text>
+<rect data-role="box" data-cid="tdp_clka" x="120.0" y="258.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_clka" x="210.0" y="274.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk_a</text>
+<rect data-role="box" data-cid="tdp_addrb" x="120.0" y="326.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_addrb" x="210.0" y="342.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">addr_b[8:0]</text>
+<rect data-role="box" data-cid="tdp_dinb" x="120.0" y="370.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_dinb" x="210.0" y="386.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">din_b[19:0]</text>
+<rect data-role="box" data-cid="tdp_web" x="120.0" y="414.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_web" x="210.0" y="430.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">we_b (0:R, 1:W)</text>
+<rect data-role="box" data-cid="tdp_clkb" x="120.0" y="458.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_clkb" x="210.0" y="474.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk_b</text>
+<rect data-role="box" data-cid="tdp_ram" x="410.0" y="110.0" width="380.0" height="400.0" rx="0.0" ry="0.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+<text data-role="box-label" data-cid="tdp_ram" x="600.0" y="271.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">M10K True Dual-Port (TDP)</text>
+<text data-role="box-label" data-cid="tdp_ram" x="600.0" y="290.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">512 × 20-bit (10.240 bit)</text>
+<text data-role="box-label" data-cid="tdp_ram" x="600.0" y="310.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">2 Bộ giải mã Đọc/Ghi độc lập</text>
+<text data-role="box-label" data-cid="tdp_ram" x="600.0" y="329.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">Port A: 20b IN + 20b OUT</text>
+<text data-role="box-label" data-cid="tdp_ram" x="600.0" y="348.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">Port B: 20b IN + 20b OUT</text>
+<rect data-role="box" data-cid="tdp_douta" x="900.0" y="168.0" width="180.0" height="36.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_douta" x="990.0" y="186.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">dout_a[19:0]</text>
+<rect data-role="box" data-cid="tdp_doutb" x="900.0" y="368.0" width="180.0" height="36.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_doutb" x="990.0" y="386.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">dout_b[19:0]</text>
+<rect data-role="box" data-cid="tdp_note" x="30.0" y="534.0" width="1140.0" height="50.0" rx="8.0" ry="8.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="tdp_note" x="600.0" y="559.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#5B21B6">1 Chu kỳ CLK làm ĐỒNG THỜI 2 THAO TÁC BẤT KỲ: 2 Đọc  |  2 Ghi  |  1 Đọc + 1 Ghi (hỗ trợ 2 xung clk_a, clk_b độc lập)</text>
+<rect data-role="box" data-cid="footer" x="30.0" y="596.0" width="1140.0" height="44.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="footer" x="600.0" y="618.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">Chia đôi 40 dây vào + 40 dây ra cố định cho 2 cổng Đọc/Ghi → mỗi cổng tối đa 20-bit (512 × 20); muốn 32-bit TDP phải ghép 2 khối M10K</text>
+<polyline data-role="wire" data-cid="w_addra" points="300.0,142.0 410.0,142.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,142.0 401.5,145.7 401.5,138.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_dina" points="300.0,186.0 410.0,186.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,186.0 399.5,190.6 399.5,181.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_wea" points="300.0,230.0 410.0,230.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,230.0 401.5,233.7 401.5,226.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_clka" points="300.0,274.0 410.0,274.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,274.0 401.5,277.7 401.5,270.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_addrb" points="300.0,342.0 410.0,342.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,342.0 401.5,345.7 401.5,338.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_dinb" points="300.0,386.0 410.0,386.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,386.0 399.5,390.6 399.5,381.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_web" points="300.0,430.0 410.0,430.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,430.0 401.5,433.7 401.5,426.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_clkb" points="300.0,474.0 410.0,474.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="410.0,474.0 401.5,477.7 401.5,470.3" fill="#EA580C"/>
+<polyline data-role="wire" data-cid="w_douta" points="790.0,186.0 900.0,186.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="900.0,186.0 889.5,190.6 889.5,181.4" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_doutb" points="790.0,386.0 900.0,386.0" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="900.0,386.0 889.5,390.6 889.5,381.4" fill="#1D4ED8"/>
+<text data-role="signal-label" data-cid="title" x="600.0" y="31.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">CHẾ ĐỘ THỨ 3 CỦA 1 KHỐI BRAM M10K (CYCLONE V, 512 × 20-BIT): TRUE DUAL-PORT (TDP)</text>
+</svg>

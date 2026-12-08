@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1348" height="416" viewBox="6 -14 1348 416" style="background:#FFFFFF;">
+<rect x="6" y="-14" width="1348" height="416" fill="#FFFFFF"/>
+<rect data-role="box" data-cid="hdr" x="30.0" y="48.0" width="1300.0" height="32.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="hdr" x="680.0" y="64.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="15.0" font-weight="700" fill="#991B1B">Mỗi chu kỳ nhân 1 cặp a_1k × b_k1 (k = 1..4) và cộng tích lũy vào ACC_FF → Throughput_clk = 1/64 ma trận/clk (LOẠI)</text>
+<rect data-role="box" data-cid="a_in" x="30.0" y="104.0" width="155.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="a_in" x="107.5" y="120.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">a_1k [7:0] (k=1..4)</text>
+<rect data-role="box" data-cid="b_in" x="30.0" y="164.0" width="155.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="b_in" x="107.5" y="180.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">b_k1 [7:0] (k=1..4)</text>
+<rect data-role="box" data-cid="mul0" x="235.0" y="100.0" width="150.0" height="100.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mul0" x="310.0" y="123.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">MUL0 (×)</text>
+<text data-role="box-label" data-cid="mul0" x="310.0" y="141.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">1 × DSP</text>
+<text data-role="box-label" data-cid="mul0" x="310.0" y="159.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">a_1k × b_k1</text>
+<text data-role="box-label" data-cid="mul0" x="310.0" y="176.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1E3A8A">3.0 ns</text>
+<rect data-role="box" data-cid="zero" x="275.0" y="224.0" width="110.0" height="32.0" rx="8.0" ry="8.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="zero" x="330.0" y="240.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">18&#x27;d0 [17:0]</text>
+<rect data-role="box" data-cid="mux" x="435.0" y="220.0" width="145.0" height="80.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="mux" x="507.5" y="242.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">MUX_clr (2:1)</text>
+<text data-role="box-label" data-cid="mux" x="507.5" y="260.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">1: 0 | 0: acc_q</text>
+<text data-role="box-label" data-cid="mux" x="507.5" y="277.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#9A3412">0.6 ns</text>
+<rect data-role="box" data-cid="clr" x="440.0" y="320.0" width="135.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="clr" x="507.5" y="336.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clr_acc (k=1)</text>
+<rect data-role="box" data-cid="add0" x="675.0" y="132.0" width="155.0" height="120.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="add0" x="752.5" y="174.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">ADD0 (+)</text>
+<text data-role="box-label" data-cid="add0" x="752.5" y="192.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">p + mux_out</text>
+<text data-role="box-label" data-cid="add0" x="752.5" y="209.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">1.8 ns</text>
+<rect data-role="box" data-cid="acc" x="920.0" y="142.0" width="150.0" height="100.0" rx="0.0" ry="0.0" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="acc" x="995.0" y="174.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">ACC_FF [17:0]</text>
+<text data-role="box-label" data-cid="acc" x="995.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Tích lũy 4 clk</text>
+<text data-role="box-label" data-cid="acc" x="995.0" y="209.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">t_FF = 0.5 ns</text>
+<rect data-role="box" data-cid="clk" x="745.0" y="284.0" width="120.0" height="32.0" rx="8.0" ry="8.0" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+<text data-role="box-label" data-cid="clk" x="805.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#C2410C">clk 50MHz</text>
+<rect data-role="box" data-cid="out" x="1150.0" y="176.0" width="180.0" height="32.0" rx="8.0" ry="8.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
+<text data-role="box-label" data-cid="out" x="1240.0" y="192.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#991B1B">c_11 [17:0] (clk 4)</text>
+<polyline data-role="wire" data-cid="w_a" points="185.0,120.0 235.0,120.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_b" points="185.0,180.0 235.0,180.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_p" points="385.0,150.0 675.0,150.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_z" points="385.0,240.0 435.0,240.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_clr" points="507.5,320.0 507.5,300.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_mo" points="580.0,240.0 675.0,240.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_sum" points="830.0,192.0 920.0,192.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="920.0,192.0 911.5,195.7 911.5,188.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_clk" points="865.0,300.0 995.0,300.0 995.0,242.0" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polyline data-role="wire" data-cid="w_out" points="1070.0,192.0 1150.0,192.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<polygon points="1150.0,192.0 1141.5,195.7 1141.5,188.3" fill="#1D4ED8"/>
+<polyline data-role="wire" data-cid="w_fb" points="1105.0,192.0 1105.0,378.0 405.0,378.0 405.0,280.0 435.0,280.0" fill="none" stroke="#1D4ED8" stroke-width="2.0" stroke-linejoin="miter" stroke-linecap="square"/>
+<circle data-role="junction-dot" data-cid="dot_fb" cx="1105.0" cy="192.0" r="5.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="1"/>
+<text data-role="signal-label" data-cid="title" x="680.0" y="26.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="18.0" font-weight="700" fill="#0F172A">PHƯƠNG ÁN 0 — 1 × Scalar MAC PE (1 PE × 1 MAC/PE = 1 DSP | Xong c_11 sau 4 clk → II = 64 clk)</text>
+<text data-role="signal-label" data-cid="lbl_p" x="525.0" y="134.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">p[15:0]</text>
+<text data-role="signal-label" data-cid="lbl_m" x="628.0" y="224.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">[17:0]</text>
+<text data-role="signal-label" data-cid="lbl_s" x="875.0" y="176.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">sum[17:0]</text>
+<text data-role="signal-label" data-cid="lbl_fb" x="745.0" y="364.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="14.0" font-weight="700" fill="#1D4ED8">acc_q[17:0] (hồi tiếp k=2..4)</text>
+</svg>

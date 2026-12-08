@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=onlinehd2021" />
+  <link rel="stylesheet" href="styles.css?v=ctxselect2" />
 </head>
 <body>
 
@@ -161,7 +161,14 @@
 
             <button type="button" class="paper-btn btn-fit-preset" onclick="WebReport.fitPdfWidth()" title="Căn vừa chiều rộng màn hình">↔ Vừa rộng</button>
             <button type="button" class="paper-btn btn-fit-preset" onclick="WebReport.fitPdfPage()" title="Căn trọn 1 trang trên màn hình">↕ Vừa trang</button>
-            <button type="button" class="paper-btn btn-toggle-hotspots active" id="btn-toggle-hotspots" onclick="WebReport.toggleHotspots()" title="Bật/Tắt viền khối chữ tương tác">Khối chữ</button>
+
+            <div class="selection-mode-pills" role="group" aria-label="Chế độ bôi chọn trên PDF">
+              <button type="button" class="sel-mode-btn active" id="btn-sel-mode-text" onclick="WebReport.setPdfSelectionMode('text')" title="Kéo bôi đen luồng văn bản theo thứ tự đọc (Nhấp đơn = cả câu · Nhấp đúp = cả đoạn)">Bôi chữ</button>
+              <button type="button" class="sel-mode-btn" id="btn-sel-mode-box" onclick="WebReport.setPdfSelectionMode('box')" title="Kéo khung chữ nhật tự do để chọn bảng biểu, công thức, sơ đồ hoặc vùng bất kỳ (hoặc giữ phím Alt khi kéo)">Quét vùng ⬚</button>
+            </div>
+
+            <button type="button" class="paper-btn btn-select-all-page" id="btn-select-all-page" onclick="WebReport.selectAllPdfPage()" title="Bôi đen và dịch toàn bộ văn bản trang PDF hiện tại [Ctrl+A]">Chọn cả trang</button>
+            <button type="button" class="paper-btn btn-toggle-hotspots" id="btn-toggle-hotspots" onclick="WebReport.toggleHotspots()" title="Bật/Tắt viền gợi ý các khối đoạn văn trên trang">Khối chữ</button>
             <button type="button" class="paper-btn btn-fullscreen-toggle" id="btn-fullscreen-toggle" onclick="WebReport.togglePdfFullscreen()" title="Toàn màn hình [F hoặc Esc]">
               <span id="fs-btn-icon">⛶</span> <span id="fs-btn-text">Toàn màn hình [F]</span>
             </button>
@@ -176,8 +183,10 @@
               <span class="docked-trans-tag" id="hud-page-tag">Chế độ chờ chọn văn bản</span>
             </div>
             <div class="docked-trans-actions">
-              <button type="button" class="docked-trans-btn" id="hud-btn-copy" onclick="WebReport.copyHudTranslation()" title="Sao chép bản dịch">Sao chép</button>
-              <button type="button" class="docked-trans-btn" id="hud-btn-clear" onclick="WebReport.closeTranslationHud()" title="Xóa nội dung dịch hiện tại [Esc]">Xóa</button>
+              <button type="button" class="docked-trans-btn docked-trans-btn-accent" id="hud-btn-expand-block" style="display: none;" onclick="WebReport.expandPdfSelectionToBlock()" title="Mở rộng vùng bôi đen ra trọn vẹn cả đoạn văn chứa câu này">Dịch cả đoạn</button>
+              <button type="button" class="docked-trans-btn" id="hud-btn-copy-en" onclick="WebReport.copyHudSourceText()" title="Sao chép văn bản tiếng Anh gốc đã chọn [Ctrl+C]">Chép EN</button>
+              <button type="button" class="docked-trans-btn" id="hud-btn-copy" onclick="WebReport.copyHudTranslation()" title="Sao chép bản dịch tiếng Việt">Chép VI</button>
+              <button type="button" class="docked-trans-btn" id="hud-btn-clear" onclick="WebReport.closeTranslationHud()" title="Bỏ chọn và xóa nội dung dịch hiện tại [Esc]">Xóa</button>
             </div>
           </div>
           <div class="docked-trans-body" id="hud-trans-text">
@@ -229,7 +238,7 @@
             <span class="pane-header-meta" id="pdf-page-meta-info">150 DPI Vector Rasterization</span>
           </div>
           <div class="pane-pdf-header-right">
-            <span class="pane-header-hint">Nhấp vào dòng hoặc bôi đen đoạn văn bản để hiển thị bản dịch tại khung cố định phía trên</span>
+            <span class="pane-header-hint">Kéo bôi chữ tự do · Nhấp đơn chọn trọn câu · Nhấp đúp chọn cả đoạn · Giữ Alt (hoặc Quét vùng ⬚) để khoanh khung bất kỳ · Ctrl+A chọn cả trang</span>
             <button type="button" class="paper-btn btn-exit-fs-mini" onclick="WebReport.exitPdfFullscreen()" title="Thoát toàn màn hình [Esc]">Thoát [Esc]</button>
           </div>
         </div>
@@ -237,6 +246,8 @@
         <div class="pdf-scroll-canvas" id="pdf-scroll-canvas">
           <div class="pdf-page-container" id="pdf-page-container">
             <img id="pdf-page-img" class="pdf-page-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Trang bài báo gốc" loading="lazy" />
+            <div id="pdf-custom-selection-layer" class="pdf-custom-selection-layer"></div>
+            <div id="pdf-marquee-rect" class="pdf-marquee-rect" style="display: none;"></div>
             <div id="pdf-hotspots-layer" class="pdf-hotspots-layer"></div>
             <div id="pdf-search-highlights-layer" class="pdf-search-highlights-layer"></div>
           </div>
@@ -275,9 +286,9 @@
     <div class="lightbox-hint">Cuộn chuột: Phóng to / Thu nhỏ · Kéo chuột: Di chuyển sơ đồ · ESC: Đóng</div>
   </div>
 
-  <script src="report_data.js?v=onlinehd2021"></script>
-  <script src="papers_data.js?v=onlinehd2021"></script>
+  <script src="report_data.js?v=ctxselect2"></script>
+  <script src="papers_data.js?v=ctxselect2"></script>
   <script src="accum_sim.js"></script>
-  <script src="app.js?v=onlinehd2021"></script>
+  <script src="app.js?v=ctxselect2"></script>
 </body>
 </html>

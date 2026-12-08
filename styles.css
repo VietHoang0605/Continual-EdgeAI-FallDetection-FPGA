@@ -2369,14 +2369,45 @@ body.reader-widescreen #content {
 }
 
 .view-mode-pills,
-.zoom-controls {
+.zoom-controls,
+.selection-mode-pills {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 3px;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.sel-mode-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.sel-mode-btn:hover {
+  color: #0f172a;
+}
+
+.sel-mode-btn.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.btn-select-all-page {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .view-mode-btn {
@@ -2515,15 +2546,41 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
   background: #eff6ff;
 }
 
+.docked-trans-btn-accent {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.docked-trans-btn-accent:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
 .docked-trans-body {
-  height: 112px;
+  height: 128px;
   overflow-y: auto;
   padding: 11px 16px;
   font-family: var(--font-sans);
   font-size: 0.925rem;
-  line-height: 1.64;
+  line-height: 1.65;
   color: #1e293b;
   background: #ffffff;
+}
+
+.docked-context-note {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 0.835rem;
+  line-height: 1.56;
+  color: #475569;
+}
+
+.docked-context-note strong {
+  color: #1d4ed8 !important;
+  font-weight: 600 !important;
 }
 
 .docked-trans-body p {
@@ -2660,11 +2717,9 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
 .pdf-scroll-canvas {
   overflow: auto;
   padding: 24px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  display: block;
   background: #E9E8E2;
-  user-select: text;
+  user-select: none;
   min-height: 740px;
   max-height: 880px;
 }
@@ -3005,12 +3060,12 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
 .pdf-page-container {
   position: relative;
   width: 880px;
-  max-width: 100%;
+  margin: 0 auto;
   background: #ffffff;
   border-radius: 6px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85), 0 0 1px rgba(255, 255, 255, 0.2);
-  transform-origin: top center;
-  transition: transform 0.2s ease-out;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.22), 0 0 1px rgba(15, 23, 42, 0.16);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .pdf-page-img {
@@ -3019,13 +3074,64 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
   display: block;
   border-radius: 6px;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pdf-custom-selection-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pdf-sel-rect {
+  position: absolute;
+  background: rgba(29, 78, 216, 0.22);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.pdf-marquee-rect {
+  position: absolute;
+  border: 1.5px dashed #1d4ed8;
+  background: rgba(29, 78, 216, 0.09);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.pdf-block-outline {
+  position: absolute;
+  border-radius: 3px;
+  pointer-events: none;
+  display: none;
+}
+
+.show-hotspots .pdf-block-outline {
+  display: block;
+  border: 1px dashed rgba(29, 78, 216, 0.28);
+  background: rgba(239, 246, 255, 0.12);
 }
 
 .pdf-hotspots-layer {
   position: absolute;
   inset: 0;
   pointer-events: auto;
-  z-index: 5;
+  z-index: 6;
+  cursor: text;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.pdf-hotspots-layer.mode-box {
+  cursor: crosshair;
+}
+
+.pdf-scroll-canvas.is-panning,
+.pdf-scroll-canvas.is-panning .pdf-hotspots-layer {
+  cursor: grabbing !important;
 }
 
 /* Individual line text layer matching PDF vector geometry with sub-millimeter precision */

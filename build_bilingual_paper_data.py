@@ -15,6 +15,32 @@ output_js = r"D:\NCKH\Web_Report\papers_data.js"
 
 print("Compiling full bilingual paper database with line-level geometry...")
 
+def normalize_pdf_text(s):
+    if not s:
+        return ""
+    repls = [
+        ("\ufb00", "ff"),
+        ("\ufb01", "fi"),
+        ("\ufb02", "fl"),
+        ("\ufb03", "ffi"),
+        ("\ufb04", "ffl"),
+        ("´a", "á"), ("´e", "é"), ("´i", "í"), ("´o", "ó"), ("´u", "ú"), ("´ı", "í"),
+        ("´A", "Á"), ("´E", "É"), ("´I", "Í"), ("´O", "Ó"), ("´U", "Ú"),
+        ("`a", "à"), ("`e", "è"), ("`u", "ù"),
+        ("¨a", "ä"), ("¨o", "ö"), ("¨u", "ü"),
+        ("~n", "ñ"), ("¸c", "ç"),
+        ("\u00a0", " "),
+    ]
+    for k, v in repls:
+        s = s.replace(k, v)
+    s = re.sub(r"[ \t]+", " ", s).strip()
+    return s
+
+HEADING_START_RE = re.compile(
+    r"^(?:Abstract\b|Index Terms\b|Keywords\b|[IVX]+\.\s+[A-Z]|[A-Z]\.\s+[A-Z]|TABLE\s+[IVX\d]+\b|Table\s+\d+\b|Fig\.\s*\d+\b|Figure\s+\d+\b|Algorithm\s+\d+\b|REFERENCES\b|Acknowledgements?\b)",
+    re.UNICODE
+)
+
 def extract_page_data(doc):
     pages_data = []
     for p_no in range(len(doc)):
@@ -22,47 +48,187 @@ def extract_page_data(doc):
         pw = page.rect.width
         ph = page.rect.height
         d = page.get_text('dict')
-        
-        blocks = []
-        lines = []
-        
+
+        raw_lines = []
         for b_idx, b in enumerate(d['blocks']):
             if 'lines' not in b:
                 continue
-            
-            bx0, by0, bx1, by1 = b['bbox']
-            b_text_parts = []
-            
             for l_idx, line in enumerate(b['lines']):
                 lx0, ly0, lx1, ly1 = line['bbox']
-                l_text = "".join(span['text'] for span in line['spans']).strip()
+                span_parts = []
+                prev_sx1 = None
+                for span in line['spans']:
+                    st = span.get('text', '')
+                    if not st:
+                        continue
+                    sx0, sy0, sx1, sy1 = span.get('bbox', (lx0, ly0, lx1, ly1))
+                    if prev_sx1 is not None and (sx0 - prev_sx1) > 1.8 and not span_parts[-1].endswith(' ') and not st.startswith(' '):
+                        span_parts.append(' ')
+                    span_parts.append(st)
+                    prev_sx1 = sx1
+                l_text = normalize_pdf_text("".join(span_parts))
                 if not l_text:
                     continue
-                
-                b_text_parts.append(l_text)
-                lines.append({
-                    "blockIdx": len(blocks),
-                    "lineIdx": l_idx,
-                    "x": round((lx0 / pw) * 100.0, 2),
-                    "y": round((ly0 / ph) * 100.0, 2),
-                    "w": round(((lx1 - lx0) / pw) * 100.0, 2),
-                    "h": round(((ly1 - ly0) / ph) * 100.0, 2),
+                x_pct = (lx0 / pw) * 100.0
+                y_pct = (ly0 / ph) * 100.0
+                w_pct = max(0.4, ((lx1 - lx0) / pw) * 100.0)
+                h_pct = max(0.5, ((ly1 - ly0) / ph) * 100.0)
+                if y_pct < -1.0 or y_pct > 99.5:
+                    continue
+                raw_lines.append({
+                    "rawBlock": b_idx,
+                    "x": x_pct,
+                    "y": y_pct,
+                    "w": w_pct,
+                    "h": h_pct,
                     "text": l_text
                 })
-            
-            full_b_text = " ".join(b_text_parts).strip()
-            if not full_b_text:
-                continue
-            
+
+        two_col_ys = [
+            rl["y"] for rl in raw_lines
+            if rl["w"] < 46.0 and ((rl["x"] + rl["w"]) <= 50.8 or rl["x"] >= 49.2) and len(rl["text"]) >= 18
+        ]
+        first_two_col_y = min(two_col_ys) if two_col_ys else 18.0
+
+        def classify_col(rl):
+            x0 = rl["x"]
+            x1 = rl["x"] + rl["w"]
+            xc = (x0 + x1) * 0.5
+            spans_center = (x0 < 45.5 and x1 > 54.5) or rl["w"] >= 53.0
+            if p_no == 0 and rl["y"] + rl["h"] * 0.5 < first_two_col_y - 0.4:
+                return 0
+            if spans_center:
+                return 0 if rl["y"] < 45.0 else 3
+            return 1 if xc < 50.0 else 2
+
+        for rl in raw_lines:
+            rl["zone"] = classify_col(rl)
+
+        merged_lines = []
+        for zone_id in (0, 1, 2, 3):
+            z_lines = [rl for rl in raw_lines if rl["zone"] == zone_id]
+            z_lines.sort(key=lambda r: (round(r["y"] + r["h"] * 0.45, 1), r["x"]))
+
+            rows = []
+            for rl in z_lines:
+                mid_y = rl["y"] + rl["h"] * 0.5
+                placed = False
+                for row in reversed(rows[-4:]):
+                    row_mid = row["y_sum"] / row["count"]
+                    tol = max(0.62, min(row["max_h"], rl["h"]) * 0.52)
+                    if abs(mid_y - row_mid) <= tol:
+                        row["items"].append(rl)
+                        row["y_sum"] += mid_y
+                        row["count"] += 1
+                        row["max_h"] = max(row["max_h"], rl["h"])
+                        placed = True
+                        break
+                if not placed:
+                    rows.append({
+                        "items": [rl],
+                        "y_sum": mid_y,
+                        "count": 1,
+                        "max_h": rl["h"]
+                    })
+
+            rows.sort(key=lambda rw: rw["y_sum"] / rw["count"])
+
+            for rw in rows:
+                items = sorted(rw["items"], key=lambda it: it["x"])
+                cur = dict(items[0])
+                for nxt in items[1:]:
+                    cur_x1 = cur["x"] + cur["w"]
+                    nxt_x1 = nxt["x"] + nxt["w"]
+                    gap = nxt["x"] - cur_x1
+                    same_raw = (cur["rawBlock"] == nxt["rawBlock"])
+                    if gap < 3.6 or (same_raw and gap < 9.5):
+                        sep = "" if (gap < -0.15 or cur["text"].endswith("-")) else " "
+                        cur["text"] = (cur["text"].rstrip() + sep + nxt["text"].lstrip()).strip()
+                        new_x0 = min(cur["x"], nxt["x"])
+                        new_y0 = min(cur["y"], nxt["y"])
+                        new_x1 = max(cur_x1, nxt_x1)
+                        new_y1 = max(cur["y"] + cur["h"], nxt["y"] + nxt["h"])
+                        cur["x"] = new_x0
+                        cur["y"] = new_y0
+                        cur["w"] = new_x1 - new_x0
+                        cur["h"] = new_y1 - new_y0
+                    else:
+                        merged_lines.append(cur)
+                        cur = dict(nxt)
+                merged_lines.append(cur)
+
+        blocks = []
+        lines = []
+        cur_block_lines = []
+
+        def flush_block():
+            if not cur_block_lines:
+                return
+            b_idx = len(blocks)
+            bx0 = min(l["x"] for l in cur_block_lines)
+            by0 = min(l["y"] for l in cur_block_lines)
+            bx1 = max(l["x"] + l["w"] for l in cur_block_lines)
+            by1 = max(l["y"] + l["h"] for l in cur_block_lines)
+            b_parts = []
+            for l_i, l in enumerate(cur_block_lines):
+                t = l["text"]
+                if b_parts and b_parts[-1].endswith("-") and t and t[0].islower():
+                    prefix_word = re.split(r"\s+", b_parts[-1][:-1])[-1].lower()
+                    keep_hyphen = prefix_word in {
+                        "single", "multi", "high", "low", "on", "off", "non", "cross",
+                        "micro", "resource", "brain", "hardware", "energy", "word",
+                        "bit", "fixed", "floating", "real", "one", "end", "state",
+                        "self", "co", "re", "pre", "sub", "inter", "intra", "semi",
+                        "ultra", "quasi", "element", "backpropagation", "exemplar", "hdc"
+                    }
+                    if keep_hyphen:
+                        b_parts.append(t)
+                    else:
+                        b_parts[-1] = b_parts[-1][:-1] + t
+                else:
+                    b_parts.append((" " if b_parts else "") + t)
+
+                lines.append({
+                    "blockIdx": b_idx,
+                    "lineIdx": l_i,
+                    "zone": l["zone"],
+                    "x": round(l["x"], 2),
+                    "y": round(l["y"], 2),
+                    "w": round(l["w"], 2),
+                    "h": round(l["h"], 2),
+                    "text": l["text"]
+                })
             blocks.append({
-                "idx": len(blocks),
-                "x": round((bx0 / pw) * 100.0, 2),
-                "y": round((by0 / ph) * 100.0, 2),
-                "w": round(((bx1 - bx0) / pw) * 100.0, 2),
-                "h": round(((by1 - by0) / ph) * 100.0, 2),
-                "text": full_b_text
+                "idx": b_idx,
+                "zone": cur_block_lines[0]["zone"],
+                "x": round(bx0, 2),
+                "y": round(by0, 2),
+                "w": round(bx1 - bx0, 2),
+                "h": round(by1 - by0, 2),
+                "text": "".join(b_parts).strip()
             })
-            
+            cur_block_lines.clear()
+
+        for ml in merged_lines:
+            if not cur_block_lines:
+                cur_block_lines.append(ml)
+                continue
+            prev = cur_block_lines[-1]
+            v_gap = ml["y"] - (prev["y"] + prev["h"])
+            same_zone = (ml["zone"] == prev["zone"])
+            starts_new_heading = bool(HEADING_START_RE.match(ml["text"]))
+            is_para_indent = (
+                ml["zone"] in (1, 2)
+                and (ml["x"] - prev["x"]) >= 1.15
+                and (ml["x"] - prev["x"]) <= 3.5
+                and prev["text"].rstrip().endswith((".", ":", "?", "]"))
+            )
+            large_horiz_jump = abs(ml["x"] - prev["x"]) > 14.0 and prev["w"] < 22.0
+            if (not same_zone) or v_gap > 1.05 or v_gap < -0.8 or starts_new_heading or is_para_indent or large_horiz_jump:
+                flush_block()
+            cur_block_lines.append(ml)
+        flush_block()
+
         pages_data.append({
             "pageNumber": p_no + 1,
             "width": pw,

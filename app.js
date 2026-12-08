@@ -1325,77 +1325,103 @@ const WebReport = (function () {
     }).join('');
   }
 
+  const COMPOUND_HYPHEN_PREFIXES = new Set([
+    'single', 'multi', 'high', 'low', 'on', 'off', 'non', 'cross', 'micro',
+    'resource', 'brain', 'hardware', 'energy', 'word', 'bit', 'fixed',
+    'floating', 'real', 'one', 'end', 'state', 'self', 'co', 're', 'pre',
+    'sub', 'inter', 'intra', 'semi', 'ultra', 'quasi', 'element',
+    'backpropagation', 'exemplar', 'hdc', 'two', 'three', 'four', 'five',
+    'six', ' eight', '8', '16', '32', '64', '128', '1', '2', '4', 'k', 'per',
+    'time', 'data', 'class', 'batch', 'memory', 'power', 'full', 'half', 'open'
+  ]);
+
   const PaperReader = {
     activePaperId: 'usc-2024',
     activePage: 1,
     viewMode: 'split',
     pdfZoom: 1.0,
-    showHotspots: true,
+    selectionMode: 'text', // 'text' (reading-order stream) | 'box' (2D rectangular marquee)
+    showHotspots: false,
     isFullscreen: false,
     isWidescreen: false,
     activeSectionId: null,
     searchQuery: '',
+    currentRenderedLines: [],
+    currentBlocks: [],
+    activeSelectedText: '',
+    activeSelectedBlockIdx: null,
+    activeSelectedSpans: [],
+    isSpacePressed: false,
+    translationCache: new Map(),
+    activeTranslateReqId: 0,
 
     dictionary: {
-      "continual learning": "Học liên tục trực tuyến tại biên (thích nghi với luồng dữ liệu mới mà không bị quên kiến thức cũ)",
-      "on-device continual learning": "Học liên tục trực tiếp trên vi mạch biên (không cần nạp lại máy tính để huấn luyện lại)",
-      "catastrophic forgetting": "Hiện tượng quên lãng tai hại khi nạp dữ liệu các lớp mới",
-      "hyperdimensional computing": "Tính toán siêu chiều (HDC) với vector ngẫu nhiên giả trực giao 10.000 bit",
-      "hdc": "Tính toán siêu chiều (Hyperdimensional Computing)",
-      "backpropagation": "Lan truyền ngược (thuật toán gradient tốn nhiều tài nguyên bộ nhớ và năng lượng)",
-      "exemplar": "Mẫu đại diện được lưu trong bộ nhớ để ôn tập nhằm tránh quên",
-      "fpga": "Vi mạch tích hợp mảng cổng lập trình được (Field-Programmable Gate Array)",
-      "asic": "Vi mạch tích hợp chuyên dụng dành riêng cho ứng dụng (Application-Specific Integrated Circuit)",
-      "bram": "Block RAM - khối bộ nhớ nội tĩnh tốc độ cao trên FPGA",
-      "sram": "Bộ nhớ truy cập ngẫu nhiên tĩnh tích hợp trên chip bán dẫn",
-      "lut": "Look-Up Table - bảng tra logic cơ bản trên FPGA",
-      "quantization": "Lượng tử hóa mô hình (ép từ số thực FP32 xuống số nguyên 8-bit INT8)",
-      "int8": "Định dạng số nguyên 8-bit giúp giảm diện tích và điện năng vi mạch",
-      "radar": "Hệ thống phát và thu nhận sóng vô tuyến",
-      "fmcw": "Sóng liên tục điều biến tần số (Frequency-Modulated Continuous-Wave)",
-      "micro-doppler": "Vi dịch tần Doppler gây ra bởi chuyển động tương đối của tứ chi, đầu, thân",
-      "doppler": "Hiệu ứng Doppler - sự thay đổi tần số sóng khi đối tượng chuyển động",
-      "spectrogram": "Ảnh phổ thời gian - tần số biểu diễn năng lượng vi Doppler",
-      "fall detection": "Phát hiện té ngã thời gian thực nhằm bảo vệ người cao tuổi",
-      "adl": "Hoạt động sinh hoạt hằng ngày (Activities of Daily Living)",
-      "portability": "Tính khả chuyển của mô hình AI khi chuyển sang môi trường, phòng ốc mới",
-      "cross-room": "Thử nghiệm chéo giữa các căn phòng khác nhau (đo lường độ sụt giảm hiệu năng)",
-      "autoencoder": "Mạng nơ-ron tự mã hóa nén không gian đặc trưng",
-      "alexnet": "Mạng nơ-ron tích chập kinh điển của Krizhevsky (hơn 60 triệu tham số)",
-      "mobilenet": "Kiến trúc mạng tích chập gọn nhẹ tối ưu cho thiết bị di động",
-      "mobilenetv2": "Kiến trúc mạng tích chập gọn nhẹ với khối Inverted Residual",
-      "inverted residual": "Khối phần dư đảo ngược với tích chập tách biệt theo độ sâu",
-      "latency": "Độ trễ xử lý (thời gian từ lúc nhận tín hiệu đến khi đưa ra quyết định)",
-      "throughput": "Thông lượng xử lý dữ liệu (số mẫu hoặc khung hình xử lý được trên một giây)",
-      "energy-efficient": "Hiệu quả năng lượng cao, tiết kiệm điện năng tiêu thụ",
-      "power consumption": "Mức tiêu thụ công suất (đơn vị Watt hoặc mW)",
-      "zcu104": "Bo mạch kit phát triển Zynq UltraScale+ MPSoC của AMD Xilinx",
-      "accuracy": "Độ chính xác phân loại của mô hình",
-      "confusion matrix": "Ma trận nhầm lẫn biểu diễn kết quả dự đoán đối chiếu với nhãn thực tế",
+      "continual learning": "Học liên tục thích ứng tại biên (cập nhật theo luồng dữ liệu mới mà không quên tri thức đã học)",
+      "on-device continual learning": "Tự học liên tục trực tiếp trên vi mạch biên (không cần huấn luyện lại ngoại tuyến trên máy chủ)",
+      "catastrophic forgetting": "Hiện tượng quên lãng thảm hại khi trọng số cũ bị ghi đè bởi dữ liệu lớp mới",
+      "hyperdimensional computing": "Tính toán Siêu chiều (HDC) biểu diễn thông tin bằng siêu vector phân tán D ≈ 10.000 chiều",
+      "hdc": "Tính toán Siêu chiều (Hyperdimensional Computing)",
+      "backpropagation": "Lan truyền ngược đạo hàm (tốn nhiều phép tính dấu phẩy động, bộ nhớ kích hoạt và năng lượng)",
+      "exemplar": "Mẫu đại diện (exemplar) được lưu giữ cô đọng trong bộ nhớ để duy trì ranh giới phân lớp",
+      "fpga": "Vi mạch mảng cổng lập trình được tại hiện trường (Field-Programmable Gate Array)",
+      "asic": "Vi mạch tích hợp chuyên dụng theo ứng dụng (Application-Specific Integrated Circuit)",
+      "bram": "Khối bộ nhớ tĩnh nội chip tốc độ cao trên FPGA (Block RAM)",
+      "sram": "Bộ nhớ tĩnh truy cập ngẫu nhiên tích hợp trên chip bán dẫn (Static RAM)",
+      "lut": "Bảng tra chân lý logic cấu hình được trên FPGA (Look-Up Table)",
+      "flip-flop": "Phần tử thanh ghi chốt trạng thái đồng bộ theo xung nhịp (Flip-Flop)",
+      "flip-flops": "Các phần tử thanh ghi chốt trạng thái đồng bộ trên FPGA (Flip-Flops)",
+      "quantization": "Lượng tử hóa mô hình (chuyển từ số thực dấu phẩy động FP32 sang số nguyên cố định INT8 / nhị phân)",
+      "int8": "Định dạng số nguyên có dấu 8-bit giúp giảm 4× bộ nhớ và tăng tốc trên khối DSP/LUT",
+      "radar": "Cảm biến phát – thu sóng vô tuyến đo cự ly và vận tốc hướng tâm",
+      "fmcw": "Sóng liên tục điều biến tần số tuyến tính (Frequency-Modulated Continuous-Wave)",
+      "micro-doppler": "Hiệu ứng vi dịch tần Doppler sinh ra bởi dao động vi mô của tay, chân và thân người",
+      "doppler": "Độ dịch tần số sóng phản xạ tỷ lệ thuận với vận tốc chuyển động hướng tâm",
+      "spectrogram": "Ảnh phổ thời gian – tần số biểu diễn phân bố năng lượng vi Doppler",
+      "fall detection": "Nhận diện và cảnh báo té ngã thời gian thực trong giám sát sức khỏe người cao tuổi",
+      "adl": "Các hoạt động sinh hoạt thường nhật (Activities of Daily Living)",
+      "portability": "Tính khả chuyển dữ liệu / mô hình khi thay đổi phòng lắp đặt hoặc đối tượng giám sát",
+      "data portability": "Tính khả chuyển dữ liệu liên môi trường (huấn luyện ở phòng này, vận hành ở phòng khác)",
+      "cross-room": "Kịch bản kiểm thử chéo giữa các phòng / viện dưỡng lão khác nhau",
+      "autoencoder": "Mạng nơ-ron tự mã hóa nén đặc trưng không giám sát (Autoencoder)",
+      "alexnet": "Kiến trúc mạng tích chập sâu kinh điển (AlexNet)",
+      "mobilenet": "Họ mạng tích chập gọn nhẹ dùng phép tách kênh Depthwise Separable cho thiết bị biên",
+      "mobilenetv2": "Mạng tích chập gọn nhẹ MobileNetV2 với khối phần dư đảo ngược (Inverted Residual)",
+      "inverted residual": "Khối phần dư đảo ngược: Mở rộng kênh 1×1 → Tích chập chiều sâu 3×3 → Chiếu nén kênh 1×1",
+      "latency": "Độ trễ xử lý đầu-cuối cho mỗi mẫu dữ liệu (ms / mẫu)",
+      "throughput": "Thông lượng xử lý (số mẫu hoặc khung hình hoàn tất trên mỗi giây)",
+      "energy-efficient": "Tối ưu hiệu quả năng lượng (mJ tiêu thụ thấp trên mỗi tác vụ)",
+      "power consumption": "Công suất điện tiêu thụ của thiết bị (W hoặc mW)",
+      "zcu104": "Bo mạch FPGA AMD Xilinx Zynq UltraScale+ MPSoC ZCU104 (tiến trình 16nm)",
+      "kintex-7": "Dòng chip FPGA tầm trung hiệu năng cao Xilinx Kintex-7 (28nm)",
+      "accuracy": "Độ chính xác phân loại (%)",
+      "confusion matrix": "Ma trận nhầm lẫn đối chiếu nhãn dự đoán và nhãn thực tế của từng lớp",
       "stft": "Biến đổi Fourier thời gian ngắn (Short-Time Fourier Transform)",
-      "quasi-orthogonality": "Tính chất tựa trực giao trong không gian vector siêu chiều D=10.000",
-      "hamming distance": "Khoảng cách Hamming đo số bit khác nhau giữa hai vector nhị phân",
-      "cosine similarity": "Độ tương đồng Cosine đo góc giữa hai vector đặc trưng",
-      "clustering": "Gom cụm dữ liệu (nhóm các vector đặc trưng tương đồng vào cùng centroid)",
-      "kmeans++": "Thuật toán gom cụm nâng cao khởi tạo tâm cụm phân tán tối ưu",
-      "top-m": "Cơ chế giữ lại M mẫu đại diện tốt nhất trong mỗi ngăn BRAM",
-      "bounded memory": "Khống chế trần bộ nhớ cố định, không để bộ nhớ phình to vô hạn theo thời gian",
-      "golden model": "Mô hình mẫu chuẩn kiểm chứng thuật toán bằng phần mềm trước khi nạp phần cứng",
-      "pipeline": "Kỹ thuật đường ống thực thi song song nhiều giai đoạn",
-      "ancortek": "Hãng sản xuất mô-đun phần cứng radar FMCW SDR-KIT 580B (5.8 GHz)",
-      "inshep": "Dự án nghiên cứu cảm biến chăm sóc sức khỏe người cao tuổi tại Anh",
-      "walker": "Khung tập đi bằng kim loại của người cao tuổi (tạo phản xạ radar rất mạnh)",
-      "walking stick": "Gậy chống của người già (tạo nhịp bước bất đối xứng 3 pha)",
-      "table 12": "Bảng 12 Trang 19 bài báo Glasgow chứng minh AI sụp đổ 56.19% khi đổi phòng",
-      "sparsity": "Độ thưa của ma trận trọng số hoặc vector kích hoạt",
-      "onlinehd": "Khung huấn luyện siêu chiều thích ứng một lượt chống bão hòa mô hình (DATE 2021)",
-      "single-pass": "Huấn luyện một lượt duy nhất qua từng mẫu dữ liệu luồng (không lưu tập mẫu cũ)",
-      "single-pass learning": "Học trực tuyến một lượt (chỉ nhìn qua mỗi mẫu dữ liệu đúng một lần)",
-      "single-pass training": "Huấn luyện trực tuyến một lượt (không cần bộ nhớ ngoài lưu tập mẫu)",
-      "model saturation": "Hiện tượng bão hòa mô hình hypervector khi cộng dồn ngây thơ các mẫu phổ biến",
-      "holographic": "Phân bố toàn ảnh: thông tin trải đều độc lập trên toàn bộ D = 10.000 chiều",
-      "energy-delay product": "Tích Năng lượng – Độ trễ (EDP), chỉ số đánh giá đồng thời tốc độ và điện năng",
-      "edp": "Tích Năng lượng – Độ Trễ (Energy-Delay Product)"
+      "quasi-orthogonality": "Tính tựa trực giao: hai siêu vector ngẫu nhiên bất kỳ có độ tương đồng xấp xỉ 0",
+      "hamming distance": "Khoảng cách Hamming đếm số vị trí bit khác nhau giữa hai siêu vector nhị phân",
+      "cosine similarity": "Độ tương đồng Cosine đo cosin góc giữa hai vector trong không gian nhiều chiều",
+      "clustering": "Gom cụm dữ liệu thành các tâm đại diện (centroids / prototypes)",
+      "kmeans++": "Thuật toán khởi tạo tâm cụm phân tán xác suất k-Means++",
+      "top-m": "Chiến lược giới hạn tối đa M cụm đại diện quan trọng nhất trong bộ nhớ",
+      "bounded memory": "Khống chế trần bộ nhớ cố định trên chip, không phình to theo thời gian",
+      "golden model": "Mô hình tham chiếu chuẩn bit-exact dùng để đối chứng thiết kế phần cứng RTL",
+      "pipeline": "Kiến trúc đường ống gối đầu các công đoạn xử lý song song theo chu kỳ xung nhịp",
+      "ancortek": "Hệ thống radar FMCW Ancortek SDR-KIT 580B hoạt động ở băng tần 5.8 GHz",
+      "inshep": "Dự án nghiên cứu cảm biến radar chăm sóc người cao tuổi của ĐH Glasgow (EPSRC INSHEP)",
+      "walker": "Khung tập đi kim loại hỗ trợ người cao tuổi (gây phản xạ Doppler mạnh trên phổ radar)",
+      "walking stick": "Gậy chống hỗ trợ đi lại của người cao tuổi (tạo chu kỳ bước 3 nhịp bất đối xứng)",
+      "table 12": "Bảng 12 (Trang 19 bài Glasgow): chứng minh mô hình tĩnh sụp đổ xuống 56.19% khi đổi phòng",
+      "sparsity": "Độ thưa của vector kích hoạt hoặc ma trận trọng số",
+      "onlinehd": "Khung huấn luyện siêu chiều trực tuyến thích ứng một lượt chống bão hòa mô hình (DATE 2021)",
+      "single-pass": "Học trực tuyến một lượt duy nhất qua từng mẫu dữ liệu luồng (không lưu tập mẫu huấn luyện)",
+      "single-pass learning": "Học trực tuyến một lượt (chỉ duyệt qua mỗi mẫu dữ liệu đúng một lần)",
+      "single-pass training": "Huấn luyện trực tuyến một lượt (không cần bộ nhớ ngoài lưu lại dữ liệu cũ)",
+      "model saturation": "Hiện tượng bão hòa siêu vector lớp khi cộng dồn đồng đều quá nhiều mẫu phổ biến lặp lại",
+      "bundling": "Phép bó gộp (Bundling): cộng tích lũy theo chiều và lấy ngưỡng đa số để gộp thông tin",
+      "binding": "Phép ràng buộc (Binding): nhân/XOR từng chiều để gắn kết cặp vị trí – giá trị trực giao",
+      "permutation": "Phép hoán vị dịch vòng (Permutation): mã hóa thứ tự chuỗi hoặc cấu trúc không gian",
+      "holographic": "Tính phân bố toàn ảnh: thông tin trải đều độc lập (i.i.d.) trên mọi chiều của siêu vector",
+      "energy-delay product": "Tích Năng lượng – Độ trễ (EDP = Energy × Delay), thước đo tổng hợp hiệu quả phần cứng",
+      "edp": "Tích Năng lượng – Độ trễ (Energy-Delay Product)"
     },
 
     searchState: {
@@ -1416,11 +1442,12 @@ const WebReport = (function () {
         const savedPaper = localStorage.getItem('nckh_paper_id');
         const savedPage = localStorage.getItem('nckh_paper_page');
         if (savedPaper) this.activePaperId = savedPaper;
-        if (savedPage && !isNaN(parseInt(savedPage))) this.activePage = parseInt(savedPage);
+        if (savedPage && !isNaN(parseInt(savedPage, 10))) this.activePage = parseInt(savedPage, 10);
       } catch (e) {}
 
       this.initSearchInputEvents();
       this.initFullscreenEvents();
+      this.setupGeometricSelectionEngine();
     },
 
     initFullscreenEvents() {
@@ -1435,7 +1462,17 @@ const WebReport = (function () {
       document.addEventListener('mozfullscreenchange', onFsChange);
       document.addEventListener('MSFullscreenChange', onFsChange);
 
-      // Auto-hide floating island when reading in Fullscreen mode
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && currentWeekIndex === PAPER_READER_INDEX && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+          this.isSpacePressed = true;
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+          this.isSpacePressed = false;
+        }
+      });
+
       window.addEventListener('mousemove', (e) => {
         if (!this.isFullscreen) return;
         const island = document.getElementById('pdf-fullscreen-island');
@@ -1461,36 +1498,29 @@ const WebReport = (function () {
       if (!canvas || this.hasSetupWheel) return;
       this.hasSetupWheel = true;
 
-      // 1. Mouse wheel zoom with Ctrl, Alt, or when page fits vertically
+      // 1. Ctrl/Cmd + Mouse wheel zoom (normal wheel scrolls the PDF smoothly!)
       canvas.addEventListener('wheel', (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) {
+        if (e.ctrlKey || e.metaKey) {
           e.preventDefault();
-          const delta = e.deltaY < 0 ? 0.08 : -0.08;
-          PaperReader.changePdfZoom(delta);
-          return;
-        }
-
-        // If the whole page fits vertically inside canvas without scroll overflow
-        const hasVerticalScroll = canvas.scrollHeight > canvas.clientHeight + 15;
-        if (!hasVerticalScroll) {
-          e.preventDefault();
-          const delta = e.deltaY < 0 ? 0.06 : -0.06;
+          const delta = e.deltaY < 0 ? 0.1 : -0.1;
           PaperReader.changePdfZoom(delta);
         }
       }, { passive: false });
 
-      // 2. Click-and-drag panning (Hand tool) when zoomed in
+      // 2. Hand panning ONLY on Middle-Click OR Space+Left-Drag OR dragging the gray outer canvas backdrop
+      // NEVER hijack left-click drag inside #pdf-page-container so text/region selection works at ALL zoom levels!
       let isPanning = false;
       let startX = 0, startY = 0, scrollLeft = 0, scrollTop = 0;
 
       canvas.addEventListener('mousedown', (e) => {
-        const isCanvasBg = e.target === canvas || e.target.id === 'pdf-page-container' || e.target.id === 'pdf-page-img';
-        const isMiddleClick = e.button === 1;
+        const isOuterBackdrop = (e.target === canvas);
+        const isMiddleClick = (e.button === 1);
+        const isSpacePan = (e.button === 0 && PaperReader.isSpacePressed);
 
-        if (isMiddleClick || (isCanvasBg && PaperReader.pdfZoom > 1.02 && e.button === 0)) {
+        if (isMiddleClick || isSpacePan || (isOuterBackdrop && e.button === 0)) {
           isPanning = true;
-          startX = e.pageX - canvas.offsetLeft;
-          startY = e.pageY - canvas.offsetTop;
+          startX = e.clientX;
+          startY = e.clientY;
           scrollLeft = canvas.scrollLeft;
           scrollTop = canvas.scrollTop;
           canvas.classList.add('is-panning');
@@ -1501,18 +1531,722 @@ const WebReport = (function () {
       window.addEventListener('mousemove', (e) => {
         if (!isPanning) return;
         e.preventDefault();
-        const x = e.pageX - canvas.offsetLeft;
-        const y = e.pageY - canvas.offsetTop;
-        const walkX = (x - startX) * 1.3;
-        const walkY = (y - startY) * 1.3;
-        canvas.scrollLeft = scrollLeft - walkX;
-        canvas.scrollTop = scrollTop - walkY;
+        canvas.scrollLeft = scrollLeft - (e.clientX - startX) * 1.25;
+        canvas.scrollTop = scrollTop - (e.clientY - startY) * 1.25;
       });
 
       window.addEventListener('mouseup', () => {
         if (isPanning) {
           isPanning = false;
           canvas.classList.remove('is-panning');
+        }
+      });
+    },
+
+    setSelectionMode(mode) {
+      this.selectionMode = mode === 'box' ? 'box' : 'text';
+      const btnText = document.getElementById('btn-sel-mode-text');
+      const btnBox = document.getElementById('btn-sel-mode-box');
+      const hotspotsLayer = document.getElementById('pdf-hotspots-layer');
+      if (btnText) btnText.classList.toggle('active', this.selectionMode === 'text');
+      if (btnBox) btnBox.classList.toggle('active', this.selectionMode === 'box');
+      if (hotspotsLayer) hotspotsLayer.classList.toggle('mode-box', this.selectionMode === 'box');
+    },
+
+    // ==========================================================================
+    // SUB-CHARACTER PROPORTIONAL METRICS & ZERO-DEAD-ZONE GEOMETRIC SELECTION
+    // ==========================================================================
+    charWeight(ch) {
+      if ('iljtf1.,;:\'!|()[]{}I'.includes(ch)) return 0.52;
+      if (ch === ' ') return 0.58;
+      if ('mwMW—⊕⊙∑%@#'.includes(ch)) return 1.42;
+      if (ch >= 'A' && ch <= 'Z') return 1.16;
+      if ((ch >= '0' && ch <= '9') || '+-=<>×÷±≃≫≤≥←→'.includes(ch)) return 1.08;
+      return 1.0;
+    },
+
+    prepareLinesWithCharMetrics(rawLines) {
+      return (rawLines || []).map((l, idx) => {
+        const text = String(l.text || '');
+        const cum = new Float64Array(text.length + 1);
+        let acc = 0;
+        for (let i = 0; i < text.length; i++) {
+          acc += this.charWeight(text[i]);
+          cum[i + 1] = acc;
+        }
+        return {
+          ...l,
+          idx,
+          text,
+          zone: l.zone !== undefined ? l.zone : ((l.x + l.w * 0.5) < 50 ? 1 : 2),
+          totalWeight: acc || 1,
+          cumWeights: cum
+        };
+      });
+    },
+
+    xAtChar(line, charIdx) {
+      const n = line.text.length;
+      if (n === 0 || charIdx <= 0) return line.x;
+      if (charIdx >= n) return line.x + line.w;
+      return line.x + line.w * (line.cumWeights[charIdx] / line.totalWeight);
+    },
+
+    charAtX(line, px) {
+      const n = line.text.length;
+      if (n === 0 || px <= line.x) return 0;
+      if (px >= line.x + line.w) return n;
+      const targetW = ((px - line.x) / Math.max(0.1, line.w)) * line.totalWeight;
+      let lo = 0, hi = n;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (line.cumWeights[mid + 1] < targetW) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      // Round to nearest character boundary
+      const wLo = line.cumWeights[lo];
+      const wHi = line.cumWeights[Math.min(n, lo + 1)];
+      return (targetW - wLo) <= (wHi - targetW) ? lo : Math.min(n, lo + 1);
+    },
+
+    clientToPagePct(clientX, clientY) {
+      const pageContainer = document.getElementById('pdf-page-container');
+      if (!pageContainer) return { px: 0, py: 0 };
+      const rect = pageContainer.getBoundingClientRect();
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+      const px = Math.max(0, Math.min(100, ((clientX - rect.left) / w) * 100));
+      const py = Math.max(0, Math.min(100, ((clientY - rect.top) / h) * 100));
+      return { px, py };
+    },
+
+    hitTestReadingPoint(px, py, isAnchor = true, anchorPos = null) {
+      const lines = this.currentRenderedLines;
+      if (!lines || lines.length === 0) return null;
+
+      // Global top-left / bottom-right page bounds for effortless full-page drag
+      const minY = Math.min(...lines.map(l => l.y));
+      const maxY = Math.max(...lines.map(l => l.y + l.h));
+      if (py < minY - 0.8 && px < 50) {
+        return { lineIdx: 0, charIdx: 0 };
+      }
+      if (py > maxY + 1.0 && px >= 48) {
+        const last = lines[lines.length - 1];
+        return { lineIdx: last.idx, charIdx: last.text.length };
+      }
+
+      // 1. Direct or cushioned vertical row hit (covers inter-line spacing with 0 dead strips)
+      const rowHits = lines.filter(l => py >= (l.y - 0.58) && py <= (l.y + l.h + 0.58));
+      if (rowHits.length > 0) {
+        // Filter by column affinity so margin drag on left column never grabs right column!
+        const colFiltered = rowHits.filter(l => {
+          if (px >= l.x - 2.0 && px <= l.x + l.w + 2.0) return true;
+          if (l.zone === 0 || l.zone === 3) return true;
+          return px < 50.0 ? l.zone === 1 : l.zone === 2;
+        });
+        const pool = colFiltered.length > 0 ? colFiltered : rowHits;
+        let best = pool[0];
+        let bestDist = Infinity;
+        for (const l of pool) {
+          const hDist = px < l.x ? (l.x - px) : (px > l.x + l.w ? (px - (l.x + l.w)) : 0);
+          const vCenterDist = Math.abs(py - (l.y + l.h * 0.5));
+          const score = hDist + vCenterDist * 1.5;
+          if (score < bestDist) {
+            bestDist = score;
+            best = l;
+          }
+        }
+        return { lineIdx: best.idx, charIdx: this.charAtX(best, px) };
+      }
+
+      // 2. Paragraph gap / top-of-column / bottom-of-column whitespace snapping
+      const twoColLines = lines.filter(l => l.zone === 1 || l.zone === 2);
+      const firstTwoColY = twoColLines.length > 0 ? Math.min(...twoColLines.map(l => l.y)) : 18.0;
+      const lastTwoColY = twoColLines.length > 0 ? Math.max(...twoColLines.map(l => l.y + l.h)) : 92.0;
+
+      let targetZones;
+      if (py < firstTwoColY - 0.5 && lines.some(l => l.zone === 0)) {
+        targetZones = [0];
+      } else if (py > lastTwoColY + 1.2 && lines.some(l => l.zone === 3)) {
+        targetZones = [3];
+      } else {
+        targetZones = px < 50.0 ? [1, 0] : [2, 3];
+      }
+
+      let colLines = lines.filter(l => targetZones.includes(l.zone));
+      if (colLines.length === 0) colLines = lines;
+
+      let above = null;
+      let below = null;
+      for (const l of colLines) {
+        if (l.y + l.h <= py) {
+          if (!above || (l.y + l.h) >= (above.y + above.h)) above = l;
+        }
+        if (l.y >= py) {
+          if (!below || l.y < below.y) below = l;
+        }
+      }
+
+      if (!above && below) {
+        return { lineIdx: below.idx, charIdx: 0 };
+      }
+      if (above && !below) {
+        return { lineIdx: above.idx, charIdx: above.text.length };
+      }
+      if (above && below) {
+        if (isAnchor) {
+          const dAbove = py - (above.y + above.h);
+          const dBelow = below.y - py;
+          return dBelow <= dAbove + 0.6
+            ? { lineIdx: below.idx, charIdx: 0 }
+            : { lineIdx: above.idx, charIdx: above.text.length };
+        }
+        // Drag focus inside a paragraph gap: finish cleanly at end of `above` when dragging down, or start of `below` when dragging up
+        if (anchorPos && anchorPos.lineIdx > above.idx) {
+          return { lineIdx: below.idx, charIdx: 0 };
+        }
+        return { lineIdx: above.idx, charIdx: above.text.length };
+      }
+
+      return { lineIdx: 0, charIdx: 0 };
+    },
+
+    buildStreamSpans(posA, posB) {
+      const lines = this.currentRenderedLines;
+      if (!posA || !posB || !lines.length) return [];
+
+      let start = posA;
+      let end = posB;
+      if (start.lineIdx > end.lineIdx || (start.lineIdx === end.lineIdx && start.charIdx > end.charIdx)) {
+        start = posB;
+        end = posA;
+      }
+
+      const spans = [];
+      for (let idx = start.lineIdx; idx <= end.lineIdx; idx++) {
+        const l = lines[idx];
+        if (!l) continue;
+        const c0 = idx === start.lineIdx ? start.charIdx : 0;
+        const c1 = idx === end.lineIdx ? end.charIdx : l.text.length;
+        if (c1 <= c0) continue;
+        spans.push({
+          lineIdx: idx,
+          c0,
+          c1,
+          x0: this.xAtChar(l, c0),
+          x1: this.xAtChar(l, c1),
+          y: l.y,
+          h: l.h,
+          blockIdx: l.blockIdx,
+          zone: l.zone,
+          text: l.text.slice(c0, c1)
+        });
+      }
+      return spans;
+    },
+
+    snapWordBounds(text, c0, c1) {
+      let s = Math.max(0, Math.min(text.length, c0));
+      let e = Math.max(0, Math.min(text.length, c1));
+      while (s > 0 && /\S/.test(text[s - 1]) && /\S/.test(text[s])) s--;
+      while (e < text.length && /\S/.test(text[e - 1]) && /\S/.test(text[e])) e++;
+      return [s, e];
+    },
+
+    buildBoxSpans(x0, y0, x1, y1) {
+      const lines = this.currentRenderedLines;
+      if (!lines || !lines.length) return [];
+      const rx0 = Math.min(x0, x1);
+      const ry0 = Math.min(y0, y1);
+      const rx1 = Math.max(x0, x1);
+      const ry1 = Math.max(y0, y1);
+
+      const hits = [];
+      for (const l of lines) {
+        const lx0 = l.x;
+        const lx1 = l.x + l.w;
+        const ly0 = l.y;
+        const ly1 = l.y + l.h;
+        const interW = Math.min(lx1, rx1) - Math.max(lx0, rx0);
+        const interH = Math.min(ly1, ry1) - Math.max(ly0, ry0);
+        const midY = (ly0 + ly1) * 0.5;
+        if (interW <= 0.15) continue;
+        if (interH < l.h * 0.28 && !(midY >= ry0 && midY <= ry1)) continue;
+
+        let c0 = rx0 <= lx0 + 0.3 ? 0 : this.charAtX(l, rx0);
+        let c1 = rx1 >= lx1 - 0.3 ? l.text.length : this.charAtX(l, rx1);
+        [c0, c1] = this.snapWordBounds(l.text, c0, c1);
+        if (c1 <= c0) continue;
+
+        hits.push({
+          lineIdx: l.idx,
+          c0,
+          c1,
+          x0: this.xAtChar(l, c0),
+          x1: this.xAtChar(l, c1),
+          y: l.y,
+          h: l.h,
+          blockIdx: l.blockIdx,
+          zone: l.zone,
+          isTableLike: l.w < 20.0,
+          text: l.text.slice(c0, c1)
+        });
+      }
+
+      // If box captures multi-column table cells / diagram labels, sort visually by row (y) then x;
+      // if box captures 2 prose columns, preserve column reading order (zone -> y -> x)
+      const shortRatio = hits.length > 0 ? hits.filter(h => h.isTableLike).length / hits.length : 0;
+      if (shortRatio >= 0.45) {
+        hits.sort((a, b) => {
+          if (Math.abs(a.y - b.y) <= 0.72) return a.x0 - b.x0;
+          return a.y - b.y;
+        });
+      } else {
+        hits.sort((a, b) => (a.lineIdx - b.lineIdx));
+      }
+      return hits;
+    },
+
+    renderSelectionOverlay(spans) {
+      const selLayer = document.getElementById('pdf-custom-selection-layer');
+      if (!selLayer) return;
+      this.activeSelectedSpans = spans || [];
+      if (!spans || spans.length === 0) {
+        selLayer.innerHTML = '';
+        return;
+      }
+      selLayer.innerHTML = spans.map(s => {
+        const padY = 0.12;
+        const w = Math.max(0.35, s.x1 - s.x0);
+        return `<div class="pdf-sel-rect" style="left:${s.x0.toFixed(2)}%;top:${Math.max(0, s.y - padY).toFixed(2)}%;width:${w.toFixed(2)}%;height:${(s.h + padY * 2).toFixed(2)}%;"></div>`;
+      }).join('');
+    },
+
+    stitchSpansToText(spans, isBoxMode = false) {
+      if (!spans || spans.length === 0) return '';
+      let out = '';
+      let prev = null;
+
+      for (const s of spans) {
+        const chunk = (s.text || '').trim();
+        if (!chunk) continue;
+        if (!prev) {
+          out = chunk;
+          prev = s;
+          continue;
+        }
+
+        const sameVisualRow = Math.abs(s.y - prev.y) <= 0.72 && s.x0 > prev.x0;
+        const isHeading = /^(?:Abstract\b|Index Terms\b|[IVX]+\.\s+[A-Z]|[A-Z]\.\s+[A-Z]|TABLE\s+[IVX\d]+|Table\s+\d+|Fig\.\s*\d+|Figure\s+\d+|Algorithm\s+\d+)/.test(chunk);
+        const diffBlock = s.blockIdx !== prev.blockIdx;
+
+        if (isBoxMode && sameVisualRow) {
+          out += '  |  ' + chunk;
+        } else if (isHeading || (diffBlock && Math.abs(s.y - (prev.y + prev.h)) > 0.65) || s.zone !== prev.zone) {
+          out += '\n\n' + chunk;
+        } else if (out.endsWith('-') && /^[a-z]/.test(chunk)) {
+          const lastWord = out.slice(0, -1).split(/\s+/).pop().toLowerCase();
+          if (COMPOUND_HYPHEN_PREFIXES.has(lastWord)) {
+            out += chunk;
+          } else {
+            out = out.slice(0, -1) + chunk;
+          }
+        } else {
+          out += ' ' + chunk;
+        }
+        prev = s;
+      }
+      return out.trim();
+    },
+
+    selectSentenceAtLine(lineIdx, clickPx) {
+      const lines = this.currentRenderedLines;
+      const targetLine = lines[lineIdx];
+      if (!targetLine) return;
+
+      const blockLines = lines.filter(l => l.blockIdx === targetLine.blockIdx);
+      if (blockLines.length <= 1) {
+        const spans = [{
+          lineIdx: targetLine.idx,
+          c0: 0,
+          c1: targetLine.text.length,
+          x0: targetLine.x,
+          x1: targetLine.x + targetLine.w,
+          y: targetLine.y,
+          h: targetLine.h,
+          blockIdx: targetLine.blockIdx,
+          zone: targetLine.zone,
+          text: targetLine.text
+        }];
+        this.commitSelectionSpans(spans, {
+          scope: 'sentence',
+          blockIdx: targetLine.blockIdx,
+          canExpandBlock: false
+        });
+        return;
+      }
+
+      // Build character map across all lines of this paragraph block
+      let paraText = '';
+      const segments = [];
+      let clickedGlobalOffset = 0;
+      const clickCharInLine = this.charAtX(targetLine, clickPx);
+
+      blockLines.forEach((bl, bIdx) => {
+        const t = bl.text;
+        let joinType = 'none';
+        if (bIdx > 0) {
+          if (paraText.endsWith('-') && /^[a-z]/.test(t)) {
+            const prefix = paraText.slice(0, -1).split(/\s+/).pop().toLowerCase();
+            if (COMPOUND_HYPHEN_PREFIXES.has(prefix)) {
+              joinType = 'compound';
+            } else {
+              paraText = paraText.slice(0, -1);
+              segments[segments.length - 1].gEnd -= 1;
+              joinType = 'dehyphen';
+            }
+          } else {
+            paraText += ' ';
+            joinType = 'space';
+          }
+        }
+        const gStart = paraText.length;
+        paraText += t;
+        const gEnd = paraText.length;
+        segments.push({ line: bl, gStart, gEnd, joinType });
+        if (bl.idx === targetLine.idx) {
+          clickedGlobalOffset = Math.min(gEnd - 1, gStart + clickCharInLine);
+        }
+      });
+
+      // Find sentence boundaries around clickedGlobalOffset while protecting academic abbreviations
+      const isSentenceBreak = (str, dotPos) => {
+        const ch = str[dotPos];
+        if (!'.?!'.includes(ch)) return false;
+        const after = str.slice(dotPos + 1);
+        if (after.length === 0) return true;
+        if (!/^\s+[A-Z0-9"'(•vec\u20d7]/.test(after)) return false;
+        const before = str.slice(Math.max(0, dotPos - 14), dotPos);
+        if (/\b(?:Fig|Figs|Eq|Eqs|Sec|Alg|Tab|Ref|Dr|Prof|al|vs|etc|e\.g|i\.e|cf|No|Vol|pp|[A-Z]|[IVX]{1,4})$/.test(before)) {
+          return false;
+        }
+        return true;
+      };
+
+      let sStart = 0;
+      for (let i = Math.max(0, clickedGlobalOffset - 1); i >= 0; i--) {
+        if (isSentenceBreak(paraText, i)) {
+          sStart = i + 1;
+          while (sStart < paraText.length && /\s/.test(paraText[sStart])) sStart++;
+          break;
+        }
+      }
+      let sEnd = paraText.length;
+      for (let i = clickedGlobalOffset; i < paraText.length; i++) {
+        if (isSentenceBreak(paraText, i)) {
+          sEnd = i + 1;
+          break;
+        }
+      }
+
+      const sentenceText = paraText.slice(sStart, sEnd).trim();
+      const spans = [];
+      for (const seg of segments) {
+        const ov0 = Math.max(sStart, seg.gStart);
+        const ov1 = Math.min(sEnd, seg.gEnd);
+        if (ov1 <= ov0) continue;
+        const c0 = ov0 - seg.gStart;
+        const c1 = Math.min(seg.line.text.length, ov1 - seg.gStart + (seg.gEnd < seg.gStart + seg.line.text.length ? 1 : 0));
+        spans.push({
+          lineIdx: seg.line.idx,
+          c0,
+          c1,
+          x0: this.xAtChar(seg.line, c0),
+          x1: this.xAtChar(seg.line, c1),
+          y: seg.line.y,
+          h: seg.line.h,
+          blockIdx: seg.line.blockIdx,
+          zone: seg.line.zone,
+          text: seg.line.text.slice(c0, c1)
+        });
+      }
+
+      this.commitSelectionSpans(spans, {
+        overrideText: sentenceText,
+        scope: 'sentence',
+        blockIdx: targetLine.blockIdx,
+        enclosingBlockText: paraText,
+        canExpandBlock: paraText.length > sentenceText.length + 18
+      });
+    },
+
+    expandSelectionToBlock(explicitBlockIdx = null) {
+      const bIdx = explicitBlockIdx !== null ? explicitBlockIdx : this.activeSelectedBlockIdx;
+      if (bIdx === null || bIdx === undefined) return;
+      const blockLines = this.currentRenderedLines.filter(l => l.blockIdx === bIdx);
+      if (blockLines.length === 0) return;
+
+      const spans = blockLines.map(l => ({
+        lineIdx: l.idx,
+        c0: 0,
+        c1: l.text.length,
+        x0: l.x,
+        x1: l.x + l.w,
+        y: l.y,
+        h: l.h,
+        blockIdx: l.blockIdx,
+        zone: l.zone,
+        text: l.text
+      }));
+      const blkObj = (this.currentBlocks || []).find(b => b.idx === bIdx);
+      this.commitSelectionSpans(spans, {
+        overrideText: blkObj && blkObj.text ? blkObj.text : this.stitchSpansToText(spans, false),
+        scope: 'paragraph',
+        blockIdx: bIdx,
+        enclosingBlockText: blkObj ? blkObj.text : '',
+        canExpandBlock: false
+      });
+    },
+
+    selectAllCurrentPage() {
+      const lines = this.currentRenderedLines;
+      if (!lines || lines.length === 0) return;
+      const spans = lines.map(l => ({
+        lineIdx: l.idx,
+        c0: 0,
+        c1: l.text.length,
+        x0: l.x,
+        x1: l.x + l.w,
+        y: l.y,
+        h: l.h,
+        blockIdx: l.blockIdx,
+        zone: l.zone,
+        text: l.text
+      }));
+      const fullPageText = (this.currentBlocks && this.currentBlocks.length > 0)
+        ? this.currentBlocks.map(b => b.text).filter(Boolean).join('\n\n')
+        : this.stitchSpansToText(spans, false);
+
+      this.commitSelectionSpans(spans, {
+        overrideText: fullPageText,
+        scope: 'fullpage',
+        blockIdx: null,
+        canExpandBlock: false
+      });
+    },
+
+    commitSelectionSpans(spans, meta = {}) {
+      this.renderSelectionOverlay(spans);
+      const isBox = !!meta.isBox;
+      const text = (meta.overrideText !== undefined ? meta.overrideText : this.stitchSpansToText(spans, isBox)).trim();
+      this.activeSelectedText = text;
+      this.activeSelectedBlockIdx = meta.blockIdx !== undefined ? meta.blockIdx : null;
+
+      const expandBtn = document.getElementById('hud-btn-expand-block');
+      if (expandBtn) {
+        expandBtn.style.display = meta.canExpandBlock ? 'inline-flex' : 'none';
+      }
+
+      if (text.length >= 1) {
+        this.showTranslationForText(text, this.activePage, meta);
+      }
+    },
+
+    setupGeometricSelectionEngine() {
+      if (this.hasSetupGeoSelection) return;
+      this.hasSetupGeoSelection = true;
+
+      let isDragging = false;
+      let activeDragMode = 'text';
+      let startClientX = 0, startClientY = 0;
+      let startPct = null;
+      let lastClientX = 0, lastClientY = 0;
+      let anchorReadingPos = null;
+      let liveSpans = [];
+      let autoScrollRaf = null;
+
+      const updateDragAtClient = (clientX, clientY) => {
+        const curPct = this.clientToPagePct(clientX, clientY);
+        const marqueeEl = document.getElementById('pdf-marquee-rect');
+
+        if (activeDragMode === 'box') {
+          const rx0 = Math.min(startPct.px, curPct.px);
+          const ry0 = Math.min(startPct.py, curPct.py);
+          const rw = Math.abs(curPct.px - startPct.px);
+          const rh = Math.abs(curPct.py - startPct.py);
+          if (marqueeEl) {
+            marqueeEl.style.display = 'block';
+            marqueeEl.style.left = `${rx0.toFixed(2)}%`;
+            marqueeEl.style.top = `${ry0.toFixed(2)}%`;
+            marqueeEl.style.width = `${rw.toFixed(2)}%`;
+            marqueeEl.style.height = `${rh.toFixed(2)}%`;
+          }
+          liveSpans = this.buildBoxSpans(startPct.px, startPct.py, curPct.px, curPct.py);
+          this.renderSelectionOverlay(liveSpans);
+        } else {
+          if (marqueeEl) marqueeEl.style.display = 'none';
+          const focusPos = this.hitTestReadingPoint(curPct.px, curPct.py, false, anchorReadingPos);
+          liveSpans = this.buildStreamSpans(anchorReadingPos, focusPos);
+          this.renderSelectionOverlay(liveSpans);
+        }
+      };
+
+      const runAutoScrollLoop = () => {
+        if (!isDragging) {
+          autoScrollRaf = null;
+          return;
+        }
+        const canvas = document.getElementById('pdf-scroll-canvas');
+        let scrolled = false;
+        if (canvas) {
+          const cr = canvas.getBoundingClientRect();
+          const edge = 54;
+          if (lastClientY > cr.bottom - edge) {
+            const speed = Math.min(22, Math.max(4, Math.round((lastClientY - (cr.bottom - edge)) * 0.42)));
+            const prevTop = canvas.scrollTop;
+            canvas.scrollTop += speed;
+            if (canvas.scrollTop === prevTop && lastClientY > window.innerHeight - 48) {
+              window.scrollBy(0, speed);
+            }
+            scrolled = true;
+          } else if (lastClientY < cr.top + edge) {
+            const speed = Math.min(22, Math.max(4, Math.round(((cr.top + edge) - lastClientY) * 0.42)));
+            const prevTop = canvas.scrollTop;
+            canvas.scrollTop -= speed;
+            if (canvas.scrollTop === prevTop && lastClientY < 96) {
+              window.scrollBy(0, -speed);
+            }
+            scrolled = true;
+          }
+          if (lastClientX > cr.right - edge) {
+            canvas.scrollLeft += 10;
+            scrolled = true;
+          } else if (lastClientX < cr.left + edge) {
+            canvas.scrollLeft -= 10;
+            scrolled = true;
+          }
+        }
+        if (scrolled) {
+          updateDragAtClient(lastClientX, lastClientY);
+        }
+        autoScrollRaf = requestAnimationFrame(runAutoScrollLoop);
+      };
+
+      document.addEventListener('mousedown', (e) => {
+        if (currentWeekIndex !== PAPER_READER_INDEX) return;
+        if (e.button !== 0 || this.isSpacePressed) return;
+        const hotspotsLayer = document.getElementById('pdf-hotspots-layer');
+        if (!hotspotsLayer || !hotspotsLayer.contains(e.target)) return;
+
+        e.preventDefault();
+        isDragging = true;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        startPct = this.clientToPagePct(e.clientX, e.clientY);
+        activeDragMode = (this.selectionMode === 'box' || e.altKey) ? 'box' : 'text';
+        anchorReadingPos = this.hitTestReadingPoint(startPct.px, startPct.py, true, null);
+        liveSpans = [];
+
+        if (!autoScrollRaf) {
+          autoScrollRaf = requestAnimationFrame(runAutoScrollLoop);
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        const dist = Math.hypot(e.clientX - startClientX, e.clientY - startClientY);
+        if (dist < 4) return;
+        if (e.altKey && activeDragMode !== 'box') {
+          activeDragMode = 'box';
+        }
+        updateDragAtClient(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        const dist = Math.hypot(e.clientX - startClientX, e.clientY - startClientY);
+        if (dist >= 4) {
+          updateDragAtClient(e.clientX, e.clientY);
+          const marqueeAfter = document.getElementById('pdf-marquee-rect');
+          if (marqueeAfter) marqueeAfter.style.display = 'none';
+          if (liveSpans.length > 0) {
+            // Check if selection lies inside a single paragraph block for context & paragraph expansion
+            const touchedBlocks = Array.from(new Set(liveSpans.map(s => s.blockIdx)));
+            const singleBlockIdx = touchedBlocks.length === 1 ? touchedBlocks[0] : null;
+            const blkObj = singleBlockIdx !== null ? (this.currentBlocks || []).find(b => b.idx === singleBlockIdx) : null;
+            const selectedStr = this.stitchSpansToText(liveSpans, activeDragMode === 'box');
+            const wordCount = selectedStr.split(/\s+/).filter(Boolean).length;
+            const isShortPhrase = singleBlockIdx !== null && wordCount <= 15 && !/[.?!]$/.test(selectedStr);
+
+            // Extract enclosing sentence if user dragged a short mid-sentence phrase
+            let enclosingSentence = '';
+            if (isShortPhrase && blkObj && blkObj.text) {
+              const normSel = selectedStr.replace(/\s+/g, ' ');
+              const sentences = blkObj.text.split(/(?<=[.?!])\s+(?=[A-Z0-9"(])/);
+              enclosingSentence = sentences.find(sn => sn.includes(normSel.slice(0, Math.min(22, normSel.length)))) || '';
+            }
+
+            this.commitSelectionSpans(liveSpans, {
+              isBox: activeDragMode === 'box',
+              scope: activeDragMode === 'box' ? 'region' : (isShortPhrase ? 'phrase' : 'passage'),
+              blockIdx: singleBlockIdx,
+              enclosingSentence,
+              enclosingBlockText: blkObj ? blkObj.text : '',
+              canExpandBlock: !!(blkObj && blkObj.text && blkObj.text.length > selectedStr.length + 22)
+            });
+          }
+          return;
+        }
+
+        // Single-click without drag: find clicked line (within comfortable tolerance) and select its complete sentence!
+        const clickPct = this.clientToPagePct(e.clientX, e.clientY);
+        const nearLines = this.currentRenderedLines.filter(l =>
+          clickPct.py >= (l.y - 0.85) &&
+          clickPct.py <= (l.y + l.h + 0.85) &&
+          clickPct.px >= (l.x - 5.5) &&
+          clickPct.px <= (l.x + l.w + 5.5)
+        );
+        if (nearLines.length > 0) {
+          nearLines.sort((a, b) => {
+            const da = Math.abs(clickPct.py - (a.y + a.h * 0.5));
+            const db = Math.abs(clickPct.py - (b.y + b.h * 0.5));
+            return da - db;
+          });
+          this.selectSentenceAtLine(nearLines[0].idx, clickPct.px);
+        }
+      });
+
+      document.addEventListener('dblclick', (e) => {
+        if (currentWeekIndex !== PAPER_READER_INDEX) return;
+        const hotspotsLayer = document.getElementById('pdf-hotspots-layer');
+        if (!hotspotsLayer || !hotspotsLayer.contains(e.target)) return;
+        const clickPct = this.clientToPagePct(e.clientX, e.clientY);
+        const pos = this.hitTestReadingPoint(clickPct.px, clickPct.py, true, null);
+        if (pos && this.currentRenderedLines[pos.lineIdx]) {
+          this.expandSelectionToBlock(this.currentRenderedLines[pos.lineIdx].blockIdx);
+        }
+      });
+
+      // Native Ctrl+C copies activeSelectedText when no standard browser selection is active
+      document.addEventListener('copy', (e) => {
+        if (currentWeekIndex !== PAPER_READER_INDEX) return;
+        const nativeSel = window.getSelection();
+        if (nativeSel && nativeSel.toString().trim().length > 0) return;
+        if (this.activeSelectedText && e.clipboardData) {
+          e.clipboardData.setData('text/plain', this.activeSelectedText);
+          e.preventDefault();
         }
       });
     },
@@ -1542,6 +2276,13 @@ const WebReport = (function () {
 
       if (this.activePage < 1) this.activePage = 1;
       if (this.activePage > paper.totalPages) this.activePage = paper.totalPages;
+
+      if (!this.hasInitialMobileFit && window.innerWidth < 940) {
+        this.hasInitialMobileFit = true;
+        const canvas = document.getElementById('pdf-scroll-canvas');
+        const availW = (canvas && canvas.clientWidth > 120 ? canvas.clientWidth : window.innerWidth - 36) - 24;
+        this.pdfZoom = Math.max(0.36, Math.min(1.0, Math.round((availW / 880) * 100) / 100));
+      }
 
       this.renderPaperTabs(paper);
       this.renderNavControls(paper);
@@ -1582,6 +2323,7 @@ const WebReport = (function () {
       const counter = document.getElementById('page-counter-pill');
       const pdfLink = document.getElementById('btn-native-pdf-link');
       const metaInfo = document.getElementById('pdf-page-meta-info');
+      const zoomPill = document.getElementById('zoom-level-pill');
 
       if (select) {
         let optHtml = '';
@@ -1598,8 +2340,8 @@ const WebReport = (function () {
       if (counter) counter.textContent = `Trang ${this.activePage} / ${paper.totalPages}`;
       if (pdfLink) pdfLink.href = paper.pdfFile;
       if (metaInfo) metaInfo.textContent = `Trang ${this.activePage} / ${paper.totalPages} • 150 DPI`;
+      if (zoomPill) zoomPill.textContent = `${Math.round(this.pdfZoom * 100)}%`;
 
-      // Update Fullscreen Floating Island
       const islandBadge = document.getElementById('fs-island-paper-badge');
       const islandCounter = document.getElementById('fs-island-page-counter');
       const islandZoom = document.getElementById('fs-island-zoom-pill');
@@ -1613,37 +2355,10 @@ const WebReport = (function () {
       if (islandZoom) islandZoom.textContent = `${Math.round(this.pdfZoom * 100)}%`;
     },
 
-    normalizePageLines(lines) {
-      if (!lines || lines.length === 0) return [];
-      const merged = [];
-      let i = 0;
-      while (i < lines.length) {
-        let curr = { ...lines[i] };
-        let j = i + 1;
-        while (j < lines.length) {
-          const nxt = lines[j];
-          const sameBlock = curr.blockIdx === nxt.blockIdx;
-          const sameY = Math.abs(curr.y - nxt.y) < 0.6;
-          const isAdjacent = nxt.x >= curr.x;
-          const gap = nxt.x - (curr.x + curr.w);
-          if (sameBlock && sameY && isAdjacent && gap < 10.0) {
-            curr.text = curr.text.trimEnd() + ' ' + nxt.text.trimStart();
-            curr.w = Math.round(((nxt.x + nxt.w) - curr.x) * 100) / 100;
-            curr.h = Math.max(curr.h, nxt.h);
-            j++;
-          } else {
-            break;
-          }
-        }
-        merged.push(curr);
-        i = j;
-      }
-      return merged;
-    },
-
     renderPdfPane(paper) {
       const img = document.getElementById('pdf-page-img');
       const hotspotsLayer = document.getElementById('pdf-hotspots-layer');
+      const selLayer = document.getElementById('pdf-custom-selection-layer');
       const canvas = document.getElementById('pdf-scroll-canvas');
       const pageContainer = document.getElementById('pdf-page-container');
 
@@ -1653,113 +2368,24 @@ const WebReport = (function () {
       img.src = pageImgPath;
 
       if (pageContainer) {
-        pageContainer.style.transform = `scale(${this.pdfZoom})`;
+        pageContainer.style.transform = 'none';
+        pageContainer.style.width = `${Math.round(880 * this.pdfZoom)}px`;
       }
 
-      const pageData = paper.pages[this.activePage - 1];
-      const rawLines = pageData && pageData.lines ? pageData.lines : [];
-      const normalizedLines = this.normalizePageLines(rawLines);
-      this.currentRenderedLines = normalizedLines;
-      let layerHtml = '';
+      if (selLayer) selLayer.innerHTML = '';
+      const marqueeEl = document.getElementById('pdf-marquee-rect');
+      if (marqueeEl) marqueeEl.style.display = 'none';
+      this.activeSelectedSpans = [];
 
-      // Render unified transparent text lines for sub-millimeter precision selection
-      if (normalizedLines.length > 0) {
-        normalizedLines.forEach((l, lIdx) => {
-          layerHtml += `
-            <span class="pdf-line" 
-                  id="pdf-line-${lIdx}" 
-                  data-line-idx="${lIdx}"
-                  data-block-idx="${l.blockIdx !== undefined ? l.blockIdx : ''}"
-                  data-text="${encodeURIComponent(l.text)}"
-                  style="left: ${l.x}%; top: ${l.y}%; height: ${l.h}%;">${l.text} </span>
-          `;
-        });
-      } else if (pageData && pageData.blocks) {
-        pageData.blocks.forEach((b, idx) => {
-          layerHtml += `
-            <div class="pdf-text-block" 
-                 id="pdf-block-${idx}" 
-                 data-idx="${idx}" 
-                 data-text="${encodeURIComponent(b.text)}"
-                 style="left: ${b.x}%; top: ${b.y}%; width: ${b.w}%; height: ${b.h}%;">
-              <span class="pdf-selectable-text">${b.text} </span>
-            </div>
-          `;
-        });
-      }
+      const pageData = paper.pages[this.activePage - 1] || {};
+      this.currentBlocks = pageData.blocks || [];
+      this.currentRenderedLines = this.prepareLinesWithCharMetrics(pageData.lines || []);
 
-      hotspotsLayer.innerHTML = layerHtml;
-
-      // Fit font-size and scaleX to match physical PDF image typography with zero-void margin precision
-      const fitLines = () => {
-        const pageH = img.clientHeight || (pageData && pageData.aspectRatio ? Math.round(img.clientWidth * pageData.aspectRatio) : 1140);
-        const pageW = img.clientWidth || 880;
-
-        hotspotsLayer.querySelectorAll('.pdf-line').forEach(span => {
-          const lIdx = parseInt(span.getAttribute('data-line-idx'), 10);
-          if (!normalizedLines || !normalizedLines[lIdx]) return;
-          const line = normalizedLines[lIdx];
-
-          const lineH_px = (line.h / 100) * pageH;
-          const targetW_px = (line.w / 100) * pageW;
-          const fontSize_px = Math.max(9, Math.round(lineH_px * 0.88));
-
-          span.style.fontSize = `${fontSize_px}px`;
-          span.style.lineHeight = `${Math.round(lineH_px)}px`;
-          span.style.transform = 'none';
-          span.style.width = 'auto';
-
-          // Measure true unconstrained natural text width
-          const r = document.createRange();
-          r.selectNodeContents(span);
-          const naturalW = r.getBoundingClientRect().width;
-
-          if (naturalW > 0 && targetW_px > 0) {
-            const scale = targetW_px / naturalW;
-            span.style.transform = `scaleX(${scale.toFixed(4)})`;
-            span.style.transformOrigin = '0% 0%';
-            span.style.width = `${naturalW}px`;
-          } else {
-            span.style.width = `${targetW_px}px`;
-          }
-        });
-      };
-
-      if (img.complete && img.naturalHeight !== 0) {
-        fitLines();
-      } else {
-        img.onload = fitLines;
-      }
-
-      // Single click on a line without selection translates that line (with gutter tolerance)
-      hotspotsLayer.onclick = (e) => {
-        const sel = window.getSelection();
-        if (sel && sel.toString().trim().length >= 1) return;
-
-        let lineEl = e.target.closest('.pdf-line');
-        if (!lineEl) {
-          // Gutter click tolerance: if clicked near the center vertical dividing line
-          const clickX = e.clientX;
-          const clickY = e.clientY;
-          let minDist = 40; // 40px tolerance around column borders
-          hotspotsLayer.querySelectorAll('.pdf-line').forEach(el => {
-            const lr = el.getBoundingClientRect();
-            if (clickY >= lr.top - 2 && clickY <= lr.bottom + 2) {
-              const dist = Math.min(Math.abs(clickX - lr.left), Math.abs(clickX - lr.right));
-              if (dist < minDist) {
-                minDist = dist;
-                lineEl = el;
-              }
-            }
-          });
-        }
-        if (lineEl) {
-          const text = decodeURIComponent(lineEl.getAttribute('data-text') || '');
-          if (text) {
-            PaperReader.showTranslationForText(text, PaperReader.activePage);
-          }
-        }
-      };
+      // Render optional paragraph outline boxes (visible when "Khối chữ" toggle is active)
+      hotspotsLayer.classList.toggle('mode-box', this.selectionMode === 'box');
+      hotspotsLayer.innerHTML = (this.currentBlocks || []).map(b =>
+        `<div class="pdf-block-outline" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;"></div>`
+      ).join('');
 
       this.renderSearchHighlights();
 
@@ -1777,8 +2403,8 @@ const WebReport = (function () {
       for (let i = 1; i <= paper.totalPages; i++) {
         const isActive = i === this.activePage;
         html += `
-          <button class="page-pill-btn ${isActive ? 'active' : ''}" 
-                  onclick="WebReport.goToPage(${i})" 
+          <button class="page-pill-btn ${isActive ? 'active' : ''}"
+                  onclick="WebReport.goToPage(${i})"
                   title="Nhảy tới Trang ${i}">
             ${i}
           </button>
@@ -1829,18 +2455,19 @@ const WebReport = (function () {
     },
 
     setPdfZoom(zoom) {
-      this.pdfZoom = Math.min(2.5, Math.max(0.5, Math.round(zoom * 100) / 100));
+      this.pdfZoom = Math.min(2.5, Math.max(0.36, Math.round(zoom * 100) / 100));
       const pageContainer = document.getElementById('pdf-page-container');
       const pill = document.getElementById('zoom-level-pill');
       const islandZoom = document.getElementById('fs-island-zoom-pill');
       if (pageContainer) {
-        pageContainer.style.transform = `scale(${this.pdfZoom})`;
+        pageContainer.style.transform = 'none';
+        pageContainer.style.width = `${Math.round(880 * this.pdfZoom)}px`;
       }
       if (pill) {
         pill.textContent = `${Math.round(this.pdfZoom * 100)}%`;
       }
       if (islandZoom) {
-        islandZoom.textContent = `🔍 ${Math.round(this.pdfZoom * 100)}%`;
+        islandZoom.textContent = `${Math.round(this.pdfZoom * 100)}%`;
       }
     },
 
@@ -1855,8 +2482,8 @@ const WebReport = (function () {
     fitPdfWidth() {
       const canvas = document.getElementById('pdf-scroll-canvas');
       if (!canvas) return;
-      const availableWidth = canvas.clientWidth - 48;
-      const targetScale = Math.min(Math.max(availableWidth / 880, 0.6), 2.5);
+      const availableWidth = canvas.clientWidth - 44;
+      const targetScale = Math.min(Math.max(availableWidth / 880, 0.36), 2.5);
       this.setPdfZoom(targetScale);
     },
 
@@ -1864,7 +2491,7 @@ const WebReport = (function () {
       const canvas = document.getElementById('pdf-scroll-canvas');
       if (!canvas) return;
       const availableHeight = canvas.clientHeight - 40;
-      const targetScale = Math.min(Math.max(availableHeight / 1140, 0.5), 2.0);
+      const targetScale = Math.min(Math.max(availableHeight / 1140, 0.36), 2.0);
       this.setPdfZoom(targetScale);
     },
 
@@ -1933,7 +2560,7 @@ const WebReport = (function () {
     },
 
     // ==========================================================================
-    // FLOATING IN-PAGE SEARCH BAR (Microsoft Edge / Chrome PDF Reader style)
+    // FLOATING IN-PAGE SEARCH BAR
     // ==========================================================================
     openPdfSearch() {
       const bar = document.getElementById('pdf-floating-search-bar');
@@ -2008,17 +2635,16 @@ const WebReport = (function () {
 
       const matches = [];
       paper.pages.forEach(p => {
-        if (p.blocks) {
-          p.blocks.forEach((b, bIdx) => {
-            if (b.text && b.text.toLowerCase().includes(query)) {
-              matches.push({
-                pageNumber: p.pageNumber,
-                blockIndex: bIdx,
-                block: b
-              });
-            }
-          });
-        }
+        const searchItems = (p.lines && p.lines.length > 0) ? p.lines : (p.blocks || []);
+        searchItems.forEach((item, idx) => {
+          if (item.text && item.text.toLowerCase().includes(query)) {
+            matches.push({
+              pageNumber: p.pageNumber,
+              blockIndex: idx,
+              block: item
+            });
+          }
+        });
       });
 
       this.searchState.matches = matches;
@@ -2117,13 +2743,30 @@ const WebReport = (function () {
     },
 
     // ==========================================================================
-    // FLOATING TRANSLATION HUD WINDOW (NON-OBSTRUCTIVE & DRAGGABLE)
+    // CONTEXT-AWARE ACADEMIC TRANSLATION ENGINE (5-STAGE PIPELINE)
     // ==========================================================================
+    dehyphenateAcademicText(raw) {
+      if (!raw) return '';
+      return String(raw)
+        .replace(/ﬁ/g, 'fi')
+        .replace(/ﬂ/g, 'fl')
+        .replace(/ﬀ/g, 'ff')
+        .replace(/ﬃ/g, 'ffi')
+        .replace(/ﬄ/g, 'ffl')
+        .replace(/\u20d7\s*([A-Za-z])/g, '$1')
+        .replace(/([A-Za-z]+)-\s*\n\s*([a-z][A-Za-z]*)/g, (_, w1, w2) => {
+          return COMPOUND_HYPHEN_PREFIXES.has(w1.toLowerCase()) ? `${w1}-${w2}` : `${w1}${w2}`;
+        })
+        .replace(/([A-Za-z]{2,})-\s+([a-z]{2,})/g, (_, w1, w2) => {
+          return COMPOUND_HYPHEN_PREFIXES.has(w1.toLowerCase()) ? `${w1}-${w2}` : `${w1}${w2}`;
+        });
+    },
+
     locateContext(rawText, pageNo) {
       const paper = this.getCurrentPaper();
       if (!paper) return { tag: `Trang ${pageNo}`, section: null };
 
-      const cleanQuery = (rawText || '').toLowerCase().replace(/(\w+)-\s+(\w+)/g, '$1$2').replace(/\s+/g, ' ').trim();
+      const cleanQuery = this.dehyphenateAcademicText(rawText).toLowerCase().replace(/\s+/g, ' ').trim();
       const queryWords = cleanQuery.split(' ').filter(w => w.length > 2);
 
       const transPage = paper.translations && paper.translations[String(pageNo)];
@@ -2132,14 +2775,13 @@ const WebReport = (function () {
       let bestSection = null;
       let maxScore = 0;
 
-      // 1. Check curated bilingual sections on current page
       for (const sec of sections) {
         const enText = (sec.en || '').toLowerCase().replace(/\s+/g, ' ');
-        if (enText.includes(cleanQuery)) {
+        if (cleanQuery.length <= 260 && enText.includes(cleanQuery)) {
           return { tag: sec.tag || 'Mục nội dung', section: sec };
         }
         let score = 0;
-        for (const w of queryWords) {
+        for (const w of queryWords.slice(0, 45)) {
           if (enText.includes(w)) score++;
         }
         if (score > maxScore) {
@@ -2148,17 +2790,16 @@ const WebReport = (function () {
         }
       }
 
-      if (bestSection && (maxScore >= Math.min(2, queryWords.length) || (queryWords.length > 0 && maxScore / queryWords.length >= 0.3))) {
+      if (bestSection && (maxScore >= Math.min(2, queryWords.length) || (queryWords.length > 0 && maxScore / Math.min(45, queryWords.length) >= 0.28))) {
         return { tag: bestSection.tag || 'Mục nội dung', section: bestSection };
       }
 
-      // 2. Check blocks on current page to identify section headings
       const pageData = paper.pages && paper.pages[pageNo - 1];
       if (pageData && pageData.blocks) {
         for (const b of pageData.blocks) {
           const bText = (b.text || '').trim();
-          if (bText.toLowerCase().includes(cleanQuery)) {
-            const headerMatch = bText.match(/^([I|V|X]+\.\s+[A-Z\s]+|TABLE\s+[I|V|X\d]+|Abstract|Index Terms)/i);
+          if (bText.toLowerCase().includes(cleanQuery.slice(0, 60))) {
+            const headerMatch = bText.match(/^([IVX]+\.\s+[A-Z\s]+|[A-Z]\.\s+[A-Za-z\s]{3,35}|TABLE\s+[IVX\d]+|Table\s+\d+|Abstract|Index Terms)/);
             if (headerMatch) {
               return { tag: headerMatch[0].trim(), section: null };
             }
@@ -2177,149 +2818,302 @@ const WebReport = (function () {
       const queryWords = normQuery.split(' ').filter(w => w.length > 2);
       if (queryWords.length === 0) return null;
 
-      // 1. Paper-Scoped Heading & Anchor Patterns
       const headingPatterns = [
-        { paperId: 'usc-2024', re: /^(?:b\.\s*motivation|motivation\s+and\s+challenges)$/i, vi: '<strong>B. ĐỘNG LỰC & THÁCH THỨC NGHIÊN CỨU:</strong>\n\nHọc liên tục tại biên cần vượt qua giới hạn khắt khe của bộ nhớ BRAM và giải quyết hiện tượng quên lãng tai hại (Catastrophic Forgetting).' },
-        { paperId: 'usc-2024', re: /^(?:table\s+i$|comparison\s+of\s+representative\s+continual)/i, vi: '<strong>BẢNG I: SO SÁNH CÁC KIẾN TRÚC TỰ HỌC TẠI BIÊN:</strong>\n\nĐối chuẩn các quy trình học liên tục tiêu biểu về cơ chế cập nhật, trần bộ nhớ mẫu (Bounded Memory) và khả năng triển khai phần cứng.' },
-        { paperId: 'usc-2024', re: /^(?:table\s+(?:vii|7)$|end-to-end\s+performance\s+and\s+energy)/i, vi: '<strong>BẢNG VII: SO SÁNH HIỆU NĂNG TOÀN DIỆN VỚI CPU, GPU & JETSON:</strong>\n\nVi mạch FPGA ImageHD đạt mức tăng tốc 40.4× và tiết kiệm năng lượng 383× so với CPU và GPU.' },
-        { paperId: 'glasgow-2022', re: /^(?:table\s+12$|accuracies\s+.*cross-room)/i, vi: '<strong>BẢNG 12: ĐỐI CHUẨN ĐỘ CHÍNH XÁC KHI ĐỔI PHÒNG (CROSS-ROOM):</strong>\n\nBằng chứng thực nghiệm quốc tế xác nhận mô hình AI sụp đổ tới 56.19% khi chuyển từ phòng thí nghiệm ra môi trường thực tế.' },
-        { paperId: 'usc-2024', re: /^(?:fig\.\s*2$|overall\s+hardware\s+architecture)/i, vi: '<strong>HÌNH 2: TỔNG QUAN KIẾN TRÚC PHẦN CỨNG VI MẠCH IMAGEHD TRÊN FPGA:</strong>\n\nBao gồm 3 phân hệ chính: Trích xuất đặc trưng INT8, Mã hóa siêu chiều HEU và Học thích ứng HLU/CMU.' },
-        { paperId: 'usc-2024', re: /^(?:abstract$|on-device\s+continual\s+learning\s+\(cl\)\s+enables)/i, vi: '<strong>TÓM TẮT BÀI BÁO (ABSTRACT — IMAGEHD USC 2024):</strong>\n\nTự học liên tục tại biên (On-device Continual Learning) cho phép thiết bị thích nghi với các luồng dữ liệu biến thiên không dừng mà không cần huấn luyện lại ngoại tuyến (offline retraining), là yêu cầu sống còn cho Edge AI thời gian thực.' },
-        { paperId: 'onlinehd-2021', re: /^(?:iii\.\s*onlinehd\s+adaptive\s+learning|a\.\s*onlinehd\s+single-pass\s+training)$/i, vi: '<strong>MỤC III: HỌC THÍCH ỨNG MỘT LƯỢT ONLINEHD (ADAPTIVE SINGLE-PASS LEARNING):</strong>\n\nNhận diện mẫu phổ biến và cập nhật vector lớp theo trọng số độ lệch tương đồng (1 − δ) nhằm triệt tiêu hiện tượng bão hòa mô hình (model saturation) ngay trong 1 lượt học.' },
-        { paperId: 'onlinehd-2021', re: /^(?:table\s+ii$|impact\s+of\s+bit\s+precision\s+on\s+cpu)/i, vi: '<strong>BẢNG II: TÁC ĐỘNG CỦA ĐỘ RỘNG BIT LÊN HIỆU QUẢ EDP CỦA CPU & FPGA:</strong>\n\nTrên FPGA Kintex-7, giảm độ rộng bit xuống 1-bit / 2-bit ở không gian siêu chiều giúp giảm mạnh tích Năng lượng – Độ trễ (EDP xuống 4.08×–4.19×) nhờ khai thác song song mức bit trên LUT.' },
-        { paperId: 'onlinehd-2021', re: /^(?:table\s+iii$|onlinehd\s+quality\s+loss\s+using\s+noisy\s+hardware)/i, vi: '<strong>BẢNG III: ĐỘ BỀN CỦA ONLINEHD TRƯỚC LỖI NHIỄU PHẦN CỨNG:</strong>\n\nỞ mức lỗi phần cứng 10%, OnlineHD 1-bit bền vững gấp 8.5× so với DNN nhờ phân bố thông tin toàn ảnh (holographic) trên toàn bộ các chiều.' }
+        { paperId: 'usc-2024', re: /^(?:b\.\s*motivation|motivation\s+and\s+challenges)$/i, vi: '<strong>B. ĐỘNG LỰC & THÁCH THỨC NGHIÊN CỨU:</strong>\n\nHọc liên tục tại biên cần vượt qua giới hạn khắt khe của bộ nhớ BRAM nội chip và giải quyết hiện tượng quên lãng thảm hại (Catastrophic Forgetting).' },
+        { paperId: 'usc-2024', re: /^(?:table\s+i$|table\s+i:\s*comparison\s+of\s+representative\s+continual)/i, vi: '<strong>BẢNG I: SO SÁNH CÁC QUY TRÌNH HỌC LIÊN TỤC TIÊU BIỂU TẠI BIÊN:</strong>\n\nĐối chiếu các phương pháp học liên tục về giám sát nhãn, mạng xương sống, cơ chế cập nhật, khống chế trần bộ nhớ (Bounded Memory) và nền tảng phần cứng thực thi.' },
+        { paperId: 'usc-2024', re: /^(?:table\s+(?:vii|7)$|table\s+(?:vii|7):\s*end-to-end\s+performance)/i, vi: '<strong>BẢNG VII: ĐỐI CHUẨN HIỆU NĂNG ĐẦU-CUỐI VỚI CPU, GPU & JETSON:</strong>\n\nBộ tăng tốc FPGA ImageHD (batch-1) đạt tốc độ nhanh gấp 40.4× và tiết kiệm năng lượng 383× so với CPU (nhanh gấp 4.84×, tiết kiệm năng lượng 105.1× so với GPU).' },
+        { paperId: 'glasgow-2022', re: /^(?:table\s+12$|table\s+12\s+accuracies\s+.*cross-room)/i, vi: '<strong>BẢNG 12: ĐỘ CHÍNH XÁC TRONG KỊCH BẢN KIỂM THỬ CHÉO LIÊN PHÒNG (CROSS-ROOM):</strong>\n\nMinh chứng thực nghiệm cho thấy mô hình tĩnh (AlexNet + KNN/SVM) sụp đổ xuống 56.19% – 57.19% khi chuyển từ phòng Lab ra viện dưỡng lão thực tế.' },
+        { paperId: 'usc-2024', re: /^(?:fig\.\s*2$|fig\.\s*2\.?\s*overall\s+hardware\s+architecture)/i, vi: '<strong>HÌNH 2: KIẾN TRÚC PHẦN CỨNG TỔNG THỂ CỦA IMAGEHD TRÊN FPGA:</strong>\n\nGồm 3 khối đường ống streaming: Bộ trích xuất đặc trưng CNN lượng tử hóa INT8, Khối mã hóa siêu chiều HEU và Khối học / gộp cụm HLU–CMU.' },
+        { paperId: 'onlinehd-2021', re: /^(?:iii\.\s*onlinehd\s+adaptive\s+learning|a\.\s*onlinehd\s+single-pass\s+training)$/i, vi: '<strong>MỤC III: HỌC THÍCH ỨNG MỘT LƯỢT ONLINEHD (ADAPTIVE SINGLE-PASS LEARNING):</strong>\n\nCập nhật siêu vector lớp theo hệ số độ lệch tương đồng (1 − δ) nhằm triệt tiêu hiện tượng bão hòa mô hình (model saturation) ngay trong 1 lượt duyệt dữ liệu.' },
+        { paperId: 'onlinehd-2021', re: /^(?:table\s+ii$|table\s+ii\s+impact\s+of\s+bit\s+precision)/i, vi: '<strong>BẢNG II: TÁC ĐỘNG CỦA ĐỘ RỘNG BIT LÊN TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) TRÊN CPU & FPGA:</strong>\n\nTrên FPGA Kintex-7, giảm độ rộng phần tử xuống 2-bit / 1-bit ở số chiều cao giúp giảm mạnh EDP (từ 12.90× xuống 4.08×–4.19×) nhờ tính song song mức bit trên LUT.' },
+        { paperId: 'onlinehd-2021', re: /^(?:table\s+iii$|table\s+iii\s+onlinehd\s+quality\s+loss)/i, vi: '<strong>BẢNG III: MỨC SUY GIẢM ĐỘ CHÍNH XÁC KHI PHẦN CỨNG NHIỄU LỖI BIT:</strong>\n\nTại tỷ lệ lỗi phần cứng 10%, OnlineHD 1-bit bền vững gấp 8.5× so với DNN nhờ biểu diễn phân bố toàn ảnh (holographic) trên không gian siêu chiều.' }
       ];
 
-      for (const hp of headingPatterns) {
-        if ((!hp.paperId || hp.paperId === paper.id) && hp.re.test(cleanQuery)) {
-          return hp.vi;
-        }
-      }
-
-      // 2. Check curated bilingual sections on current page (ONLY if user highlighted the whole section or a heading)
-      const curPageTrans = paper.translations && paper.translations[String(pageNo)];
-      const sections = (curPageTrans && curPageTrans.sections) || [];
-
-      for (const sec of sections) {
-        const normEn = (sec.en || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ');
-
-        // Direct containment: if the user highlighted almost the entire curated section (> 70% of section length)
-        if (normEn.includes(normQuery) && normQuery.length >= 100 && normQuery.length >= normEn.length * 0.7) {
-          return sec.vi;
+      if (cleanQuery.length <= 130) {
+        for (const hp of headingPatterns) {
+          if ((!hp.paperId || hp.paperId === paper.id) && hp.re.test(cleanQuery)) {
+            return hp.vi;
+          }
         }
       }
 
       return null;
     },
 
-    refineAcademicTranslation(viText) {
+    // Pre-contextualize English text according to active paper domain & surrounding paragraph context
+    // BEFORE neural machine translation so polysemous CS/VLSI/Radar terms translate in the exact scientific sense!
+    preContextualizeEnglishForPaper(enText, paperId, contextSample) {
+      let s = enText;
+      const ctx = `${paperId || ''} ${contextSample || ''} ${enText}`.toLowerCase();
+      const isHdc = /hdc|hyper-?dimensional|hypervector|onlinehd|imagehd|bundling|hamming/.test(ctx);
+      const isHw = /fpga|asic|lut|bram|sram|dsp|hardware|bit|vivado|zcu104|kintex|edp|embedded/.test(ctx);
+      const isRadar = paperId === 'glasgow-2022' || /radar|doppler|fmcw|spectrogram|walker|elderly|care home/.test(ctx);
+
+      // 1. Repair known PDF author typos & broken inline callout symbols
+      s = s
+        .replace(/\bstart-of-the-art\b/gi, 'state-of-the-art')
+        .replace(/\bAdaptive Retaining\b/gi, 'Adaptive Retraining')
+        .replace(/\bchanges on the mode\b/gi, 'changes to the model')
+        .replace(/\bwhich is already exist\b/gi, 'which already exists')
+        .replace(/\bperform in by single time looking at each training data points\b/gi, 'be performed by examining each training sample only once')
+        .replace(/\bby one-time looking at each training data point\b/gi, 'by examining each training sample only once')
+        .replace(/\bcrates two hypervectors\b/gi, 'creates two hypervectors')
+        .replace(/\bmiss-predicted\b/gi, 'mispredicted')
+        .replace(/\bmiss-prediction\b/gi, 'misprediction')
+        .replace(/\bmiss-classified\b/gi, 'misclassified')
+        .replace(/\(\s*•\s*([A-E])\s*\)/g, '(Bước $1)');
+
+      // 2. HDC context disambiguation (eliminates "một cách ngây thơ", "điểm dữ liệu chung", "mô hình một lần", "đóng gói")
+      if (isHdc) {
+        s = s
+          .replace(/\bSingle-Pass\s+Online\s+Learning\b/gi, 'one-pass online learning')
+          .replace(/\bnaively\s+adding\s+([^.,;]+?)\s+to\b/gi, 'directly adding $1 without adaptive weighting to')
+          .replace(/\bnaively\s+accumulating\s+([^.,;]+?)(?=[.,;]|\s+(?:in|to|for|and|which|where|although)\b|$)/gi, 'directly accumulating $1 without adaptive weighting')
+          .replace(/\bnaively\s+combining\s+([^.,;]+?)(?=[.,;]|$)/gi, 'directly combining $1 without adaptive weighting')
+          .replace(/\bnaive data accumulating\b/gi, 'unweighted uniform data accumulation')
+          .replace(/\bnaive data accumulation\b/gi, 'unweighted uniform data accumulation')
+          .replace(/\bnaive hypervector addition\b/gi, 'unweighted uniform hypervector addition')
+          .replace(/\bcommon data points\b/gi, 'frequently occurring data samples')
+          .replace(/\ba common data point\b/gi, 'a frequently occurring data sample')
+          .replace(/\bcommon patterns\b/gi, 'frequently occurring patterns')
+          .replace(/\bnon-common patterns\b/gi, 'rare or novel patterns')
+          .replace(/\bnon-common pattern\b/gi, 'rare or novel pattern')
+          .replace(/\bnon-common inputs\b/gi, 'rare or novel input samples')
+          .replace(/\bclass hypervectors\b/gi, 'class prototype hypervectors')
+          .replace(/\bclass hypervector\b/gi, 'class prototype hypervector')
+          .replace(/\bquery hypervector\b/gi, 'encoded query hypervector');
+      }
+
+      // 3. FPGA / VLSI hardware context disambiguation (eliminates "dép xỏ ngón" for flip-flops, "mạnh mẽ" for hardware robustness)
+      if (isHw) {
+        s = s
+          .replace(/\bflip-flops\b/gi, 'Flip-Flop register elements')
+          .replace(/\bflip-flop\b/gi, 'Flip-Flop register element')
+          .replace(/\blookup tables\b/gi, 'LUT logic lookup tables')
+          .replace(/\blookup table\b/gi, 'LUT logic lookup table')
+          .replace(/\bultra-robust against\b/gi, 'highly resilient against')
+          .replace(/\brobust against errors\b/gi, 'resilient against bit errors')
+          .replace(/\brobustness to a hardware error\b/gi, 'resilience against hardware bit errors')
+          .replace(/\brobustness to hardware error\b/gi, 'resilience against hardware bit errors')
+          .replace(/\brobustness to noise\b/gi, 'resilience against hardware noise')
+          .replace(/\brobustness to possible noise\b/gi, 'resilience against hardware noise');
+      }
+
+      // 4. Radar & elderly care context disambiguation (eliminates "người đi bộ" for walker, "tính di động" for portability)
+      if (isRadar) {
+        s = s
+          .replace(/\busing a walker\b/gi, 'using a metallic walking-aid frame (walker)')
+          .replace(/\bwith a walker\b/gi, 'with a metallic walking-aid frame (walker)')
+          .replace(/\bdata portability\b/gi, 'cross-environment data generalizability (data portability)');
+      }
+
+      return s;
+    },
+
+    refineAcademicTranslation(viText, paperId = '') {
       if (!viText) return '';
       let refined = viText;
 
       const academicReplacements = [
-        // Continual Learning & Edge AI
-        [/\bhọc liên tục trên thiết bị\b/gi, 'Tự học liên tục tại biên (On-device Continual Learning)'],
-        [/\bhọc liên tục\b/gi, 'học liên tục thích ứng (Continual Learning)'],
-        [/\bluồng dữ liệu không cố định\b/gi, 'các luồng dữ liệu biến thiên không dừng (non-stationary data streams)'],
-        [/\bluồng dữ liệu không dừng\b/gi, 'các luồng dữ liệu biến thiên không dừng (non-stationary data streams)'],
-        [/\bkhông có đào tạo lại ngoại tuyến\b/gi, 'mà không cần huấn luyện lại ngoại tuyến (without offline retraining)'],
-        [/\bđào tạo lại ngoại tuyến\b/gi, 'huấn luyện lại ngoại tuyến (offline retraining)'],
-        [/\bđào tạo lại\b/gi, 'huấn luyện lại (retraining)'],
-        [/\blan truyền ngược\b/gi, 'lan truyền ngược (Backpropagation)'],
-        [/\bbộ phân loại nặng về mẫu\b/gi, 'bộ phân loại lưu trữ nhiều mẫu đại diện (exemplar-heavy classifier)'],
-        [/\bbộ phân loại nặng mẫu\b/gi, 'bộ phân loại lưu trữ nhiều mẫu đại diện (exemplar-heavy classifier)'],
-        [/\bngười phân loại nặng mẫu\b/gi, 'bộ phân loại lưu trữ nhiều mẫu đại diện (exemplar-heavy classifier)'],
-        [/\bthiết bị bị hạn chế về tài nguyên\b/gi, 'thiết bị phần cứng nghèo tài nguyên (resource-constrained devices)'],
-        [/\bthiết bị hạn chế về tài nguyên\b/gi, 'thiết bị phần cứng nghèo tài nguyên (resource-constrained devices)'],
-        [/\bthiết bị hạn chế tài nguyên\b/gi, 'thiết bị phần cứng nghèo tài nguyên (resource-constrained devices)'],
-        [/\bsự quên lãng thảm khốc\b/gi, 'hiện tượng quên lãng tai hại (Catastrophic Forgetting)'],
-        [/\bquên lãng thảm khốc\b/gi, 'hiện tượng quên lãng tai hại (Catastrophic Forgetting)'],
-        [/\bquên thảm khốc\b/gi, 'hiện tượng quên lãng tai hại (Catastrophic Forgetting)'],
-        [/\bhọc tập suốt đời\b/gi, 'học tập suốt đời (Lifelong Learning)'],
-        [/\bmẫu mực\b/gi, 'mẫu đại diện (exemplar)'],
-        [/\bmô hình vàng\b/gi, 'mô hình mẫu chuẩn kiểm chứng (Golden Model)'],
-        [/\bđường cơ sở\b/gi, 'mô hình đối chuẩn (baseline)'],
-        [/\bđối chuẩn\b/gi, 'đối chuẩn thực nghiệm (benchmark)'],
-
-        // HDC & Brain-inspired Computing
+        // HDC & Continual Learning terminology
         [/(?:điện toán|tính toán) siêu chiều(?:\s*\((?:Hyperdimensional Computing\s*-\s*)?HDC\))?/giu, 'Tính toán Siêu chiều (HDC)'],
-        [/mô hình một lần/giu, 'mô hình học một lượt (single-pass model)'],
-        [/khung đào tạo/giu, 'khung huấn luyện (training framework)'],
-        [/độ tương tự/giu, 'độ tương đồng'],
-        [/(?:tình trạng\s+|độ\s+)?bão hòa(?: của)? mô hình/giu, 'bão hòa mô hình hypervector (model saturation)'],
-        [/đào tạo một lần/giu, 'huấn luyện trực tuyến một lượt (single-pass training)'],
+        [/siêu vectơ|siêu véc-tơ|hypervector/giu, 'siêu vector (hypervector)'],
+        [/siêu vector \(hypervector\)\s*\(hypervector\)/giu, 'siêu vector (hypervector)'],
+        [/Học trực tuyến mạnh mẽ,\s*hiệu quả và một lần|học trực tuyến một lần mạnh mẽ,\s*hiệu quả/giu, 'Học trực tuyến một lượt bền vững và hiệu quả'],
+        [/học trực tuyến một lượt(?:\s+một lần)?/giu, 'học trực tuyến một lượt (single-pass)'],
+        [/mô hình một lần|mô hình một kỷ nguyên một lượt|mô hình một lượt một kỷ nguyên/giu, 'mô hình học một lượt (single-pass)'],
         [/học một lần/giu, 'học trực tuyến một lượt (single-pass learning)'],
-        [/phân phối ba chiều/giu, 'phân bố toàn ảnh (holographic distribution)'],
-        [/\btựa trực giao\b/gi, 'tính chất tựa trực giao (quasi-orthogonality)'],
-        [/\bkhoảng cách hamming\b/gi, 'khoảng cách Hamming đo số bit khác biệt'],
-        [/\bđộ tương đồng cosine\b/gi, 'độ tương đồng Cosine đo góc vector đặc trưng'],
-        [/\bcập nhật trực tuyến nhanh chóng, không lặp lại\b/gi, 'cập nhật trực tuyến tức thì, phi lặp một bước (non-iterative online updates)'],
-        [/\bcập nhật trực tuyến nhanh, không lặp lại\b/gi, 'cập nhật trực tuyến tức thì, phi lặp một bước (non-iterative online updates)'],
-        [/\bkhông lặp lại\b/gi, 'phi lặp một bước (non-iterative)'],
+        [/đào tạo một lần|huấn luyện một lần/giu, 'huấn luyện trực tuyến một lượt (single-pass training)'],
+        [/sản phẩm trễ năng lượng|tích số trễ năng lượng/giu, 'Tích Năng lượng – Độ trễ'],
+        [/khung đào tạo/giu, 'khung huấn luyện (training framework)'],
+        [/đào tạo lại ngoại tuyến/giu, 'huấn luyện lại ngoại tuyến (offline retraining)'],
+        [/(?:quá trình\s+)?đào tạo lại/giu, 'huấn luyện lặp tinh chỉnh (retraining)'],
+        [/mô hình được đào tạo lại|mô hình đào tạo lại/giu, 'mô hình đã huấn luyện lặp (retrained model)'],
+        [/dữ liệu đào tạo/giu, 'dữ liệu huấn luyện'],
+        [/chi phí đào tạo/giu, 'chi phí huấn luyện'],
+        [/vòng lặp đào tạo|lần lặp đào tạo/giu, 'vòng lặp huấn luyện'],
+        [/(?:tình trạng\s+|độ\s+|sự\s+)?bão hòa(?: của)? mô hình/giu, 'bão hòa mô hình siêu vector (model saturation)'],
+        [/tích lũy đồng đều mà không có trọng số thích ứng|tích lũy dữ liệu không có trọng số đồng nhất/giu, 'cộng dồn đồng đều không có trọng số thích ứng'],
+        [/thêm đồng đều mà không có trọng số thích ứng/giu, 'cộng trực tiếp không có trọng số thích ứng'],
+        [/kết hợp đồng đều mà không có trọng số thích ứng/giu, 'cộng gộp đồng đều không có trọng số thích ứng'],
+        [/một cách ngây thơ/giu, 'một cách đồng đều không chọn lọc'],
+        [/điểm dữ liệu chung/giu, 'mẫu dữ liệu phổ biến'],
+        [/điểm dữ liệu/giu, 'mẫu dữ liệu'],
+        [/độ tương tự/giu, 'độ tương đồng'],
+        [/phân phối ba chiều|phân bố ba chiều/giu, 'phân bố toàn ảnh (holographic distribution)'],
+        [/sự quên lãng thảm khốc|quên lãng thảm khốc|quên thảm khốc/giu, 'hiện tượng quên lãng thảm hại (Catastrophic Forgetting)'],
+        [/lan truyền ngược/giu, 'lan truyền ngược (Backpropagation)'],
+        [/bộ phân loại nặng(?: về)? mẫu|người phân loại nặng mẫu/giu, 'bộ phân loại lưu trữ nặng mẫu cũ (exemplar-heavy classifier)'],
+        [/bộ nhớ mẫu thống nhất/giu, 'bộ nhớ mẫu đại diện thống nhất (unified exemplar memory)'],
+        [/hợp nhất cụm/giu, 'gộp cụm (cluster merging)'],
+        [/luồng dữ liệu không cố định|luồng dữ liệu không dừng/giu, 'luồng dữ liệu biến thiên không dừng (non-stationary data streams)'],
+        [/thiết bị(?: bị)? hạn chế(?: về)? tài nguyên/giu, 'thiết bị biên hạn chế tài nguyên'],
 
-        // FPGA & VLSI Hardware Architecture
-        [/\bkiến trúc luồng dữ liệu phát trực tuyến\b/gi, 'kiến trúc xử lý luồng dữ liệu liên tục (streaming dataflow)'],
-        [/\bphát trực tuyến\b/gi, 'luồng dữ liệu liên tục (streaming dataflow)'],
-        [/\bbộ trích xuất tính năng\b/gi, 'bộ trích xuất đặc trưng (feature extractor)'],
-        [/\bmạng thần kinh tích chập\b/gi, 'mạng nơ-ron tích chập (CNN)'],
-        [/\bmạng thần kinh\b/gi, 'mạng nơ-ron (neural network)'],
-        [/\blượng tử hóa int8\b/gi, 'lượng tử hóa số nguyên 8-bit (INT8)'],
-        [/\bđộ trễ thấp hơn\b/gi, 'giảm độ trễ xử lý (lower latency)'],
-        [/\bhiệu quả sử dụng năng lượng\b/gi, 'hiệu quả tiết kiệm năng lượng (energy efficiency)'],
-        [/\bhiệu quả năng lượng\b/gi, 'hiệu quả tiết kiệm năng lượng'],
-        [/\bbộ đếm pop\b/gi, 'phép đếm bit 1 (Popcount)'],
-        [/\bđếm pop\b/gi, 'phép đếm bit 1 (Popcount)'],
-        [/\bđếm nhạc pop\b/gi, 'phép đếm bit 1 (Popcount)'],
-        [/\bđóng gói từ\b/gi, 'đóng gói từ nhớ 64-bit (word-packed)'],
-        [/\bmảng pe\b/gi, 'mảng phần tử xử lý 2D (PE Array)'],
-        [/\bnước trời\s*130nm\b/gi, 'quy trình bán dẫn SkyWater 130nm'],
-        [/\bnước trời\b/gi, 'SkyWater 130nm ASIC PDK'],
-        [/\bkhối tích chập phần dư đảo ngược\b/gi, 'khối Inverted Residual tích chập phân tách theo độ sâu'],
-        [/\bphần dư đảo ngược\b/gi, 'Inverted Residual'],
-        [/\bđường ống\b/gi, 'kỹ thuật đường ống xử lý song song (pipeline)'],
-        [/\bthông lượng\b/gi, 'thông lượng xử lý dữ liệu (throughput)'],
-        [/\bbộ nhớ bị ràng buộc\b/gi, 'khống chế trần bộ nhớ cố định (bounded memory)'],
-        [/\bbộ nhớ có giới hạn\b/gi, 'khống chế trần bộ nhớ cố định (bounded memory)'],
+        // Smooth clumsy machine repetitions
+        [/phương pháp học tập lấy cảm hứng từ não bộ để học tập hiệu quả và mạnh mẽ/giu, 'phương pháp học máy lấy cảm hứng từ não bộ nhằm huấn luyện hiệu quả và bền vững'],
+        [/học tập hiệu quả và mạnh mẽ/giu, 'huấn luyện hiệu quả và bền vững'],
+        [/cung cấp độ chính xác phân loại/giu, 'đạt độ chính xác phân loại'],
+        [/bảng tìm kiếm logic LUT|bảng tra cứu logic LUT|bảng tra cứu/giu, 'bảng tra logic (LUT)'],
+        [/phần tử thanh ghi Flip-Flop/giu, 'thanh ghi chốt Flip-Flop'],
+        [/mạng thần kinh tích chập/giu, 'mạng nơ-ron tích chập (CNN)'],
+        [/mạng thần kinh/giu, 'mạng nơ-ron'],
+        [/bộ trích xuất tính năng/giu, 'bộ trích xuất đặc trưng (feature extractor)'],
+        [/kiến trúc luồng dữ liệu phát trực tuyến/giu, 'kiến trúc dòng dữ liệu đường ống (streaming dataflow)'],
+        [/bộ nhớ bị ràng buộc|bộ nhớ có giới hạn/giu, 'khống chế trần bộ nhớ cố định (bounded memory)'],
+        [/đếm pop|bộ đếm pop|đếm nhạc pop/giu, 'cây đếm bit 1 (Popcount)'],
 
-        // Radar Micro-Doppler & Healthcare (Glasgow paper)
-        [/\bgiá trị e của các thành phần doppler\b/gi, 'các giá trị dương của thành phần Doppler'],
-        [/\bgiá trị dương của các thành phần doppler\b/gi, 'các giá trị Doppler dương'],
-        [/\bgiá trị doppler âm\b/gi, 'các giá trị tần số Doppler âm'],
-        [/\bthành phần doppler\b/gi, 'thành phần tần số Doppler'],
-        [/\bcảm biến radar\b/gi, 'cảm biến radar (radar sensor)'],
-        [/\bchuyển động về phía cảm biến radar\b/gi, 'chuyển động tiến lại gần cảm biến radar'],
-        [/\bchuyển động rời xa radar\b/gi, 'chuyển động rời xa cảm biến radar'],
-        [/\bhoạt động hàng ngày\b/gi, 'các hoạt động sinh hoạt thường nhật (ADL - Activities of Daily Living)'],
-        [/\bquang phổ\b/gi, 'ảnh phổ vi Doppler (micro-Doppler spectrogram)'],
-        [/\bsóng liên tục điều chế tần số\b/gi, 'radar sóng liên tục điều tần FMCW 5.8 GHz'],
-        [/\bradar sóng liên tục\b/gi, 'radar sóng liên tục điều tần FMCW 5.8 GHz'],
-        [/\bdịch chuyển tên miền\b/gi, 'sự sai lệch / dịch chuyển phân phối dữ liệu (domain shift)'],
-        [/\bdịch chuyển miền\b/gi, 'sự sai lệch / dịch chuyển phân phối dữ liệu (domain shift)'],
-        [/\btính di động của dữ liệu\b/gi, 'tính khả chuyển dữ liệu giữa các môi trường (data portability)'],
-        [/\btính di động dữ liệu\b/gi, 'tính khả chuyển dữ liệu (data portability)'],
-        [/\btính di động\b/gi, 'tính khả chuyển (portability)'],
-        [/\btự mã hóa\b/gi, 'mạng nơ-ron tự mã hóa (Autoencoder)'],
-        [/\bbộ tự mã hóa\b/gi, 'mạng nơ-ron tự mã hóa (Autoencoder)'],
-        [/\bngười đi bộ\b/gi, 'khung tập đi kim loại của người già (walker)'],
-        [/\bgậy đi bộ\b/gi, 'gậy chống cho người già (walking stick)'],
-        [/\bđổi phòng\b/gi, 'thử nghiệm chéo giữa các căn phòng (cross-room)'],
-        [/\bphòng chéo\b/gi, 'thử nghiệm chéo giữa các căn phòng (cross-room)']
+        // Radar Micro-Doppler (Glasgow 2022)
+        [/tính di động của dữ liệu|tính di động dữ liệu/giu, 'tính khả chuyển dữ liệu liên môi trường (data portability)'],
+        [/tình huống liên phòng|kịch bản liên phòng|phòng chéo/giu, 'kịch bản kiểm thử chéo liên phòng (cross-room)'],
+        [/quang phổ vi-?doppler|quang phổ/giu, 'ảnh phổ vi Doppler (spectrogram)'],
+        [/hoạt động hàng ngày/giu, 'hoạt động sinh hoạt thường nhật (ADL)'],
+        [/xe tập đi|khung hỗ trợ đi bộ bằng kim loại \(walker\)/giu, 'khung tập đi kim loại (walker)']
       ];
 
       for (const [regex, rep] of academicReplacements) {
         refined = refined.replace(regex, rep);
       }
 
-      // Cleanup duplicated articles
       refined = refined.replace(/(^|[^\p{L}\p{N}])các\s+các(?=[^\p{L}\p{N}]|$)/gui, '$1các');
+      return refined.trim();
+    },
 
-      // Format section headings in Vietnamese with bold and clear separation
-      refined = refined.replace(/^([A-Z]\.\s+[\p{L}\s]{2,25}?)(?:\n+|\s+)(?=[\p{Lu}])/gu, '<strong>$1</strong>\n\n');
-      refined = refined.replace(/^([I|V|X]+\.\s+[\p{L}\s]{2,30}?)(?:\n+|\s+)(?=[\p{Lu}])/gu, '<strong>$1</strong>\n\n');
-      refined = refined.replace(/^(BẢNG\s+[I|V|X\d]+:?[\p{L}\s]{0,45}?)(?:\n+|\s+)(?=[\p{Lu}])/giu, '<strong>$1</strong>\n\n');
-      refined = refined.replace(/^(Hình\s+\d+\.?[\p{L}\s]{0,45}?)(?:\n+|\s+)(?=[\p{Lu}])/giu, '<strong>$1</strong>\n\n');
+    buildContextualInsightHtml(cleanEn, paperId, pageNo, ctxInfo, meta = {}) {
+      const low = cleanEn.toLowerCase();
+      const notes = [];
 
-      return refined;
+      // 1. Detect specific mathematical equations & algorithmic mechanisms in the highlighted passage
+      if (/\(1\s*[-−]\s*δ|1\s*[-−]\s*delta|updates the model based on the.*similarity|eliminates? model saturation/i.test(cleanEn)) {
+        notes.push('Cơ chế trọng tâm OnlineHD (Eq. 1–2): Hệ số thích ứng (1 − δ_l) tự động triệt tiêu lượng cộng thêm khi mẫu đã quen thuộc (δ_l ≈ 1) và khuếch đại mẫu mang thông tin mới (δ_l nhỏ), chống bão hòa thanh ghi tâm cụm mà không cần lưu tập mẫu cũ.');
+      } else if (/holographic|bit\s*flip|noisy hardware|hardware error|most significant bits/i.test(cleanEn)) {
+        notes.push('Bản chất vật lý bán dẫn: Khác với trọng số FP32/INT8 của DNN (lật 1 bit MSB làm biến dạng hoàn toàn giá trị), siêu vector nhị phân D = 10.000 phân tán thông tin đồng đều (i.i.d.) nên chịu lỗi lật bit phần cứng tốt gấp 8.5×.');
+      } else if (/energy-delay product|\bedp\b|2-bit precision|kintex-7|lookup table/i.test(cleanEn) && paperId === 'onlinehd-2021') {
+        notes.push('Liên hệ kiến trúc FPGA: CPU xử lý từ 32/64-bit cố định nên kém hiệu quả ở 1-bit chiều cao, ngược lại mảng LUT/FF trên FPGA khai thác song song mức bit giúp giảm mạnh tích Năng lượng – Độ trễ (EDP tối ưu ở 1–2 bit).');
+      } else if (/unified exemplar memory|cluster merging|bounds? total class exemplars|top-m/i.test(cleanEn)) {
+        notes.push('Liên hệ vi mạch ImageHD: Khống chế cứng tổng số tâm cụm trong BRAM nội chip bằng bộ nhớ mẫu thống nhất và gộp cặp cụm gần nhất, loại bỏ truy cập DRAM ngoài (giữ công suất toàn chip ở mức 3.7 W).');
+      } else if (/word-packed|popcount|hamming distance|heu|hlu/i.test(cleanEn)) {
+        notes.push('Thực thi phần cứng: Đóng gói siêu vector nhị phân theo từ rộng (64-bit / 128-bit) kết hợp cổng XOR/XNOR và cây cộng Popcount giúp tính khoảng cách Hamming trong vài chu kỳ xung nhịp với 0 khối nhân DSP.');
+      } else if (/cross-room|56\.19%|age uk|west cumbria|portability/i.test(cleanEn)) {
+        notes.push('Căn cứ thực nghiệm đề tài: Độ chính xác sụp đổ xuống 56.19% khi đổi phòng lắp đặt (Bảng 12 Glasgow) chính là lý do thiết bị biên bắt buộc phải có lõi tự học liên tục (Continual Learning) ngay tại chỗ.');
+      } else if (/walker|walking stick|person id 20/i.test(cleanEn)) {
+        notes.push('Đặc thù tín hiệu Radar người cao tuổi: Khung tập đi kim loại và gậy chống làm biến dạng mạnh phổ vi Doppler so với người trẻ, đòi hỏi chia đa cụm con (Multi-Centroid) cho từng lớp hành động.');
+      } else if (ctxInfo && ctxInfo.section && ctxInfo.section.insight && cleanEn.length >= 140) {
+        notes.push(ctxInfo.section.insight);
+      }
+
+      if (notes.length === 0) return '';
+      return `<div class="docked-context-note"><strong>Giải nghĩa ngữ cảnh học thuật:</strong> ${escapeHtml(notes[0])}</div>`;
+    },
+
+    async translateSingleChunkGtx(enChunk) {
+      const cacheKey = enChunk;
+      if (this.translationCache.has(cacheKey)) {
+        return this.translationCache.get(cacheKey);
+      }
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(enChunk)}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const out = (data && data[0]) ? data[0].map(item => item[0] || '').join('').trim() : '';
+      if (out) {
+        this.translationCache.set(cacheKey, out);
+      }
+      return out;
+    },
+
+    async translateDirectly(text, pageNo, meta = {}) {
+      const paper = this.getCurrentPaper();
+      const paperId = paper ? paper.id : '';
+      const clean = this.dehyphenateAcademicText(text)
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      if (!clean) return '';
+
+      // TIER 1: Direct glossary match for single terms / short technical keywords
+      const lower = clean.toLowerCase().replace(/[.,;:?!]+$/, '');
+      if (this.dictionary[lower]) {
+        return `<strong>${escapeHtml(clean)}:</strong> ${escapeHtml(this.dictionary[lower])}`;
+      }
+
+      // TIER 2: Paper-scoped exact heading match
+      const corpusMatch = this.findCorpusTranslation(clean, pageNo);
+      if (corpusMatch) {
+        return corpusMatch;
+      }
+
+      // TIER 3: Context-conditioned pre-disambiguation + parallel paragraph chunked neural translation
+      const contextSample = `${meta.enclosingBlockText || ''} ${meta.sectionTag || ''}`;
+      const paragraphs = clean.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+
+      // Pack paragraphs into URL-safe chunks <= 1050 chars so even full-page (7,000+ chars) translates 100% cleanly!
+      const chunks = [];
+      let curChunk = '';
+      for (const p of paragraphs) {
+        const preP = this.preContextualizeEnglishForPaper(p, paperId, contextSample);
+        if (preP.length > 1050) {
+          if (curChunk) {
+            chunks.push(curChunk);
+            curChunk = '';
+          }
+          // Split oversized paragraph along sentence boundaries
+          const sents = preP.split(/(?<=[.?!])\s+/);
+          let sub = '';
+          for (const sn of sents) {
+            if ((sub + ' ' + sn).trim().length > 1050 && sub) {
+              chunks.push(sub.trim());
+              sub = sn;
+            } else {
+              sub = (sub ? sub + ' ' : '') + sn;
+            }
+          }
+          if (sub) chunks.push(sub.trim());
+        } else if ((curChunk ? curChunk.length + 2 + preP.length : preP.length) > 1050) {
+          chunks.push(curChunk);
+          curChunk = preP;
+        } else {
+          curChunk = curChunk ? `${curChunk}\n\n${preP}` : preP;
+        }
+      }
+      if (curChunk) chunks.push(curChunk);
+
+      let rawVi = '';
+      try {
+        const translatedChunks = await Promise.all(chunks.map(c => this.translateSingleChunkGtx(c)));
+        rawVi = translatedChunks.filter(Boolean).join('\n\n').trim();
+      } catch (err) {
+        console.warn('Live chunk translation warning, using local corpus fallback:', err);
+      }
+
+      if (!rawVi) {
+        if (meta.ctxInfo && meta.ctxInfo.section && meta.ctxInfo.section.vi) {
+          return meta.ctxInfo.section.vi;
+        }
+        for (const [k, v] of Object.entries(this.dictionary)) {
+          if (lower.includes(k)) return `<strong>${escapeHtml(k.toUpperCase())}:</strong> ${escapeHtml(v)}`;
+        }
+        return escapeHtml(clean);
+      }
+
+      let refinedVi = this.refineAcademicTranslation(rawVi, paperId);
+
+      // If user dragged a short mid-sentence phrase, also translate its enclosing sentence for full grammatical context!
+      if (meta.scope === 'phrase' && meta.enclosingSentence && meta.enclosingSentence.length > clean.length + 18) {
+        try {
+          const preSent = this.preContextualizeEnglishForPaper(
+            this.dehyphenateAcademicText(meta.enclosingSentence),
+            paperId,
+            contextSample
+          );
+          const rawSentVi = await this.translateSingleChunkGtx(preSent);
+          if (rawSentVi) {
+            const refinedSentVi = this.refineAcademicTranslation(rawSentVi, paperId);
+            refinedVi = `**Cụm đã chọn:** ${refinedVi}\n\n*Đặt trong ngữ cảnh trọn câu:* ${refinedSentVi}`;
+          }
+        } catch (e) {}
+      }
+
+      return refinedVi;
     },
 
     formatTranslationOutput(rawHtmlOrMd) {
@@ -2334,19 +3128,15 @@ const WebReport = (function () {
         .join('');
     },
 
-    async showTranslationForText(rawText, pageNo) {
-      let text = (rawText || '')
-        .replace(/(\w+)-\s+(\w+)/g, '$1$2')
+    async showTranslationForText(rawText, pageNo, meta = {}) {
+      const text = this.dehyphenateAcademicText(rawText)
         .replace(/[ \t]+/g, ' ')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
       if (!text) return;
 
-      // Smart heading separation if missing newlines
-      text = text.replace(/^([A-Z]\.\s+[A-Za-z\s]{2,25}?)\s+([A-Z][a-z])/g, '$1\n\n$2')
-                 .replace(/^([I|V|X]+\.\s+[A-Z\s]{2,30}?)\s+([A-Z][a-z])/g, '$1\n\n$2')
-                 .replace(/^(TABLE\s+[I|V|X\d]+:?[^\n]{0,50}?)\s+([A-Z][a-z])/g, '$1\n\n$2')
-                 .replace(/^(Fig\.\s*\d+\.?[^\n]{0,50}?)\s+([A-Z][a-z])/g, '$1\n\n$2');
+      this.activeSelectedText = text;
+      const reqId = ++this.activeTranslateReqId;
 
       const srcEl = document.getElementById('hud-source-text');
       const transEl = document.getElementById('hud-trans-text');
@@ -2356,19 +3146,36 @@ const WebReport = (function () {
       if (srcEl) srcEl.textContent = text;
 
       const ctxInfo = this.locateContext(text, pageNo);
+      const scopeBadgeMap = {
+        phrase: 'Cụm từ theo ngữ cảnh câu',
+        sentence: 'Trọn câu',
+        paragraph: 'Trọn đoạn văn',
+        region: 'Vùng quét chọn',
+        fullpage: 'Toàn bộ trang'
+      };
+      const scopeLabel = meta.scope && scopeBadgeMap[meta.scope] ? ` · ${scopeBadgeMap[meta.scope]}` : '';
       if (pageTagEl) {
-        const tagLabel = ctxInfo && ctxInfo.tag && ctxInfo.tag !== `Trang ${pageNo}`
+        const tagCore = ctxInfo && ctxInfo.tag && ctxInfo.tag !== `Trang ${pageNo}`
           ? `Trang ${pageNo} · ${ctxInfo.tag}`
           : `Trang ${pageNo}`;
-        pageTagEl.textContent = tagLabel;
+        pageTagEl.textContent = `${tagCore}${scopeLabel}`;
       }
 
-      transEl.innerHTML = '<span class="hud-loading-spinner"></span> <em>Đang dịch đoạn văn bản đã chọn...</em>';
+      transEl.innerHTML = '<span class="hud-loading-spinner"></span> <em>Đang phân tích ngữ cảnh học thuật và dịch...</em>';
       transEl.scrollTop = 0;
 
-      // Perform Context-Aware Academic Translation into Fixed Docked Panel
-      const translated = await this.translateDirectly(text, pageNo);
-      transEl.innerHTML = this.formatTranslationOutput(translated);
+      const enrichedMeta = {
+        ...meta,
+        ctxInfo,
+        sectionTag: ctxInfo ? ctxInfo.tag : ''
+      };
+
+      const translated = await this.translateDirectly(text, pageNo, enrichedMeta);
+      if (reqId !== this.activeTranslateReqId) return;
+
+      const mainHtml = this.formatTranslationOutput(translated);
+      const insightHtml = this.buildContextualInsightHtml(text, this.activePaperId, pageNo, ctxInfo, enrichedMeta);
+      transEl.innerHTML = mainHtml + insightHtml;
       transEl.scrollTop = 0;
 
       if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && /\$/.test(translated)) {
@@ -2376,68 +3183,37 @@ const WebReport = (function () {
       }
     },
 
-    async translateDirectly(text, pageNo) {
-      const clean = (text || '')
-        .replace(/(\w+)-\s*\n\s*(\w+)/g, '$1$2')
-        .replace(/(\w+)-\s+(\w+)/g, '$1$2')
-        .replace(/ﬁ/g, 'fi')
-        .replace(/ﬂ/g, 'fl')
-        .replace(/[ \t]+/g, ' ')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
-      if (!clean) return '';
-
-      // TIER 1: Direct dictionary match for single words / short technical phrases
-      const lower = clean.toLowerCase();
-      if (this.dictionary[lower]) {
-        return this.dictionary[lower];
-      }
-
-      // TIER 2: Match against Curated Bilingual Ground-Truth Corpus in papers_data.js
-      const corpusMatch = this.findCorpusTranslation(clean, pageNo);
-      if (corpusMatch) {
-        return corpusMatch;
-      }
-
-      // TIER 3: Context-Aware Machine Translation with Live API
-      let rawVi = '';
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(clean)}`;
-        const resp = await fetch(url);
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data && data[0]) {
-            rawVi = data[0].map(item => item[0] || '').join('').trim();
-          }
-        }
-      } catch (err) {
-        console.warn('Live translation failed, using fallback:', err);
-      }
-
-      if (!rawVi) {
-        for (const [k, v] of Object.entries(this.dictionary)) {
-          if (lower.includes(k)) return v;
-        }
-        return clean;
-      }
-
-      // TIER 4: Comprehensive Academic Domain Terminology Post-Correction
-      const refinedVi = this.refineAcademicTranslation(rawVi);
-      return refinedVi;
-    },
-
     toggleHudCollapse() {},
 
     closeTranslationHud() {
+      this.activeTranslateReqId++;
+      this.activeSelectedText = '';
+      this.activeSelectedBlockIdx = null;
+      this.renderSelectionOverlay([]);
+      const expandBtn = document.getElementById('hud-btn-expand-block');
+      if (expandBtn) expandBtn.style.display = 'none';
+
       const transEl = document.getElementById('hud-trans-text');
       const srcEl = document.getElementById('hud-source-text');
       const pageTagEl = document.getElementById('hud-page-tag');
       if (srcEl) srcEl.textContent = '';
       if (pageTagEl) pageTagEl.textContent = 'Chế độ chờ chọn văn bản';
       if (transEl) {
-        transEl.innerHTML = '<span class="docked-trans-placeholder">Nhấp chuột vào một dòng hoặc bôi đen đoạn văn bản tiếng Anh bất kỳ trên trang PDF bên dưới để hiển thị bản dịch học thuật tiếng Việt cố định tại đây.</span>';
+        transEl.innerHTML = '<span class="docked-trans-placeholder">Kéo chuột bôi đen tự do (hoặc nhấp đơn chọn trọn câu, nhấp đúp chọn cả đoạn, bấm "Quét vùng ⬚" khoanh bảng biểu/sơ đồ, "Chọn cả trang" [Ctrl+A]) để dịch theo ngữ cảnh tại đây.</span>';
         transEl.scrollTop = 0;
       }
+    },
+
+    copyHudSourceText() {
+      const copyBtn = document.getElementById('hud-btn-copy-en');
+      const enText = (this.activeSelectedText || document.getElementById('hud-source-text')?.textContent || '').trim();
+      if (!enText) return;
+      navigator.clipboard.writeText(enText).then(() => {
+        if (copyBtn) {
+          copyBtn.textContent = 'Đã chép EN ✓';
+          setTimeout(() => { copyBtn.textContent = 'Chép EN'; }, 1500);
+        }
+      });
     },
 
     copyHudTranslation() {
@@ -2449,119 +3225,15 @@ const WebReport = (function () {
       if (!fullText) return;
       navigator.clipboard.writeText(fullText).then(() => {
         if (copyBtn) {
-          copyBtn.textContent = 'Đã chép ✓';
-          setTimeout(() => { copyBtn.textContent = 'Sao chép'; }, 1500);
+          copyBtn.textContent = 'Đã chép VI ✓';
+          setTimeout(() => { copyBtn.textContent = 'Chép VI'; }, 1500);
         }
       });
     }
   };
 
-  function getStructuredSelection(sel) {
-    if (!sel || sel.rangeCount === 0) return '';
-    const range = sel.getRangeAt(0);
-
-    const allLines = Array.from(document.querySelectorAll('.pdf-line'));
-    const touchedLines = allLines.filter(el => {
-      try {
-        return sel.containsNode(el, true);
-      } catch (e) {
-        return false;
-      }
-    });
-
-    if (touchedLines.length === 0) {
-      return sel.toString().trim();
-    }
-
-    if (touchedLines.length === 1) {
-      const raw = sel.toString().trim();
-      return raw || (touchedLines[0].innerText || '').trim();
-    }
-
-    let result = '';
-    let prevBlockIdx = null;
-
-    touchedLines.forEach((el, idx) => {
-      const blockIdx = el.getAttribute('data-block-idx');
-      let lineText = '';
-
-      if (idx === 0) {
-        if (el.contains(range.startContainer)) {
-          const r = document.createRange();
-          r.selectNodeContents(el);
-          try {
-            if (range.compareBoundaryPoints(Range.START_TO_START, r) > 0) {
-              r.setStart(range.startContainer, range.startOffset);
-            }
-            lineText = r.toString().trim();
-          } catch (e) {
-            lineText = (el.innerText || '').trim();
-          }
-        } else {
-          lineText = (el.innerText || '').trim();
-        }
-      } else if (idx === touchedLines.length - 1) {
-        if (el.contains(range.endContainer)) {
-          const r = document.createRange();
-          r.selectNodeContents(el);
-          try {
-            if (range.compareBoundaryPoints(Range.END_TO_END, r) < 0) {
-              r.setEnd(range.endContainer, range.endOffset);
-            }
-            lineText = r.toString().trim();
-          } catch (e) {
-            lineText = (el.innerText || '').trim();
-          }
-        } else {
-          lineText = (el.innerText || '').trim();
-        }
-      } else {
-        lineText = (el.innerText || '').trim();
-      }
-
-      if (!lineText) return;
-
-      const isHeading = /^([A-Z]\.\s+[A-Za-z\s]+|[I|V|X]+\.\s+[A-Z\s]+|TABLE\s+[I|V|X\d]+|Fig\.\s*\d+|Index Terms)/i.test(lineText);
-      const isNewBlock = prevBlockIdx !== null && blockIdx !== null && blockIdx !== '' && blockIdx !== prevBlockIdx;
-
-      if (idx > 0) {
-        if (isHeading || isNewBlock) {
-          result += '\n\n';
-        } else if (result.endsWith('-')) {
-          result = result.slice(0, -1);
-        } else {
-          result += ' ';
-        }
-      }
-
-      result += lineText;
-      prevBlockIdx = blockIdx;
-    });
-
-    return result.trim();
-  }
-
   function setupSelectionTranslate() {
-    document.addEventListener('mouseup', (e) => {
-      if (currentWeekIndex !== PAPER_READER_INDEX) return;
-      const dockedPanel = document.getElementById('docked-translation-panel');
-      const searchBar = document.getElementById('pdf-floating-search-bar');
-      if (dockedPanel && dockedPanel.contains(e.target)) return;
-      if (searchBar && searchBar.contains(e.target)) return;
-
-      const sel = window.getSelection();
-      let text = '';
-      try {
-        text = getStructuredSelection(sel);
-      } catch (err) {}
-      if (!text && sel) {
-        text = sel.toString().trim();
-      }
-
-      if (text.length >= 1) {
-        PaperReader.showTranslationForText(text, PaperReader.activePage);
-      }
-    });
+    // Handled directly with sub-character precision by PaperReader.setupGeometricSelectionEngine()
   }
 
   // Thiết lập thanh tiến độ cuộn & Scrollspy mục lục bài viết (Mẫu B)
@@ -2579,11 +3251,18 @@ const WebReport = (function () {
   // Phím tắt bàn phím
   function setupKeyboardShortcuts() {
     document.addEventListener('keydown', (e) => {
-      // Check Ctrl+F in Paper Reader mode
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && currentWeekIndex === PAPER_READER_INDEX) {
         e.preventDefault();
         PaperReader.openPdfSearch();
         return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && currentWeekIndex === PAPER_READER_INDEX) {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          PaperReader.selectAllCurrentPage();
+          return;
+        }
       }
 
       if (e.key === 'Escape') {
@@ -2641,6 +3320,9 @@ const WebReport = (function () {
     changePdfZoom: (d) => PaperReader.changePdfZoom(d),
     resetPdfZoom: () => PaperReader.resetPdfZoom(),
     toggleHotspots: () => PaperReader.toggleHotspots(),
+    setPdfSelectionMode: (m) => PaperReader.setSelectionMode(m),
+    selectAllPdfPage: () => PaperReader.selectAllCurrentPage(),
+    expandPdfSelectionToBlock: () => PaperReader.expandSelectionToBlock(),
     toggleExpandWidth: () => PaperReader.toggleExpandWidth(),
     togglePdfFullscreen: () => PaperReader.togglePdfFullscreen(),
     enterPdfFullscreen: () => PaperReader.enterPdfFullscreen(),
@@ -2652,9 +3334,10 @@ const WebReport = (function () {
     togglePdfSearch: () => PaperReader.togglePdfSearch(),
     searchNextMatch: () => PaperReader.searchNextMatch(),
     searchPrevMatch: () => PaperReader.searchPrevMatch(),
-    showTranslationForText: (t, p, bIdx) => PaperReader.showTranslationForText(t, p, bIdx),
+    showTranslationForText: (t, p, meta) => PaperReader.showTranslationForText(t, p, meta),
     toggleHudCollapse: () => PaperReader.toggleHudCollapse(),
     closeTranslationHud: () => PaperReader.closeTranslationHud(),
+    copyHudSourceText: () => PaperReader.copyHudSourceText(),
     copyHudTranslation: () => PaperReader.copyHudTranslation(),
     getPaperReader: () => PaperReader,
   };

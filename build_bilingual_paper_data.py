@@ -8,8 +8,9 @@ Output: D:\NCKH\Web_Report\papers_data.js
 import os, sys, json, re
 import pymupdf
 
-pdf_usc_path = r"D:\NCKH\baibao.pdf"
-pdf_glasgow_path = r"D:\NCKH\s00521-022-06886-2.pdf"
+pdf_usc_path = r"D:\NCKH\Web_Report\baibao.pdf" if os.path.exists(r"D:\NCKH\Web_Report\baibao.pdf") else r"D:\NCKH\baibao.pdf"
+pdf_glasgow_path = r"D:\NCKH\Web_Report\s00521-022-06886-2.pdf" if os.path.exists(r"D:\NCKH\Web_Report\s00521-022-06886-2.pdf") else r"D:\NCKH\s00521-022-06886-2.pdf"
+pdf_onlinehd_path = r"D:\NCKH\Web_Report\OnlineHD_HernandezCano_DATE2021.pdf"
 output_js = r"D:\NCKH\Web_Report\papers_data.js"
 
 print("Compiling full bilingual paper database with line-level geometry...")
@@ -77,6 +78,9 @@ usc_pages = extract_page_data(doc_usc)
 
 doc_glasgow = pymupdf.open(pdf_glasgow_path)
 glasgow_pages = extract_page_data(doc_glasgow)
+
+doc_onlinehd = pymupdf.open(pdf_onlinehd_path)
+onlinehd_pages = extract_page_data(doc_onlinehd)
 
 # Define full translations for all 10 pages of USC 2024
 usc_translations = {
@@ -531,15 +535,146 @@ def enrich_page_blocks(pages, translations):
                 b["insight"] = matched_sec.get("insight", "")
                 b["tag"] = matched_sec.get("tag", "")
 
+onlinehd_translations = {
+    1: {
+        "title": "Trang 1: Tóm Tắt, Vấn Đề Bão Hòa Mô Hình (Model Saturation) & Động Lực IoT",
+        "badge": "ABSTRACT & BÃO HÒA MÔ HÌNH",
+        "sections": [
+            {
+                "id": "ohd-p1-header",
+                "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)",
+                "en": "OnlineHD: Robust, Efficient, and Single-Pass Online Learning Using Hyperdimensional System. Alejandro Hernandez-Cano, Namiko Matsumoto, Eric Ping, Mohsen Imani. Universidad Nacional Autonoma de Mexico, University of California San Diego, University of California Irvine",
+                "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+                "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC)."
+            },
+            {
+                "id": "ohd-p1-abstract",
+                "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)",
+                "en": "Hyper-Dimensional computing (HDC) is a brain-inspired learning approach for efficient and robust learning on today's embedded devices. HDC supports single-pass learning, where it generates a classification model by one-time looking at each training data point. However, the single-pass model provides weak classification accuracy due to model saturation caused by naively accumulating high-dimensional data.",
+                "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+                "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất."
+            },
+            {
+                "id": "ohd-p1-intro",
+                "tag": "MỤC I: GIỚI THIỆU & BA ĐÓNG GÓP CỐT LÕI",
+                "en": "We observe that the main limitation of the HDC single-pass training is coming from a naive data accumulating to generate each class hypervector. This causes forgetting and saturation in each class hypervector, where the pattern of common data dominates each class.",
+                "vi": "**MỤC I: GIỚI THIỆU & NGUYÊN NHÂN BÃO HÒA VECTOR LỚP:**\n\n* Thiết bị biên IoT không đủ bộ nhớ ngoài (off-chip DRAM) và năng lượng để lưu toàn bộ tập dữ liệu cho hàng trăm vòng huấn luyện lặp (*retraining*) hay tính đạo hàm dấu phẩy động của DNN.\n* OnlineHD giải quyết triệt để hiện tượng mẫu phổ biến lấn át mẫu hiếm ngay trong lượt học đầu tiên, đồng thời nếu chạy lặp tinh chỉnh thì tốc độ hội tụ nhanh gấp **29.6×** so với retraining truyền thống.",
+                "insight": "Kết nối trực tiếp với kiến trúc khống chế bộ nhớ BRAM nội chip của đề tài phát hiện té ngã."
+            }
+        ]
+    },
+    2: {
+        "title": "Trang 2: Mã Hóa Siêu Chiều, Học Một Lượt & Nguyên Lý Thích Ứng OnlineHD",
+        "badge": "MÃ HÓA & HỌC THÍCH ỨNG",
+        "sections": [
+            {
+                "id": "ohd-p2-sec2",
+                "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)",
+                "en": "II. HYPER-DIMENSIONAL CLASSIFICATION. Figure 1 shows an overview of Hyper-Dimensional classification (HDC). Encoding: The first step in HDC is to map each data points into high-dimensional space.",
+                "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+                "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine."
+            },
+            {
+                "id": "ohd-p2-sec3a",
+                "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)",
+                "en": "III. ONLINEHD ADAPTIVE LEARNING. Instead of naively combining all encoded data, our approach adds each encoded data to class hypervectors depending on how much new information the pattern adds to class hypervectors.",
+                "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+                "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ."
+            }
+        ]
+    },
+    3: {
+        "title": "Trang 3: Công Thức Cập Nhật (1 − δ), Học Lặp Hội Tụ Nhanh & Kháng Nhiễu Phần Cứng",
+        "badge": "PHƯƠNG TRÌNH (1)–(2) & ĐỘ BỀN",
+        "sections": [
+            {
+                "id": "ohd-p3-eq1",
+                "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)",
+                "en": "Instead of naively adding data point to the model, OnlineHD updates the model based on the delta similarity. Cl <- Cl + eta (1 - delta_l) x H",
+                "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+                "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021."
+            },
+            {
+                "id": "ohd-p3-sec3b-sec4",
+                "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG",
+                "en": "B. OnlineHD Iterative Learning. IV. ONLINEHD ROBUSTNESS AND EFFICIENCY. In OnlineHD, hypervectors are random and holographic with i.i.d. components.",
+                "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+                "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp."
+            }
+        ]
+    },
+    4: {
+        "title": "Trang 4: Đánh Đổi Số Chiều – Độ Chính Xác Bit & Sức Chịu Lỗi Lật Bit (Bit-Flip)",
+        "badge": "NHỊ PHÂN VS SỐ NGUYÊN & FPGA",
+        "sections": [
+            {
+                "id": "ohd-p4-fig4-fig5",
+                "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT",
+                "en": "For example, OnlineHD using 1-bit precision requires D = 6-8K dimensions for maximum accuracy, while OnlineHD using 8-bit precision provides the same accuracy on much lower dimensionality (D = 2-3K).",
+                "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+                "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming."
+            },
+            {
+                "id": "ohd-p4-sec4c",
+                "tag": "HÌNH 6 & MỤC IV-C: VÌ SAO FPGA TỐI ƯU CHO HYPERVECTOR CHIỀU CAO – ÍT BIT?",
+                "en": "In contrast, FPGAs consist of several Lookup Tables (LUTs) and Flip-Flops that are significantly efficient for implementing low precision arithmetic operations.",
+                "vi": "**HÌNH 6 & MỤC IV-C: TƯƠNG THÍCH KIẾN TRÚC PHẦN CỨNG CPU VS. FPGA:**\n\n* **Trên CPU:** Thanh ghi ALU cố định 32/64-bit và độ song song thấp nên chạy hiệu quả hơn với vector ít chiều, độ chính xác cao.\n* **Trên FPGA:** Hàng chục nghìn bảng tra **LUTs** và **Flip-Flops** thực thi song song hàng loạt phép toán bit (1-bit / 2-bit) mà **không bị nghẽn bởi số lượng khối DSP hữu hạn**, vừa đạt thông lượng cao vừa đạt khả năng kháng nhiễu phần cứng tối đa (Hình 6).",
+                "insight": "Khẳng định sự đồng điệu tự nhiên giữa cấu trúc LUT của FPGA và phép toán siêu chiều ít bit."
+            }
+        ]
+    },
+    5: {
+        "title": "Trang 5: Thực Nghiệm Trên 6 Bộ Dữ Liệu, Kintex-7 FPGA & Tăng +12.1% Độ Chính Xác Một Lượt",
+        "badge": "THỰC NGHIỆM KINTEX-7 & 6 DATASETS",
+        "sections": [
+            {
+                "id": "ohd-p5-table1",
+                "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY",
+                "en": "Over all tested applications, OnlineHD single-pass model provides, on average, 12.1% higher classification accuracy compared to the existing HDC algorithms.",
+                "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+                "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng."
+            },
+            {
+                "id": "ohd-p5-sec5c",
+                "tag": "MỤC V-C: GIẢM 13.1× SỐ VÒNG LẶP & TĂNG TỐC HUẤN LUYỆN 17.1× TRÊN FPGA",
+                "en": "OnlineHD adaptive learning significantly reduces the number of required iterations by 13.1x. Our evaluation shows that OnlineHD iterative (single-pass) training provides 5.9x and 9.4x (17.1x and 28.7x) faster and higher energy efficiency than DNN.",
+                "vi": "**MỤC V-C: HIỆU NĂNG HUẤN LUYỆN & SUY LUẬN TRÊN FPGA SO VỚI DNN:**\n\n* Giảm trung bình **13.1×** số vòng lặp hội tụ so với HDC truyền thống.\n* So với huấn luyện DNN trên FPGA: OnlineHD `single-pass` chạy **nhanh gấp 17.1×** và **tiết kiệm năng lượng gấp 28.7×** (chế độ `iterative` nhanh gấp **5.9×** và tiết kiệm điện **9.4×**).\n* Ở pha suy luận (*Inference*): nhanh hơn **3.5×** và tiết kiệm năng lượng **6.9×** so với DNN nhờ thay khối nhân DSP bằng phép toán bitwise trên LUT.",
+                "insight": "Số liệu thực nghiệm định lượng trực tiếp hiệu quả thay thế DSP bằng LUT trên FPGA."
+            }
+        ]
+    },
+    6: {
+        "title": "Trang 6: Tích Năng Lượng – Độ Trễ (EDP Bảng II) & Chống Lỗi Phần Cứng 8.5× (Bảng III)",
+        "badge": "BẢNG II EDP & BẢNG III ĐỘ BỀN",
+        "sections": [
+            {
+                "id": "ohd-p6-table2",
+                "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT",
+                "en": "TABLE II: IMPACT OF BIT PRECISION ON CPU & FPGA EFFICIENCY. Energy-Delay Product (EDP) of FPGA and CPU running OnlineHD using different hypervector precision.",
+                "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+                "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA."
+            },
+            {
+                "id": "ohd-p6-table3",
+                "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN",
+                "en": "During 10% hardware error, OnlineHD robustness is 8.5x and 3.8x higher than DNN and OnlineHD using 8-bit precision elements, respectively. TABLE III: ONLINEHD QUALITY LOSS USING NOISY HARDWARE.",
+                "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+                "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm)."
+            }
+        ]
+    }
+}
+
 enrich_page_blocks(usc_pages, usc_translations)
 enrich_page_blocks(glasgow_pages, glasgow_translations)
+enrich_page_blocks(onlinehd_pages, onlinehd_translations)
 
 # Combine into papers metadata
 papers_metadata = [
     {
         "id": "usc-2024",
-        "code": "BÀI BÁO 1 (USC 2024)",
-        "shortTitle": "ĐH Nam California (USC 2024) — ImageHD",
+        "code": "USC 2024",
+        "shortTitle": "ImageHD — ĐH Nam California",
         "fullTitle": "ImageHD: Energy-Efficient On-Device Continual Learning of Visual Representations via Hyperdimensional Computing",
         "authors": "Jebacyril Arockiaraj, Dhruv Parikh, Viktor Prasanna",
         "affiliation": "University of Southern California (USC), Los Angeles, CA, USA",
@@ -555,8 +690,8 @@ papers_metadata = [
     },
     {
         "id": "glasgow-2022",
-        "code": "BÀI BÁO 2 (GLASGOW 2022)",
-        "shortTitle": "ĐH Glasgow (Springer 2022) — Radar Portability",
+        "code": "GLASGOW 2022",
+        "shortTitle": "Radar Portability — ĐH Glasgow",
         "fullTitle": "Data portability for activities of daily living and fall detection in different environments using radar micro-doppler",
         "authors": "Syed Aziz Shah, Ahsen Tahir, Julien Le Kernec, Ahmed Zoha, Francesco Fioranelli",
         "affiliation": "University of Glasgow, Scotland, UK",
@@ -569,6 +704,23 @@ papers_metadata = [
         "summary": "Công trình công bố bộ dữ liệu chuẩn Dataset_848 (INSHEP) thu thập tại 9 phòng của 106 người cao tuổi bằng radar FMCW 5.8 GHz. Chứng minh sự sụp đổ 56.19% khi chuyển môi trường tại Bảng 12 Trang 19.",
         "pages": glasgow_pages,
         "translations": glasgow_translations
+    },
+    {
+        "id": "onlinehd-2021",
+        "code": "DATE 2021",
+        "shortTitle": "OnlineHD — UC San Diego & UC Irvine",
+        "fullTitle": "OnlineHD: Robust, Efficient, and Single-Pass Online Learning Using Hyperdimensional System",
+        "authors": "Alejandro Hernández-Cano, Namiko Matsumoto, Eric Ping, Mohsen Imani",
+        "affiliation": "UNAM • UC San Diego • UC Irvine (IEEE/ACM DATE 2021)",
+        "year": "2021",
+        "journal": "Design, Automation & Test in Europe Conference & Exhibition (DATE 2021), IEEE",
+        "totalPages": len(onlinehd_pages),
+        "pdfFile": "OnlineHD_HernandezCano_DATE2021.pdf",
+        "imageDir": "images/papers/onlinehd",
+        "badgeColor": "#1d4ed8",
+        "summary": "Công trình nền tảng đề xuất cơ chế học trực tuyến một lượt thích ứng (Single-Pass Adaptive Learning) có trọng số (1 - δ) chống bão hòa hypervector trong HDC, tăng +12.1% độ chính xác một lượt, giảm 13.1× số vòng lặp và chống lỗi phần cứng gấp 8.5× so với DNN trên FPGA Kintex-7.",
+        "pages": onlinehd_pages,
+        "translations": onlinehd_translations
     }
 ]
 

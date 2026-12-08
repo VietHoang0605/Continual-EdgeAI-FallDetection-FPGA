@@ -6,8 +6,8 @@
 window.PAPERS_DATA = [
   {
     "id": "usc-2024",
-    "code": "BÀI BÁO 1 (USC 2024)",
-    "shortTitle": "ĐH Nam California (USC 2024) — ImageHD",
+    "code": "USC 2024",
+    "shortTitle": "ImageHD — ĐH Nam California",
     "fullTitle": "ImageHD: Energy-Efficient On-Device Continual Learning of Visual Representations via Hyperdimensional Computing",
     "authors": "Jebacyril Arockiaraj, Dhruv Parikh, Viktor Prasanna",
     "affiliation": "University of Southern California (USC), Los Angeles, CA, USA",
@@ -17845,8 +17845,8 @@ window.PAPERS_DATA = [
   },
   {
     "id": "glasgow-2022",
-    "code": "BÀI BÁO 2 (GLASGOW 2022)",
-    "shortTitle": "ĐH Glasgow (Springer 2022) — Radar Portability",
+    "code": "GLASGOW 2022",
+    "shortTitle": "Radar Portability — ĐH Glasgow",
     "fullTitle": "Data portability for activities of daily living and fall detection in different environments using radar micro-doppler",
     "authors": "Syed Aziz Shah, Ahsen Tahir, Julien Le Kernec, Ahmed Zoha, Francesco Fioranelli",
     "affiliation": "University of Glasgow, Scotland, UK",
@@ -40826,6 +40826,13739 @@ window.PAPERS_DATA = [
             "en": "Page 21 of the Glasgow Springer paper includes evaluation matrices, volunteer results, and radar micro-Doppler spectrogram figures.",
             "vi": "**TỔNG QUAN NỘI DUNG TRANG 21:**\n\nTrang này trình bày các biểu đồ thực nghiệm, bảng ma trận nhầm lẫn (Confusion Matrices) và phân tích các trường hợp kiểm thử di động dữ liệu giữa các phòng của Đại học Glasgow.\n\n*Bạn có thể bôi đen bất kỳ đoạn văn bản tiếng Anh nào trên trang PDF bên trái để xem bản dịch tức thì.*",
             "insight": "Trang này chứa các số liệu đo lường thực tế từ 106 tình nguyện viên của dự án INSHEP."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "onlinehd-2021",
+    "code": "DATE 2021",
+    "shortTitle": "OnlineHD — UC San Diego & UC Irvine",
+    "fullTitle": "OnlineHD: Robust, Efficient, and Single-Pass Online Learning Using Hyperdimensional System",
+    "authors": "Alejandro Hernández-Cano, Namiko Matsumoto, Eric Ping, Mohsen Imani",
+    "affiliation": "UNAM • UC San Diego • UC Irvine (IEEE/ACM DATE 2021)",
+    "year": "2021",
+    "journal": "Design, Automation & Test in Europe Conference & Exhibition (DATE 2021), IEEE",
+    "totalPages": 6,
+    "pdfFile": "OnlineHD_HernandezCano_DATE2021.pdf",
+    "imageDir": "images/papers/onlinehd",
+    "badgeColor": "#1d4ed8",
+    "summary": "Công trình nền tảng đề xuất cơ chế học trực tuyến một lượt thích ứng (Single-Pass Adaptive Learning) có trọng số (1 - δ) chống bão hòa hypervector trong HDC, tăng +12.1% độ chính xác một lượt, giảm 13.1× số vòng lặp và chống lỗi phần cứng gấp 8.5× so với DNN trên FPGA Kintex-7.",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 10.04,
+            "y": 6.63,
+            "w": 79.91,
+            "h": 6.19,
+            "text": "OnlineHD: Robust, Efﬁcient, and Single-Pass Online Learning Using Hyperdimensional System",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC).",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)"
+          },
+          {
+            "idx": 1,
+            "x": 20.31,
+            "y": 13.38,
+            "w": 59.29,
+            "h": 1.63,
+            "text": "Alejandro Hern´andez-Cano∗, Namiko Matsumotoψ, Eric Pingψ, Mohsen Imani†⋆",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC).",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)"
+          },
+          {
+            "idx": 2,
+            "x": 11.2,
+            "y": 15.04,
+            "w": 77.6,
+            "h": 1.46,
+            "text": "∗Universidad Nacional Aut´onoma de M´exico, ψUniversity of California San Diego, †University of California Irvine",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC).",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)"
+          },
+          {
+            "idx": 3,
+            "x": 41.07,
+            "y": 16.43,
+            "w": 17.29,
+            "h": 1.45,
+            "text": "⋆Email: m.imani@uci.edu"
+          },
+          {
+            "idx": 4,
+            "x": 8.0,
+            "y": 18.95,
+            "w": 41.02,
+            "h": 30.57,
+            "text": "Abstract—Hyper-Dimensional computing (HDC) is a brain- inspired learning approach for efﬁcient and robust learning on today’s embedded devices. HDC supports single-pass learning, where it generates a classiﬁcation model by one-time looking at each training data point. However, the single-pass model provides weak classiﬁcation accuracy due to model saturation caused by naively accumulating high-dimensional data. Although the retraining model for hundreds of iterations addresses the model saturation and boosts the accuracy, it comes with signiﬁcant training costs. In this paper, we propose OnlineHD, an adaptive HDC training framework for accurate, efﬁcient, and robust learn- ing. During single-pass training, OnlineHD identiﬁes common patterns and eliminates model saturation. For each data point, OnlineHD updates the model depending on how similar it is to the existing model, instead of naive data accumulation. We expand the OnlineHD framework to support highly-accurate iterative training. We also exploit the holographic distribution of patterns in high-dimensional space to make OnlineHD ultra-robust against possible noise and hardware failure. Our evaluations on a wide range of classiﬁcation problems show that OnlineHD adaptive training provides comparable classiﬁcation accuracy to the re- trained model while getting all efﬁciency beneﬁts that a single- pass training provides. OnlineHD achieves, on average, 3.5× and 6.9× (3.7× and 5.8×) faster and more efﬁcient training as compared to state-of-the-art machine learning (HDC algorithms), while providing similar classiﬁcation accuracy and 8.5× higher robustness to a hardware error.",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC).",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)"
+          },
+          {
+            "idx": 5,
+            "x": 22.16,
+            "y": 50.82,
+            "w": 12.7,
+            "h": 1.26,
+            "text": "I. INTRODUCTION"
+          },
+          {
+            "idx": 6,
+            "x": 8.0,
+            "y": 52.79,
+            "w": 41.02,
+            "h": 22.99,
+            "text": "Internet of Things (IoT) applications collect large amounts of data from various devices and apply machine learning (ML) algorithms to transform that data into actionable knowledge. Running ML algorithms requires signiﬁcant computational power and storage, resulting in systems that stream most or all the data to the cloud for analysis [1]. This inefﬁciency comes from the following key technical challenges: (i) Edge devices often do not have sufﬁcient resources to support start- of-the-art ML workloads in real-time [2], [3], [4]. For example, Deep Neural Networks (DNNs) use complex gradient-based computation, which requires memory and resource over the capability of today’s embedded devices to enable online learn- ing [5]. (ii) Existing ML algorithms have high sensitivity to noise and failure and often require ﬂoating-point precision for training [3]. However, today’s devices depend on unreliable battery sources and have major scalability issues that add a large amount of noise to the hardware [6].",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 7,
+            "x": 8.0,
+            "y": 75.92,
+            "w": 41.02,
+            "h": 14.84,
+            "text": "To address the efﬁciency and robustness issues, we ex- ploit Hyper-Dimensional Computing (HDC) as an alternative computational model mimicking “the human brain” in the functionality level [7], [8], [9]. HDC is based on the fact that the brain works with neural activities in high-dimensional space. It maps data points into high-dimensional space and then perform a nearly-linear training to learn a model. HDC is well suited to address learning tasks for IoT systems as: (i) HDC models are computationally efﬁcient and highly parallel at heart to train and amenable to hardware level optimization [10], [11], [12], [13], [14], [15], (ii) HDC models",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 8,
+            "x": 50.98,
+            "y": 18.86,
+            "w": 41.02,
+            "h": 6.69,
+            "text": "offer an intuitive and human-interpretable model [16], (iii) it offers a complete computational paradigm that can be applied to cognitive as well as learning problems [17], [18], [19], and (iv) it provides strong robustness to noise – a key strength for IoT systems [20], [21].",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 9,
+            "x": 50.98,
+            "y": 25.79,
+            "w": 41.02,
+            "h": 18.92,
+            "text": "Existing HDC algorithms are supporting single-pass train- ing, where learning can perform in by single time looking at each training data points [22], [8]. Although this approach enables fast and real-time learning from a stream of data, it provides very weak classiﬁcation accuracy. For example, for face recognition [23], single-pass training can result in ∼70% classiﬁcation accuracy, which is 25% lower than state-of-the- art algorithms. To address this issue, prior work introduced the idea of HDC iterative training, called retraining [8], [24]. Although retraining boosts HDC classiﬁcation accuracy to a similar level as the state-of-the-art, it removes advantages that the HDC single-pass model provides. For example, to support retraining, devices require to use large off-chip memory to store all training samples.",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 10,
+            "x": 50.98,
+            "y": 44.95,
+            "w": 41.02,
+            "h": 10.77,
+            "text": "We observe that the main limitation of the HDC single-pass training is coming from a naive data accumulating to generate each class hypervector. This causes forgetting and saturation in each class hypervector, where the pattern of common data dominates each class. In this paper, we propose OnlineHD, an adaptive HDC training framework for accurate, efﬁcient, and robust learning. OnlineHD supports single-pass training while ensuring accuracy comparable to the retrained model.",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC).",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)"
+          },
+          {
+            "idx": 11,
+            "x": 50.98,
+            "y": 56.33,
+            "w": 41.02,
+            "h": 13.51,
+            "text": "• During single-pass training, OnlineHD identiﬁes common patterns in each class hypervector and eliminates model saturation. For each data point, OnlineHD updates the model depending on how similar is a data point to the existing model. For data points with high similarity, OnlineHD gives very small weights to them during the model update, while dissimilar data points get higher weight depending on how far they are to the current model. OnlineHD adaptive training provides comparable accuracy to the retrained model while getting all beneﬁts that a single-pass model provides.",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 12,
+            "x": 50.98,
+            "y": 69.92,
+            "w": 41.02,
+            "h": 10.8,
+            "text": "• OnlineHD framework also supports highly-accurate and efﬁcient iterative training. OnlineHD starts training from a well-developed single-pass model, and in each iteration, it adaptively updates the model based on the distance of each data to the model. OnlineHD adaptive update ensures high classiﬁcation accuracy as well as fast converge, which is up to 29.6× faster than state-of-the-art retraining ap- proaches [24], [8].",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 13,
+            "x": 50.98,
+            "y": 80.81,
+            "w": 41.02,
+            "h": 8.05,
+            "text": "• We study the impact of different data representation on OnlineHD robustness to possible noise in the hardware. We show OnlineHD provides maximum robustness when storing information as holographic distribution of patterns in high- dimensional space, when failures on a dimension will not result in losing the entire data.",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất.",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)"
+          },
+          {
+            "idx": 14,
+            "x": 52.6,
+            "y": 89.48,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "We evaluate OnlineHD efﬁciency on a wide range of"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 13.52,
+            "y": 6.63,
+            "w": 72.95,
+            "h": 3.02,
+            "text": "OnlineHD: Robust, Efﬁcient, and Single-Pass"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "x": 10.04,
+            "y": 9.8,
+            "w": 79.91,
+            "h": 3.02,
+            "text": "Online Learning Using Hyperdimensional System"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 20.31,
+            "y": 13.38,
+            "w": 59.29,
+            "h": 1.63,
+            "text": "Alejandro Hern´andez-Cano∗, Namiko Matsumotoψ, Eric Pingψ, Mohsen Imani†⋆"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 11.2,
+            "y": 15.04,
+            "w": 77.6,
+            "h": 1.46,
+            "text": "∗Universidad Nacional Aut´onoma de M´exico, ψUniversity of California San Diego, †University of California Irvine"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 41.07,
+            "y": 16.43,
+            "w": 17.29,
+            "h": 1.45,
+            "text": "⋆Email: m.imani@uci.edu"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 18.95,
+            "w": 39.39,
+            "h": 1.13,
+            "text": "Abstract—Hyper-Dimensional computing (HDC) is a brain-"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 20.08,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "inspired learning approach for efﬁcient and robust learning on"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 21.21,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "today’s embedded devices. HDC supports single-pass learning,"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 22.34,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "where it generates a classiﬁcation model by one-time looking at"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 23.48,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "each training data point. However, the single-pass model provides"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 24.61,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "weak classiﬁcation accuracy due to model saturation caused"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 25.74,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "by naively accumulating high-dimensional data. Although the"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 26.87,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "retraining model for hundreds of iterations addresses the model"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 28.0,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "saturation and boosts the accuracy, it comes with signiﬁcant"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 29.12,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "training costs. In this paper, we propose OnlineHD, an adaptive"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 30.27,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "HDC training framework for accurate, efﬁcient, and robust learn-"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 31.38,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "ing. During single-pass training, OnlineHD identiﬁes common"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 32.53,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "patterns and eliminates model saturation. For each data point,"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 33.65,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "OnlineHD updates the model depending on how similar it is to the"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 34.8,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "existing model, instead of naive data accumulation. We expand"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 35.91,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "the OnlineHD framework to support highly-accurate iterative"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 37.06,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "training. We also exploit the holographic distribution of patterns"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 38.18,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "in high-dimensional space to make OnlineHD ultra-robust against"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 18,
+            "x": 8.0,
+            "y": 39.33,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "possible noise and hardware failure. Our evaluations on a wide"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 19,
+            "x": 8.0,
+            "y": 40.44,
+            "w": 41.02,
+            "h": 1.15,
+            "text": "range of classiﬁcation problems show that OnlineHD adaptive"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 20,
+            "x": 8.0,
+            "y": 41.59,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "training provides comparable classiﬁcation accuracy to the re-"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 21,
+            "x": 8.0,
+            "y": 42.72,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "trained model while getting all efﬁciency beneﬁts that a single-"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 22,
+            "x": 8.0,
+            "y": 43.82,
+            "w": 41.02,
+            "h": 1.16,
+            "text": "pass training provides. OnlineHD achieves, on average, 3.5×"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 23,
+            "x": 8.0,
+            "y": 44.95,
+            "w": 41.02,
+            "h": 1.16,
+            "text": "and 6.9× (3.7× and 5.8×) faster and more efﬁcient training as"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 24,
+            "x": 8.0,
+            "y": 46.12,
+            "w": 41.02,
+            "h": 1.13,
+            "text": "compared to state-of-the-art machine learning (HDC algorithms),"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 25,
+            "x": 8.0,
+            "y": 47.22,
+            "w": 41.02,
+            "h": 1.16,
+            "text": "while providing similar classiﬁcation accuracy and 8.5× higher"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 26,
+            "x": 8.0,
+            "y": 48.38,
+            "w": 20.35,
+            "h": 1.13,
+            "text": "robustness to a hardware error."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 22.16,
+            "y": 50.82,
+            "w": 12.7,
+            "h": 1.26,
+            "text": "I. INTRODUCTION"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 52.79,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "Internet of Things (IoT) applications collect large amounts"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 54.15,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of data from various devices and apply machine learning (ML)"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 55.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "algorithms to transform that data into actionable knowledge."
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 56.86,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Running ML algorithms requires signiﬁcant computational"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 58.22,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "power and storage, resulting in systems that stream most or"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 59.58,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "all the data to the cloud for analysis [1]. This inefﬁciency"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 60.94,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "comes from the following key technical challenges: (i) Edge"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 62.3,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "devices often do not have sufﬁcient resources to support start-"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 63.66,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of-the-art ML workloads in real-time [2], [3], [4]. For example,"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 65.02,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Deep Neural Networks (DNNs) use complex gradient-based"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 66.37,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "computation, which requires memory and resource over the"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 67.73,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "capability of today’s embedded devices to enable online learn-"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 69.09,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ing [5]. (ii) Existing ML algorithms have high sensitivity to"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 70.45,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "noise and failure and often require ﬂoating-point precision for"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 71.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training [3]. However, today’s devices depend on unreliable"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 73.17,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "battery sources and have major scalability issues that add a"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 74.53,
+            "w": 28.49,
+            "h": 1.26,
+            "text": "large amount of noise to the hardware [6]."
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 75.92,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "To address the efﬁciency and robustness issues, we ex-"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 77.28,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ploit Hyper-Dimensional Computing (HDC) as an alternative"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 78.64,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "computational model mimicking “the human brain” in the"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 80.0,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "functionality level [7], [8], [9]. HDC is based on the fact"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 81.35,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "that the brain works with neural activities in high-dimensional"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 82.71,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "space. It maps data points into high-dimensional space and"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 84.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "then perform a nearly-linear training to learn a model. HDC"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 85.43,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "is well suited to address learning tasks for IoT systems as:"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 86.79,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "(i) HDC models are computationally efﬁcient and highly"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 88.15,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "parallel at heart to train and amenable to hardware level"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 89.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "optimization [10], [11], [12], [13], [14], [15], (ii) HDC models"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 18.86,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "offer an intuitive and human-interpretable model [16], (iii) it"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 20.22,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "offers a complete computational paradigm that can be applied"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 21.58,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to cognitive as well as learning problems [17], [18], [19], and"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 22.94,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "(iv) it provides strong robustness to noise – a key strength for"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 24.3,
+            "w": 15.45,
+            "h": 1.26,
+            "text": "IoT systems [20], [21]."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 25.79,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "Existing HDC algorithms are supporting single-pass train-"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 27.15,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ing, where learning can perform in by single time looking"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 28.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "at each training data points [22], [8]. Although this approach"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 29.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "enables fast and real-time learning from a stream of data, it"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 31.23,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "provides very weak classiﬁcation accuracy. For example, for"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 32.54,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "face recognition [23], single-pass training can result in ∼70%"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 33.94,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "classiﬁcation accuracy, which is 25% lower than state-of-the-"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 35.3,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "art algorithms. To address this issue, prior work introduced"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 36.64,
+            "w": 41.02,
+            "h": 1.28,
+            "text": "the idea of HDC iterative training, called retraining [8], [24]."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 38.02,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Although retraining boosts HDC classiﬁcation accuracy to a"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 39.38,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "similar level as the state-of-the-art, it removes advantages that"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 40.74,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the HDC single-pass model provides. For example, to support"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 42.09,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "retraining, devices require to use large off-chip memory to"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 43.45,
+            "w": 17.22,
+            "h": 1.26,
+            "text": "store all training samples."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 44.95,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "We observe that the main limitation of the HDC single-pass"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 46.31,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training is coming from a naive data accumulating to generate"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 47.67,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "each class hypervector. This causes forgetting and saturation"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 49.02,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "in each class hypervector, where the pattern of common data"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 50.35,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "dominates each class. In this paper, we propose OnlineHD, an"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 51.74,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "adaptive HDC training framework for accurate, efﬁcient, and"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 53.07,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "robust learning. OnlineHD supports single-pass training while"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 54.46,
+            "w": 35.9,
+            "h": 1.26,
+            "text": "ensuring accuracy comparable to the retrained model."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 56.33,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "• During single-pass training, OnlineHD identiﬁes common"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "x": 52.46,
+            "y": 57.72,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "patterns in each class hypervector and eliminates model"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "x": 52.46,
+            "y": 59.05,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "saturation. For each data point, OnlineHD updates the model"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "x": 52.46,
+            "y": 60.44,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "depending on how similar is a data point to the existing"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 4,
+            "x": 52.46,
+            "y": 61.76,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "model. For data points with high similarity, OnlineHD gives"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 5,
+            "x": 52.46,
+            "y": 63.15,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "very small weights to them during the model update, while"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 6,
+            "x": 52.46,
+            "y": 64.51,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "dissimilar data points get higher weight depending on how"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 7,
+            "x": 52.46,
+            "y": 65.84,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "far they are to the current model. OnlineHD adaptive training"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 8,
+            "x": 52.46,
+            "y": 67.23,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "provides comparable accuracy to the retrained model while"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 9,
+            "x": 52.46,
+            "y": 68.59,
+            "w": 35.66,
+            "h": 1.26,
+            "text": "getting all beneﬁts that a single-pass model provides."
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 69.92,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "• OnlineHD framework also supports highly-accurate and"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "x": 52.46,
+            "y": 71.27,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "efﬁcient iterative training. OnlineHD starts training from"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 2,
+            "x": 52.46,
+            "y": 72.66,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "a well-developed single-pass model, and in each iteration,"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 3,
+            "x": 52.46,
+            "y": 74.02,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "it adaptively updates the model based on the distance of"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 4,
+            "x": 52.46,
+            "y": 75.35,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "each data to the model. OnlineHD adaptive update ensures"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 5,
+            "x": 52.46,
+            "y": 76.74,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "high classiﬁcation accuracy as well as fast converge, which"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 6,
+            "x": 52.46,
+            "y": 78.05,
+            "w": 39.54,
+            "h": 1.3,
+            "text": "is up to 29.6× faster than state-of-the-art retraining ap-"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 7,
+            "x": 52.46,
+            "y": 79.45,
+            "w": 12.35,
+            "h": 1.26,
+            "text": "proaches [24], [8]."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 80.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "• We study the impact of different data representation on"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "x": 52.46,
+            "y": 82.14,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "OnlineHD robustness to possible noise in the hardware. We"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 2,
+            "x": 52.46,
+            "y": 83.5,
+            "w": 39.54,
+            "h": 1.29,
+            "text": "show OnlineHD provides maximum robustness when storing"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 3,
+            "x": 52.46,
+            "y": 84.89,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "information as holographic distribution of patterns in high-"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 4,
+            "x": 52.46,
+            "y": 86.25,
+            "w": 39.54,
+            "h": 1.26,
+            "text": "dimensional space, when failures on a dimension will not"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 5,
+            "x": 52.46,
+            "y": 87.61,
+            "w": 20.53,
+            "h": 1.26,
+            "text": "result in losing the entire data."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 89.48,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "We evaluate OnlineHD efﬁciency on a wide range of"
+          }
+        ]
+      },
+      {
+        "pageNumber": 2,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 20.14,
+            "y": 7.55,
+            "w": 1.17,
+            "h": 0.96,
+            "text": "hD"
+          },
+          {
+            "idx": 1,
+            "x": 24.57,
+            "y": 7.58,
+            "w": 1.07,
+            "h": 0.96,
+            "text": "h2"
+          },
+          {
+            "idx": 2,
+            "x": 21.23,
+            "y": 6.44,
+            "w": 6.63,
+            "h": 2.11,
+            "text": "h1 Encoded Data",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 3,
+            "x": 19.98,
+            "y": 10.26,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 4,
+            "x": 24.37,
+            "y": 10.25,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 5,
+            "x": 19.94,
+            "y": 11.73,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 6,
+            "x": 24.32,
+            "y": 11.72,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 7,
+            "x": 19.91,
+            "y": 13.91,
+            "w": 1.55,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 8,
+            "x": 24.3,
+            "y": 13.91,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 9,
+            "x": 26.41,
+            "y": 10.24,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 10,
+            "x": 26.36,
+            "y": 11.71,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 11,
+            "x": 26.34,
+            "y": 13.9,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 12,
+            "x": 29.02,
+            "y": 10.2,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "idx": 13,
+            "x": 29.02,
+            "y": 11.73,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "idx": 14,
+            "x": 29.03,
+            "y": 13.96,
+            "w": 1.06,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "idx": 15,
+            "x": 31.02,
+            "y": 11.71,
+            "w": 1.24,
+            "h": 1.76,
+            "text": "Max"
+          },
+          {
+            "idx": 16,
+            "x": 8.7,
+            "y": 7.5,
+            "w": 2.6,
+            "h": 1.83,
+            "text": "Test Data"
+          },
+          {
+            "idx": 17,
+            "x": 8.75,
+            "y": 11.59,
+            "w": 2.92,
+            "h": 0.96,
+            "text": "Train"
+          },
+          {
+            "idx": 18,
+            "x": 8.85,
+            "y": 12.46,
+            "w": 2.45,
+            "h": 0.96,
+            "text": "Data"
+          },
+          {
+            "idx": 19,
+            "x": 15.68,
+            "y": 9.67,
+            "w": 1.24,
+            "h": 4.67,
+            "text": "Single-Pass"
+          },
+          {
+            "idx": 20,
+            "x": 16.8,
+            "y": 10.47,
+            "w": 1.24,
+            "h": 3.27,
+            "text": "Training"
+          },
+          {
+            "idx": 21,
+            "x": 12.98,
+            "y": 8.86,
+            "w": 1.24,
+            "h": 3.66,
+            "text": "Encoding"
+          },
+          {
+            "idx": 22,
+            "x": 15.15,
+            "y": 17.66,
+            "w": 12.06,
+            "h": 1.06,
+            "text": "(a) HDC Classification"
+          },
+          {
+            "idx": 23,
+            "x": 24.59,
+            "y": 8.78,
+            "w": 4.94,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "idx": 24,
+            "x": 20.4,
+            "y": 14.99,
+            "w": 6.94,
+            "h": 0.89,
+            "text": "Trained Model"
+          },
+          {
+            "idx": 25,
+            "x": 10.96,
+            "y": 16.4,
+            "w": 5.36,
+            "h": 0.96,
+            "text": "Retraining"
+          },
+          {
+            "idx": 26,
+            "x": 37.2,
+            "y": 11.64,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 27,
+            "x": 41.59,
+            "y": 11.63,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 28,
+            "x": 37.16,
+            "y": 13.11,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 29,
+            "x": 41.55,
+            "y": 13.1,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 30,
+            "x": 37.14,
+            "y": 15.29,
+            "w": 1.55,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 31,
+            "x": 41.52,
+            "y": 15.29,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 32,
+            "x": 43.63,
+            "y": 11.62,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 33,
+            "x": 43.59,
+            "y": 13.09,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 34,
+            "x": 43.56,
+            "y": 15.28,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 35,
+            "x": 34.45,
+            "y": 11.84,
+            "w": 1.24,
+            "h": 3.28,
+            "text": "Selector"
+          },
+          {
+            "idx": 36,
+            "x": 37.29,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.96,
+            "text": "hD"
+          },
+          {
+            "idx": 37,
+            "x": 41.72,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.96,
+            "text": "h2"
+          },
+          {
+            "idx": 38,
+            "x": 37.93,
+            "y": 6.32,
+            "w": 7.09,
+            "h": 2.03,
+            "text": "h1 Encoded Data",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 39,
+            "x": 33.84,
+            "y": 7.41,
+            "w": 2.26,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "idx": 40,
+            "x": 37.32,
+            "y": 9.01,
+            "w": 7.62,
+            "h": 1.59,
+            "text": "+ + +"
+          },
+          {
+            "idx": 41,
+            "x": 47.71,
+            "y": 8.87,
+            "w": 1.15,
+            "h": 5.27,
+            "text": "Model Update"
+          },
+          {
+            "idx": 42,
+            "x": 35.53,
+            "y": 17.46,
+            "w": 13.44,
+            "h": 1.06,
+            "text": "(b) Single-pass Training"
+          },
+          {
+            "idx": 43,
+            "x": 12.14,
+            "y": 19.01,
+            "w": 32.75,
+            "h": 1.01,
+            "text": "Fig. 1. (a) HDC classiﬁcation steps, (b) single-pass training."
+          },
+          {
+            "idx": 44,
+            "x": 8.0,
+            "y": 21.07,
+            "w": 41.02,
+            "h": 14.87,
+            "text": "classiﬁcation problems. Our evaluation shows that OnlineHD provides, on average, 12.1% higher classiﬁcation accuracy as compared to the state-of-the-art HDC-based algorithm [22], [24] during single-pass training. OnlineHD also provides better accuracy than the HDC-based algorithms using iterative learn- ing while converging with 13.1× lower number of iterations. In terms of efﬁciency, OnlineHD provides 3.5× and 6.9× (3.7× and 5.8×) faster and more efﬁcient training than state- of-the-art DNN (HDC) algorithms. In addition, OnlineHD data representation enables 8.5× higher robustness to hardware error as compared to DNN. Our code is available open-source1.",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 45,
+            "x": 8.0,
+            "y": 36.89,
+            "w": 41.02,
+            "h": 4.37,
+            "text": "II. HYPER-DIMENSIONAL CLASSIFICATION Figure 1 shows an overview of Hyper-Dimensional classi- ﬁcation (HDC).",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 46,
+            "x": 8.0,
+            "y": 41.35,
+            "w": 41.02,
+            "h": 21.44,
+            "text": "Encoding: The ﬁrst step in HDC is to map each data points into high-dimensional space. The mapping procedure is often referred to as encoding (shown in Figure 1). HDC uses different encoding methods depending on data types [22], [25], [24]. The encoded data should satisfy the common- sense principle: data points different from each other in the original space should also be different in the HDC space. For example, if a data point is entirely different from another, the corresponding hypervectors should be orthogonal in the HDC space. Assume an input vector (an image, voice, etc.) in original space⃗F = {f1, f2, · · · , fn} and F ∈Rn. The encoding module maps this vector into high-dimensional vector, H ∈{0, 1}D, where D >> n. The following equation shows an encoding method that maps input vector into high- dimensional space [8]:⃗H = PDiv−1",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 47,
+            "x": 8.0,
+            "y": 60.62,
+            "w": 41.02,
+            "h": 7.19,
+            "text": "k=0 |fk|∈F ·⃗Bk , where⃗Bks are randomly chosen hence orthogonal bipolar base hypervec- tors of dimension D ≃10k to retain the spatial or temporal location of features in an input. That is,⃗Bk ∈{−1, +1}D and δ(⃗Bk1,⃗Bk2) ≃0, where δ denotes the cosine similarity"
+          },
+          {
+            "idx": 48,
+            "x": 8.0,
+            "y": 67.74,
+            "w": 41.02,
+            "h": 17.78,
+            "text": "Single-pass Training: To ﬁnd the universal property for training dataset, the trainer module linearly combines hyper- vectors belonging to each class, i.e., adding the hypervectors to create a single hypervector for each class. Once combining all hypervectors, we treat per-class accumulated hypervectors, called class hypervectors, as the learned model. Figure 1b shows HDC functionality during single-pass training. Assum- ing a problem with k classes, the model represents using: M = {⃗C1,⃗C2, · · · ,⃗Ck}. For example, after generating all encoding hypervector of inputs belonging to class/label l, the class hypervector⃗Cl can be obtained by bundling (adding) all Hls. Assuming there are J inputs having label l:⃗Cl = PJ",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 49,
+            "x": 45.51,
+            "y": 83.22,
+            "w": 3.26,
+            "h": 1.77,
+            "text": "j⃗Hl"
+          },
+          {
+            "idx": 50,
+            "x": 8.0,
+            "y": 84.01,
+            "w": 41.02,
+            "h": 3.42,
+            "text": "j Inference: checks the similarity of each encoded test data with the class hypervector in two steps. The ﬁrst step encodes",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 51,
+            "x": 10.36,
+            "y": 89.53,
+            "w": 18.64,
+            "h": 1.17,
+            "text": "1https://gitlab.com/biaslab/onlinehd"
+          },
+          {
+            "idx": 52,
+            "x": 50.98,
+            "y": 6.48,
+            "w": 41.02,
+            "h": 5.59,
+            "text": "the input (the same encoding used for training) to produce a query hypervector⃗H. Then, as Figure 1 shows, we compute the similarity (δ) of⃗H and all class hypervectors. Query data gets the label of the class with the highest similarity.",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 53,
+            "x": 50.98,
+            "y": 12.15,
+            "w": 41.02,
+            "h": 13.5,
+            "text": "Retraining: HDC classiﬁcation using single-pass train- ing provides poor classiﬁcation accuracy. Recently, several work [8], [24] showed the necessity of using iterative training, called retraining, in order to improve HDC classiﬁcation accuracy (shown in Figure 1). Retraining can boost the HDC model’s accuracy by discarding the mispredicted queries from corresponding mispredicted classes and adding them to the right class. The retraining continues for multiple iterations until the classiﬁcation accuracy (over validation data) has small changes during the last few iterations.",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 54,
+            "x": 50.98,
+            "y": 25.73,
+            "w": 41.02,
+            "h": 8.05,
+            "text": "HDC retraining involves large number of iterations to converge. Each iteration is computationally expensive as it requires both associative search and model update. In this paper, our goal is to design a novel HDC training algorithm which can provide classiﬁcation accuracy of iterative and training efﬁciency of single-pass training at the same time.",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 55,
+            "x": 50.98,
+            "y": 34.64,
+            "w": 41.02,
+            "h": 27.45,
+            "text": "III. ONLINEHD ADAPTIVE LEARNING In HDC classiﬁcation, the single-pass model does not well represent the entire dataset. The naive hypervector addition (explained in Section II) results in saturation of class hy- pervectors by data points with the most common patterns. This saturation hides the information of non-common patterns stored in class hypervectors. For example, consider cat and dog classiﬁcation problem. HDC training crates two hyper- vectors; one representing cat and one for dog. Lets assume training data consists of 80% of cat with similar encoded patterns. This common pattern will dominate the cat class and vanishes the pattern of non-common pattern in the class hypervector. Due to model saturation, data points with non- common patterns are likely to miss-classiﬁed by the model. This retraining gives higher weight to data with a non-common pattern to have a higher contribution to the ﬁnal model. In other words, the retraining is equivalent to giving higher weight to non-common inputs in each class hypervector. In this paper, we explore the opportunity of giving weights to each data point during single-pass training.",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          },
+          {
+            "idx": 56,
+            "x": 50.98,
+            "y": 62.91,
+            "w": 23.21,
+            "h": 1.26,
+            "text": "A. OnlineHD Single-Pass Training"
+          },
+          {
+            "idx": 57,
+            "x": 50.98,
+            "y": 64.65,
+            "w": 41.02,
+            "h": 20.31,
+            "text": "We propose OnlineHD, an adaptive training framework for efﬁcient and accurate HDC learning. OnlineHD identiﬁes common patterns during training and eliminates the saturation of the class hypervectors during single-pass training. Instead of naively combining all encoded data, our approach adds each encoded data to class hypervectors depending on how much new information the pattern adds to class hypervectors. If a data point already exists in a class hypervector, OnlineHD will add no or a tiny portion of data to the model to eliminate hypervector saturation. If the prediction matches the expected output, no update will be made to avoid overﬁtting. Math- ematically, OnlineHD adaptive learning is equivalent to the retraining phase, as it provides a higher chance and weight to non-common patterns to represent on the ﬁnal model. This advantage comes without paying the cost of iterative training.",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ.",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)"
+          },
+          {
+            "idx": 58,
+            "x": 50.98,
+            "y": 85.01,
+            "w": 41.02,
+            "h": 5.94,
+            "text": "Figure 2a shows OnlineHD functionality during adaptive initial training. Let’s assume⃗H as a new training data point. OnlineHD computes the cosine similarity of⃗H with all class hypervectors. We compute similarity of a data point with⃗Ci as:",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine.",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 20.14,
+            "y": 7.55,
+            "w": 1.17,
+            "h": 0.96,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 24.57,
+            "y": 7.58,
+            "w": 1.07,
+            "h": 0.96,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 26.68,
+            "y": 7.59,
+            "w": 1.18,
+            "h": 0.96,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "x": 21.23,
+            "y": 6.44,
+            "w": 6.54,
+            "h": 0.89,
+            "text": "Encoded Data"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 19.98,
+            "y": 10.26,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 24.37,
+            "y": 10.25,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 19.94,
+            "y": 11.73,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 24.32,
+            "y": 11.72,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 19.91,
+            "y": 13.91,
+            "w": 1.55,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 24.3,
+            "y": 13.91,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 26.41,
+            "y": 10.24,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 26.36,
+            "y": 11.71,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 26.34,
+            "y": 13.9,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 29.02,
+            "y": 10.2,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 29.02,
+            "y": 11.73,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 29.03,
+            "y": 13.96,
+            "w": 1.06,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "x": 31.02,
+            "y": 11.71,
+            "w": 1.24,
+            "h": 1.76,
+            "text": "Max"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "x": 8.83,
+            "y": 7.5,
+            "w": 2.46,
+            "h": 0.96,
+            "text": "Test"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "x": 8.7,
+            "y": 8.37,
+            "w": 2.45,
+            "h": 0.96,
+            "text": "Data"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "x": 8.75,
+            "y": 11.59,
+            "w": 2.92,
+            "h": 0.96,
+            "text": "Train"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "x": 8.85,
+            "y": 12.46,
+            "w": 2.45,
+            "h": 0.96,
+            "text": "Data"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "x": 15.68,
+            "y": 9.67,
+            "w": 1.24,
+            "h": 4.67,
+            "text": "Single-Pass"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "x": 16.8,
+            "y": 10.47,
+            "w": 1.24,
+            "h": 3.27,
+            "text": "Training"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "x": 12.98,
+            "y": 8.86,
+            "w": 1.24,
+            "h": 3.66,
+            "text": "Encoding"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "x": 15.15,
+            "y": 17.66,
+            "w": 12.06,
+            "h": 1.06,
+            "text": "(a) HDC Classification"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "x": 24.59,
+            "y": 8.78,
+            "w": 4.94,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "x": 20.4,
+            "y": 14.99,
+            "w": 6.94,
+            "h": 0.89,
+            "text": "Trained Model"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "x": 10.96,
+            "y": 16.4,
+            "w": 5.36,
+            "h": 0.96,
+            "text": "Retraining"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "x": 37.2,
+            "y": 11.64,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "x": 41.59,
+            "y": 11.63,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "x": 37.16,
+            "y": 13.11,
+            "w": 1.59,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "x": 41.55,
+            "y": 13.1,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "x": 37.14,
+            "y": 15.29,
+            "w": 1.55,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "x": 41.52,
+            "y": 15.29,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "x": 43.63,
+            "y": 11.62,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "x": 43.59,
+            "y": 13.09,
+            "w": 1.49,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "x": 43.56,
+            "y": 15.28,
+            "w": 1.45,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "x": 34.45,
+            "y": 11.84,
+            "w": 1.24,
+            "h": 3.28,
+            "text": "Selector"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "x": 37.29,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.96,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "x": 41.72,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.96,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "x": 43.83,
+            "y": 7.39,
+            "w": 1.18,
+            "h": 0.96,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 1,
+            "x": 37.93,
+            "y": 6.32,
+            "w": 6.55,
+            "h": 0.89,
+            "text": "Encoded Data"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "x": 33.84,
+            "y": 7.41,
+            "w": 2.26,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "x": 37.32,
+            "y": 9.01,
+            "w": 1.02,
+            "h": 1.59,
+            "text": "+"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 1,
+            "x": 41.67,
+            "y": 9.01,
+            "w": 3.26,
+            "h": 1.59,
+            "text": "+ +"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "x": 47.71,
+            "y": 8.87,
+            "w": 1.15,
+            "h": 5.27,
+            "text": "Model Update"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "x": 35.53,
+            "y": 17.46,
+            "w": 13.44,
+            "h": 1.06,
+            "text": "(b) Single-pass Training"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "x": 12.14,
+            "y": 19.01,
+            "w": 32.75,
+            "h": 1.01,
+            "text": "Fig. 1. (a) HDC classiﬁcation steps, (b) single-pass training."
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 21.07,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "classiﬁcation problems. Our evaluation shows that OnlineHD"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 22.46,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "provides, on average, 12.1% higher classiﬁcation accuracy as"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 23.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "compared to the state-of-the-art HDC-based algorithm [22],"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 25.14,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "[24] during single-pass training. OnlineHD also provides better"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 26.53,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "accuracy than the HDC-based algorithms using iterative learn-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 27.85,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "ing while converging with 13.1× lower number of iterations."
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 29.2,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "In terms of efﬁciency, OnlineHD provides 3.5× and 6.9×"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 30.56,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "(3.7× and 5.8×) faster and more efﬁcient training than state-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 31.94,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "of-the-art DNN (HDC) algorithms. In addition, OnlineHD data"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 33.28,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "representation enables 8.5× higher robustness to hardware"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 34.51,
+            "w": 41.02,
+            "h": 1.43,
+            "text": "error as compared to DNN. Our code is available open-source1."
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "x": 13.41,
+            "y": 36.89,
+            "w": 30.2,
+            "h": 1.26,
+            "text": "II. HYPER-DIMENSIONAL CLASSIFICATION"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 1,
+            "x": 9.63,
+            "y": 38.65,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "Figure 1 shows an overview of Hyper-Dimensional classi-"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 40.0,
+            "w": 10.38,
+            "h": 1.26,
+            "text": "ﬁcation (HDC)."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 41.35,
+            "w": 7.15,
+            "h": 1.26,
+            "text": "Encoding:"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 1,
+            "x": 18.48,
+            "y": 41.36,
+            "w": 30.54,
+            "h": 1.26,
+            "text": "The ﬁrst step in HDC is to map each data"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 42.72,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "points into high-dimensional space. The mapping procedure"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 44.06,
+            "w": 41.02,
+            "h": 1.28,
+            "text": "is often referred to as encoding (shown in Figure 1). HDC"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 45.44,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "uses different encoding methods depending on data types [22],"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 46.8,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "[25], [24]. The encoded data should satisfy the common-"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 48.16,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "sense principle: data points different from each other in the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 49.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "original space should also be different in the HDC space. For"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 50.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "example, if a data point is entirely different from another,"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 52.23,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the corresponding hypervectors should be orthogonal in the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 53.59,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "HDC space. Assume an input vector (an image, voice, etc.)"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 55.05,
+            "w": 13.81,
+            "h": 1.29,
+            "text": "in original space⃗F"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 12,
+            "x": 23.17,
+            "y": 55.03,
+            "w": 19.59,
+            "h": 1.38,
+            "text": "= {f1, f2, · · · , fn} and F"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 13,
+            "x": 44.13,
+            "y": 54.89,
+            "w": 4.89,
+            "h": 1.45,
+            "text": "∈Rn."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 56.44,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "The encoding module maps this vector into high-dimensional"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 57.6,
+            "w": 41.02,
+            "h": 1.45,
+            "text": "vector, H ∈{0, 1}D, where D >> n. The following equation"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 59.15,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "shows an encoding method that maps input vector into high-"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 60.28,
+            "w": 25.01,
+            "h": 2.51,
+            "text": "dimensional space [8]:⃗H = PDiv−1"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "x": 29.19,
+            "y": 61.3,
+            "w": 2.37,
+            "h": 0.88,
+            "text": "k=0"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 1,
+            "x": 33.36,
+            "y": 60.62,
+            "w": 15.66,
+            "h": 1.49,
+            "text": "|fk|∈F ·⃗Bk , where⃗Bks"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 62.02,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are randomly chosen hence orthogonal bipolar base hypervec-"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 63.33,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "tors of dimension D ≃10k to retain the spatial or temporal"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 64.41,
+            "w": 41.02,
+            "h": 1.86,
+            "text": "location of features in an input. That is,⃗Bk ∈{−1, +1}D and"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 66.35,
+            "w": 36.67,
+            "h": 1.45,
+            "text": "δ(⃗Bk1,⃗Bk2) ≃0, where δ denotes the cosine similarity"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 67.74,
+            "w": 15.09,
+            "h": 1.26,
+            "text": "Single-pass Training:"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 1,
+            "x": 26.13,
+            "y": 67.76,
+            "w": 22.9,
+            "h": 1.26,
+            "text": "To ﬁnd the universal property for"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 69.11,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training dataset, the trainer module linearly combines hyper-"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 70.47,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "vectors belonging to each class, i.e., adding the hypervectors"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 71.83,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to create a single hypervector for each class. Once combining"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 73.19,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "all hypervectors, we treat per-class accumulated hypervectors,"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 74.53,
+            "w": 41.02,
+            "h": 1.28,
+            "text": "called class hypervectors, as the learned model. Figure 1b"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 75.91,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "shows HDC functionality during single-pass training. Assum-"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 77.24,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "ing a problem with k classes, the model represents using:"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 78.71,
+            "w": 41.02,
+            "h": 1.38,
+            "text": "M = {⃗C1,⃗C2, · · · ,⃗Ck}. For example, after generating all"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 80.08,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "encoding hypervector of inputs belonging to class/label l, the"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 81.35,
+            "w": 41.02,
+            "h": 1.62,
+            "text": "class hypervector⃗Cl can be obtained by bundling (adding) all"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 83.0,
+            "w": 38.4,
+            "h": 2.53,
+            "text": "Hls. Assuming there are J inputs having label l:⃗Cl = PJ"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "x": 45.51,
+            "y": 83.22,
+            "w": 3.26,
+            "h": 1.77,
+            "text": "j⃗Hl"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "x": 48.34,
+            "y": 84.01,
+            "w": 0.54,
+            "h": 0.88,
+            "text": "j"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 1,
+            "x": 9.63,
+            "y": 84.8,
+            "w": 39.4,
+            "h": 1.27,
+            "text": "Inference: checks the similarity of each encoded test data"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 86.17,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with the class hypervector in two steps. The ﬁrst step encodes"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "x": 10.36,
+            "y": 89.53,
+            "w": 18.64,
+            "h": 1.17,
+            "text": "1https://gitlab.com/biaslab/onlinehd"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 6.48,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the input (the same encoding used for training) to produce a"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 7.93,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "query hypervector⃗H. Then, as Figure 1 shows, we compute"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 9.42,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "the similarity (δ) of⃗H and all class hypervectors. Query data"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 10.82,
+            "w": 35.54,
+            "h": 1.26,
+            "text": "gets the label of the class with the highest similarity."
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 12.15,
+            "w": 39.39,
+            "h": 1.27,
+            "text": "Retraining: HDC classiﬁcation using single-pass train-"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 13.52,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ing provides poor classiﬁcation accuracy. Recently, several"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 14.88,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "work [8], [24] showed the necessity of using iterative training,"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 16.24,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "called retraining, in order to improve HDC classiﬁcation"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 17.6,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "accuracy (shown in Figure 1). Retraining can boost the HDC"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 18.96,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "model’s accuracy by discarding the mispredicted queries from"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 20.31,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "corresponding mispredicted classes and adding them to the"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 21.67,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "right class. The retraining continues for multiple iterations"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 23.03,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "until the classiﬁcation accuracy (over validation data) has"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 24.39,
+            "w": 29.56,
+            "h": 1.26,
+            "text": "small changes during the last few iterations."
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 25.73,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "HDC retraining involves large number of iterations to"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 27.09,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "converge. Each iteration is computationally expensive as it"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 28.45,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "requires both associative search and model update. In this"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 29.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "paper, our goal is to design a novel HDC training algorithm"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 31.17,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "which can provide classiﬁcation accuracy of iterative and"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 32.52,
+            "w": 39.44,
+            "h": 1.26,
+            "text": "training efﬁciency of single-pass training at the same time."
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "x": 58.08,
+            "y": 34.64,
+            "w": 26.82,
+            "h": 1.26,
+            "text": "III. ONLINEHD ADAPTIVE LEARNING"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 1,
+            "x": 52.6,
+            "y": 36.37,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "In HDC classiﬁcation, the single-pass model does not well"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 37.73,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "represent the entire dataset. The naive hypervector addition"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 39.09,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "(explained in Section II) results in saturation of class hy-"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 40.45,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "pervectors by data points with the most common patterns."
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 41.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "This saturation hides the information of non-common patterns"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 43.1,
+            "w": 41.02,
+            "h": 1.32,
+            "text": "stored in class hypervectors. For example, consider cat and"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 44.46,
+            "w": 41.02,
+            "h": 1.32,
+            "text": "dog classiﬁcation problem. HDC training crates two hyper-"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 45.82,
+            "w": 41.02,
+            "h": 1.32,
+            "text": "vectors; one representing cat and one for dog. Lets assume"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 47.18,
+            "w": 41.02,
+            "h": 1.32,
+            "text": "training data consists of 80% of cat with similar encoded"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 48.54,
+            "w": 41.02,
+            "h": 1.32,
+            "text": "patterns. This common pattern will dominate the cat class"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 49.96,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and vanishes the pattern of non-common pattern in the class"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 51.32,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector. Due to model saturation, data points with non-"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 52.68,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "common patterns are likely to miss-classiﬁed by the model."
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 54.04,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "This retraining gives higher weight to data with a non-common"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 15,
+            "x": 50.98,
+            "y": 55.39,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "pattern to have a higher contribution to the ﬁnal model. In"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 16,
+            "x": 50.98,
+            "y": 56.75,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "other words, the retraining is equivalent to giving higher"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 17,
+            "x": 50.98,
+            "y": 58.11,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "weight to non-common inputs in each class hypervector. In"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 18,
+            "x": 50.98,
+            "y": 59.47,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "this paper, we explore the opportunity of giving weights to"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 19,
+            "x": 50.98,
+            "y": 60.83,
+            "w": 28.85,
+            "h": 1.26,
+            "text": "each data point during single-pass training."
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 62.91,
+            "w": 23.21,
+            "h": 1.26,
+            "text": "A. OnlineHD Single-Pass Training"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 64.65,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "We propose OnlineHD, an adaptive training framework"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 66.01,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "for efﬁcient and accurate HDC learning. OnlineHD identiﬁes"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 67.39,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "common patterns during training and eliminates the saturation"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 68.75,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of the class hypervectors during single-pass training. Instead"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 70.11,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of naively combining all encoded data, our approach adds each"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 71.47,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "encoded data to class hypervectors depending on how much"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 72.83,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "new information the pattern adds to class hypervectors. If a"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 74.16,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "data point already exists in a class hypervector, OnlineHD will"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 75.55,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "add no or a tiny portion of data to the model to eliminate"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 76.9,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector saturation. If the prediction matches the expected"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 78.26,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "output, no update will be made to avoid overﬁtting. Math-"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 79.59,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "ematically, OnlineHD adaptive learning is equivalent to the"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 80.98,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "retraining phase, as it provides a higher chance and weight"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 82.34,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to non-common patterns to represent on the ﬁnal model. This"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 83.7,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "advantage comes without paying the cost of iterative training."
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 85.01,
+            "w": 39.4,
+            "h": 1.29,
+            "text": "Figure 2a shows OnlineHD functionality during adaptive"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 86.48,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "initial training. Let’s assume⃗H as a new training data point."
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 87.97,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "OnlineHD computes the cosine similarity of⃗H with all class"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 89.46,
+            "w": 41.02,
+            "h": 1.49,
+            "text": "hypervectors. We compute similarity of a data point with⃗Ci as:"
+          }
+        ]
+      },
+      {
+        "pageNumber": 3,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 11.98,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "idx": 1,
+            "x": 16.39,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "idx": 2,
+            "x": 13.54,
+            "y": 6.28,
+            "w": 6.13,
+            "h": 2.06,
+            "text": "h1 Query Data"
+          },
+          {
+            "idx": 3,
+            "x": 11.82,
+            "y": 10.46,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 4,
+            "x": 16.19,
+            "y": 10.45,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 5,
+            "x": 11.78,
+            "y": 11.86,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 6,
+            "x": 16.15,
+            "y": 11.85,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 7,
+            "x": 11.76,
+            "y": 13.94,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 8,
+            "x": 16.13,
+            "y": 13.93,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 9,
+            "x": 18.22,
+            "y": 10.44,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 10,
+            "x": 18.18,
+            "y": 11.84,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 11,
+            "x": 18.16,
+            "y": 13.92,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 12,
+            "x": 20.83,
+            "y": 11.86,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "idx": 13,
+            "x": 16.42,
+            "y": 8.51,
+            "w": 4.92,
+            "h": 0.95,
+            "text": "Similarity"
+          },
+          {
+            "idx": 14,
+            "x": 9.11,
+            "y": 10.58,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "idx": 15,
+            "x": 8.54,
+            "y": 7.41,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "idx": 16,
+            "x": 24.25,
+            "y": 10.64,
+            "w": 1.3,
+            "h": 3.31,
+            "text": "(1-δ2)×H"
+          },
+          {
+            "idx": 17,
+            "x": 17.19,
+            "y": 16.27,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "idx": 18,
+            "x": 25.96,
+            "y": 10.4,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "idx": 19,
+            "x": 32.19,
+            "y": 7.43,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "idx": 20,
+            "x": 36.6,
+            "y": 7.46,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "idx": 21,
+            "x": 33.75,
+            "y": 6.38,
+            "w": 6.13,
+            "h": 2.06,
+            "text": "h1 Query Data"
+          },
+          {
+            "idx": 22,
+            "x": 32.03,
+            "y": 10.55,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 23,
+            "x": 36.4,
+            "y": 10.55,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 24,
+            "x": 31.99,
+            "y": 11.95,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 25,
+            "x": 36.36,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 26,
+            "x": 31.97,
+            "y": 14.03,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 27,
+            "x": 36.34,
+            "y": 14.03,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 28,
+            "x": 38.44,
+            "y": 10.54,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 29,
+            "x": 38.39,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 30,
+            "x": 38.37,
+            "y": 14.02,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 31,
+            "x": 41.04,
+            "y": 10.5,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "idx": 32,
+            "x": 41.04,
+            "y": 11.96,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "idx": 33,
+            "x": 41.05,
+            "y": 14.08,
+            "w": 1.05,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "idx": 34,
+            "x": 36.63,
+            "y": 8.6,
+            "w": 4.92,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "idx": 35,
+            "x": 29.32,
+            "y": 10.68,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "idx": 36,
+            "x": 28.75,
+            "y": 7.5,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "idx": 37,
+            "x": 46.23,
+            "y": 10.57,
+            "w": 1.3,
+            "h": 3.64,
+            "text": "(δ2-δk)×H"
+          },
+          {
+            "idx": 38,
+            "x": 37.4,
+            "y": 16.36,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "idx": 39,
+            "x": 47.93,
+            "y": 10.34,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "idx": 40,
+            "x": 43.4,
+            "y": 10.49,
+            "w": 1.15,
+            "h": 4.57,
+            "text": "δmax=Label?"
+          },
+          {
+            "idx": 41,
+            "x": 20.95,
+            "y": 10.36,
+            "w": 0.83,
+            "h": 1.05,
+            "text": "A"
+          },
+          {
+            "idx": 42,
+            "x": 25.79,
+            "y": 14.73,
+            "w": 0.77,
+            "h": 1.05,
+            "text": "B"
+          },
+          {
+            "idx": 43,
+            "x": 40.37,
+            "y": 12.91,
+            "w": 0.72,
+            "h": 1.05,
+            "text": "C"
+          },
+          {
+            "idx": 44,
+            "x": 43.51,
+            "y": 9.04,
+            "w": 0.86,
+            "h": 1.05,
+            "text": "D"
+          },
+          {
+            "idx": 45,
+            "x": 47.82,
+            "y": 14.7,
+            "w": 0.67,
+            "h": 1.05,
+            "text": "E"
+          },
+          {
+            "idx": 46,
+            "x": 11.16,
+            "y": 17.53,
+            "w": 33.99,
+            "h": 0.99,
+            "text": "(a) Adaptive Initial Training (b) Adaptive Retaining"
+          },
+          {
+            "idx": 47,
+            "x": 11.98,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "idx": 48,
+            "x": 16.39,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "idx": 49,
+            "x": 13.54,
+            "y": 6.28,
+            "w": 6.13,
+            "h": 2.06,
+            "text": "h1 Query Data"
+          },
+          {
+            "idx": 50,
+            "x": 11.82,
+            "y": 10.46,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 51,
+            "x": 16.19,
+            "y": 10.45,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 52,
+            "x": 11.78,
+            "y": 11.86,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 53,
+            "x": 16.15,
+            "y": 11.85,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 54,
+            "x": 11.76,
+            "y": 13.94,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 55,
+            "x": 16.13,
+            "y": 13.93,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 56,
+            "x": 18.22,
+            "y": 10.44,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 57,
+            "x": 18.18,
+            "y": 11.84,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 58,
+            "x": 18.16,
+            "y": 13.92,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 59,
+            "x": 20.83,
+            "y": 11.86,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "idx": 60,
+            "x": 16.42,
+            "y": 8.51,
+            "w": 4.92,
+            "h": 0.95,
+            "text": "Similarity"
+          },
+          {
+            "idx": 61,
+            "x": 9.11,
+            "y": 10.58,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "idx": 62,
+            "x": 8.54,
+            "y": 7.41,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "idx": 63,
+            "x": 24.25,
+            "y": 10.64,
+            "w": 1.3,
+            "h": 3.31,
+            "text": "(1-δ2)×H"
+          },
+          {
+            "idx": 64,
+            "x": 17.19,
+            "y": 16.27,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "idx": 65,
+            "x": 25.96,
+            "y": 10.4,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "idx": 66,
+            "x": 32.19,
+            "y": 7.43,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "idx": 67,
+            "x": 36.6,
+            "y": 7.46,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "idx": 68,
+            "x": 33.75,
+            "y": 6.38,
+            "w": 6.13,
+            "h": 2.06,
+            "text": "h1 Query Data"
+          },
+          {
+            "idx": 69,
+            "x": 32.03,
+            "y": 10.55,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "idx": 70,
+            "x": 36.4,
+            "y": 10.55,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "idx": 71,
+            "x": 31.99,
+            "y": 11.95,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "idx": 72,
+            "x": 36.36,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "idx": 73,
+            "x": 31.97,
+            "y": 14.03,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "idx": 74,
+            "x": 36.34,
+            "y": 14.03,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "idx": 75,
+            "x": 38.44,
+            "y": 10.54,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "idx": 76,
+            "x": 38.39,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "idx": 77,
+            "x": 38.37,
+            "y": 14.02,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "idx": 78,
+            "x": 41.04,
+            "y": 10.5,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "idx": 79,
+            "x": 41.04,
+            "y": 11.96,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "idx": 80,
+            "x": 41.05,
+            "y": 14.08,
+            "w": 1.05,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "idx": 81,
+            "x": 36.63,
+            "y": 8.6,
+            "w": 4.92,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "idx": 82,
+            "x": 29.32,
+            "y": 10.68,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "idx": 83,
+            "x": 28.75,
+            "y": 7.5,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "idx": 84,
+            "x": 46.23,
+            "y": 10.57,
+            "w": 1.3,
+            "h": 3.64,
+            "text": "(δ2-δk)×H"
+          },
+          {
+            "idx": 85,
+            "x": 37.4,
+            "y": 16.36,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "idx": 86,
+            "x": 47.93,
+            "y": 10.34,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "idx": 87,
+            "x": 43.4,
+            "y": 10.49,
+            "w": 1.15,
+            "h": 4.57,
+            "text": "δmax=Label?"
+          },
+          {
+            "idx": 88,
+            "x": 20.95,
+            "y": 10.36,
+            "w": 0.83,
+            "h": 1.05,
+            "text": "A"
+          },
+          {
+            "idx": 89,
+            "x": 25.79,
+            "y": 14.73,
+            "w": 0.77,
+            "h": 1.05,
+            "text": "B"
+          },
+          {
+            "idx": 90,
+            "x": 40.37,
+            "y": 12.91,
+            "w": 0.72,
+            "h": 1.05,
+            "text": "C"
+          },
+          {
+            "idx": 91,
+            "x": 43.51,
+            "y": 9.04,
+            "w": 0.86,
+            "h": 1.05,
+            "text": "D"
+          },
+          {
+            "idx": 92,
+            "x": 47.82,
+            "y": 14.7,
+            "w": 0.67,
+            "h": 1.05,
+            "text": "E"
+          },
+          {
+            "idx": 93,
+            "x": 8.96,
+            "y": 17.53,
+            "w": 39.1,
+            "h": 2.4,
+            "text": "(a) Adaptive Initial Training (b) Adaptive Retaining Fig. 2. (a) OnlineHD single-pass training, (b) adaptive iterative training.",
+            "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+            "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp.",
+            "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG"
+          },
+          {
+            "idx": 94,
+            "x": 8.0,
+            "y": 20.77,
+            "w": 12.33,
+            "h": 1.51,
+            "text": "δ(⃗H,⃗Cl) = H·⃗Cl"
+          },
+          {
+            "idx": 95,
+            "x": 8.0,
+            "y": 20.69,
+            "w": 41.02,
+            "h": 12.06,
+            "text": "∥⃗H∥·∥⃗Cl∥where⃗H ·⃗Cl is a dot product between a query and class hypervector (• A ). The δ value shows the similarity of a data point to its class hypervector. Instead of naively adding data point to the model, OnlineHD updates the model based on the δ similarity. For example, if an input data has label l, and the most similar class was label l′, the model updates as follows (• B ). Cl ←⃗Cl + η (1 −δl) ×⃗H",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021.",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)"
+          },
+          {
+            "idx": 96,
+            "x": 19.18,
+            "y": 33.22,
+            "w": 18.65,
+            "h": 1.44,
+            "text": "Cl′ ←⃗Cl′ −η (1 −δl′) ×⃗H"
+          },
+          {
+            "idx": 97,
+            "x": 47.13,
+            "y": 32.23,
+            "w": 1.9,
+            "h": 1.26,
+            "text": "(1)"
+          },
+          {
+            "idx": 98,
+            "x": 8.0,
+            "y": 35.5,
+            "w": 41.02,
+            "h": 17.59,
+            "text": "where η is a learning rate. A large δl indicates that the input is a common data point which is already exist in the model. Therefore, our update adds a very small portion of encoded query to model to eliminate model saturation (1 −δl ≃0). However, small δl means that the query has new pattern which does not exist in the model. Thus, the model is updated with a larger factor (1 −δl ≃1). Figure 3 shows OnlineHD clas- siﬁcation accuracy during single-pass training. Our evaluation indicates that OnlineHD learns a much more accurate model as compared to the baseline in the ﬁrst training iteration. OnlineHD advantage comes from its adaptive learning that bolds the impact of all data points in the model, regardless of their frequency and dominance in the model.",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021.",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)"
+          },
+          {
+            "idx": 99,
+            "x": 8.0,
+            "y": 54.14,
+            "w": 21.6,
+            "h": 1.26,
+            "text": "B. OnlineHD Iterative Learning",
+            "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+            "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp.",
+            "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG"
+          },
+          {
+            "idx": 100,
+            "x": 8.0,
+            "y": 55.97,
+            "w": 41.02,
+            "h": 29.05,
+            "text": "Although single-pass training is suitable for fast and ultra- efﬁcient learning, embedded devices may have enough re- sources to perform more accurate learning tasks. OnlineHD supports retraining to enhance the quality of the model. Instead of starting to retrain from a naive initial model, OnlineHD retraining starts from the initial adaptive model (explained in Section III-A). OnlineHD initial model already considered the weight of each input data during single-pass training. There- fore, OnlineHD retraining starts from a well-trained initial model with relatively high classiﬁcation accuracy. This enables OnlineHD to retrain the model with a much lower number of iterations, resulting in fast convergence. Figure 2b shows OnlineHD functionality during adaptive retraining. OnlineHD follows a similar learning procedure as initial training. For each training data point, say H, OnlineHD checks the similar- ity of data with all class hypervectors in the model (• C ) and updates the model for each miss-prediction (• D ). Retraining examines if the model correctly returns the label l for an encoded query⃗H. If the model mispredicts it as label l′, the model updates as follows (• E ). Cl ←⃗Cl + η (1 −δl) ×⃗H",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021.",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)"
+          },
+          {
+            "idx": 101,
+            "x": 19.18,
+            "y": 85.49,
+            "w": 18.65,
+            "h": 1.44,
+            "text": "Cl′ ←⃗Cl′ −η (1 −δl′) ×⃗H"
+          },
+          {
+            "idx": 102,
+            "x": 47.13,
+            "y": 84.51,
+            "w": 1.9,
+            "h": 1.26,
+            "text": "(2)"
+          },
+          {
+            "idx": 103,
+            "x": 8.0,
+            "y": 88.06,
+            "w": 41.02,
+            "h": 2.71,
+            "text": "where δl = δ(H,⃗Cl) and δl′ = δ(H,⃗Cl′) are the similarity of data with correct and miss-predicted classes, respectively. This"
+          },
+          {
+            "idx": 104,
+            "x": 51.2,
+            "y": 8.2,
+            "w": 1.24,
+            "h": 5.11,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 105,
+            "x": 72.03,
+            "y": 7.9,
+            "w": 1.24,
+            "h": 5.12,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 106,
+            "x": 61.17,
+            "y": 14.51,
+            "w": 4.58,
+            "h": 0.96,
+            "text": "Iterations"
+          },
+          {
+            "idx": 107,
+            "x": 62.31,
+            "y": 15.58,
+            "w": 1.56,
+            "h": 1.1,
+            "text": "(a)"
+          },
+          {
+            "idx": 108,
+            "x": 63.59,
+            "y": 11.63,
+            "w": 3.92,
+            "h": 0.79,
+            "text": "Accurate"
+          },
+          {
+            "idx": 109,
+            "x": 62.96,
+            "y": 12.48,
+            "w": 2.74,
+            "h": 0.79,
+            "text": "Single"
+          },
+          {
+            "idx": 110,
+            "x": 65.7,
+            "y": 12.48,
+            "w": 0.3,
+            "h": 0.79,
+            "text": "-"
+          },
+          {
+            "idx": 111,
+            "x": 66.0,
+            "y": 12.48,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "Pass"
+          },
+          {
+            "idx": 112,
+            "x": 59.29,
+            "y": 6.66,
+            "w": 8.8,
+            "h": 0.79,
+            "text": "Faster Convergence"
+          },
+          {
+            "idx": 113,
+            "x": 84.51,
+            "y": 8.59,
+            "w": 3.92,
+            "h": 0.79,
+            "text": "Accurate"
+          },
+          {
+            "idx": 114,
+            "x": 82.67,
+            "y": 9.44,
+            "w": 7.63,
+            "h": 0.79,
+            "text": "Iterative Learning"
+          },
+          {
+            "idx": 115,
+            "x": 81.2,
+            "y": 14.58,
+            "w": 4.58,
+            "h": 0.96,
+            "text": "Iterations"
+          },
+          {
+            "idx": 116,
+            "x": 77.5,
+            "y": 6.68,
+            "w": 5.61,
+            "h": 0.72,
+            "text": "Our Approach"
+          },
+          {
+            "idx": 117,
+            "x": 85.88,
+            "y": 6.7,
+            "w": 4.9,
+            "h": 0.72,
+            "text": "Baseline HD"
+          },
+          {
+            "idx": 118,
+            "x": 50.98,
+            "y": 15.62,
+            "w": 41.02,
+            "h": 3.25,
+            "text": "(b) Fig. 3. OnlineHD and baseline accuracy during retraining iterations: (a) speech recognition, (b) activity recognition."
+          },
+          {
+            "idx": 119,
+            "x": 50.98,
+            "y": 19.99,
+            "w": 41.02,
+            "h": 20.28,
+            "text": "ensures that we update the model based on how far a train data point is miss-classiﬁed with the current model. In case of of a very far miss-prediction, δl′ ≫0, OnlineHD retraining makes a major changes on the mode. While in case of marginal miss- prediction, δl′ ≃0, the update makes smaller changes on the model. We also provide separate coefﬁcients for the true and miss-predicted labels, allowing OnlineHD to update each class hypervector independently. Figure 3 shows the classiﬁcation accuracy of OnlineHD and the baseline HDC during different retraining iterations. Our evaluation indicates that OnlineHD starts learning from higher accuracy using initial adaptive learning. In addition, OnlineHD achieves maximum accuracy with a lower number of iterations as compared to the baseline. Our adaptive retraining also enables HDC to provides higher ﬁnal accuracy as compared to the baseline HDC algorithm.",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021.",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)"
+          },
+          {
+            "idx": 120,
+            "x": 50.98,
+            "y": 41.36,
+            "w": 41.02,
+            "h": 24.85,
+            "text": "IV. ONLINEHD ROBUSTNESS AND EFFICIENCY The technological and fabrication issues in highly scaled technology nodes add a signiﬁcant amount of noise to both memory and computing units [26], [27]. In addition, embedded devices are often powered based on unreliable battery sources. All these issues result in adding an extra computational error, which degrades the quality of learning. Unfortunately, the existing ML algorithms have very low robustness to noise in hardware. Deep neural networks (DNNs), as the state-of-the- art machine learning algorithms, have very high sensitivity to noise in hardware, especially during training. Earlier work showed that, without enough bit precision, the model training is likely to diverge or provide low accuracy [28] In DNNs, weights represent using ﬁxed-point or ﬂoating-point value. An error bit on the exponents or Most Signiﬁcant Bits (MSBs) results in a major change in the weight value. This makes a traditional ﬂoating point or ﬁxed point representation vulner- able and sensitive to an error on the hardware.",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021.",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)"
+          },
+          {
+            "idx": 121,
+            "x": 50.98,
+            "y": 67.28,
+            "w": 20.72,
+            "h": 1.26,
+            "text": "A. Hypervector Representation"
+          },
+          {
+            "idx": 122,
+            "x": 50.98,
+            "y": 69.08,
+            "w": 41.02,
+            "h": 18.95,
+            "text": "One of the main advantages of OnlineHD is its high robustness to noise and failure. In OnlineHD, hypervectors are random and holographic with i.i.d. components. Each hypervector stores the information across all its components so that no component is more responsible for storing any piece of information than another. This makes a hypervector robust against errors in its components. OnlineHD efﬁciency and robustness depend on two parameters: (i) the hypervec- tor dimensionality that determines the hypervector capacity and the level of redundancy, and (ii) the precision of each hypervector element. Increasing dimensionality or precision of elements results in improving the classiﬁcation accuracy. However, increasing dimensional results in an efﬁciency issue, while high precision representation reduces the robustness.",
+            "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+            "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp.",
+            "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG"
+          },
+          {
+            "idx": 123,
+            "x": 50.98,
+            "y": 88.12,
+            "w": 41.02,
+            "h": 2.65,
+            "text": "In OnlineHD, the encoding module represents original data as a pattern of vectors in high-dimensional space. The goal",
+            "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+            "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp.",
+            "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 11.98,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 16.39,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 18.49,
+            "y": 7.39,
+            "w": 1.18,
+            "h": 0.95,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "x": 13.54,
+            "y": 6.28,
+            "w": 5.41,
+            "h": 0.89,
+            "text": "Query Data"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 11.82,
+            "y": 10.46,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 16.19,
+            "y": 10.45,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 11.78,
+            "y": 11.86,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 16.15,
+            "y": 11.85,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 11.76,
+            "y": 13.94,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 16.13,
+            "y": 13.93,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 18.22,
+            "y": 10.44,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 18.18,
+            "y": 11.84,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 18.16,
+            "y": 13.92,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 20.83,
+            "y": 11.86,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 16.42,
+            "y": 8.51,
+            "w": 4.92,
+            "h": 0.95,
+            "text": "Similarity"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 9.11,
+            "y": 10.58,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "x": 8.54,
+            "y": 7.41,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "x": 24.25,
+            "y": 10.64,
+            "w": 1.3,
+            "h": 3.31,
+            "text": "(1-δ2)×H"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "x": 17.19,
+            "y": 16.27,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "x": 25.96,
+            "y": 10.4,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "x": 32.19,
+            "y": 7.43,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "x": 36.6,
+            "y": 7.46,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "x": 38.7,
+            "y": 7.48,
+            "w": 1.18,
+            "h": 0.96,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "x": 33.75,
+            "y": 6.38,
+            "w": 5.43,
+            "h": 0.89,
+            "text": "Query Data"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "x": 32.03,
+            "y": 10.55,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "x": 36.4,
+            "y": 10.55,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "x": 31.99,
+            "y": 11.95,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "x": 36.36,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "x": 31.97,
+            "y": 14.03,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "x": 36.34,
+            "y": 14.03,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "x": 38.44,
+            "y": 10.54,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "x": 38.39,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "x": 38.37,
+            "y": 14.02,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "x": 41.04,
+            "y": 10.5,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "x": 41.04,
+            "y": 11.96,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "x": 41.05,
+            "y": 14.08,
+            "w": 1.05,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "x": 36.63,
+            "y": 8.6,
+            "w": 4.92,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "x": 29.32,
+            "y": 10.68,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "x": 28.75,
+            "y": 7.5,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "x": 46.23,
+            "y": 10.57,
+            "w": 1.3,
+            "h": 3.64,
+            "text": "(δ2-δk)×H"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "x": 37.4,
+            "y": 16.36,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "x": 47.93,
+            "y": 10.34,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "x": 43.4,
+            "y": 10.49,
+            "w": 1.15,
+            "h": 4.57,
+            "text": "δmax=Label?"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "x": 20.95,
+            "y": 10.36,
+            "w": 0.83,
+            "h": 1.05,
+            "text": "A"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "x": 25.79,
+            "y": 14.73,
+            "w": 0.77,
+            "h": 1.05,
+            "text": "B"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "x": 40.37,
+            "y": 12.91,
+            "w": 0.72,
+            "h": 1.05,
+            "text": "C"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "x": 43.51,
+            "y": 9.04,
+            "w": 0.86,
+            "h": 1.05,
+            "text": "D"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "x": 47.82,
+            "y": 14.7,
+            "w": 0.67,
+            "h": 1.05,
+            "text": "E"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "x": 11.16,
+            "y": 17.57,
+            "w": 14.09,
+            "h": 0.95,
+            "text": "(a) Adaptive Initial Training"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 1,
+            "x": 33.57,
+            "y": 17.53,
+            "w": 11.58,
+            "h": 0.95,
+            "text": "(b) Adaptive Retaining"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "x": 11.98,
+            "y": 7.34,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "x": 16.39,
+            "y": 7.37,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "x": 18.49,
+            "y": 7.39,
+            "w": 1.18,
+            "h": 0.95,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 1,
+            "x": 13.54,
+            "y": 6.28,
+            "w": 5.41,
+            "h": 0.89,
+            "text": "Query Data"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "x": 11.82,
+            "y": 10.46,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "x": 16.19,
+            "y": 10.45,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "x": 11.78,
+            "y": 11.86,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "x": 16.15,
+            "y": 11.85,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "x": 11.76,
+            "y": 13.94,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "x": 16.13,
+            "y": 13.93,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "x": 18.22,
+            "y": 10.44,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "x": 18.18,
+            "y": 11.84,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "x": 18.16,
+            "y": 13.92,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 0,
+            "x": 20.83,
+            "y": 11.86,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 0,
+            "x": 16.42,
+            "y": 8.51,
+            "w": 4.92,
+            "h": 0.95,
+            "text": "Similarity"
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 0,
+            "x": 9.11,
+            "y": 10.58,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 0,
+            "x": 8.54,
+            "y": 7.41,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 0,
+            "x": 24.25,
+            "y": 10.64,
+            "w": 1.3,
+            "h": 3.31,
+            "text": "(1-δ2)×H"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 0,
+            "x": 17.19,
+            "y": 16.27,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 0,
+            "x": 25.96,
+            "y": 10.4,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 0,
+            "x": 32.19,
+            "y": 7.43,
+            "w": 1.17,
+            "h": 0.95,
+            "text": "hD"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 0,
+            "x": 36.6,
+            "y": 7.46,
+            "w": 1.07,
+            "h": 0.95,
+            "text": "h2"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 0,
+            "x": 38.7,
+            "y": 7.48,
+            "w": 1.18,
+            "h": 0.96,
+            "text": "h1"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 1,
+            "x": 33.75,
+            "y": 6.38,
+            "w": 5.43,
+            "h": 0.89,
+            "text": "Query Data"
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 0,
+            "x": 32.03,
+            "y": 10.55,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C1D"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 0,
+            "x": 36.4,
+            "y": 10.55,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C12"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 0,
+            "x": 31.99,
+            "y": 11.95,
+            "w": 1.58,
+            "h": 1.01,
+            "text": "C2D"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 0,
+            "x": 36.36,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C22"
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 0,
+            "x": 31.97,
+            "y": 14.03,
+            "w": 1.54,
+            "h": 1.01,
+            "text": "CkD"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 0,
+            "x": 36.34,
+            "y": 14.03,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck2"
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 0,
+            "x": 38.44,
+            "y": 10.54,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C11"
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 0,
+            "x": 38.39,
+            "y": 11.94,
+            "w": 1.48,
+            "h": 1.01,
+            "text": "C21"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 0,
+            "x": 38.37,
+            "y": 14.02,
+            "w": 1.44,
+            "h": 1.01,
+            "text": "Ck1"
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 0,
+            "x": 41.04,
+            "y": 10.5,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ1"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 0,
+            "x": 41.04,
+            "y": 11.96,
+            "w": 1.08,
+            "h": 1.01,
+            "text": "δ2"
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 0,
+            "x": 41.05,
+            "y": 14.08,
+            "w": 1.05,
+            "h": 1.01,
+            "text": "δk"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 0,
+            "x": 36.63,
+            "y": 8.6,
+            "w": 4.92,
+            "h": 0.96,
+            "text": "Similarity"
+          },
+          {
+            "blockIdx": 82,
+            "lineIdx": 0,
+            "x": 29.32,
+            "y": 10.68,
+            "w": 1.23,
+            "h": 3.27,
+            "text": "Selector"
+          },
+          {
+            "blockIdx": 83,
+            "lineIdx": 0,
+            "x": 28.75,
+            "y": 7.5,
+            "w": 2.25,
+            "h": 0.79,
+            "text": "Label"
+          },
+          {
+            "blockIdx": 84,
+            "lineIdx": 0,
+            "x": 46.23,
+            "y": 10.57,
+            "w": 1.3,
+            "h": 3.64,
+            "text": "(δ2-δk)×H"
+          },
+          {
+            "blockIdx": 85,
+            "lineIdx": 0,
+            "x": 37.4,
+            "y": 16.36,
+            "w": 6.79,
+            "h": 0.89,
+            "text": "Model Update"
+          },
+          {
+            "blockIdx": 86,
+            "lineIdx": 0,
+            "x": 47.93,
+            "y": 10.34,
+            "w": 1.15,
+            "h": 4.1,
+            "text": "Confidence"
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 0,
+            "x": 43.4,
+            "y": 10.49,
+            "w": 1.15,
+            "h": 4.57,
+            "text": "δmax=Label?"
+          },
+          {
+            "blockIdx": 88,
+            "lineIdx": 0,
+            "x": 20.95,
+            "y": 10.36,
+            "w": 0.83,
+            "h": 1.05,
+            "text": "A"
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 0,
+            "x": 25.79,
+            "y": 14.73,
+            "w": 0.77,
+            "h": 1.05,
+            "text": "B"
+          },
+          {
+            "blockIdx": 90,
+            "lineIdx": 0,
+            "x": 40.37,
+            "y": 12.91,
+            "w": 0.72,
+            "h": 1.05,
+            "text": "C"
+          },
+          {
+            "blockIdx": 91,
+            "lineIdx": 0,
+            "x": 43.51,
+            "y": 9.04,
+            "w": 0.86,
+            "h": 1.05,
+            "text": "D"
+          },
+          {
+            "blockIdx": 92,
+            "lineIdx": 0,
+            "x": 47.82,
+            "y": 14.7,
+            "w": 0.67,
+            "h": 1.05,
+            "text": "E"
+          },
+          {
+            "blockIdx": 93,
+            "lineIdx": 0,
+            "x": 11.16,
+            "y": 17.57,
+            "w": 14.09,
+            "h": 0.95,
+            "text": "(a) Adaptive Initial Training"
+          },
+          {
+            "blockIdx": 93,
+            "lineIdx": 1,
+            "x": 33.57,
+            "y": 17.53,
+            "w": 11.58,
+            "h": 0.95,
+            "text": "(b) Adaptive Retaining"
+          },
+          {
+            "blockIdx": 93,
+            "lineIdx": 2,
+            "x": 8.96,
+            "y": 18.92,
+            "w": 39.1,
+            "h": 1.01,
+            "text": "Fig. 2. (a) OnlineHD single-pass training, (b) adaptive iterative training."
+          },
+          {
+            "blockIdx": 94,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 20.95,
+            "w": 7.51,
+            "h": 1.33,
+            "text": "δ(⃗H,⃗Cl) ="
+          },
+          {
+            "blockIdx": 94,
+            "lineIdx": 1,
+            "x": 17.67,
+            "y": 20.77,
+            "w": 2.66,
+            "h": 0.94,
+            "text": "H·⃗Cl"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 0,
+            "x": 16.34,
+            "y": 20.69,
+            "w": 32.68,
+            "h": 2.21,
+            "text": "∥⃗H∥·∥⃗Cl∥where⃗H ·⃗Cl is a dot product between"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 21.84,
+            "w": 23.68,
+            "h": 2.89,
+            "text": "a query and class hypervector (•"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 2,
+            "x": 30.22,
+            "y": 22.82,
+            "w": 18.8,
+            "h": 1.29,
+            "text": "A ). The δ value shows the"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 24.2,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "similarity of a data point to its class hypervector. Instead of"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 25.53,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "naively adding data point to the model, OnlineHD updates the"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 26.89,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "model based on the δ similarity. For example, if an input data"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 28.08,
+            "w": 41.02,
+            "h": 1.46,
+            "text": "has label l, and the most similar class was label l′, the model"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 28.63,
+            "w": 15.3,
+            "h": 2.89,
+            "text": "updates as follows (•"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 8,
+            "x": 21.81,
+            "y": 29.64,
+            "w": 2.44,
+            "h": 1.26,
+            "text": "B )."
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 9,
+            "x": 19.62,
+            "y": 31.28,
+            "w": 17.33,
+            "h": 1.46,
+            "text": "Cl ←⃗Cl + η (1 −δl) ×⃗H"
+          },
+          {
+            "blockIdx": 96,
+            "lineIdx": 0,
+            "x": 19.18,
+            "y": 33.22,
+            "w": 18.65,
+            "h": 1.44,
+            "text": "Cl′ ←⃗Cl′ −η (1 −δl′) ×⃗H"
+          },
+          {
+            "blockIdx": 97,
+            "lineIdx": 0,
+            "x": 47.13,
+            "y": 32.23,
+            "w": 1.9,
+            "h": 1.26,
+            "text": "(1)"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 35.5,
+            "w": 41.02,
+            "h": 1.48,
+            "text": "where η is a learning rate. A large δl indicates that the input"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 36.89,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "is a common data point which is already exist in the model."
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 38.25,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Therefore, our update adds a very small portion of encoded"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 39.56,
+            "w": 41.02,
+            "h": 1.45,
+            "text": "query to model to eliminate model saturation (1 −δl ≃0)."
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 40.94,
+            "w": 41.02,
+            "h": 1.48,
+            "text": "However, small δl means that the query has new pattern which"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 42.33,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "does not exist in the model. Thus, the model is updated with"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 43.64,
+            "w": 41.02,
+            "h": 1.45,
+            "text": "a larger factor (1 −δl ≃1). Figure 3 shows OnlineHD clas-"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 45.04,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "siﬁcation accuracy during single-pass training. Our evaluation"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 46.37,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "indicates that OnlineHD learns a much more accurate model"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 47.76,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "as compared to the baseline in the ﬁrst training iteration."
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 49.09,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD advantage comes from its adaptive learning that"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 50.48,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bolds the impact of all data points in the model, regardless of"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 51.84,
+            "w": 30.11,
+            "h": 1.26,
+            "text": "their frequency and dominance in the model."
+          },
+          {
+            "blockIdx": 99,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 54.14,
+            "w": 21.6,
+            "h": 1.26,
+            "text": "B. OnlineHD Iterative Learning"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 55.97,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "Although single-pass training is suitable for fast and ultra-"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 57.33,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "efﬁcient learning, embedded devices may have enough re-"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 58.66,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "sources to perform more accurate learning tasks. OnlineHD"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 60.04,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "supports retraining to enhance the quality of the model. Instead"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 61.37,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "of starting to retrain from a naive initial model, OnlineHD"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 62.76,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "retraining starts from the initial adaptive model (explained in"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 64.09,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "Section III-A). OnlineHD initial model already considered the"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 65.48,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "weight of each input data during single-pass training. There-"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 66.81,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "fore, OnlineHD retraining starts from a well-trained initial"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 68.19,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "model with relatively high classiﬁcation accuracy. This enables"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 69.52,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD to retrain the model with a much lower number"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 70.91,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of iterations, resulting in fast convergence. Figure 2b shows"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 72.24,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD functionality during adaptive retraining. OnlineHD"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 73.63,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "follows a similar learning procedure as initial training. For"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 74.96,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "each training data point, say H, OnlineHD checks the similar-"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 75.34,
+            "w": 37.54,
+            "h": 2.89,
+            "text": "ity of data with all class hypervectors in the model (•"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 16,
+            "x": 44.06,
+            "y": 76.35,
+            "w": 4.96,
+            "h": 1.26,
+            "text": "C ) and"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 76.7,
+            "w": 32.52,
+            "h": 2.89,
+            "text": "updates the model for each miss-prediction (•"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 18,
+            "x": 39.0,
+            "y": 77.7,
+            "w": 10.02,
+            "h": 1.26,
+            "text": "D ). Retraining"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 19,
+            "x": 8.0,
+            "y": 79.03,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "examines if the model correctly returns the label l for an"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 20,
+            "x": 8.0,
+            "y": 80.35,
+            "w": 41.02,
+            "h": 1.46,
+            "text": "encoded query⃗H. If the model mispredicts it as label l′, the"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 21,
+            "x": 8.0,
+            "y": 80.91,
+            "w": 19.93,
+            "h": 2.89,
+            "text": "model updates as follows (•"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 22,
+            "x": 26.46,
+            "y": 81.91,
+            "w": 2.43,
+            "h": 1.26,
+            "text": "E )."
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 23,
+            "x": 20.5,
+            "y": 83.55,
+            "w": 17.33,
+            "h": 1.46,
+            "text": "Cl ←⃗Cl + η (1 −δl) ×⃗H"
+          },
+          {
+            "blockIdx": 101,
+            "lineIdx": 0,
+            "x": 19.18,
+            "y": 85.49,
+            "w": 18.65,
+            "h": 1.44,
+            "text": "Cl′ ←⃗Cl′ −η (1 −δl′) ×⃗H"
+          },
+          {
+            "blockIdx": 102,
+            "lineIdx": 0,
+            "x": 47.13,
+            "y": 84.51,
+            "w": 1.9,
+            "h": 1.26,
+            "text": "(2)"
+          },
+          {
+            "blockIdx": 103,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 88.06,
+            "w": 41.02,
+            "h": 1.51,
+            "text": "where δl = δ(H,⃗Cl) and δl′ = δ(H,⃗Cl′) are the similarity of"
+          },
+          {
+            "blockIdx": 103,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 89.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "data with correct and miss-predicted classes, respectively. This"
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 0,
+            "x": 51.2,
+            "y": 8.2,
+            "w": 1.24,
+            "h": 5.11,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 0,
+            "x": 72.03,
+            "y": 7.9,
+            "w": 1.24,
+            "h": 5.12,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 106,
+            "lineIdx": 0,
+            "x": 61.17,
+            "y": 14.51,
+            "w": 4.58,
+            "h": 0.96,
+            "text": "Iterations"
+          },
+          {
+            "blockIdx": 107,
+            "lineIdx": 0,
+            "x": 62.31,
+            "y": 15.58,
+            "w": 1.56,
+            "h": 1.1,
+            "text": "(a)"
+          },
+          {
+            "blockIdx": 108,
+            "lineIdx": 0,
+            "x": 63.59,
+            "y": 11.63,
+            "w": 3.92,
+            "h": 0.79,
+            "text": "Accurate"
+          },
+          {
+            "blockIdx": 109,
+            "lineIdx": 0,
+            "x": 62.96,
+            "y": 12.48,
+            "w": 2.74,
+            "h": 0.79,
+            "text": "Single"
+          },
+          {
+            "blockIdx": 110,
+            "lineIdx": 0,
+            "x": 65.7,
+            "y": 12.48,
+            "w": 0.3,
+            "h": 0.79,
+            "text": "-"
+          },
+          {
+            "blockIdx": 111,
+            "lineIdx": 0,
+            "x": 66.0,
+            "y": 12.48,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "Pass"
+          },
+          {
+            "blockIdx": 112,
+            "lineIdx": 0,
+            "x": 59.29,
+            "y": 6.66,
+            "w": 8.8,
+            "h": 0.79,
+            "text": "Faster Convergence"
+          },
+          {
+            "blockIdx": 113,
+            "lineIdx": 0,
+            "x": 84.51,
+            "y": 8.59,
+            "w": 3.92,
+            "h": 0.79,
+            "text": "Accurate"
+          },
+          {
+            "blockIdx": 114,
+            "lineIdx": 0,
+            "x": 82.67,
+            "y": 9.44,
+            "w": 7.63,
+            "h": 0.79,
+            "text": "Iterative Learning"
+          },
+          {
+            "blockIdx": 115,
+            "lineIdx": 0,
+            "x": 81.2,
+            "y": 14.58,
+            "w": 4.58,
+            "h": 0.96,
+            "text": "Iterations"
+          },
+          {
+            "blockIdx": 116,
+            "lineIdx": 0,
+            "x": 77.5,
+            "y": 6.68,
+            "w": 5.61,
+            "h": 0.72,
+            "text": "Our Approach"
+          },
+          {
+            "blockIdx": 117,
+            "lineIdx": 0,
+            "x": 85.88,
+            "y": 6.7,
+            "w": 4.9,
+            "h": 0.72,
+            "text": "Baseline HD"
+          },
+          {
+            "blockIdx": 118,
+            "lineIdx": 0,
+            "x": 82.74,
+            "y": 15.62,
+            "w": 1.63,
+            "h": 1.1,
+            "text": "(b)"
+          },
+          {
+            "blockIdx": 118,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 16.84,
+            "w": 3.71,
+            "h": 1.01,
+            "text": "Fig. 3."
+          },
+          {
+            "blockIdx": 118,
+            "lineIdx": 2,
+            "x": 56.02,
+            "y": 16.84,
+            "w": 35.98,
+            "h": 1.01,
+            "text": "OnlineHD and baseline accuracy during retraining iterations: (a)"
+          },
+          {
+            "blockIdx": 118,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 17.86,
+            "w": 23.27,
+            "h": 1.01,
+            "text": "speech recognition, (b) activity recognition."
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 19.99,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ensures that we update the model based on how far a train data"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 21.35,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "point is miss-classiﬁed with the current model. In case of of a"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 22.6,
+            "w": 41.02,
+            "h": 1.44,
+            "text": "very far miss-prediction, δl′ ≫0, OnlineHD retraining makes"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 24.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "a major changes on the mode. While in case of marginal miss-"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 25.32,
+            "w": 41.02,
+            "h": 1.44,
+            "text": "prediction, δl′ ≃0, the update makes smaller changes on the"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 26.78,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "model. We also provide separate coefﬁcients for the true and"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 28.11,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "miss-predicted labels, allowing OnlineHD to update each class"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 29.5,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector independently. Figure 3 shows the classiﬁcation"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 30.83,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "accuracy of OnlineHD and the baseline HDC during different"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 32.19,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "retraining iterations. Our evaluation indicates that OnlineHD"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 33.58,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "starts learning from higher accuracy using initial adaptive"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 34.91,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "learning. In addition, OnlineHD achieves maximum accuracy"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 36.29,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with a lower number of iterations as compared to the baseline."
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 37.65,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Our adaptive retraining also enables HDC to provides higher"
+          },
+          {
+            "blockIdx": 119,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 39.01,
+            "w": 39.75,
+            "h": 1.26,
+            "text": "ﬁnal accuracy as compared to the baseline HDC algorithm."
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 0,
+            "x": 55.04,
+            "y": 41.36,
+            "w": 32.89,
+            "h": 1.26,
+            "text": "IV. ONLINEHD ROBUSTNESS AND EFFICIENCY"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 1,
+            "x": 52.6,
+            "y": 43.21,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "The technological and fabrication issues in highly scaled"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 44.57,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "technology nodes add a signiﬁcant amount of noise to both"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 45.93,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "memory and computing units [26], [27]. In addition, embedded"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 47.29,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "devices are often powered based on unreliable battery sources."
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 48.65,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "All these issues result in adding an extra computational error,"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 50.01,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "which degrades the quality of learning. Unfortunately, the"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 51.37,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "existing ML algorithms have very low robustness to noise in"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 52.72,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hardware. Deep neural networks (DNNs), as the state-of-the-"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 54.08,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "art machine learning algorithms, have very high sensitivity"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 55.44,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to noise in hardware, especially during training. Earlier work"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 56.8,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "showed that, without enough bit precision, the model training"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 58.16,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "is likely to diverge or provide low accuracy [28] In DNNs,"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 59.52,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "weights represent using ﬁxed-point or ﬂoating-point value. An"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 60.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "error bit on the exponents or Most Signiﬁcant Bits (MSBs)"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 15,
+            "x": 50.98,
+            "y": 62.23,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "results in a major change in the weight value. This makes a"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 16,
+            "x": 50.98,
+            "y": 63.59,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "traditional ﬂoating point or ﬁxed point representation vulner-"
+          },
+          {
+            "blockIdx": 120,
+            "lineIdx": 17,
+            "x": 50.98,
+            "y": 64.95,
+            "w": 31.28,
+            "h": 1.26,
+            "text": "able and sensitive to an error on the hardware."
+          },
+          {
+            "blockIdx": 121,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 67.28,
+            "w": 20.72,
+            "h": 1.26,
+            "text": "A. Hypervector Representation"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 0,
+            "x": 53.54,
+            "y": 69.08,
+            "w": 38.46,
+            "h": 1.29,
+            "text": "One of the main advantages of OnlineHD is its high"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 70.44,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "robustness to noise and failure. In OnlineHD, hypervectors"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 71.83,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are random and holographic with i.i.d. components. Each"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 73.19,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector stores the information across all its components"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 74.55,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "so that no component is more responsible for storing any"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 75.9,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "piece of information than another. This makes a hypervector"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 77.23,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "robust against errors in its components. OnlineHD efﬁciency"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 78.62,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and robustness depend on two parameters: (i) the hypervec-"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 79.98,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "tor dimensionality that determines the hypervector capacity"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 81.34,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and the level of redundancy, and (ii) the precision of each"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 82.7,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector element. Increasing dimensionality or precision"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 84.06,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of elements results in improving the classiﬁcation accuracy."
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 85.41,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "However, increasing dimensional results in an efﬁciency issue,"
+          },
+          {
+            "blockIdx": 122,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 86.77,
+            "w": 39.33,
+            "h": 1.26,
+            "text": "while high precision representation reduces the robustness."
+          },
+          {
+            "blockIdx": 123,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 88.12,
+            "w": 39.4,
+            "h": 1.29,
+            "text": "In OnlineHD, the encoding module represents original data"
+          },
+          {
+            "blockIdx": 123,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 89.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "as a pattern of vectors in high-dimensional space. The goal"
+          }
+        ]
+      },
+      {
+        "pageNumber": 4,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 30.25,
+            "y": 12.75,
+            "w": 1.03,
+            "h": 0.8,
+            "text": "80"
+          },
+          {
+            "idx": 1,
+            "x": 30.25,
+            "y": 11.36,
+            "w": 1.03,
+            "h": 0.79,
+            "text": "85"
+          },
+          {
+            "idx": 2,
+            "x": 30.25,
+            "y": 9.96,
+            "w": 1.03,
+            "h": 0.79,
+            "text": "90"
+          },
+          {
+            "idx": 3,
+            "x": 30.25,
+            "y": 8.57,
+            "w": 1.03,
+            "h": 0.8,
+            "text": "95"
+          },
+          {
+            "idx": 4,
+            "x": 29.74,
+            "y": 7.18,
+            "w": 1.54,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "idx": 5,
+            "x": 28.69,
+            "y": 8.14,
+            "w": 1.03,
+            "h": 4.49,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 6,
+            "x": 10.23,
+            "y": 12.88,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "60"
+          },
+          {
+            "idx": 7,
+            "x": 10.23,
+            "y": 11.49,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "70"
+          },
+          {
+            "idx": 8,
+            "x": 10.23,
+            "y": 10.1,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "80"
+          },
+          {
+            "idx": 9,
+            "x": 10.23,
+            "y": 8.71,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "90"
+          },
+          {
+            "idx": 10,
+            "x": 9.75,
+            "y": 7.31,
+            "w": 1.44,
+            "h": 0.74,
+            "text": "100"
+          },
+          {
+            "idx": 11,
+            "x": 8.92,
+            "y": 8.4,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 12,
+            "x": 19.17,
+            "y": 10.69,
+            "w": 7.22,
+            "h": 0.74,
+            "text": "Binary Integer"
+          },
+          {
+            "idx": 13,
+            "x": 15.39,
+            "y": 6.7,
+            "w": 8.98,
+            "h": 0.86,
+            "text": "Speech Recognition"
+          },
+          {
+            "idx": 14,
+            "x": 36.44,
+            "y": 6.71,
+            "w": 6.78,
+            "h": 0.86,
+            "text": "Face Detection"
+          },
+          {
+            "idx": 15,
+            "x": 37.26,
+            "y": 11.2,
+            "w": 3.12,
+            "h": 0.76,
+            "text": "Integer"
+          },
+          {
+            "idx": 16,
+            "x": 36.1,
+            "y": 11.97,
+            "w": 5.22,
+            "h": 0.76,
+            "text": "Convergence"
+          },
+          {
+            "idx": 17,
+            "x": 43.25,
+            "y": 11.23,
+            "w": 2.63,
+            "h": 0.76,
+            "text": "Binary"
+          },
+          {
+            "idx": 18,
+            "x": 41.95,
+            "y": 12.0,
+            "w": 5.22,
+            "h": 0.76,
+            "text": "Convergence"
+          },
+          {
+            "idx": 19,
+            "x": 12.47,
+            "y": 14.85,
+            "w": 32.09,
+            "h": 1.01,
+            "text": "Fig. 4. OnlineHD accuracy using binary or integer models.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 20,
+            "x": 16.47,
+            "y": 19.03,
+            "w": 3.07,
+            "h": 0.82,
+            "text": "16-bits"
+          },
+          {
+            "idx": 21,
+            "x": 16.6,
+            "y": 25.93,
+            "w": 2.09,
+            "h": 0.82,
+            "text": "1-bit"
+          },
+          {
+            "idx": 22,
+            "x": 16.68,
+            "y": 24.13,
+            "w": 2.53,
+            "h": 0.82,
+            "text": "4-bits"
+          },
+          {
+            "idx": 23,
+            "x": 16.68,
+            "y": 22.38,
+            "w": 2.53,
+            "h": 0.82,
+            "text": "8-bits"
+          },
+          {
+            "idx": 24,
+            "x": 16.49,
+            "y": 20.63,
+            "w": 3.07,
+            "h": 0.82,
+            "text": "12-bits"
+          },
+          {
+            "idx": 25,
+            "x": 14.17,
+            "y": 16.74,
+            "w": 13.1,
+            "h": 1.96,
+            "text": "Dimensions Full Precision",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 26,
+            "x": 13.86,
+            "y": 26.86,
+            "w": 6.84,
+            "h": 0.8,
+            "text": "Binary Precision"
+          },
+          {
+            "idx": 27,
+            "x": 24.64,
+            "y": 18.88,
+            "w": 2.77,
+            "h": 0.82,
+            "text": "0.5-1k"
+          },
+          {
+            "idx": 28,
+            "x": 24.85,
+            "y": 25.87,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "4-8k"
+          },
+          {
+            "idx": 29,
+            "x": 24.85,
+            "y": 20.64,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "1-3k"
+          },
+          {
+            "idx": 30,
+            "x": 24.85,
+            "y": 22.4,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "2-4k"
+          },
+          {
+            "idx": 31,
+            "x": 24.85,
+            "y": 24.16,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "3-5k"
+          },
+          {
+            "idx": 32,
+            "x": 13.9,
+            "y": 16.6,
+            "w": 28.46,
+            "h": 0.89,
+            "text": "Platforms Robustness Representation"
+          },
+          {
+            "idx": 33,
+            "x": 29.29,
+            "y": 18.02,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "idx": 34,
+            "x": 36.43,
+            "y": 26.51,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "idx": 35,
+            "x": 40.29,
+            "y": 19.71,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "CPU"
+          },
+          {
+            "idx": 36,
+            "x": 36.89,
+            "y": 20.36,
+            "w": 1.29,
+            "h": 4.6,
+            "text": "Parallelism"
+          },
+          {
+            "idx": 37,
+            "x": 29.52,
+            "y": 19.84,
+            "w": 1.29,
+            "h": 5.09,
+            "text": "Redundancy"
+          },
+          {
+            "idx": 38,
+            "x": 36.63,
+            "y": 18.11,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "idx": 39,
+            "x": 29.16,
+            "y": 26.46,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "idx": 40,
+            "x": 32.52,
+            "y": 18.03,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "idx": 41,
+            "x": 32.77,
+            "y": 19.97,
+            "w": 1.29,
+            "h": 4.69,
+            "text": "Robustness"
+          },
+          {
+            "idx": 42,
+            "x": 32.32,
+            "y": 26.36,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "idx": 43,
+            "x": 8.0,
+            "y": 28.3,
+            "w": 41.02,
+            "h": 2.03,
+            "text": "Fig. 5. OnlineHD dimensionality, parallelism, and robustness using different data representations.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 44,
+            "x": 8.0,
+            "y": 31.12,
+            "w": 41.02,
+            "h": 30.59,
+            "text": "of this encoding is to preserve the distance of data points in high-dimensional space. The encoding maps original data, F ∈Rn to D dimensional vectors. The encoded hypervector can be represented using binary (⃗H ∈{0, 1}D) or non- binary values (⃗H ∈RD). OnlineHD training and inference preserve the hypervector representation. Using binary hyper- vector, OnlineHD generates binary class hypervectors and uses Hamming distance as the similarity metric. In contrast, using non-binary representation, OnlineHD training generates a non- binary model and use cosine as a similarity metric. OnlineHD with non-binary hypervector is equivalent to using analog neurons [29], where each dimension gets a high precision value. Figure 4 shows OnlineHD accuracy using binary and integer hypervectors. Our results indicate that OnlineHD with integer elements provides maximum accuracy in much lower dimensionality as compared to using binary hypervector. For example, OnlineHD using 1-bit precision requires D = 6−8K dimensions for maximum accuracy, while OnlineHD using 8- bit precision provides the same accuracy on much lower di- mensionality (D = 2−3K). We explore impact of hypervector representation on OnlineHD robustness and efﬁciency. B. OnlineHD Robustness",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 45,
+            "x": 8.0,
+            "y": 62.31,
+            "w": 41.02,
+            "h": 28.46,
+            "text": "As we explained in Section IV-A, OnlineHD has the option of working with relatively low-dimensional vectors with higher precision elements or high-dimensional binary vectors. This representation affects OnlineHD robustness. In binary representation, an error just ﬂips a dimension from 0 to 1 or 1 to 0. This results in tiny changes in the entire hypervector pattern. In contrast, error in high-precision and low-dimensional representation can have a signiﬁcant impact on OnlineHD robustness. This lower robustness comes from: (i) low dimensionality of OnlineHD that directly translates to less redundancy, thus fewer dimensions can cover up for a possible loss of an element. (ii) Using high precision elements, an error in most signiﬁcant bits can make major changes in the absolute values. This can cause a corrupted dimension to get a huge value, resulting in a signiﬁcant change in the hypervector pattern. Figure 5 shows OnlineHD required dimensionality using different bit precision. The results are average dimen- sions measured over several applications (listed in Section V). Our evaluation shows that increased precision has a direct impact on OnlineHD dimensionality and robustness. Using low precision vectors, OnlineHD requires to use high dimension",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 46,
+            "x": 66.85,
+            "y": 20.64,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "idx": 47,
+            "x": 66.37,
+            "y": 19.46,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "idx": 48,
+            "x": 66.37,
+            "y": 18.28,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "30"
+          },
+          {
+            "idx": 49,
+            "x": 66.37,
+            "y": 17.1,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "45"
+          },
+          {
+            "idx": 50,
+            "x": 66.37,
+            "y": 15.91,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "60"
+          },
+          {
+            "idx": 51,
+            "x": 68.22,
+            "y": 21.44,
+            "w": 8.36,
+            "h": 0.74,
+            "text": "0.1 0.5 1 2 3 4"
+          },
+          {
+            "idx": 52,
+            "x": 65.22,
+            "y": 16.58,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 53,
+            "x": 70.35,
+            "y": 22.34,
+            "w": 4.46,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "idx": 54,
+            "x": 78.88,
+            "y": 20.88,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "idx": 55,
+            "x": 78.4,
+            "y": 19.66,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "idx": 56,
+            "x": 78.4,
+            "y": 18.45,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "30"
+          },
+          {
+            "idx": 57,
+            "x": 78.4,
+            "y": 17.23,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "45"
+          },
+          {
+            "idx": 58,
+            "x": 78.4,
+            "y": 16.02,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "60"
+          },
+          {
+            "idx": 59,
+            "x": 80.26,
+            "y": 21.67,
+            "w": 8.49,
+            "h": 0.75,
+            "text": "0.1 0.5 1 2 3 4"
+          },
+          {
+            "idx": 60,
+            "x": 77.24,
+            "y": 16.75,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 61,
+            "x": 82.45,
+            "y": 22.57,
+            "w": 4.46,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "idx": 62,
+            "x": 54.75,
+            "y": 20.65,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "idx": 63,
+            "x": 54.75,
+            "y": 19.42,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "5"
+          },
+          {
+            "idx": 64,
+            "x": 54.27,
+            "y": 18.18,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "10"
+          },
+          {
+            "idx": 65,
+            "x": 54.27,
+            "y": 16.95,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "idx": 66,
+            "x": 54.27,
+            "y": 15.71,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "20"
+          },
+          {
+            "idx": 67,
+            "x": 56.11,
+            "y": 21.45,
+            "w": 8.21,
+            "h": 0.74,
+            "text": "0.1 0.5 1 2 3 4"
+          },
+          {
+            "idx": 68,
+            "x": 53.12,
+            "y": 16.48,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 69,
+            "x": 58.16,
+            "y": 22.35,
+            "w": 4.48,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "idx": 70,
+            "x": 58.87,
+            "y": 16.5,
+            "w": 2.78,
+            "h": 2.13,
+            "text": "16-bits 8-bits 1-bits"
+          },
+          {
+            "idx": 71,
+            "x": 53.2,
+            "y": 14.45,
+            "w": 33.22,
+            "h": 1.9,
+            "text": "FACE ISOLET UCIHAR b"
+          },
+          {
+            "idx": 72,
+            "x": 56.59,
+            "y": 7.38,
+            "w": 1.44,
+            "h": 5.02,
+            "text": "0 20 40 60 80 100"
+          },
+          {
+            "idx": 73,
+            "x": 55.3,
+            "y": 7.93,
+            "w": 1.1,
+            "h": 5.09,
+            "text": "Dist. Error (%)"
+          },
+          {
+            "idx": 74,
+            "x": 63.04,
+            "y": 6.61,
+            "w": 22.66,
+            "h": 0.74,
+            "text": "1-bit 4-bits 8-bits 16-bits"
+          },
+          {
+            "idx": 75,
+            "x": 68.78,
+            "y": 13.39,
+            "w": 9.33,
+            "h": 0.85,
+            "text": "Random Bit Flip (%)"
+          },
+          {
+            "idx": 76,
+            "x": 53.69,
+            "y": 6.48,
+            "w": 1.06,
+            "h": 1.71,
+            "text": "a"
+          },
+          {
+            "idx": 77,
+            "x": 50.98,
+            "y": 23.26,
+            "w": 41.02,
+            "h": 2.03,
+            "text": "Fig. 6. (a) Error in distance similarity, and (b) sensitivity of OnlineHD accuracy to noise in the hardware.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 78,
+            "x": 50.98,
+            "y": 26.4,
+            "w": 41.02,
+            "h": 2.62,
+            "text": "to provide acceptable accuracy. This translates to providing higher redundancy and higher robustness in OnlineHD.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 79,
+            "x": 50.98,
+            "y": 29.26,
+            "w": 41.02,
+            "h": 24.35,
+            "text": "Figure 6a shows the impact of precision on preserving the distance similarity between the hypervectors in D = 10, 000 dimensions. The results are reported for vectors with different precision and when the hardware platform has different error rates. The error is modeled by randomly ﬂipping arbitrary bits. Our evaluation shows that vectors with low precision have lower sensitivity to noise, meaning that they preserve the similarity. Using high precision vectors, an error has major changes in the patterns and similarity between the vectors. Figure 4b also shows the impact of hardware noise on OnlineHD classiﬁcation accuracy. The results show the quality loss as compared to OnlineHD with no error rate. Our evaluation indicates that OnlineHD quality loss increases with hypervector precision. In terms of robustness, it is more desirable to use vectors in high-dimensional space and low- precision values. Ideally, we can use vectors with binary and high dimensional representations that provide maximum redundancy and lowest sensitivity to noise.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 80,
+            "x": 50.98,
+            "y": 55.06,
+            "w": 30.09,
+            "h": 1.26,
+            "text": "C. OnlineHD Efﬁciency: Hardware Platform"
+          },
+          {
+            "idx": 81,
+            "x": 50.98,
+            "y": 57.32,
+            "w": 41.02,
+            "h": 33.89,
+            "text": "As a light-weight classiﬁer, OnlineHD often runs on em- bedded devices with limited resources and battery. Embedded CPUs and FPGAs are common devices used in IoT sys- tems [30], [14], [13]. These devices have different resources; thus, they are optimized to run different operations and data representations. As we explained, OnlineHD can work with high-dimensional vectors with low precision elements as well as low-dimensional vectors with high precision elements. In terms of efﬁciency, selecting between these two conﬁgurations depends on the underlying hardware platform. Figure 5 shows OnlineHD dimensionality and parallelism during different bit precision. CPUs are traditionally designed to work with integer values, rather than high-dimensional vectors. In other words, CPUs have limited parallelism, meaning that they can process a few dimensions at a time. This makes CPUs inefﬁcient to process long hypervectors. Therefore, CPUs are more efﬁcient, running OnlineHD in low dimensionality with high precision elements. In contrast, FPGAs consist of several Lookup Ta- bles (LUTs) and Flip-Flops that are signiﬁcantly efﬁcient for implementing low precision arithmetic operations. For high- precision computation, FPGA computation relies on limited DSP blocks, which are computationally expensive. Therefore, FPGAs are promising to accelerate OnlineHD with high- dimensional and low precision elements. Section V-C explores OnlineHD on different hardware platforms.",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming.",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 30.25,
+            "y": 12.75,
+            "w": 1.03,
+            "h": 0.8,
+            "text": "80"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 30.25,
+            "y": 11.36,
+            "w": 1.03,
+            "h": 0.79,
+            "text": "85"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 30.25,
+            "y": 9.96,
+            "w": 1.03,
+            "h": 0.79,
+            "text": "90"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 30.25,
+            "y": 8.57,
+            "w": 1.03,
+            "h": 0.8,
+            "text": "95"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 29.74,
+            "y": 7.18,
+            "w": 1.54,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 28.69,
+            "y": 8.14,
+            "w": 1.03,
+            "h": 4.49,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 10.23,
+            "y": 12.88,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "60"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 10.23,
+            "y": 11.49,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "70"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 10.23,
+            "y": 10.1,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "80"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 10.23,
+            "y": 8.71,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "90"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 9.75,
+            "y": 7.31,
+            "w": 1.44,
+            "h": 0.74,
+            "text": "100"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 8.92,
+            "y": 8.4,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 19.17,
+            "y": 10.69,
+            "w": 2.68,
+            "h": 0.74,
+            "text": "Binary"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "x": 23.52,
+            "y": 10.69,
+            "w": 2.87,
+            "h": 0.74,
+            "text": "Integer"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 15.39,
+            "y": 6.7,
+            "w": 8.98,
+            "h": 0.86,
+            "text": "Speech Recognition"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 36.44,
+            "y": 6.71,
+            "w": 6.78,
+            "h": 0.86,
+            "text": "Face Detection"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "x": 37.26,
+            "y": 11.2,
+            "w": 3.12,
+            "h": 0.76,
+            "text": "Integer"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "x": 36.1,
+            "y": 11.97,
+            "w": 5.22,
+            "h": 0.76,
+            "text": "Convergence"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "x": 43.25,
+            "y": 11.23,
+            "w": 2.63,
+            "h": 0.76,
+            "text": "Binary"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "x": 41.95,
+            "y": 12.0,
+            "w": 5.22,
+            "h": 0.76,
+            "text": "Convergence"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "x": 12.47,
+            "y": 14.85,
+            "w": 32.09,
+            "h": 1.01,
+            "text": "Fig. 4. OnlineHD accuracy using binary or integer models."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "x": 16.47,
+            "y": 19.03,
+            "w": 3.07,
+            "h": 0.82,
+            "text": "16-bits"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "x": 16.6,
+            "y": 25.93,
+            "w": 2.09,
+            "h": 0.82,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "x": 16.68,
+            "y": 24.13,
+            "w": 2.53,
+            "h": 0.82,
+            "text": "4-bits"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "x": 16.68,
+            "y": 22.38,
+            "w": 2.53,
+            "h": 0.82,
+            "text": "8-bits"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "x": 16.49,
+            "y": 20.63,
+            "w": 3.07,
+            "h": 0.82,
+            "text": "12-bits"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "x": 22.14,
+            "y": 16.74,
+            "w": 5.14,
+            "h": 0.82,
+            "text": "Dimensions"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 1,
+            "x": 14.17,
+            "y": 17.9,
+            "w": 5.6,
+            "h": 0.8,
+            "text": "Full Precision"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "x": 13.86,
+            "y": 26.86,
+            "w": 6.84,
+            "h": 0.8,
+            "text": "Binary Precision"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "x": 24.64,
+            "y": 18.88,
+            "w": 2.77,
+            "h": 0.82,
+            "text": "0.5-1k"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "x": 24.85,
+            "y": 25.87,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "4-8k"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "x": 24.85,
+            "y": 20.64,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "1-3k"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "x": 24.85,
+            "y": 22.4,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "2-4k"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "x": 24.85,
+            "y": 24.16,
+            "w": 1.93,
+            "h": 0.82,
+            "text": "3-5k"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "x": 38.0,
+            "y": 16.6,
+            "w": 4.36,
+            "h": 0.82,
+            "text": "Platforms"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 1,
+            "x": 29.42,
+            "y": 16.6,
+            "w": 5.27,
+            "h": 0.82,
+            "text": "Robustness"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 2,
+            "x": 13.9,
+            "y": 16.66,
+            "w": 6.82,
+            "h": 0.82,
+            "text": "Representation"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "x": 29.29,
+            "y": 18.02,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "x": 36.43,
+            "y": 26.51,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "x": 40.29,
+            "y": 19.71,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "CPU"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "x": 36.89,
+            "y": 20.36,
+            "w": 1.29,
+            "h": 4.6,
+            "text": "Parallelism"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "x": 29.52,
+            "y": 19.84,
+            "w": 1.29,
+            "h": 5.09,
+            "text": "Redundancy"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "x": 36.63,
+            "y": 18.11,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "x": 29.16,
+            "y": 26.46,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "x": 32.52,
+            "y": 18.03,
+            "w": 1.83,
+            "h": 0.82,
+            "text": "Low"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "x": 32.77,
+            "y": 19.97,
+            "w": 1.29,
+            "h": 4.69,
+            "text": "Robustness"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "x": 32.32,
+            "y": 26.36,
+            "w": 2.08,
+            "h": 0.82,
+            "text": "High"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 28.3,
+            "w": 41.02,
+            "h": 1.01,
+            "text": "Fig. 5. OnlineHD dimensionality, parallelism, and robustness using different"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 29.31,
+            "w": 10.84,
+            "h": 1.01,
+            "text": "data representations."
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 31.12,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "of this encoding is to preserve the distance of data points"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 32.48,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "in high-dimensional space. The encoding maps original data,"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 33.51,
+            "w": 41.02,
+            "h": 1.71,
+            "text": "F ∈Rn to D dimensional vectors. The encoded hypervector"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 35.27,
+            "w": 41.02,
+            "h": 1.45,
+            "text": "can be represented using binary (⃗H ∈{0, 1}D) or non-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 36.8,
+            "w": 41.02,
+            "h": 1.45,
+            "text": "binary values (⃗H ∈RD). OnlineHD training and inference"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 38.35,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "preserve the hypervector representation. Using binary hyper-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 39.68,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "vector, OnlineHD generates binary class hypervectors and uses"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 41.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Hamming distance as the similarity metric. In contrast, using"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 42.4,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "non-binary representation, OnlineHD training generates a non-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 43.76,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "binary model and use cosine as a similarity metric. OnlineHD"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 45.14,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with non-binary hypervector is equivalent to using analog"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 46.5,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "neurons [29], where each dimension gets a high precision"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 47.83,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "value. Figure 4 shows OnlineHD accuracy using binary and"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 49.19,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "integer hypervectors. Our results indicate that OnlineHD with"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 50.58,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "integer elements provides maximum accuracy in much lower"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 51.94,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "dimensionality as compared to using binary hypervector. For"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 53.25,
+            "w": 40.91,
+            "h": 1.3,
+            "text": "example, OnlineHD using 1-bit precision requires D = 6−8K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 54.62,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "dimensions for maximum accuracy, while OnlineHD using 8-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 18,
+            "x": 8.0,
+            "y": 56.01,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bit precision provides the same accuracy on much lower di-"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 19,
+            "x": 8.0,
+            "y": 57.32,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "mensionality (D = 2−3K). We explore impact of hypervector"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 20,
+            "x": 8.0,
+            "y": 58.7,
+            "w": 36.25,
+            "h": 1.29,
+            "text": "representation on OnlineHD robustness and efﬁciency."
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 21,
+            "x": 8.0,
+            "y": 60.45,
+            "w": 16.86,
+            "h": 1.26,
+            "text": "B. OnlineHD Robustness"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 62.31,
+            "w": 39.4,
+            "h": 1.29,
+            "text": "As we explained in Section IV-A, OnlineHD has the"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 63.69,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "option of working with relatively low-dimensional vectors"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 65.05,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with higher precision elements or high-dimensional binary"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 66.38,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "vectors. This representation affects OnlineHD robustness. In"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 67.77,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "binary representation, an error just ﬂips a dimension from"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 69.13,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "0 to 1 or 1 to 0. This results in tiny changes in the entire"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 70.49,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "hypervector pattern. In contrast, error in high-precision and"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 71.85,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "low-dimensional representation can have a signiﬁcant impact"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 73.17,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "on OnlineHD robustness. This lower robustness comes from:"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 74.53,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "(i) low dimensionality of OnlineHD that directly translates to"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 75.92,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "less redundancy, thus fewer dimensions can cover up for a"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 77.28,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "possible loss of an element. (ii) Using high precision elements,"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 78.64,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "an error in most signiﬁcant bits can make major changes in the"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 80.0,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "absolute values. This can cause a corrupted dimension to get a"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 81.35,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "huge value, resulting in a signiﬁcant change in the hypervector"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 82.68,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "pattern. Figure 5 shows OnlineHD required dimensionality"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 84.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "using different bit precision. The results are average dimen-"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 85.43,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "sions measured over several applications (listed in Section V)."
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 18,
+            "x": 8.0,
+            "y": 86.79,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Our evaluation shows that increased precision has a direct"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 19,
+            "x": 8.0,
+            "y": 88.12,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "impact on OnlineHD dimensionality and robustness. Using low"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 20,
+            "x": 8.0,
+            "y": 89.48,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "precision vectors, OnlineHD requires to use high dimension"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "x": 66.85,
+            "y": 20.64,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "x": 66.37,
+            "y": 19.46,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "x": 66.37,
+            "y": 18.28,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "30"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "x": 66.37,
+            "y": 17.1,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "45"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "x": 66.37,
+            "y": 15.91,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "60"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "x": 68.22,
+            "y": 21.44,
+            "w": 3.85,
+            "h": 0.74,
+            "text": "0.1 0.5 1"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 1,
+            "x": 73.09,
+            "y": 21.44,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "2"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 2,
+            "x": 74.6,
+            "y": 21.44,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "3"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 3,
+            "x": 76.1,
+            "y": 21.44,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "4"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "x": 65.22,
+            "y": 16.58,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "x": 70.35,
+            "y": 22.34,
+            "w": 4.46,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "x": 78.88,
+            "y": 20.88,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "x": 78.4,
+            "y": 19.66,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "x": 78.4,
+            "y": 18.45,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "30"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "x": 78.4,
+            "y": 17.23,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "45"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "x": 78.4,
+            "y": 16.02,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "60"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 0,
+            "x": 80.26,
+            "y": 21.67,
+            "w": 3.9,
+            "h": 0.75,
+            "text": "0.1 0.5 1"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 1,
+            "x": 85.21,
+            "y": 21.67,
+            "w": 0.48,
+            "h": 0.75,
+            "text": "2"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 2,
+            "x": 86.74,
+            "y": 21.67,
+            "w": 0.48,
+            "h": 0.75,
+            "text": "3"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 3,
+            "x": 88.27,
+            "y": 21.67,
+            "w": 0.48,
+            "h": 0.75,
+            "text": "4"
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 0,
+            "x": 77.24,
+            "y": 16.75,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 0,
+            "x": 82.45,
+            "y": 22.57,
+            "w": 4.46,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 0,
+            "x": 54.75,
+            "y": 20.65,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 0,
+            "x": 54.75,
+            "y": 19.42,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "5"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 0,
+            "x": 54.27,
+            "y": 18.18,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "10"
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 0,
+            "x": 54.27,
+            "y": 16.95,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "15"
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 0,
+            "x": 54.27,
+            "y": 15.71,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "20"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 0,
+            "x": 56.11,
+            "y": 21.45,
+            "w": 3.79,
+            "h": 0.74,
+            "text": "0.1 0.5 1"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 1,
+            "x": 60.89,
+            "y": 21.45,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "2"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 2,
+            "x": 62.36,
+            "y": 21.45,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "3"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 3,
+            "x": 63.84,
+            "y": 21.45,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "4"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 0,
+            "x": 53.12,
+            "y": 16.48,
+            "w": 0.96,
+            "h": 4.19,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 0,
+            "x": 58.16,
+            "y": 22.35,
+            "w": 4.48,
+            "h": 0.74,
+            "text": "Bit Flip (%)"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 0,
+            "x": 58.87,
+            "y": 16.5,
+            "w": 2.78,
+            "h": 0.74,
+            "text": "16-bits"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 1,
+            "x": 58.87,
+            "y": 17.19,
+            "w": 2.3,
+            "h": 0.74,
+            "text": "8-bits"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 2,
+            "x": 58.87,
+            "y": 17.88,
+            "w": 2.3,
+            "h": 0.74,
+            "text": "1-bits"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 0,
+            "x": 58.57,
+            "y": 15.13,
+            "w": 2.93,
+            "h": 0.96,
+            "text": "FACE"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 1,
+            "x": 69.75,
+            "y": 15.24,
+            "w": 4.0,
+            "h": 0.95,
+            "text": "ISOLET"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 2,
+            "x": 82.16,
+            "y": 15.4,
+            "w": 4.27,
+            "h": 0.95,
+            "text": "UCIHAR"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 3,
+            "x": 53.2,
+            "y": 14.45,
+            "w": 1.16,
+            "h": 1.71,
+            "text": "b"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 0,
+            "x": 57.54,
+            "y": 11.66,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "0"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 1,
+            "x": 57.07,
+            "y": 10.8,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "20"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 2,
+            "x": 57.07,
+            "y": 9.95,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "40"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 3,
+            "x": 57.07,
+            "y": 9.09,
+            "w": 0.96,
+            "h": 0.75,
+            "text": "60"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 4,
+            "x": 57.07,
+            "y": 8.24,
+            "w": 0.96,
+            "h": 0.74,
+            "text": "80"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 5,
+            "x": 56.59,
+            "y": 7.38,
+            "w": 1.44,
+            "h": 0.75,
+            "text": "100"
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 0,
+            "x": 55.3,
+            "y": 7.93,
+            "w": 1.1,
+            "h": 5.09,
+            "text": "Dist. Error (%)"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 0,
+            "x": 63.04,
+            "y": 6.61,
+            "w": 1.82,
+            "h": 0.74,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 1,
+            "x": 69.35,
+            "y": 6.61,
+            "w": 2.3,
+            "h": 0.74,
+            "text": "4-bits"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 2,
+            "x": 76.14,
+            "y": 6.61,
+            "w": 2.3,
+            "h": 0.74,
+            "text": "8-bits"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 3,
+            "x": 82.93,
+            "y": 6.61,
+            "w": 2.78,
+            "h": 0.74,
+            "text": "16-bits"
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 0,
+            "x": 68.78,
+            "y": 13.39,
+            "w": 9.33,
+            "h": 0.85,
+            "text": "Random Bit Flip (%)"
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 0,
+            "x": 53.69,
+            "y": 6.48,
+            "w": 1.06,
+            "h": 1.71,
+            "text": "a"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 23.26,
+            "w": 3.71,
+            "h": 1.01,
+            "text": "Fig. 6."
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 1,
+            "x": 56.03,
+            "y": 23.26,
+            "w": 35.97,
+            "h": 1.01,
+            "text": "(a) Error in distance similarity, and (b) sensitivity of OnlineHD"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 24.28,
+            "w": 18.41,
+            "h": 1.01,
+            "text": "accuracy to noise in the hardware."
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 26.4,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to provide acceptable accuracy. This translates to providing"
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 27.73,
+            "w": 36.88,
+            "h": 1.29,
+            "text": "higher redundancy and higher robustness in OnlineHD."
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 29.26,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "Figure 6a shows the impact of precision on preserving the"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 30.59,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "distance similarity between the hypervectors in D = 10, 000"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 31.98,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "dimensions. The results are reported for vectors with different"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 33.34,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "precision and when the hardware platform has different error"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 34.69,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "rates. The error is modeled by randomly ﬂipping arbitrary"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 36.05,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bits. Our evaluation shows that vectors with low precision"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 37.41,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "have lower sensitivity to noise, meaning that they preserve"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 38.77,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the similarity. Using high precision vectors, an error has"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 40.13,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "major changes in the patterns and similarity between the"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 41.49,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "vectors. Figure 4b also shows the impact of hardware noise"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 42.82,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "on OnlineHD classiﬁcation accuracy. The results show the"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 44.17,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "quality loss as compared to OnlineHD with no error rate."
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 45.53,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "Our evaluation indicates that OnlineHD quality loss increases"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 46.92,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with hypervector precision. In terms of robustness, it is more"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 48.28,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "desirable to use vectors in high-dimensional space and low-"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 15,
+            "x": 50.98,
+            "y": 49.64,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "precision values. Ideally, we can use vectors with binary"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 16,
+            "x": 50.98,
+            "y": 51.0,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and high dimensional representations that provide maximum"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 17,
+            "x": 50.98,
+            "y": 52.35,
+            "w": 28.74,
+            "h": 1.26,
+            "text": "redundancy and lowest sensitivity to noise."
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 55.06,
+            "w": 30.09,
+            "h": 1.26,
+            "text": "C. OnlineHD Efﬁciency: Hardware Platform"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 57.32,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "As a light-weight classiﬁer, OnlineHD often runs on em-"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 58.7,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bedded devices with limited resources and battery. Embedded"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 60.06,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "CPUs and FPGAs are common devices used in IoT sys-"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 61.42,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "tems [30], [14], [13]. These devices have different resources;"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 62.78,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "thus, they are optimized to run different operations and data"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 64.11,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "representations. As we explained, OnlineHD can work with"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 65.5,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "high-dimensional vectors with low precision elements as well"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 66.85,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "as low-dimensional vectors with high precision elements. In"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 68.21,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "terms of efﬁciency, selecting between these two conﬁgurations"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 69.57,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "depends on the underlying hardware platform. Figure 5 shows"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 70.9,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD dimensionality and parallelism during different bit"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 72.29,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "precision. CPUs are traditionally designed to work with integer"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 73.65,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "values, rather than high-dimensional vectors. In other words,"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 75.01,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "CPUs have limited parallelism, meaning that they can process"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 76.36,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "a few dimensions at a time. This makes CPUs inefﬁcient to"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 15,
+            "x": 50.98,
+            "y": 77.72,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "process long hypervectors. Therefore, CPUs are more efﬁcient,"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 16,
+            "x": 50.98,
+            "y": 79.05,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "running OnlineHD in low dimensionality with high precision"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 17,
+            "x": 50.98,
+            "y": 80.44,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "elements. In contrast, FPGAs consist of several Lookup Ta-"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 18,
+            "x": 50.98,
+            "y": 81.8,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bles (LUTs) and Flip-Flops that are signiﬁcantly efﬁcient for"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 19,
+            "x": 50.98,
+            "y": 83.16,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "implementing low precision arithmetic operations. For high-"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 20,
+            "x": 50.98,
+            "y": 84.52,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "precision computation, FPGA computation relies on limited"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 21,
+            "x": 50.98,
+            "y": 85.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "DSP blocks, which are computationally expensive. Therefore,"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 22,
+            "x": 50.98,
+            "y": 87.2,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "FPGAs are promising to accelerate OnlineHD with high-"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 23,
+            "x": 50.98,
+            "y": 88.59,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "dimensional and low precision elements. Section V-C explores"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 24,
+            "x": 50.98,
+            "y": 89.92,
+            "w": 28.87,
+            "h": 1.29,
+            "text": "OnlineHD on different hardware platforms."
+          }
+        ]
+      },
+      {
+        "pageNumber": 5,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 13.26,
+            "y": 6.67,
+            "w": 30.51,
+            "h": 2.03,
+            "text": "TABLE I DATASETS (n: FEATURE SIZE, k: NUMBER OF CLASSES)"
+          },
+          {
+            "idx": 1,
+            "x": 17.66,
+            "y": 10.25,
+            "w": 3.19,
+            "h": 0.74,
+            "text": "n k"
+          },
+          {
+            "idx": 2,
+            "x": 22.92,
+            "y": 9.47,
+            "w": 2.26,
+            "h": 0.74,
+            "text": "Train"
+          },
+          {
+            "idx": 3,
+            "x": 23.23,
+            "y": 10.27,
+            "w": 1.64,
+            "h": 0.74,
+            "text": "Size"
+          },
+          {
+            "idx": 4,
+            "x": 27.76,
+            "y": 9.47,
+            "w": 12.72,
+            "h": 1.53,
+            "text": "Test Size Description"
+          },
+          {
+            "idx": 5,
+            "x": 11.9,
+            "y": 11.49,
+            "w": 32.77,
+            "h": 4.48,
+            "text": "MNIST 784 10 60,000 10,000 Handwritten Recognition[32] UCIHAR 561 12 6,213 1,554 Activity Recognition(Mobile)[33] ISOLET 617 26 6,238 1,559 Voice Recognition [34] FACE 608 2 522,441 2,494 Face Recognition[23] PAMAP 75 5 611,142 101,582 Activity Recognition(IMU) [35] PECAN 312 3 22,290 5,574 Urban Electricity Prediction [36]"
+          },
+          {
+            "idx": 6,
+            "x": 22.83,
+            "y": 18.0,
+            "w": 11.36,
+            "h": 1.26,
+            "text": "V. EVALUATION"
+          },
+          {
+            "idx": 7,
+            "x": 8.0,
+            "y": 20.6,
+            "w": 15.17,
+            "h": 1.26,
+            "text": "A. Experimental Setup"
+          },
+          {
+            "idx": 8,
+            "x": 8.0,
+            "y": 22.71,
+            "w": 41.02,
+            "h": 20.31,
+            "text": "The proposed OnlineHD framework has been implemented with the two co-designed modules, software implementation and hardware acceleration. In software, we veriﬁed the effec- tiveness of the OnlineHD framework on large-scale learning problems. In hardware, We implement OnlineHD training and testing on two embedded platforms: FPGA and CPU. For FPGA, we design the OnlineHD functionality using Verilog and synthesize it using Xilinx Vivado Design Suite [31]. The synthesis code has been tested on the Kintex-7 FPGA. We ensure our efﬁciency is higher than the automated FPGA implementation at [12]. For CPU, the OnlineHD code has been written in Python and optimized for performance. The code has been implemented on Raspberry Pi (RPi) 3B+ using ARM Cortex A53 CPU. We evaluate OnlineHD accuracy and efﬁciency on six popular datasets, listed in Table I.",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng.",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY"
+          },
+          {
+            "idx": 9,
+            "x": 8.0,
+            "y": 44.12,
+            "w": 15.69,
+            "h": 1.26,
+            "text": "B. OnlineHD Accuracy"
+          },
+          {
+            "idx": 10,
+            "x": 8.0,
+            "y": 46.24,
+            "w": 41.02,
+            "h": 12.16,
+            "text": "State-of-the-art ML Algorithms: We compare OnlineHD classiﬁcation accuracy with state-of-the-art learning algo- rithms, including Deep Neural Networks (DNN), Support Vector Machine (SVM), and AdaBoost. The DNN models are trained with Tensorﬂow, and we exploited the Scikit-learn library to train other ML algorithms. We exploit the common practice of the grid search to identify the best hyper-parameters for each model. Our evaluation shows that OnlineHD provides comparable accuracy to other state-of-the-art algorithms.",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng.",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY"
+          },
+          {
+            "idx": 11,
+            "x": 8.0,
+            "y": 58.59,
+            "w": 41.02,
+            "h": 23.01,
+            "text": "State-of-the-art HDC Algorithms: Figure 7 compares OnlineHD classiﬁcation accuracy with state-of-the-art HDC algorithms [8], [22], [24]. The results are reported when OnlineHD and the baseline are trained using a single-pass and iterative way using D = 10k. Our evaluation shows that the existing HDC algorithms provide very low classiﬁcation accuracy during single-pass training. OnlineHD address this issue by enabling adaptive training, which avoids HDC model saturation. Over all tested applications, OnlineHD single- pass model provides, on average, 12.1% higher classiﬁcation accuracy compared to the existing HDC algorithms. Inter- estingly, OnlineHD single-pass accuracy is even 1.2% more accurate than the costly baseline HDC algorithms with iterative training. Since the initial model is already well-trained, the retraining has a lower impact on OnlineHD accuracy. The results show that OnlineHD iterative learning can improve accuracy by 3.0% as compared to a single-pass model.",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng.",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY"
+          },
+          {
+            "idx": 12,
+            "x": 8.0,
+            "y": 81.77,
+            "w": 41.02,
+            "h": 9.44,
+            "text": "Partial Training: Figure 8 shows OnlineHD accuracy dur- ing single-pass training when we train on a different portion of data. Our evaluation indicates that OnlineHD achieves max- imum accuracy using a much lower portion of training data, while the existing HDC algorithms achieve lower accuracy even using the entire dataset. This makes a fast learner and suited for light-weight embedded devices.",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng.",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY"
+          },
+          {
+            "idx": 13,
+            "x": 54.75,
+            "y": 14.19,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "70"
+          },
+          {
+            "idx": 14,
+            "x": 54.75,
+            "y": 12.41,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "80"
+          },
+          {
+            "idx": 15,
+            "x": 54.75,
+            "y": 10.62,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "90"
+          },
+          {
+            "idx": 16,
+            "x": 54.17,
+            "y": 8.84,
+            "w": 1.74,
+            "h": 0.9,
+            "text": "100"
+          },
+          {
+            "idx": 17,
+            "x": 52.8,
+            "y": 9.48,
+            "w": 1.16,
+            "h": 5.11,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 18,
+            "x": 54.39,
+            "y": 6.54,
+            "w": 34.91,
+            "h": 2.09,
+            "text": "DNN SVM AdaBoost Baseline-HDC (single-pass) Baseline-HDC (iterative) OnlineHD (single-pass) OnlineHD (iterative)",
+            "vi": "**MỤC V-C: HIỆU NĂNG HUẤN LUYỆN & SUY LUẬN TRÊN FPGA SO VỚI DNN:**\n\n* Giảm trung bình **13.1×** số vòng lặp hội tụ so với HDC truyền thống.\n* So với huấn luyện DNN trên FPGA: OnlineHD `single-pass` chạy **nhanh gấp 17.1×** và **tiết kiệm năng lượng gấp 28.7×** (chế độ `iterative` nhanh gấp **5.9×** và tiết kiệm điện **9.4×**).\n* Ở pha suy luận (*Inference*): nhanh hơn **3.5×** và tiết kiệm năng lượng **6.9×** so với DNN nhờ thay khối nhân DSP bằng phép toán bitwise trên LUT.",
+            "insight": "Số liệu thực nghiệm định lượng trực tiếp hiệu quả thay thế DSP bằng LUT trên FPGA.",
+            "tag": "MỤC V-C: GIẢM 13.1× SỐ VÒNG LẶP & TĂNG TỐC HUẤN LUYỆN 17.1× TRÊN FPGA"
+          },
+          {
+            "idx": 19,
+            "x": 55.66,
+            "y": 17.58,
+            "w": 31.2,
+            "h": 1.01,
+            "text": "Fig. 7. Comparing OnlineHD accuracy to state-of-the-art."
+          },
+          {
+            "idx": 20,
+            "x": 53.8,
+            "y": 24.22,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "20"
+          },
+          {
+            "idx": 21,
+            "x": 53.8,
+            "y": 22.99,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "40"
+          },
+          {
+            "idx": 22,
+            "x": 53.8,
+            "y": 21.76,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "60"
+          },
+          {
+            "idx": 23,
+            "x": 53.8,
+            "y": 20.52,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "80"
+          },
+          {
+            "idx": 24,
+            "x": 53.3,
+            "y": 19.29,
+            "w": 1.52,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "idx": 25,
+            "x": 52.08,
+            "y": 19.96,
+            "w": 1.02,
+            "h": 4.42,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 26,
+            "x": 59.46,
+            "y": 26.51,
+            "w": 7.42,
+            "h": 0.79,
+            "text": "Partial Train Data"
+          },
+          {
+            "idx": 27,
+            "x": 63.16,
+            "y": 22.37,
+            "w": 5.97,
+            "h": 1.71,
+            "text": "Our approach Baseline HD"
+          },
+          {
+            "idx": 28,
+            "x": 78.38,
+            "y": 18.59,
+            "w": 8.18,
+            "h": 0.9,
+            "text": "Face Recognition"
+          },
+          {
+            "idx": 29,
+            "x": 58.11,
+            "y": 18.54,
+            "w": 9.48,
+            "h": 0.9,
+            "text": "Speech Recognition"
+          },
+          {
+            "idx": 30,
+            "x": 72.97,
+            "y": 24.16,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "20"
+          },
+          {
+            "idx": 31,
+            "x": 72.97,
+            "y": 22.93,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "40"
+          },
+          {
+            "idx": 32,
+            "x": 72.97,
+            "y": 21.7,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "60"
+          },
+          {
+            "idx": 33,
+            "x": 72.97,
+            "y": 20.47,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "80"
+          },
+          {
+            "idx": 34,
+            "x": 72.46,
+            "y": 19.24,
+            "w": 1.52,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "idx": 35,
+            "x": 71.25,
+            "y": 19.89,
+            "w": 1.02,
+            "h": 4.43,
+            "text": "Accuracy (%)"
+          },
+          {
+            "idx": 36,
+            "x": 59.14,
+            "y": 26.53,
+            "w": 26.64,
+            "h": 2.05,
+            "text": "Partial Train Data Fig. 8. OnlineHD partial single-pass training.",
+            "vi": "**MỤC V-C: HIỆU NĂNG HUẤN LUYỆN & SUY LUẬN TRÊN FPGA SO VỚI DNN:**\n\n* Giảm trung bình **13.1×** số vòng lặp hội tụ so với HDC truyền thống.\n* So với huấn luyện DNN trên FPGA: OnlineHD `single-pass` chạy **nhanh gấp 17.1×** và **tiết kiệm năng lượng gấp 28.7×** (chế độ `iterative` nhanh gấp **5.9×** và tiết kiệm điện **9.4×**).\n* Ở pha suy luận (*Inference*): nhanh hơn **3.5×** và tiết kiệm năng lượng **6.9×** so với DNN nhờ thay khối nhân DSP bằng phép toán bitwise trên LUT.",
+            "insight": "Số liệu thực nghiệm định lượng trực tiếp hiệu quả thay thế DSP bằng LUT trên FPGA.",
+            "tag": "MỤC V-C: GIẢM 13.1× SỐ VÒNG LẶP & TĂNG TỐC HUẤN LUYỆN 17.1× TRÊN FPGA"
+          },
+          {
+            "idx": 37,
+            "x": 50.98,
+            "y": 29.4,
+            "w": 16.05,
+            "h": 1.26,
+            "text": "C. OnlineHD Efﬁciency"
+          },
+          {
+            "idx": 38,
+            "x": 50.98,
+            "y": 31.31,
+            "w": 41.02,
+            "h": 52.09,
+            "text": "We compare OnlineHD efﬁciency with DNN and the base- line HDC during training and inference phase on FPGA. All results are reported using binary vectors using dimensionality that both baseline and OnlineHD provide comparable accuracy to DNN. FPGA implementations are optimized to maximize performance by utilizing FPGA resources. During training, OnlineHD provides signiﬁcantly higher efﬁciency as compared to DNN and the baseline HDC. This higher efﬁciency comes from OnlineHD capability in lowering the number of required training iterations. The table in Figure 9a shows the number of training iterations required by OnlineHD and the baseline HDC. OnlineHD adaptive learning signiﬁcantly reduces the number of required iterations by 13.1×. In contrast, in baseline HDC, the lack of suitable initial model and naive iterative training increases the number of iterations. As compared to DNNs, OnlineHD not only reduces the number of training iterations but also improves the efﬁciency of a single training iteration. DNNs are using costly gradient operations for train- ing, while OnlineHD computation happens in highly efﬁcient and parallel. As Figure 9a shows, OnlineHD in single-pass further improves the training efﬁciency by eliminating iterative learning. In this conﬁguration, OnlineHD can train a model with minimum data communications between memory and the computing units. Our evaluation shows that OnlineHD iterative (single-pass) training provides 5.9× and 9.4× (17.1× and 28.7×) faster and higher energy efﬁciency than DNN. Figure 9b also compares the OnlineHD inference efﬁ- ciency with the state-of-the-art. In HDC-based algorithms, i.e., OnlineHD and baseline HD, the inference efﬁciency directly depends on the hypervector dimensionality. Since OnlineHD and the baseline are using the same dimensions, they provide the same inference efﬁciency. This efﬁciency is higher than DNN as its computation relies on limited and costly DSPs on FPGA. In contrast, OnlineHD uses simple bitwise operations, which can be accelerated using FPGA lookup tables (LUTs). Our evaluation shows that OnlineHD provides 3.5× faster and 6.9× higher energy efﬁciency than DNN. D. Precision & Platform",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng.",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY"
+          },
+          {
+            "idx": 39,
+            "x": 50.98,
+            "y": 84.04,
+            "w": 41.02,
+            "h": 6.72,
+            "text": "We compare OnlineHD efﬁciency on two embedded plat- forms: Raspberry Pi 3B+ using ARM CPU and Xilinx Kintex- 7 FPGA. Table II lists the number of required OnlineHD dimensions in each bit precision that results in maximum classiﬁcation accuracy. Table II also reports the average",
+            "vi": "**MỤC V-C: HIỆU NĂNG HUẤN LUYỆN & SUY LUẬN TRÊN FPGA SO VỚI DNN:**\n\n* Giảm trung bình **13.1×** số vòng lặp hội tụ so với HDC truyền thống.\n* So với huấn luyện DNN trên FPGA: OnlineHD `single-pass` chạy **nhanh gấp 17.1×** và **tiết kiệm năng lượng gấp 28.7×** (chế độ `iterative` nhanh gấp **5.9×** và tiết kiệm điện **9.4×**).\n* Ở pha suy luận (*Inference*): nhanh hơn **3.5×** và tiết kiệm năng lượng **6.9×** so với DNN nhờ thay khối nhân DSP bằng phép toán bitwise trên LUT.",
+            "insight": "Số liệu thực nghiệm định lượng trực tiếp hiệu quả thay thế DSP bằng LUT trên FPGA.",
+            "tag": "MỤC V-C: GIẢM 13.1× SỐ VÒNG LẶP & TĂNG TỐC HUẤN LUYỆN 17.1× TRÊN FPGA"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 26.03,
+            "y": 6.67,
+            "w": 4.96,
+            "h": 1.01,
+            "text": "TABLE I"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "x": 13.26,
+            "y": 7.67,
+            "w": 30.51,
+            "h": 1.03,
+            "text": "DATASETS (n: FEATURE SIZE, k: NUMBER OF CLASSES)"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 17.66,
+            "y": 10.25,
+            "w": 0.62,
+            "h": 0.74,
+            "text": "n"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "x": 20.32,
+            "y": 10.25,
+            "w": 0.53,
+            "h": 0.74,
+            "text": "k"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 22.92,
+            "y": 9.47,
+            "w": 2.26,
+            "h": 0.74,
+            "text": "Train"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 23.23,
+            "y": 10.27,
+            "w": 1.64,
+            "h": 0.74,
+            "text": "Size"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 27.76,
+            "y": 9.47,
+            "w": 1.66,
+            "h": 0.74,
+            "text": "Test"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "x": 27.77,
+            "y": 10.27,
+            "w": 1.64,
+            "h": 0.74,
+            "text": "Size"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 2,
+            "x": 35.76,
+            "y": 10.27,
+            "w": 4.72,
+            "h": 0.74,
+            "text": "Description"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 12.27,
+            "y": 11.49,
+            "w": 3.13,
+            "h": 0.74,
+            "text": "MNIST"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 1,
+            "x": 17.25,
+            "y": 11.5,
+            "w": 1.43,
+            "h": 0.74,
+            "text": "784"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 2,
+            "x": 20.12,
+            "y": 11.5,
+            "w": 0.95,
+            "h": 0.74,
+            "text": "10"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 3,
+            "x": 22.74,
+            "y": 11.5,
+            "w": 2.63,
+            "h": 0.74,
+            "text": "60,000"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 4,
+            "x": 27.28,
+            "y": 11.5,
+            "w": 2.63,
+            "h": 0.74,
+            "text": "10,000"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 5,
+            "x": 32.44,
+            "y": 11.5,
+            "w": 11.37,
+            "h": 0.74,
+            "text": "Handwritten Recognition[32]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 6,
+            "x": 11.9,
+            "y": 12.24,
+            "w": 3.87,
+            "h": 0.74,
+            "text": "UCIHAR"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 7,
+            "x": 17.25,
+            "y": 12.25,
+            "w": 1.43,
+            "h": 0.74,
+            "text": "561"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 8,
+            "x": 20.12,
+            "y": 12.25,
+            "w": 0.95,
+            "h": 0.74,
+            "text": "12"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 9,
+            "x": 22.98,
+            "y": 12.25,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "6,213"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 10,
+            "x": 27.52,
+            "y": 12.25,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "1,554"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 11,
+            "x": 31.57,
+            "y": 12.25,
+            "w": 13.09,
+            "h": 0.74,
+            "text": "Activity Recognition(Mobile)[33]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 12,
+            "x": 12.06,
+            "y": 12.99,
+            "w": 3.56,
+            "h": 0.74,
+            "text": "ISOLET"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 13,
+            "x": 17.25,
+            "y": 12.99,
+            "w": 1.43,
+            "h": 0.74,
+            "text": "617"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 14,
+            "x": 20.12,
+            "y": 12.99,
+            "w": 0.95,
+            "h": 0.74,
+            "text": "26"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 15,
+            "x": 22.98,
+            "y": 12.99,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "6,238"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 16,
+            "x": 27.52,
+            "y": 12.99,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "1,559"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 17,
+            "x": 33.58,
+            "y": 12.99,
+            "w": 9.08,
+            "h": 0.74,
+            "text": "Voice Recognition [34]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 18,
+            "x": 12.61,
+            "y": 13.74,
+            "w": 2.46,
+            "h": 0.74,
+            "text": "FACE"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 19,
+            "x": 17.25,
+            "y": 13.74,
+            "w": 1.43,
+            "h": 0.74,
+            "text": "608"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 20,
+            "x": 20.35,
+            "y": 13.74,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "2"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 21,
+            "x": 22.5,
+            "y": 13.74,
+            "w": 3.1,
+            "h": 0.74,
+            "text": "522,441"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 22,
+            "x": 27.52,
+            "y": 13.74,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "2,494"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 23,
+            "x": 33.93,
+            "y": 13.74,
+            "w": 8.38,
+            "h": 0.74,
+            "text": "Face Recognition[23]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 24,
+            "x": 12.15,
+            "y": 14.48,
+            "w": 3.38,
+            "h": 0.74,
+            "text": "PAMAP"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 25,
+            "x": 17.49,
+            "y": 14.49,
+            "w": 0.95,
+            "h": 0.74,
+            "text": "75"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 26,
+            "x": 20.36,
+            "y": 14.49,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "5"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 27,
+            "x": 22.5,
+            "y": 14.49,
+            "w": 3.1,
+            "h": 0.74,
+            "text": "611,142"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 28,
+            "x": 27.04,
+            "y": 14.49,
+            "w": 3.1,
+            "h": 0.74,
+            "text": "101,582"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 29,
+            "x": 31.86,
+            "y": 14.49,
+            "w": 12.53,
+            "h": 0.74,
+            "text": "Activity Recognition(IMU) [35]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 30,
+            "x": 12.19,
+            "y": 15.23,
+            "w": 3.29,
+            "h": 0.74,
+            "text": "PECAN"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 31,
+            "x": 17.25,
+            "y": 15.24,
+            "w": 1.43,
+            "h": 0.74,
+            "text": "312"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 32,
+            "x": 20.35,
+            "y": 15.24,
+            "w": 0.48,
+            "h": 0.74,
+            "text": "3"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 33,
+            "x": 22.74,
+            "y": 15.24,
+            "w": 2.63,
+            "h": 0.74,
+            "text": "22,290"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 34,
+            "x": 27.52,
+            "y": 15.24,
+            "w": 2.15,
+            "h": 0.74,
+            "text": "5,574"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 35,
+            "x": 31.68,
+            "y": 15.24,
+            "w": 12.88,
+            "h": 0.74,
+            "text": "Urban Electricity Prediction [36]"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 22.83,
+            "y": 18.0,
+            "w": 11.36,
+            "h": 1.26,
+            "text": "V. EVALUATION"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 20.6,
+            "w": 15.17,
+            "h": 1.26,
+            "text": "A. Experimental Setup"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 22.71,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "The proposed OnlineHD framework has been implemented"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 24.1,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with the two co-designed modules, software implementation"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 25.46,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and hardware acceleration. In software, we veriﬁed the effec-"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 26.79,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "tiveness of the OnlineHD framework on large-scale learning"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 28.15,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "problems. In hardware, We implement OnlineHD training and"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 29.54,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "testing on two embedded platforms: FPGA and CPU. For"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 30.87,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "FPGA, we design the OnlineHD functionality using Verilog"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 32.25,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and synthesize it using Xilinx Vivado Design Suite [31]. The"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 33.61,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "synthesis code has been tested on the Kintex-7 FPGA. We"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 34.97,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ensure our efﬁciency is higher than the automated FPGA"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 36.33,
+            "w": 12.15,
+            "h": 1.26,
+            "text": "implementation at"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 11,
+            "x": 21.65,
+            "y": 36.3,
+            "w": 27.38,
+            "h": 1.29,
+            "text": "[12]. For CPU, the OnlineHD code has"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 37.69,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "been written in Python and optimized for performance. The"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 39.05,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "code has been implemented on Raspberry Pi (RPi) 3B+ using"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 40.37,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "ARM Cortex A53 CPU. We evaluate OnlineHD accuracy and"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 41.76,
+            "w": 34.29,
+            "h": 1.26,
+            "text": "efﬁciency on six popular datasets, listed in Table I."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 44.12,
+            "w": 15.69,
+            "h": 1.26,
+            "text": "B. OnlineHD Accuracy"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 46.24,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "State-of-the-art ML Algorithms: We compare OnlineHD"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 47.63,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "classiﬁcation accuracy with state-of-the-art learning algo-"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 48.98,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "rithms, including Deep Neural Networks (DNN), Support"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 50.34,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Vector Machine (SVM), and AdaBoost. The DNN models"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 51.7,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are trained with Tensorﬂow, and we exploited the Scikit-learn"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 53.06,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "library to train other ML algorithms. We exploit the common"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 54.42,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "practice of the grid search to identify the best hyper-parameters"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 55.75,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "for each model. Our evaluation shows that OnlineHD provides"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 57.14,
+            "w": 37.86,
+            "h": 1.26,
+            "text": "comparable accuracy to other state-of-the-art algorithms."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 58.59,
+            "w": 39.39,
+            "h": 1.27,
+            "text": "State-of-the-art HDC Algorithms: Figure 7 compares"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 59.93,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD classiﬁcation accuracy with state-of-the-art HDC"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 61.32,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "algorithms [8], [22], [24]. The results are reported when"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 62.65,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD and the baseline are trained using a single-pass"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 64.0,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "and iterative way using D = 10k. Our evaluation shows that"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 65.39,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the existing HDC algorithms provide very low classiﬁcation"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 66.72,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "accuracy during single-pass training. OnlineHD address this"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 68.11,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "issue by enabling adaptive training, which avoids HDC model"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 69.44,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "saturation. Over all tested applications, OnlineHD single-"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 70.83,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "pass model provides, on average, 12.1% higher classiﬁcation"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 72.18,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "accuracy compared to the existing HDC algorithms. Inter-"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 73.51,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "estingly, OnlineHD single-pass accuracy is even 1.2% more"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 74.9,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "accurate than the costly baseline HDC algorithms with iterative"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 76.26,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training. Since the initial model is already well-trained, the"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 77.59,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "retraining has a lower impact on OnlineHD accuracy. The"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 78.95,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "results show that OnlineHD iterative learning can improve"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 80.34,
+            "w": 36.81,
+            "h": 1.26,
+            "text": "accuracy by 3.0% as compared to a single-pass model."
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 81.77,
+            "w": 39.4,
+            "h": 1.29,
+            "text": "Partial Training: Figure 8 shows OnlineHD accuracy dur-"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 83.16,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ing single-pass training when we train on a different portion"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 84.49,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "of data. Our evaluation indicates that OnlineHD achieves max-"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 85.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "imum accuracy using a much lower portion of training data,"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 87.23,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "while the existing HDC algorithms achieve lower accuracy"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 88.59,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "even using the entire dataset. This makes a fast learner and"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 89.95,
+            "w": 27.96,
+            "h": 1.26,
+            "text": "suited for light-weight embedded devices."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 54.75,
+            "y": 14.19,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "70"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 54.75,
+            "y": 12.41,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "80"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "x": 54.75,
+            "y": 10.62,
+            "w": 1.16,
+            "h": 0.9,
+            "text": "90"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "x": 54.17,
+            "y": 8.84,
+            "w": 1.74,
+            "h": 0.9,
+            "text": "100"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "x": 52.8,
+            "y": 9.48,
+            "w": 1.16,
+            "h": 5.11,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "x": 54.61,
+            "y": 6.54,
+            "w": 2.25,
+            "h": 0.91,
+            "text": "DNN"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 1,
+            "x": 60.76,
+            "y": 6.61,
+            "w": 2.21,
+            "h": 0.91,
+            "text": "SVM"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 2,
+            "x": 67.49,
+            "y": 6.62,
+            "w": 4.6,
+            "h": 0.91,
+            "text": "AdaBoost"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 3,
+            "x": 75.83,
+            "y": 6.62,
+            "w": 12.67,
+            "h": 0.91,
+            "text": "Baseline-HDC (single-pass)"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 4,
+            "x": 54.39,
+            "y": 7.66,
+            "w": 11.38,
+            "h": 0.91,
+            "text": "Baseline-HDC (iterative)"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 5,
+            "x": 67.36,
+            "y": 7.73,
+            "w": 10.83,
+            "h": 0.91,
+            "text": "OnlineHD (single-pass)"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 6,
+            "x": 79.76,
+            "y": 7.73,
+            "w": 9.55,
+            "h": 0.91,
+            "text": "OnlineHD (iterative)"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "x": 55.66,
+            "y": 17.58,
+            "w": 31.2,
+            "h": 1.01,
+            "text": "Fig. 7. Comparing OnlineHD accuracy to state-of-the-art."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "x": 53.8,
+            "y": 24.22,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "20"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "x": 53.8,
+            "y": 22.99,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "40"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "x": 53.8,
+            "y": 21.76,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "60"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "x": 53.8,
+            "y": 20.52,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "80"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "x": 53.3,
+            "y": 19.29,
+            "w": 1.52,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "x": 52.08,
+            "y": 19.96,
+            "w": 1.02,
+            "h": 4.42,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "x": 59.46,
+            "y": 26.51,
+            "w": 7.42,
+            "h": 0.79,
+            "text": "Partial Train Data"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "x": 63.16,
+            "y": 22.37,
+            "w": 5.97,
+            "h": 0.79,
+            "text": "Our approach"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 1,
+            "x": 63.16,
+            "y": 23.3,
+            "w": 5.31,
+            "h": 0.79,
+            "text": "Baseline HD"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "x": 78.38,
+            "y": 18.59,
+            "w": 8.18,
+            "h": 0.9,
+            "text": "Face Recognition"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "x": 58.11,
+            "y": 18.54,
+            "w": 9.48,
+            "h": 0.9,
+            "text": "Speech Recognition"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "x": 72.97,
+            "y": 24.16,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "20"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "x": 72.97,
+            "y": 22.93,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "40"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "x": 72.97,
+            "y": 21.7,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "60"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "x": 72.97,
+            "y": 20.47,
+            "w": 1.01,
+            "h": 0.79,
+            "text": "80"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "x": 72.46,
+            "y": 19.24,
+            "w": 1.52,
+            "h": 0.79,
+            "text": "100"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "x": 71.25,
+            "y": 19.89,
+            "w": 1.02,
+            "h": 4.43,
+            "text": "Accuracy (%)"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "x": 78.35,
+            "y": 26.53,
+            "w": 7.42,
+            "h": 0.79,
+            "text": "Partial Train Data"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 1,
+            "x": 59.14,
+            "y": 27.58,
+            "w": 24.69,
+            "h": 1.01,
+            "text": "Fig. 8. OnlineHD partial single-pass training."
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 29.4,
+            "w": 16.05,
+            "h": 1.26,
+            "text": "C. OnlineHD Efﬁciency"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "x": 53.09,
+            "y": 31.31,
+            "w": 38.91,
+            "h": 1.29,
+            "text": "We compare OnlineHD efﬁciency with DNN and the base-"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 32.7,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "line HDC during training and inference phase on FPGA. All"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 34.05,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "results are reported using binary vectors using dimensionality"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 35.38,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "that both baseline and OnlineHD provide comparable accuracy"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 36.77,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to DNN. FPGA implementations are optimized to maximize"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 38.13,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "performance by utilizing FPGA resources. During training,"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 39.46,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD provides signiﬁcantly higher efﬁciency as compared"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 40.85,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to DNN and the baseline HDC. This higher efﬁciency comes"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 8,
+            "x": 50.98,
+            "y": 42.18,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "from OnlineHD capability in lowering the number of required"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 9,
+            "x": 50.98,
+            "y": 43.56,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training iterations. The table in Figure 9a shows the number"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 10,
+            "x": 50.98,
+            "y": 44.89,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "of training iterations required by OnlineHD and the baseline"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 11,
+            "x": 50.98,
+            "y": 46.25,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "HDC. OnlineHD adaptive learning signiﬁcantly reduces the"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 12,
+            "x": 50.98,
+            "y": 47.59,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "number of required iterations by 13.1×. In contrast, in baseline"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 13,
+            "x": 50.98,
+            "y": 49.0,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "HDC, the lack of suitable initial model and naive iterative"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 14,
+            "x": 50.98,
+            "y": 50.36,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training increases the number of iterations. As compared to"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 15,
+            "x": 50.98,
+            "y": 51.69,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "DNNs, OnlineHD not only reduces the number of training"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 16,
+            "x": 50.98,
+            "y": 53.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "iterations but also improves the efﬁciency of a single training"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 17,
+            "x": 50.98,
+            "y": 54.43,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "iteration. DNNs are using costly gradient operations for train-"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 18,
+            "x": 50.98,
+            "y": 55.76,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "ing, while OnlineHD computation happens in highly efﬁcient"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 19,
+            "x": 50.98,
+            "y": 57.12,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "and parallel. As Figure 9a shows, OnlineHD in single-pass"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 20,
+            "x": 50.98,
+            "y": 58.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "further improves the training efﬁciency by eliminating iterative"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 21,
+            "x": 50.98,
+            "y": 59.84,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "learning. In this conﬁguration, OnlineHD can train a model"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 22,
+            "x": 50.98,
+            "y": 61.22,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "with minimum data communications between memory and the"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 23,
+            "x": 50.98,
+            "y": 62.55,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "computing units. Our evaluation shows that OnlineHD iterative"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 24,
+            "x": 50.98,
+            "y": 63.9,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "(single-pass) training provides 5.9× and 9.4× (17.1× and"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 25,
+            "x": 50.98,
+            "y": 65.25,
+            "w": 36.24,
+            "h": 1.3,
+            "text": "28.7×) faster and higher energy efﬁciency than DNN."
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 26,
+            "x": 52.6,
+            "y": 66.67,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "Figure 9b also compares the OnlineHD inference efﬁ-"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 27,
+            "x": 50.98,
+            "y": 68.06,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "ciency with the state-of-the-art. In HDC-based algorithms, i.e.,"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 28,
+            "x": 50.98,
+            "y": 69.39,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD and baseline HD, the inference efﬁciency directly"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 29,
+            "x": 50.98,
+            "y": 70.75,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "depends on the hypervector dimensionality. Since OnlineHD"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 30,
+            "x": 50.98,
+            "y": 72.14,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "and the baseline are using the same dimensions, they provide"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 31,
+            "x": 50.98,
+            "y": 73.5,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the same inference efﬁciency. This efﬁciency is higher than"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 32,
+            "x": 50.98,
+            "y": 74.85,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "DNN as its computation relies on limited and costly DSPs on"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 33,
+            "x": 50.98,
+            "y": 76.18,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "FPGA. In contrast, OnlineHD uses simple bitwise operations,"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 34,
+            "x": 50.98,
+            "y": 77.57,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "which can be accelerated using FPGA lookup tables (LUTs)."
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 35,
+            "x": 50.98,
+            "y": 78.88,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "Our evaluation shows that OnlineHD provides 3.5× faster and"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 36,
+            "x": 50.98,
+            "y": 80.24,
+            "w": 27.8,
+            "h": 1.3,
+            "text": "6.9× higher energy efﬁciency than DNN."
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 37,
+            "x": 50.98,
+            "y": 82.14,
+            "w": 16.77,
+            "h": 1.26,
+            "text": "D. Precision & Platform"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "x": 52.6,
+            "y": 84.04,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "We compare OnlineHD efﬁciency on two embedded plat-"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 85.43,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "forms: Raspberry Pi 3B+ using ARM CPU and Xilinx Kintex-"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 86.76,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "7 FPGA. Table II lists the number of required OnlineHD"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 88.15,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "dimensions in each bit precision that results in maximum"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 89.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "classiﬁcation accuracy. Table II also reports the average"
+          }
+        ]
+      },
+      {
+        "pageNumber": 6,
+        "width": 612.0,
+        "height": 792.0,
+        "aspectRatio": 1.2941,
+        "blocks": [
+          {
+            "idx": 0,
+            "x": 12.72,
+            "y": 12.53,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "idx": 1,
+            "x": 12.21,
+            "y": 11.12,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "idx": 2,
+            "x": 12.21,
+            "y": 9.72,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "20"
+          },
+          {
+            "idx": 3,
+            "x": 12.21,
+            "y": 8.31,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "30"
+          },
+          {
+            "idx": 4,
+            "x": 11.03,
+            "y": 8.16,
+            "w": 1.01,
+            "h": 5.94,
+            "text": "Speedup (DNN=1)"
+          },
+          {
+            "idx": 5,
+            "x": 32.68,
+            "y": 12.53,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "idx": 6,
+            "x": 32.18,
+            "y": 11.12,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "idx": 7,
+            "x": 32.18,
+            "y": 9.72,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "20"
+          },
+          {
+            "idx": 8,
+            "x": 32.18,
+            "y": 8.31,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "30"
+          },
+          {
+            "idx": 9,
+            "x": 29.98,
+            "y": 7.93,
+            "w": 1.01,
+            "h": 6.06,
+            "text": "Energy Efficiency"
+          },
+          {
+            "idx": 10,
+            "x": 31.02,
+            "y": 8.23,
+            "w": 1.01,
+            "h": 5.66,
+            "text": "Improv.  (DNN=1)"
+          },
+          {
+            "idx": 11,
+            "x": 13.42,
+            "y": 6.95,
+            "w": 34.14,
+            "h": 0.82,
+            "text": "DNN Baseline (iterative) OnlineHD (iterative) OnlineHD (single-pass)",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 12,
+            "x": 8.91,
+            "y": 8.73,
+            "w": 1.36,
+            "h": 4.91,
+            "text": "(a) Training"
+          },
+          {
+            "idx": 13,
+            "x": 8.86,
+            "y": 15.32,
+            "w": 1.36,
+            "h": 5.57,
+            "text": "(b) Inference"
+          },
+          {
+            "idx": 14,
+            "x": 14.08,
+            "y": 9.12,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "75"
+          },
+          {
+            "idx": 15,
+            "x": 14.99,
+            "y": 9.12,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 16,
+            "x": 15.38,
+            "y": 9.12,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "6"
+          },
+          {
+            "idx": 17,
+            "x": 16.41,
+            "y": 8.19,
+            "w": 3.17,
+            "h": 0.7,
+            "text": "Baseline"
+          },
+          {
+            "idx": 18,
+            "x": 19.58,
+            "y": 8.19,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 19,
+            "x": 19.97,
+            "y": 8.19,
+            "w": 3.63,
+            "h": 0.7,
+            "text": "OnlineHD",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 20,
+            "x": 23.8,
+            "y": 8.19,
+            "w": 3.6,
+            "h": 0.7,
+            "text": "iterations"
+          },
+          {
+            "idx": 21,
+            "x": 17.09,
+            "y": 9.12,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "83"
+          },
+          {
+            "idx": 22,
+            "x": 18.01,
+            "y": 9.12,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 23,
+            "x": 18.4,
+            "y": 9.12,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "9"
+          },
+          {
+            "idx": 24,
+            "x": 19.76,
+            "y": 9.06,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "89"
+          },
+          {
+            "idx": 25,
+            "x": 20.67,
+            "y": 9.06,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 26,
+            "x": 21.06,
+            "y": 9.06,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "3"
+          },
+          {
+            "idx": 27,
+            "x": 21.93,
+            "y": 9.08,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "78"
+          },
+          {
+            "idx": 28,
+            "x": 22.85,
+            "y": 9.08,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 29,
+            "x": 23.24,
+            "y": 9.08,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "6"
+          },
+          {
+            "idx": 30,
+            "x": 24.71,
+            "y": 9.14,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "92"
+          },
+          {
+            "idx": 31,
+            "x": 25.62,
+            "y": 9.14,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 32,
+            "x": 26.01,
+            "y": 9.14,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "8"
+          },
+          {
+            "idx": 33,
+            "x": 27.51,
+            "y": 9.09,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "96"
+          },
+          {
+            "idx": 34,
+            "x": 28.42,
+            "y": 9.09,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "idx": 35,
+            "x": 28.81,
+            "y": 9.09,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "7"
+          },
+          {
+            "idx": 36,
+            "x": 12.0,
+            "y": 14.89,
+            "w": 1.01,
+            "h": 5.54,
+            "text": "0 2 4 6 8 10"
+          },
+          {
+            "idx": 37,
+            "x": 10.92,
+            "y": 15.44,
+            "w": 1.01,
+            "h": 5.94,
+            "text": "Speedup (DNN=1)"
+          },
+          {
+            "idx": 38,
+            "x": 32.15,
+            "y": 14.91,
+            "w": 1.01,
+            "h": 5.54,
+            "text": "0 2 4 6 8 10"
+          },
+          {
+            "idx": 39,
+            "x": 29.92,
+            "y": 14.97,
+            "w": 1.01,
+            "h": 6.06,
+            "text": "Energy Efficiency"
+          },
+          {
+            "idx": 40,
+            "x": 30.96,
+            "y": 15.27,
+            "w": 1.01,
+            "h": 5.66,
+            "text": "Improv.  (DNN=1)"
+          },
+          {
+            "idx": 41,
+            "x": 15.37,
+            "y": 22.61,
+            "w": 25.83,
+            "h": 1.01,
+            "text": "Fig. 9. OnlineHD efﬁciency vs. state-of-the-art.",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 42,
+            "x": 12.68,
+            "y": 24.25,
+            "w": 31.67,
+            "h": 2.03,
+            "text": "TABLE II IMPACT OF BIT PRECISION ON CPU & FPGA EFFICIENCY",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA.",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 43,
+            "x": 20.43,
+            "y": 26.91,
+            "w": 24.08,
+            "h": 0.78,
+            "text": "32-bits 16-bits 8-bits 4-bits 2-bits 1-bits"
+          },
+          {
+            "idx": 44,
+            "x": 11.96,
+            "y": 28.21,
+            "w": 32.33,
+            "h": 0.79,
+            "text": "Dimensions (D) 1.2K 2.1K 3.6K 5.6K 7.5K 8.8K"
+          },
+          {
+            "idx": 45,
+            "x": 11.96,
+            "y": 29.5,
+            "w": 32.64,
+            "h": 1.6,
+            "text": "EDP CPU 1× 1.11× 1.83× 2.24× 3.1× 4.02× FPGA 12.90× 11.39× 6.91× 5.64× 4.08× 4.19×"
+          },
+          {
+            "idx": 46,
+            "x": 8.0,
+            "y": 32.2,
+            "w": 41.02,
+            "h": 28.71,
+            "text": "Energy-Delay Product (EDP) of FPGA and CPU running OnlineHD using different hypervector precision. All results are normalized to CPU EDP using hypervectors with 32- bit precision. Our evaluation shows that the CPU provides the highest efﬁciency using lower-dimensional vectors. This is because CPUs are taking the same number of resources to perform 1-bit or 8-bit arithmetic operations. This limits the amount of parallelism in the CPU. In contrast, FPGAs are more efﬁcient in processing high-dimensional but low precision vectors. The lookup table and ﬂip-ﬂops resources on FPGA can perform several parallel bitwise operations and enable fast and efﬁcient OnlineHD computation. Our goal is to maximum FPGA throughput, where we can process the maximum number of data points at a time. To eliminate off- chip memory to be a bottleneck of computation, FPGA needs to perform maximum computation over each read. We observe that FPGA provides minimum EDP using 2-bit precision. In this precision, OnlineHD maximize FPGA resources while avoiding high precision arithmetic, as the complexity FPGA arithmetic increase exponentially with the bit-width. E. Robustness to Noise",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA.",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 47,
+            "x": 8.0,
+            "y": 61.48,
+            "w": 41.02,
+            "h": 24.38,
+            "text": "Table III compares DNN and OnlineHD computation robust- ness to the noise in the hardware. For OnlineHD, the results are reported using vectors with different precision. The dimen- sionality of the vector is selected when OnlineHD provides maximum accuracy. Our evaluation shows that OnlineHD provides signiﬁcantly higher robustness to noise as compared to DNN. In DNNs, the weights are represented as 8-bit values; thus, an error can result in major changes in the weights and classiﬁcation accuracy. In OnlineHD, information is stored as a holographic distribution of patterns in high-dimensional space. In this representation, all dimensions are equally contributing to storing information. Therefore, failures on data only result in failure on a portion of each hypervector, not losing the entire information. OnlineHD has maximum robustness using vectors with 1-bit precision, while this robustness reduces with the increase in the precision. During 10% hardware error, OnlineHD robustness is 8.5× and 3.8× higher than DNN and OnlineHD using 8-bit precision elements, respectively.",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA.",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 48,
+            "x": 8.0,
+            "y": 86.27,
+            "w": 41.02,
+            "h": 4.49,
+            "text": "VI. CONCLUSION In this paper, we propose OnlineHD, an adaptive HDC training framework for accurate, efﬁcient, and robust learning.",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 49,
+            "x": 56.87,
+            "y": 6.68,
+            "w": 29.24,
+            "h": 2.03,
+            "text": "TABLE III ONLINEHD QUALITY LOSS USING NOISY HARDWARE",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA.",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 50,
+            "x": 57.73,
+            "y": 9.47,
+            "w": 27.4,
+            "h": 0.79,
+            "text": "Hardware Error 1% 2% 5% 10% 15%"
+          },
+          {
+            "idx": 51,
+            "x": 60.15,
+            "y": 10.79,
+            "w": 25.37,
+            "h": 0.8,
+            "text": "DNN 3.9% 9.4% 16.3% 26.4% 40.0%"
+          },
+          {
+            "idx": 52,
+            "x": 57.01,
+            "y": 13.32,
+            "w": 4.51,
+            "h": 0.79,
+            "text": "OnlineHD",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 53,
+            "x": 63.06,
+            "y": 12.12,
+            "w": 22.46,
+            "h": 3.21,
+            "text": "1-bit 0.0% 0.0% 0.9% 3.1% 5.2% 2-bits 0.0% 0.4% 1.4% 4.7% 7.9% 4-bits 0.3% 1.1% 2.6% 7.3% 11.9% 8-bits 1.2% 3.7% 5.5% 12.4% 18.7%"
+          },
+          {
+            "idx": 54,
+            "x": 50.98,
+            "y": 16.53,
+            "w": 41.02,
+            "h": 10.8,
+            "text": "During single-pass training, OnlineHD identiﬁes common pat- terns and eliminates model saturation. We expand OnlineHD to support highly-accurate iterative training. We also exploit the holographic distribution of patterns in high-dimensional space to make OnlineHD ultra-robust against possible noise and hardware failure. Our evaluations show that OnlineHD provides comparable accuracy to the retrained model while providing all efﬁciency beneﬁts of a single-pass model.",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm).",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN"
+          },
+          {
+            "idx": 55,
+            "x": 50.98,
+            "y": 27.81,
+            "w": 41.02,
+            "h": 3.79,
+            "text": "ACKNOWLEDGMENT This work was partially supported by Semiconductor Re- search Corporation (SRC) Task No. 2988.001."
+          },
+          {
+            "idx": 56,
+            "x": 66.93,
+            "y": 32.44,
+            "w": 9.12,
+            "h": 1.26,
+            "text": "REFERENCES"
+          },
+          {
+            "idx": 57,
+            "x": 51.86,
+            "y": 34.33,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[1] P. Garcia Lopez et al., “Edge-centric computing: Vision and challenges,” SIGCOMM,"
+          },
+          {
+            "idx": 58,
+            "x": 51.86,
+            "y": 35.28,
+            "w": 40.14,
+            "h": 1.53,
+            "text": "vol. 45, no. 5, pp. 37–42, 2015. [2] M. Brandalero et al., “Multi-target adaptive reconﬁgurable acceleration for low-power"
+          },
+          {
+            "idx": 59,
+            "x": 51.86,
+            "y": 36.87,
+            "w": 40.14,
+            "h": 1.55,
+            "text": "iot processing,” TC, 2020. [3] M. Imani et al., “Dual: Acceleration of clustering algorithms using digital-based"
+          },
+          {
+            "idx": 60,
+            "x": 51.86,
+            "y": 38.47,
+            "w": 40.14,
+            "h": 1.55,
+            "text": "processing in-memory,” in IEEE/ACM MICRO, pp. 356–371, IEEE, 2020. [4] V. Rybalkin et al., “Finn-l: Library extensions and design trade-off analysis for variable"
+          },
+          {
+            "idx": 61,
+            "x": 51.86,
+            "y": 40.08,
+            "w": 40.14,
+            "h": 1.55,
+            "text": "precision lstm networks on fpgas,” in FPL, pp. 89–897, IEEE, 2018. [5] D. Sapra and A. D. Pimentel, “Constrained evolutionary piecemeal training to design",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA.",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT"
+          },
+          {
+            "idx": 62,
+            "x": 51.86,
+            "y": 41.68,
+            "w": 40.14,
+            "h": 1.55,
+            "text": "convolutional neural networks,” in IEA/AIE, 2020. [6] A. Malek et al., “Odd-ecc: on-demand dram error correcting codes,” in MEMSYS,"
+          },
+          {
+            "idx": 63,
+            "x": 51.86,
+            "y": 43.3,
+            "w": 40.14,
+            "h": 1.53,
+            "text": "pp. 96–111, 2017. [7] P. Kanerva, “Hyperdimensional computing: An introduction to computing in dis-"
+          },
+          {
+            "idx": 64,
+            "x": 51.86,
+            "y": 44.89,
+            "w": 40.14,
+            "h": 2.48,
+            "text": "tributed representation with high-dimensional random vectors,” Cognitive Computa- tion, vol. 1, no. 2, pp. 139–159, 2009. [8] M. Imani et al., “A framework for collaborative learning in secure high-dimensional"
+          },
+          {
+            "idx": 65,
+            "x": 51.86,
+            "y": 47.43,
+            "w": 40.14,
+            "h": 1.55,
+            "text": "space,” in CLOUD, pp. 435–446, IEEE, 2019. [9] M. Imani et al., “Bric: Locality-based encoding for energy-efﬁcient brain-inspired"
+          },
+          {
+            "idx": 66,
+            "x": 51.3,
+            "y": 49.03,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "hyperdimensional computing,” in IEEE/ACM DAC, pp. 1–6, 2019. [10] M. Imani et al., “Exploring hyperdimensional associative memory,” in HPCA, pp. 445–"
+          },
+          {
+            "idx": 67,
+            "x": 51.3,
+            "y": 50.65,
+            "w": 40.7,
+            "h": 1.53,
+            "text": "456, IEEE, 2017. [11] B. Khaleghi et al., “tiny-HD: Ultra-Efﬁcient Hyperdimensional Computing Engine for"
+          },
+          {
+            "idx": 68,
+            "x": 51.3,
+            "y": 52.24,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "IoT Applications,” in DATE, IEEE, 2021. [12] S. Salamat et al., “F5-hd: Fast ﬂexible fpga-based framework for refreshing hyperdi-"
+          },
+          {
+            "idx": 69,
+            "x": 51.3,
+            "y": 53.85,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "mensional computing,” in FPGA, pp. 53–62, 2019. [13] B. Khaleghi et al., “Shear er: highly-efﬁcient hyperdimensional computing by"
+          },
+          {
+            "idx": 70,
+            "x": 51.3,
+            "y": 55.45,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "software-hardware enabled multifold approximation,” in ISLPED, pp. 241–246, 2020. [14] M. Imani et al., “Sparsehd: Algorithm-hardware co-optimization for efﬁcient high-"
+          },
+          {
+            "idx": 71,
+            "x": 51.3,
+            "y": 57.06,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "dimensional computing,” in FCCM, pp. 190–198, IEEE, 2019. [15] S. Gupta et al., “Thrifty: Training with hyperdimensional computing across ﬂash"
+          },
+          {
+            "idx": 72,
+            "x": 51.3,
+            "y": 58.66,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "hierarchy,” in ICCAD, pp. 1–9, IEEE, 2020. [16] A. Mitrokhin et al., “Learning sensorimotor control with neuromorphic sensors:"
+          },
+          {
+            "idx": 73,
+            "x": 51.3,
+            "y": 60.27,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "Toward hyperdimensional active perception,” Science Robotics, vol. 4, no. 30, 2019. [17] M. Imani et al., “Revisiting hyperdimensional learning for fpga and low-power"
+          },
+          {
+            "idx": 74,
+            "x": 51.3,
+            "y": 61.87,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "architectures,” in HPCA, IEEE, 2021. [18] M. Nazemi et al., “Synergiclearning: Neural network-based feature extraction for"
+          },
+          {
+            "idx": 75,
+            "x": 51.3,
+            "y": 63.48,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "highly-accurate hyperdimensional learning,” arXiv preprint arXiv:2007.15222, 2020. [19] F. Yang et al., “Adversarial attacks on brain-inspired hyperdimensional computing-"
+          },
+          {
+            "idx": 76,
+            "x": 51.3,
+            "y": 65.08,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "based classiﬁers,” arXiv preprint arXiv:2006.05594, 2020. [20] Y. Kim et al., “Geniehd: Efﬁcient dna pattern matching accelerator using hyperdimen-"
+          },
+          {
+            "idx": 77,
+            "x": 51.3,
+            "y": 66.69,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "sional computing,” in DATE, IEEE, 2020. [21] S. Salamat et al., “Accelerating hyperdimensional computing on fpgas by exploiting"
+          },
+          {
+            "idx": 78,
+            "x": 51.3,
+            "y": 68.29,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "computational reuse,” IEEE TC, 2020. [22] A. Rahimi et al., “A robust and energy-efﬁcient classiﬁer using brain-inspired hyper-"
+          },
+          {
+            "idx": 79,
+            "x": 51.3,
+            "y": 69.9,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "dimensional computing,” in ISLPED, pp. 64–69, ACM, 2016. [23] A. Angelova et al., “Pruning training sets for learning of object categories,” in CVPR,"
+          },
+          {
+            "idx": 80,
+            "x": 51.3,
+            "y": 71.52,
+            "w": 40.7,
+            "h": 1.53,
+            "text": "IEEE, 2005. [24] M. Imani et al., “A binary learning framework for hyperdimensional computing,” in"
+          },
+          {
+            "idx": 81,
+            "x": 51.3,
+            "y": 73.11,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "DATE, pp. 126–131, IEEE, 2019. [25] A. Rahimi et al., “Hyperdimensional biosignal processing: A case study for emg-based"
+          },
+          {
+            "idx": 82,
+            "x": 51.3,
+            "y": 74.71,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "hand gesture recognition,” in ICRC, pp. 1–8, IEEE, 2016. [26] A. Rahmani et al., “Reliability-aware runtime power management for many-core"
+          },
+          {
+            "idx": 83,
+            "x": 51.3,
+            "y": 76.32,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "systems in the dark silicon era,” TVLSI, vol. 25, no. 2, pp. 427–440, 2016. [27] C. Li et al., “A scalable design of multi-bit ferroelectric content addressable memory"
+          },
+          {
+            "idx": 84,
+            "x": 51.3,
+            "y": 77.92,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "for data-centric computing,” in IEDM, IEEE, 2020. [28] S. Han et al., “Deep compression: Compressing deep neural networks with pruning,"
+          },
+          {
+            "idx": 85,
+            "x": 51.3,
+            "y": 79.53,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "trained quantization and huffman coding,” arXiv preprint arXiv:1510.00149, 2015. [29] G. Indiveri et al., “Neuromorphic architectures for spiking deep neural networks,” in"
+          },
+          {
+            "idx": 86,
+            "x": 51.3,
+            "y": 81.13,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "IEDM, pp. 4–2, IEEE, 2015. [30] M. Blott et al., “Finn-r: An end-to-end deep-learning framework for fast exploration"
+          },
+          {
+            "idx": 87,
+            "x": 51.3,
+            "y": 82.74,
+            "w": 40.7,
+            "h": 2.22,
+            "text": "of quantized neural networks,” TRETS, vol. 11, no. 3, 2018. [31] T. Feist, “Vivado design suite,” White Paper, vol. 5, 2012. [32] D. Ciregan et al., “Multi-column deep neural networks for image classiﬁcation,” in"
+          },
+          {
+            "idx": 88,
+            "x": 51.3,
+            "y": 85.02,
+            "w": 40.7,
+            "h": 1.55,
+            "text": "CVPR, pp. 3642–3649, IEEE, 2012. [33] D. Anguita et al., “Human activity recognition on smartphones using a multiclass"
+          },
+          {
+            "idx": 89,
+            "x": 51.3,
+            "y": 86.62,
+            "w": 40.7,
+            "h": 2.22,
+            "text": "hardware-friendly support vector machine,” in AAL, pp. 216–223, Springer, 2012. [34] “Uci machine learning repository.” http://archive.ics.uci.edu/ml/datasets/ISOLET. [35] A. Reiss and D. Stricker, “Introducing a new benchmarked dataset for activity"
+          },
+          {
+            "idx": 90,
+            "x": 51.3,
+            "y": 88.91,
+            "w": 24.35,
+            "h": 1.55,
+            "text": "monitoring,” in ISWC, pp. 108–109, IEEE, 2012. [36] “Pecan street dataport.” https://dataport.cloud/."
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "x": 12.72,
+            "y": 12.53,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "x": 12.21,
+            "y": 11.12,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "x": 12.21,
+            "y": 9.72,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "20"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "x": 12.21,
+            "y": 8.31,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "30"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "x": 11.03,
+            "y": 8.16,
+            "w": 1.01,
+            "h": 5.94,
+            "text": "Speedup (DNN=1)"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "x": 32.68,
+            "y": 12.53,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "x": 32.18,
+            "y": 11.12,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "x": 32.18,
+            "y": 9.72,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "20"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "x": 32.18,
+            "y": 8.31,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "30"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "x": 29.98,
+            "y": 7.93,
+            "w": 1.01,
+            "h": 6.06,
+            "text": "Energy Efficiency"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "x": 31.02,
+            "y": 8.23,
+            "w": 1.01,
+            "h": 5.66,
+            "text": "Improv.  (DNN=1)"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "x": 13.42,
+            "y": 6.98,
+            "w": 1.99,
+            "h": 0.79,
+            "text": "DNN"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "x": 17.6,
+            "y": 6.98,
+            "w": 7.96,
+            "h": 0.79,
+            "text": "Baseline (iterative)"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "x": 27.31,
+            "y": 6.95,
+            "w": 8.5,
+            "h": 0.79,
+            "text": "OnlineHD (iterative)"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "x": 37.97,
+            "y": 6.96,
+            "w": 9.59,
+            "h": 0.79,
+            "text": "OnlineHD (single-pass)"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "x": 8.91,
+            "y": 8.73,
+            "w": 1.36,
+            "h": 4.91,
+            "text": "(a) Training"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "x": 8.86,
+            "y": 15.32,
+            "w": 1.36,
+            "h": 5.57,
+            "text": "(b) Inference"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "x": 14.08,
+            "y": 9.12,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "75"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "x": 14.99,
+            "y": 9.12,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "x": 15.38,
+            "y": 9.12,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "6"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "x": 16.41,
+            "y": 8.19,
+            "w": 3.17,
+            "h": 0.7,
+            "text": "Baseline"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "x": 19.58,
+            "y": 8.19,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "x": 19.97,
+            "y": 8.19,
+            "w": 3.63,
+            "h": 0.7,
+            "text": "OnlineHD"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "x": 23.8,
+            "y": 8.19,
+            "w": 3.6,
+            "h": 0.7,
+            "text": "iterations"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "x": 17.09,
+            "y": 9.12,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "83"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "x": 18.01,
+            "y": 9.12,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "x": 18.4,
+            "y": 9.12,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "9"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "x": 19.76,
+            "y": 9.06,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "89"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "x": 20.67,
+            "y": 9.06,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "x": 21.06,
+            "y": 9.06,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "3"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "x": 21.93,
+            "y": 9.08,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "78"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "x": 22.85,
+            "y": 9.08,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "x": 23.24,
+            "y": 9.08,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "6"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "x": 24.71,
+            "y": 9.14,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "92"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "x": 25.62,
+            "y": 9.14,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "x": 26.01,
+            "y": 9.14,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "8"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "x": 27.51,
+            "y": 9.09,
+            "w": 0.92,
+            "h": 0.7,
+            "text": "96"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "x": 28.42,
+            "y": 9.09,
+            "w": 0.39,
+            "h": 0.7,
+            "text": "/"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "x": 28.81,
+            "y": 9.09,
+            "w": 0.46,
+            "h": 0.7,
+            "text": "7"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "x": 12.5,
+            "y": 19.65,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 1,
+            "x": 12.5,
+            "y": 18.7,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "2"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 2,
+            "x": 12.5,
+            "y": 17.75,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "4"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 3,
+            "x": 12.5,
+            "y": 16.79,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "6"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 4,
+            "x": 12.5,
+            "y": 15.84,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "8"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 5,
+            "x": 12.0,
+            "y": 14.89,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "x": 10.92,
+            "y": 15.44,
+            "w": 1.01,
+            "h": 5.94,
+            "text": "Speedup (DNN=1)"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "x": 32.65,
+            "y": 19.67,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "0"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 1,
+            "x": 32.65,
+            "y": 18.72,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "2"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 2,
+            "x": 32.65,
+            "y": 17.77,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "4"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 3,
+            "x": 32.65,
+            "y": 16.82,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "6"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 4,
+            "x": 32.65,
+            "y": 15.86,
+            "w": 0.5,
+            "h": 0.78,
+            "text": "8"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 5,
+            "x": 32.15,
+            "y": 14.91,
+            "w": 1.01,
+            "h": 0.78,
+            "text": "10"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "x": 29.92,
+            "y": 14.97,
+            "w": 1.01,
+            "h": 6.06,
+            "text": "Energy Efficiency"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "x": 30.96,
+            "y": 15.27,
+            "w": 1.01,
+            "h": 5.66,
+            "text": "Improv.  (DNN=1)"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "x": 15.37,
+            "y": 22.61,
+            "w": 25.83,
+            "h": 1.01,
+            "text": "Fig. 9. OnlineHD efﬁciency vs. state-of-the-art."
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "x": 25.81,
+            "y": 24.25,
+            "w": 5.4,
+            "h": 1.01,
+            "text": "TABLE II"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 1,
+            "x": 12.68,
+            "y": 25.27,
+            "w": 31.67,
+            "h": 1.01,
+            "text": "IMPACT OF BIT PRECISION ON CPU & FPGA EFFICIENCY"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "x": 20.43,
+            "y": 26.91,
+            "w": 2.93,
+            "h": 0.78,
+            "text": "32-bits"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 1,
+            "x": 25.06,
+            "y": 26.91,
+            "w": 2.93,
+            "h": 0.78,
+            "text": "16-bits"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 2,
+            "x": 29.7,
+            "y": 26.91,
+            "w": 2.42,
+            "h": 0.78,
+            "text": "8-bits"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 3,
+            "x": 33.83,
+            "y": 26.91,
+            "w": 2.42,
+            "h": 0.78,
+            "text": "4-bits"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 4,
+            "x": 37.96,
+            "y": 26.91,
+            "w": 2.42,
+            "h": 0.78,
+            "text": "2-bits"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 5,
+            "x": 42.09,
+            "y": 26.91,
+            "w": 2.42,
+            "h": 0.78,
+            "text": "1-bits"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "x": 11.96,
+            "y": 28.21,
+            "w": 6.8,
+            "h": 0.78,
+            "text": "Dimensions (D)"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 1,
+            "x": 20.89,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "1.2K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 2,
+            "x": 25.53,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "2.1K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 3,
+            "x": 29.91,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "3.6K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 4,
+            "x": 34.04,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "5.6K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 5,
+            "x": 38.17,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "7.5K"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 6,
+            "x": 42.3,
+            "y": 28.22,
+            "w": 2.0,
+            "h": 0.78,
+            "text": "8.8K"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "x": 11.96,
+            "y": 29.91,
+            "w": 2.03,
+            "h": 0.78,
+            "text": "EDP"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 1,
+            "x": 16.09,
+            "y": 29.52,
+            "w": 2.08,
+            "h": 0.78,
+            "text": "CPU"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 2,
+            "x": 21.22,
+            "y": 29.5,
+            "w": 1.34,
+            "h": 0.81,
+            "text": "1×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 3,
+            "x": 25.22,
+            "y": 29.5,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "1.11×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 4,
+            "x": 29.6,
+            "y": 29.5,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "1.83×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 5,
+            "x": 33.73,
+            "y": 29.5,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "2.24×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 6,
+            "x": 38.12,
+            "y": 29.5,
+            "w": 2.1,
+            "h": 0.81,
+            "text": "3.1×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 7,
+            "x": 41.99,
+            "y": 29.5,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "4.02×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 8,
+            "x": 15.76,
+            "y": 30.31,
+            "w": 2.76,
+            "h": 0.78,
+            "text": "FPGA"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 9,
+            "x": 20.33,
+            "y": 30.29,
+            "w": 3.12,
+            "h": 0.81,
+            "text": "12.90×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 10,
+            "x": 24.97,
+            "y": 30.29,
+            "w": 3.12,
+            "h": 0.81,
+            "text": "11.39×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 11,
+            "x": 29.6,
+            "y": 30.29,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "6.91×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 12,
+            "x": 33.73,
+            "y": 30.29,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "5.64×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 13,
+            "x": 37.86,
+            "y": 30.29,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "4.08×"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 14,
+            "x": 41.99,
+            "y": 30.29,
+            "w": 2.61,
+            "h": 0.81,
+            "text": "4.19×"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "x": 8.0,
+            "y": 32.2,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "Energy-Delay Product (EDP) of FPGA and CPU running"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 33.53,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "OnlineHD using different hypervector precision. All results"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 34.92,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are normalized to CPU EDP using hypervectors with 32-"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 36.28,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "bit precision. Our evaluation shows that the CPU provides"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 37.64,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the highest efﬁciency using lower-dimensional vectors. This"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 39.0,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "is because CPUs are taking the same number of resources"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 40.36,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to perform 1-bit or 8-bit arithmetic operations. This limits"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 41.71,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the amount of parallelism in the CPU. In contrast, FPGAs"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 43.07,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are more efﬁcient in processing high-dimensional but low"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 44.43,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "precision vectors. The lookup table and ﬂip-ﬂops resources"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 45.79,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "on FPGA can perform several parallel bitwise operations and"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 47.12,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "enable fast and efﬁcient OnlineHD computation. Our goal is"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 48.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to maximum FPGA throughput, where we can process the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 49.87,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "maximum number of data points at a time. To eliminate off-"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 51.22,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "chip memory to be a bottleneck of computation, FPGA needs"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 52.58,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to perform maximum computation over each read. We observe"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 53.94,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "that FPGA provides minimum EDP using 2-bit precision. In"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 55.27,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "this precision, OnlineHD maximize FPGA resources while"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 18,
+            "x": 8.0,
+            "y": 56.66,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "avoiding high precision arithmetic, as the complexity FPGA"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 19,
+            "x": 8.0,
+            "y": 58.02,
+            "w": 34.88,
+            "h": 1.26,
+            "text": "arithmetic increase exponentially with the bit-width."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 20,
+            "x": 8.0,
+            "y": 59.66,
+            "w": 15.62,
+            "h": 1.26,
+            "text": "E. Robustness to Noise"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "x": 9.63,
+            "y": 61.48,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "Table III compares DNN and OnlineHD computation robust-"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 1,
+            "x": 8.0,
+            "y": 62.84,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "ness to the noise in the hardware. For OnlineHD, the results"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 64.23,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "are reported using vectors with different precision. The dimen-"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 3,
+            "x": 8.0,
+            "y": 65.56,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "sionality of the vector is selected when OnlineHD provides"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 4,
+            "x": 8.0,
+            "y": 66.91,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "maximum accuracy. Our evaluation shows that OnlineHD"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 5,
+            "x": 8.0,
+            "y": 68.3,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "provides signiﬁcantly higher robustness to noise as compared"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 6,
+            "x": 8.0,
+            "y": 69.66,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to DNN. In DNNs, the weights are represented as 8-bit values;"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 7,
+            "x": 8.0,
+            "y": 71.02,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "thus, an error can result in major changes in the weights and"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 8,
+            "x": 8.0,
+            "y": 72.35,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "classiﬁcation accuracy. In OnlineHD, information is stored as a"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 9,
+            "x": 8.0,
+            "y": 73.74,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "holographic distribution of patterns in high-dimensional space."
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 10,
+            "x": 8.0,
+            "y": 75.09,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "In this representation, all dimensions are equally contributing"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 11,
+            "x": 8.0,
+            "y": 76.45,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to storing information. Therefore, failures on data only result"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 12,
+            "x": 8.0,
+            "y": 77.81,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "in failure on a portion of each hypervector, not losing the"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 13,
+            "x": 8.0,
+            "y": 79.14,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "entire information. OnlineHD has maximum robustness using"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 14,
+            "x": 8.0,
+            "y": 80.53,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "vectors with 1-bit precision, while this robustness reduces with"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 15,
+            "x": 8.0,
+            "y": 81.89,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the increase in the precision. During 10% hardware error,"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 16,
+            "x": 8.0,
+            "y": 83.2,
+            "w": 41.02,
+            "h": 1.3,
+            "text": "OnlineHD robustness is 8.5× and 3.8× higher than DNN and"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 17,
+            "x": 8.0,
+            "y": 84.58,
+            "w": 36.43,
+            "h": 1.29,
+            "text": "OnlineHD using 8-bit precision elements, respectively."
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "x": 22.25,
+            "y": 86.27,
+            "w": 12.52,
+            "h": 1.26,
+            "text": "VI. CONCLUSION"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 1,
+            "x": 9.63,
+            "y": 88.12,
+            "w": 39.39,
+            "h": 1.29,
+            "text": "In this paper, we propose OnlineHD, an adaptive HDC"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 2,
+            "x": 8.0,
+            "y": 89.51,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "training framework for accurate, efﬁcient, and robust learning."
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "x": 68.57,
+            "y": 6.68,
+            "w": 5.83,
+            "h": 1.01,
+            "text": "TABLE III"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 1,
+            "x": 56.87,
+            "y": 7.69,
+            "w": 29.24,
+            "h": 1.01,
+            "text": "ONLINEHD QUALITY LOSS USING NOISY HARDWARE"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "x": 57.73,
+            "y": 9.47,
+            "w": 7.05,
+            "h": 0.79,
+            "text": "Hardware Error"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 1,
+            "x": 67.49,
+            "y": 9.47,
+            "w": 1.37,
+            "h": 0.79,
+            "text": "1%"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 2,
+            "x": 71.17,
+            "y": 9.47,
+            "w": 1.37,
+            "h": 0.79,
+            "text": "2%"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 3,
+            "x": 75.11,
+            "y": 9.47,
+            "w": 1.37,
+            "h": 0.79,
+            "text": "5%"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 4,
+            "x": 79.05,
+            "y": 9.47,
+            "w": 1.88,
+            "h": 0.79,
+            "text": "10%"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 5,
+            "x": 83.24,
+            "y": 9.47,
+            "w": 1.88,
+            "h": 0.79,
+            "text": "15%"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "x": 60.15,
+            "y": 10.79,
+            "w": 2.23,
+            "h": 0.79,
+            "text": "DNN"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 1,
+            "x": 67.11,
+            "y": 10.8,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "3.9%"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 2,
+            "x": 70.79,
+            "y": 10.8,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "9.4%"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 3,
+            "x": 74.47,
+            "y": 10.8,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "16.3%"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 4,
+            "x": 78.66,
+            "y": 10.8,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "26.4%"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 5,
+            "x": 82.86,
+            "y": 10.8,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "40.0%"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "x": 57.01,
+            "y": 13.32,
+            "w": 4.51,
+            "h": 0.79,
+            "text": "OnlineHD"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "x": 63.26,
+            "y": 12.12,
+            "w": 2.06,
+            "h": 0.79,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 1,
+            "x": 67.11,
+            "y": 12.12,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.0%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 2,
+            "x": 70.79,
+            "y": 12.12,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.0%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 3,
+            "x": 74.73,
+            "y": 12.12,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.9%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 4,
+            "x": 78.92,
+            "y": 12.12,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "3.1%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 5,
+            "x": 83.12,
+            "y": 12.12,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "5.2%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 6,
+            "x": 63.06,
+            "y": 12.92,
+            "w": 2.45,
+            "h": 0.79,
+            "text": "2-bits"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 7,
+            "x": 67.11,
+            "y": 12.93,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.0%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 8,
+            "x": 70.79,
+            "y": 12.93,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.4%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 9,
+            "x": 74.73,
+            "y": 12.93,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "1.4%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 10,
+            "x": 78.92,
+            "y": 12.93,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "4.7%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 11,
+            "x": 83.12,
+            "y": 12.93,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "7.9%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 12,
+            "x": 63.06,
+            "y": 13.72,
+            "w": 2.45,
+            "h": 0.79,
+            "text": "4-bits"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 13,
+            "x": 67.11,
+            "y": 13.73,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "0.3%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 14,
+            "x": 70.79,
+            "y": 13.73,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "1.1%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 15,
+            "x": 74.73,
+            "y": 13.73,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "2.6%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 16,
+            "x": 78.92,
+            "y": 13.73,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "7.3%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 17,
+            "x": 82.86,
+            "y": 13.73,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "11.9%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 18,
+            "x": 63.06,
+            "y": 14.53,
+            "w": 2.45,
+            "h": 0.79,
+            "text": "8-bits"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 19,
+            "x": 67.11,
+            "y": 14.53,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "1.2%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 20,
+            "x": 70.79,
+            "y": 14.53,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "3.7%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 21,
+            "x": 74.73,
+            "y": 14.53,
+            "w": 2.14,
+            "h": 0.79,
+            "text": "5.5%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 22,
+            "x": 78.66,
+            "y": 14.53,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "12.4%"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 23,
+            "x": 82.86,
+            "y": 14.53,
+            "w": 2.65,
+            "h": 0.79,
+            "text": "18.7%"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "x": 50.98,
+            "y": 16.53,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "During single-pass training, OnlineHD identiﬁes common pat-"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 1,
+            "x": 50.98,
+            "y": 17.89,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "terns and eliminates model saturation. We expand OnlineHD"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 19.27,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "to support highly-accurate iterative training. We also exploit"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 3,
+            "x": 50.98,
+            "y": 20.63,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "the holographic distribution of patterns in high-dimensional"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 4,
+            "x": 50.98,
+            "y": 21.96,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "space to make OnlineHD ultra-robust against possible noise"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 5,
+            "x": 50.98,
+            "y": 23.32,
+            "w": 41.02,
+            "h": 1.29,
+            "text": "and hardware failure. Our evaluations show that OnlineHD"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 6,
+            "x": 50.98,
+            "y": 24.71,
+            "w": 41.02,
+            "h": 1.26,
+            "text": "provides comparable accuracy to the retrained model while"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 7,
+            "x": 50.98,
+            "y": 26.07,
+            "w": 37.13,
+            "h": 1.26,
+            "text": "providing all efﬁciency beneﬁts of a single-pass model."
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "x": 64.39,
+            "y": 27.81,
+            "w": 14.2,
+            "h": 1.26,
+            "text": "ACKNOWLEDGMENT"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 1,
+            "x": 52.6,
+            "y": 28.98,
+            "w": 39.39,
+            "h": 1.26,
+            "text": "This work was partially supported by Semiconductor Re-"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 2,
+            "x": 50.98,
+            "y": 30.34,
+            "w": 30.98,
+            "h": 1.26,
+            "text": "search Corporation (SRC) Task No. 2988.001."
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "x": 66.93,
+            "y": 32.44,
+            "w": 9.12,
+            "h": 1.26,
+            "text": "REFERENCES"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "x": 51.86,
+            "y": 34.33,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[1] P. Garcia Lopez et al., “Edge-centric computing: Vision and challenges,” SIGCOMM,"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 35.28,
+            "w": 13.85,
+            "h": 0.86,
+            "text": "vol. 45, no. 5, pp. 37–42, 2015."
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 35.94,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[2] M. Brandalero et al., “Multi-target adaptive reconﬁgurable acceleration for low-power"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 36.87,
+            "w": 11.55,
+            "h": 0.87,
+            "text": "iot processing,” TC, 2020."
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 37.54,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[3] M. Imani et al., “Dual: Acceleration of clustering algorithms using digital-based"
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 38.47,
+            "w": 32.79,
+            "h": 0.87,
+            "text": "processing in-memory,” in IEEE/ACM MICRO, pp. 356–371, IEEE, 2020."
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 39.15,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[4] V. Rybalkin et al., “Finn-l: Library extensions and design trade-off analysis for variable"
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 40.08,
+            "w": 30.22,
+            "h": 0.87,
+            "text": "precision lstm networks on fpgas,” in FPL, pp. 89–897, IEEE, 2018."
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 40.77,
+            "w": 40.14,
+            "h": 0.86,
+            "text": "[5] D. Sapra and A. D. Pimentel, “Constrained evolutionary piecemeal training to design"
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 41.68,
+            "w": 22.29,
+            "h": 0.87,
+            "text": "convolutional neural networks,” in IEA/AIE, 2020."
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 42.36,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[6] A. Malek et al., “Odd-ecc: on-demand dram error correcting codes,” in MEMSYS,"
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 43.3,
+            "w": 8.03,
+            "h": 0.86,
+            "text": "pp. 96–111, 2017."
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 43.98,
+            "w": 40.14,
+            "h": 0.86,
+            "text": "[7] P. Kanerva, “Hyperdimensional computing: An introduction to computing in dis-"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 44.89,
+            "w": 38.04,
+            "h": 0.87,
+            "text": "tributed representation with high-dimensional random vectors,” Cognitive Computa-"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 1,
+            "x": 53.96,
+            "y": 45.82,
+            "w": 16.68,
+            "h": 0.87,
+            "text": "tion, vol. 1, no. 2, pp. 139–159, 2009."
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 2,
+            "x": 51.86,
+            "y": 46.5,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[8] M. Imani et al., “A framework for collaborative learning in secure high-dimensional"
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 47.43,
+            "w": 20.4,
+            "h": 0.87,
+            "text": "space,” in CLOUD, pp. 435–446, IEEE, 2019."
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 1,
+            "x": 51.86,
+            "y": 48.1,
+            "w": 40.14,
+            "h": 0.87,
+            "text": "[9] M. Imani et al., “Bric: Locality-based encoding for energy-efﬁcient brain-inspired"
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 49.03,
+            "w": 29.39,
+            "h": 0.87,
+            "text": "hyperdimensional computing,” in IEEE/ACM DAC, pp. 1–6, 2019."
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 49.71,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[10] M. Imani et al., “Exploring hyperdimensional associative memory,” in HPCA, pp. 445–"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 50.65,
+            "w": 7.66,
+            "h": 0.86,
+            "text": "456, IEEE, 2017."
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 51.31,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[11] B. Khaleghi et al., “tiny-HD: Ultra-Efﬁcient Hyperdimensional Computing Engine for"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 52.24,
+            "w": 18.32,
+            "h": 0.87,
+            "text": "IoT Applications,” in DATE, IEEE, 2021."
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 52.92,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[12] S. Salamat et al., “F5-hd: Fast ﬂexible fpga-based framework for refreshing hyperdi-"
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 53.85,
+            "w": 22.52,
+            "h": 0.87,
+            "text": "mensional computing,” in FPGA, pp. 53–62, 2019."
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 54.52,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[13] B. Khaleghi et al., “Shear er: highly-efﬁcient hyperdimensional computing by"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 55.45,
+            "w": 38.04,
+            "h": 0.87,
+            "text": "software-hardware enabled multifold approximation,” in ISLPED, pp. 241–246, 2020."
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 56.13,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[14] M. Imani et al., “Sparsehd: Algorithm-hardware co-optimization for efﬁcient high-"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 57.06,
+            "w": 27.69,
+            "h": 0.87,
+            "text": "dimensional computing,” in FCCM, pp. 190–198, IEEE, 2019."
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 57.73,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[15] S. Gupta et al., “Thrifty: Training with hyperdimensional computing across ﬂash"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 58.66,
+            "w": 19.4,
+            "h": 0.87,
+            "text": "hierarchy,” in ICCAD, pp. 1–9, IEEE, 2020."
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 59.34,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[16] A. Mitrokhin et al., “Learning sensorimotor control with neuromorphic sensors:"
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 60.27,
+            "w": 37.26,
+            "h": 0.87,
+            "text": "Toward hyperdimensional active perception,” Science Robotics, vol. 4, no. 30, 2019."
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 60.94,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[17] M. Imani et al., “Revisiting hyperdimensional learning for fpga and low-power"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 61.87,
+            "w": 16.65,
+            "h": 0.87,
+            "text": "architectures,” in HPCA, IEEE, 2021."
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 62.55,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[18] M. Nazemi et al., “Synergiclearning: Neural network-based feature extraction for"
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 63.48,
+            "w": 37.69,
+            "h": 0.87,
+            "text": "highly-accurate hyperdimensional learning,” arXiv preprint arXiv:2007.15222, 2020."
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 64.15,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[19] F. Yang et al., “Adversarial attacks on brain-inspired hyperdimensional computing-"
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 65.08,
+            "w": 25.86,
+            "h": 0.87,
+            "text": "based classiﬁers,” arXiv preprint arXiv:2006.05594, 2020."
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 65.76,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[20] Y. Kim et al., “Geniehd: Efﬁcient dna pattern matching accelerator using hyperdimen-"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 66.69,
+            "w": 18.45,
+            "h": 0.87,
+            "text": "sional computing,” in DATE, IEEE, 2020."
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 67.36,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[21] S. Salamat et al., “Accelerating hyperdimensional computing on fpgas by exploiting"
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 68.29,
+            "w": 16.99,
+            "h": 0.87,
+            "text": "computational reuse,” IEEE TC, 2020."
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 68.97,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[22] A. Rahimi et al., “A robust and energy-efﬁcient classiﬁer using brain-inspired hyper-"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 69.9,
+            "w": 27.28,
+            "h": 0.87,
+            "text": "dimensional computing,” in ISLPED, pp. 64–69, ACM, 2016."
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 70.57,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[23] A. Angelova et al., “Pruning training sets for learning of object categories,” in CVPR,"
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 71.52,
+            "w": 5.44,
+            "h": 0.86,
+            "text": "IEEE, 2005."
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 72.18,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[24] M. Imani et al., “A binary learning framework for hyperdimensional computing,” in"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 73.11,
+            "w": 14.77,
+            "h": 0.87,
+            "text": "DATE, pp. 126–131, IEEE, 2019."
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 73.78,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[25] A. Rahimi et al., “Hyperdimensional biosignal processing: A case study for emg-based"
+          },
+          {
+            "blockIdx": 82,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 74.71,
+            "w": 25.44,
+            "h": 0.87,
+            "text": "hand gesture recognition,” in ICRC, pp. 1–8, IEEE, 2016."
+          },
+          {
+            "blockIdx": 82,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 75.39,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[26] A. Rahmani et al., “Reliability-aware runtime power management for many-core"
+          },
+          {
+            "blockIdx": 83,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 76.32,
+            "w": 32.68,
+            "h": 0.87,
+            "text": "systems in the dark silicon era,” TVLSI, vol. 25, no. 2, pp. 427–440, 2016."
+          },
+          {
+            "blockIdx": 83,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 76.99,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[27] C. Li et al., “A scalable design of multi-bit ferroelectric content addressable memory"
+          },
+          {
+            "blockIdx": 84,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 77.92,
+            "w": 22.67,
+            "h": 0.87,
+            "text": "for data-centric computing,” in IEDM, IEEE, 2020."
+          },
+          {
+            "blockIdx": 84,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 78.6,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[28] S. Han et al., “Deep compression: Compressing deep neural networks with pruning,"
+          },
+          {
+            "blockIdx": 85,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 79.53,
+            "w": 36.69,
+            "h": 0.87,
+            "text": "trained quantization and huffman coding,” arXiv preprint arXiv:1510.00149, 2015."
+          },
+          {
+            "blockIdx": 85,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 80.2,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[29] G. Indiveri et al., “Neuromorphic architectures for spiking deep neural networks,” in"
+          },
+          {
+            "blockIdx": 86,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 81.13,
+            "w": 12.64,
+            "h": 0.87,
+            "text": "IEDM, pp. 4–2, IEEE, 2015."
+          },
+          {
+            "blockIdx": 86,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 81.81,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[30] M. Blott et al., “Finn-r: An end-to-end deep-learning framework for fast exploration"
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 82.74,
+            "w": 26.39,
+            "h": 0.87,
+            "text": "of quantized neural networks,” TRETS, vol. 11, no. 3, 2018."
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 83.41,
+            "w": 28.22,
+            "h": 0.87,
+            "text": "[31] T. Feist, “Vivado design suite,” White Paper, vol. 5, 2012."
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 2,
+            "x": 51.3,
+            "y": 84.09,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[32] D. Ciregan et al., “Multi-column deep neural networks for image classiﬁcation,” in"
+          },
+          {
+            "blockIdx": 88,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 85.02,
+            "w": 15.96,
+            "h": 0.87,
+            "text": "CVPR, pp. 3642–3649, IEEE, 2012."
+          },
+          {
+            "blockIdx": 88,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 85.7,
+            "w": 40.7,
+            "h": 0.87,
+            "text": "[33] D. Anguita et al., “Human activity recognition on smartphones using a multiclass"
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 86.62,
+            "w": 36.16,
+            "h": 0.87,
+            "text": "hardware-friendly support vector machine,” in AAL, pp. 216–223, Springer, 2012."
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 87.32,
+            "w": 38.9,
+            "h": 0.86,
+            "text": "[34] “Uci machine learning repository.” http://archive.ics.uci.edu/ml/datasets/ISOLET."
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 2,
+            "x": 51.3,
+            "y": 87.99,
+            "w": 40.7,
+            "h": 0.86,
+            "text": "[35] A. Reiss and D. Stricker, “Introducing a new benchmarked dataset for activity"
+          },
+          {
+            "blockIdx": 90,
+            "lineIdx": 0,
+            "x": 53.96,
+            "y": 88.91,
+            "w": 21.69,
+            "h": 0.87,
+            "text": "monitoring,” in ISWC, pp. 108–109, IEEE, 2012."
+          },
+          {
+            "blockIdx": 90,
+            "lineIdx": 1,
+            "x": 51.3,
+            "y": 89.6,
+            "w": 23.36,
+            "h": 0.86,
+            "text": "[36] “Pecan street dataport.” https://dataport.cloud/."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "1": {
+        "title": "Trang 1: Tóm Tắt, Vấn Đề Bão Hòa Mô Hình (Model Saturation) & Động Lực IoT",
+        "badge": "ABSTRACT & BÃO HÒA MÔ HÌNH",
+        "sections": [
+          {
+            "id": "ohd-p1-header",
+            "tag": "TIÊU ĐỀ & NHÓM TÁC GIẢ (IEEE/ACM DATE 2021)",
+            "en": "OnlineHD: Robust, Efficient, and Single-Pass Online Learning Using Hyperdimensional System. Alejandro Hernandez-Cano, Namiko Matsumoto, Eric Ping, Mohsen Imani. Universidad Nacional Autonoma de Mexico, University of California San Diego, University of California Irvine",
+            "vi": "**OnlineHD: Học Trực Tuyến Một Lượt Bền Vững, Hiệu Quả Dựa Trên Hệ Thống Tính Toán Siêu Chiều**\n\n*Tác giả:* Alejandro Hernández-Cano (UNAM), Namiko Matsumoto, Eric Ping (UC San Diego), GS. Mohsen Imani (UC Irvine) — Hội nghị Thiết kế, Tự động hóa & Kiểm thử Châu Âu (*IEEE/ACM DATE 2021*).",
+            "insight": "Công trình kinh điển của nhóm GS. Mohsen Imani đặt nền móng cho cơ chế cập nhật trọng số thích ứng trong học trực tuyến một lượt (Single-Pass Adaptive HDC)."
+          },
+          {
+            "id": "ohd-p1-abstract",
+            "tag": "TÓM TẮT BÀI BÁO (ABSTRACT)",
+            "en": "Hyper-Dimensional computing (HDC) is a brain-inspired learning approach for efficient and robust learning on today's embedded devices. HDC supports single-pass learning, where it generates a classification model by one-time looking at each training data point. However, the single-pass model provides weak classification accuracy due to model saturation caused by naively accumulating high-dimensional data.",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Ưu thế & Điểm nghẽn của HDC truyền thống:** Tính toán siêu chiều (HDC) hỗ trợ học một lượt (*single-pass learning*) bằng cách chỉ nhìn qua mỗi mẫu huấn luyện đúng một lần. Tuy nhiên, việc **cộng dồn ngây thơ (naive accumulation)** các vector siêu chiều khiến vector lớp bị **bão hòa mô hình (model saturation)** bởi các mẫu phổ biến, làm suy giảm mạnh độ chính xác.\n* **Cơ chế thích ứng của OnlineHD:** Thay vì cộng dồn đồng đều, OnlineHD cập nhật mô hình dựa trên mức độ tương đồng của mẫu mới so với mô hình hiện tại — mẫu đã quen thuộc chỉ được cộng trọng số rất nhỏ, trong khi mẫu mang đặc trưng mới được cấp trọng số lớn hơn để triệt tiêu bão hòa ngay trong 1 lượt học.\n* **Hiệu quả thực nghiệm:** Nhanh hơn **3.5× (3.7×)**, tiết kiệm năng lượng hơn **6.9× (5.8×)** so với DNN (và HDC chuẩn), đồng thời đạt khả năng chống lỗi phần cứng cao gấp **8.5×** nhờ biểu diễn phân bố toàn ảnh (*holographic distribution*).",
+            "insight": "Giải thích trực tiếp vì sao các hệ thống HDC hiện đại (như OnlineHD và ImageHD) không cộng dồn mù quáng mọi mẫu vào một thanh ghi duy nhất."
+          },
+          {
+            "id": "ohd-p1-intro",
+            "tag": "MỤC I: GIỚI THIỆU & BA ĐÓNG GÓP CỐT LÕI",
+            "en": "We observe that the main limitation of the HDC single-pass training is coming from a naive data accumulating to generate each class hypervector. This causes forgetting and saturation in each class hypervector, where the pattern of common data dominates each class.",
+            "vi": "**MỤC I: GIỚI THIỆU & NGUYÊN NHÂN BÃO HÒA VECTOR LỚP:**\n\n* Thiết bị biên IoT không đủ bộ nhớ ngoài (off-chip DRAM) và năng lượng để lưu toàn bộ tập dữ liệu cho hàng trăm vòng huấn luyện lặp (*retraining*) hay tính đạo hàm dấu phẩy động của DNN.\n* OnlineHD giải quyết triệt để hiện tượng mẫu phổ biến lấn át mẫu hiếm ngay trong lượt học đầu tiên, đồng thời nếu chạy lặp tinh chỉnh thì tốc độ hội tụ nhanh gấp **29.6×** so với retraining truyền thống.",
+            "insight": "Kết nối trực tiếp với kiến trúc khống chế bộ nhớ BRAM nội chip của đề tài phát hiện té ngã."
+          }
+        ]
+      },
+      "2": {
+        "title": "Trang 2: Mã Hóa Siêu Chiều, Học Một Lượt & Nguyên Lý Thích Ứng OnlineHD",
+        "badge": "MÃ HÓA & HỌC THÍCH ỨNG",
+        "sections": [
+          {
+            "id": "ohd-p2-sec2",
+            "tag": "MỤC II & HÌNH 1: QUY TRÌNH PHÂN LOẠI SIÊU CHIỀU (HDC CLASSIFICATION)",
+            "en": "II. HYPER-DIMENSIONAL CLASSIFICATION. Figure 1 shows an overview of Hyper-Dimensional classification (HDC). Encoding: The first step in HDC is to map each data points into high-dimensional space.",
+            "vi": "**MỤC II & HÌNH 1: BA BƯỚC CƠ SỞ CỦA PHÂN LOẠI SIÊU CHIỀU (HDC):**\n\n* **Mã hóa (Encoding):** Ánh xạ vector đặc trưng đầu vào $\\vec{F} \\in \\mathbb{R}^n$ sang không gian siêu chiều $D \\simeq 10.000$ thông qua tổ hợp tuyến tính với các siêu vector cơ sở lưỡng cực trực giao ngẫu nhiên $\\vec{B}_k \\in \\{-1, +1\\}^D$ ($\\delta(\\vec{B}_{k_1}, \\vec{B}_{k_2}) \\simeq 0$).\n* **Huấn luyện một lượt chuẩn (Single-Pass):** Bó gộp (*bundling*) toàn bộ mẫu cùng nhãn $l$ bằng phép cộng $\\vec{C}_l = \\sum_j \\vec{H}_j^l$.\n* **Suy luận & Học lặp (Inference & Retraining):** So khớp độ tương đồng $\\delta$ với mọi vector lớp $\\vec{C}_1 \\dots \\vec{C}_k$ và chọn lớp đạt cực đại; học lặp truyền thống phải trừ khỏi lớp đoán sai và cộng vào lớp đúng qua rất nhiều vòng lặp tốn kém.",
+            "insight": "Nền tảng toán học chung của khối mã hóa HEU và khối so khớp khoảng cách Hamming/Cosine."
+          },
+          {
+            "id": "ohd-p2-sec3a",
+            "tag": "MỤC III-A: HUẤN LUYỆN MỘT LƯỢT THÍCH ỨNG (ONLINEHD SINGLE-PASS)",
+            "en": "III. ONLINEHD ADAPTIVE LEARNING. Instead of naively combining all encoded data, our approach adds each encoded data to class hypervectors depending on how much new information the pattern adds to class hypervectors.",
+            "vi": "**MỤC III-A: NGUYÊN LÝ CẬP NHẬT TRỌNG SỐ THÍCH ỨNG TRONG 1 LƯỢT HỌC:**\n\n* Ví dụ bài toán Mèo – Chó: nếu 80% mẫu huấn luyện lớp Mèo có chung một kiểu mẫu phổ biến, phép cộng dồn ngây thơ sẽ làm vector lớp Mèo bị bão hòa bởi 80% mẫu đó và xóa nhòa 20% mẫu mèo hiếm.\n* OnlineHD định lượng lượng **thông tin mới** của từng mẫu thông qua độ tương đồng Cosine với vector lớp hiện hữu: mẫu càng quen thuộc thì lượng cộng thêm càng tiến về 0, mẫu càng khác biệt thì trọng số cập nhật càng lớn.",
+            "insight": "Cơ chế tự cân bằng mật độ mẫu mà không cần lưu lại lịch sử dữ liệu cũ."
+          }
+        ]
+      },
+      "3": {
+        "title": "Trang 3: Công Thức Cập Nhật (1 − δ), Học Lặp Hội Tụ Nhanh & Kháng Nhiễu Phần Cứng",
+        "badge": "PHƯƠNG TRÌNH (1)–(2) & ĐỘ BỀN",
+        "sections": [
+          {
+            "id": "ohd-p3-eq1",
+            "tag": "HÌNH 2 & PHƯƠNG TRÌNH (1): LUẬT CẬP NHẬT MỘT LƯỢT (1 − δ)",
+            "en": "Instead of naively adding data point to the model, OnlineHD updates the model based on the delta similarity. Cl <- Cl + eta (1 - delta_l) x H",
+            "vi": "**HÌNH 2a & PHƯƠNG TRÌNH (1) — LUẬT CẬP NHẬT THÍCH ỨNG MỘT LƯỢT:**\n\n* Tính độ tương đồng Cosine $\\delta(\\vec{H}, \\vec{C}_l) = \\frac{\\vec{H} \\cdot \\vec{C}_l}{\\|\\vec{H}\\| \\cdot \\|\\vec{C}_l\\|}$.\n* Khi mẫu có nhãn đúng $l$ nhưng lớp gần nhất dự đoán sai là $l'$, OnlineHD cập nhật đồng thời hai tâm lớp với tốc độ học $\\eta$:\n  - $\\vec{C}_l \\leftarrow \\vec{C}_l + \\eta (1 - \\delta_l) \\times \\vec{H}$\n  - $\\vec{C}_{l'} \\leftarrow \\vec{C}_{l'} - \\eta (1 - \\delta_{l'}) \\times \\vec{H}$\n* Khi $\\delta_l$ lớn (mẫu phổ biến đã có trong mô hình), hệ số $(1 - \\delta_l) \\simeq 0$ giúp chặn đứng hiện tượng bão hòa; khi $\\delta_l$ nhỏ (mẫu mới/hiếm), hệ số $(1 - \\delta_l) \\simeq 1$ giúp khắc sâu đặc trưng mới.",
+            "insight": "Phương trình trung tâm của toàn bộ bài báo OnlineHD DATE 2021."
+          },
+          {
+            "id": "ohd-p3-sec3b-sec4",
+            "tag": "MỤC III-B & MỤC IV: HỌC LẶP THÍCH ỨNG & BỀN VỮNG TRƯỚC LỖI BIT PHẦN CỨNG",
+            "en": "B. OnlineHD Iterative Learning. IV. ONLINEHD ROBUSTNESS AND EFFICIENCY. In OnlineHD, hypervectors are random and holographic with i.i.d. components.",
+            "vi": "**MỤC III-B & MỤC IV: HỘI TỤ NHANH & BIỂU DIỄN TOÀN ẢNH (HOLOGRAPHIC):**\n\n* **Học lặp thích ứng — Eq. (2):** Khởi phát từ mô hình một lượt đã cân bằng sẵn giúp OnlineHD đạt đỉnh độ chính xác chỉ sau vài vòng lặp thay vì hàng chục vòng.\n* **Điểm yếu của DNN trên phần cứng nhiễu:** Trọng số DNN lưu ở dạng dấu phẩy động hoặc số nguyên có trọng số vị trí; chỉ cần lật 1 bit bậc cao (MSB / Exponent) do sụt áp pin hay nhiễu công nghệ bán dẫn là giá trị trọng số biến dạng hoàn toàn.\n* **Sức mạnh toàn ảnh của Hypervector:** Thông tin trong OnlineHD trải đều độc lập (i.i.d.) trên toàn bộ $D = 10.000$ chiều — không có bất kỳ bit đơn lẻ nào nắm giữ thông tin sống còn.",
+            "insight": "Luận cứ vật lý bán dẫn giải thích vì sao vi mạch HDC hoạt động cực kỳ tin cậy ở điện áp thấp."
+          }
+        ]
+      },
+      "4": {
+        "title": "Trang 4: Đánh Đổi Số Chiều – Độ Chính Xác Bit & Sức Chịu Lỗi Lật Bit (Bit-Flip)",
+        "badge": "NHỊ PHÂN VS SỐ NGUYÊN & FPGA",
+        "sections": [
+          {
+            "id": "ohd-p4-fig4-fig5",
+            "tag": "HÌNH 4, HÌNH 5 & MỤC IV-A/B: ĐÁNH ĐỔI SỐ CHIỀU D VÀ ĐỘ RỘNG BIT",
+            "en": "For example, OnlineHD using 1-bit precision requires D = 6-8K dimensions for maximum accuracy, while OnlineHD using 8-bit precision provides the same accuracy on much lower dimensionality (D = 2-3K).",
+            "vi": "**HÌNH 4 & HÌNH 5: ĐÁNH ĐỔI GIỮA ĐỘ RỘNG BIT VÀ SỐ CHIỀU HYPERVECTOR:**\n\n* **Nhị phân 1-bit ($\\vec{H} \\in \\{0, 1\\}^D$, khoảng cách Hamming):** Cần số chiều cao hơn ($D = 6.000 - 8.000$) để đạt độ chính xác tối đa, đổi lại độ dư thừa cao nhất và lật 1 bit chỉ đổi `0 ↔ 1` mà không gây đột biến biên độ.\n* **Số nguyên nhiều bit ($8\\text{-bit} / 16\\text{-bit}$, tương đồng Cosine):** Đạt độ chính xác cực đại ngay ở số chiều thấp ($D = 2.000 - 3.000$), nhưng nhạy cảm hơn với lỗi lật bit ở các bit trọng số cao (MSB).",
+            "insight": "Giải thích rõ vì sao thiết kế K-Means 0-DSP của chúng ta chọn không gian nhị phân D = 10.000 bit với khoảng cách Hamming."
+          },
+          {
+            "id": "ohd-p4-sec4c",
+            "tag": "HÌNH 6 & MỤC IV-C: VÌ SAO FPGA TỐI ƯU CHO HYPERVECTOR CHIỀU CAO – ÍT BIT?",
+            "en": "In contrast, FPGAs consist of several Lookup Tables (LUTs) and Flip-Flops that are significantly efficient for implementing low precision arithmetic operations.",
+            "vi": "**HÌNH 6 & MỤC IV-C: TƯƠNG THÍCH KIẾN TRÚC PHẦN CỨNG CPU VS. FPGA:**\n\n* **Trên CPU:** Thanh ghi ALU cố định 32/64-bit và độ song song thấp nên chạy hiệu quả hơn với vector ít chiều, độ chính xác cao.\n* **Trên FPGA:** Hàng chục nghìn bảng tra **LUTs** và **Flip-Flops** thực thi song song hàng loạt phép toán bit (1-bit / 2-bit) mà **không bị nghẽn bởi số lượng khối DSP hữu hạn**, vừa đạt thông lượng cao vừa đạt khả năng kháng nhiễu phần cứng tối đa (Hình 6).",
+            "insight": "Khẳng định sự đồng điệu tự nhiên giữa cấu trúc LUT của FPGA và phép toán siêu chiều ít bit."
+          }
+        ]
+      },
+      "5": {
+        "title": "Trang 5: Thực Nghiệm Trên 6 Bộ Dữ Liệu, Kintex-7 FPGA & Tăng +12.1% Độ Chính Xác Một Lượt",
+        "badge": "THỰC NGHIỆM KINTEX-7 & 6 DATASETS",
+        "sections": [
+          {
+            "id": "ohd-p5-table1",
+            "tag": "BẢNG I & MỤC V-A/B: 6 BỘ DỮ LIỆU ĐỐI CHUẨN & TĂNG +12.1% SINGLE-PASS ACCURACY",
+            "en": "Over all tested applications, OnlineHD single-pass model provides, on average, 12.1% higher classification accuracy compared to the existing HDC algorithms.",
+            "vi": "**BẢNG I & HÌNH 7–8: ĐÁNH GIÁ TRÊN FPGA XILINX KINTEX-7 & RASPBERRY PI 3B+:**\n\n* **Thiết lập phần cứng:** Thiết kế RTL bằng **Verilog** tổng hợp qua Xilinx Vivado trên **FPGA Kintex-7** và đối chiếu phần mềm trên **ARM Cortex-A53 (Raspberry Pi 3B+)** qua 6 tập dữ liệu chuẩn: `MNIST`, `UCIHAR`, `ISOLET`, `FACE` (522.441 mẫu), `PAMAP` (611.142 mẫu) và `PECAN`.\n* **Đột phá độ chính xác một lượt (Hình 7):** OnlineHD `single-pass` tăng trung bình **+12.1%** độ chính xác so với HDC một lượt truyền thống, thậm chí **cao hơn +1.2%** so với HDC chuẩn phải chạy học lặp nhiều vòng!\n* **Học từ dữ liệu từng phần (Hình 8):** Đạt độ chính xác tiệm cận cực đại chỉ với một phần nhỏ dữ liệu luồng ban đầu.",
+            "insight": "Chứng minh khả năng học nhanh ngay từ những mẫu đầu tiên trên thiết bị nhúng."
+          },
+          {
+            "id": "ohd-p5-sec5c",
+            "tag": "MỤC V-C: GIẢM 13.1× SỐ VÒNG LẶP & TĂNG TỐC HUẤN LUYỆN 17.1× TRÊN FPGA",
+            "en": "OnlineHD adaptive learning significantly reduces the number of required iterations by 13.1x. Our evaluation shows that OnlineHD iterative (single-pass) training provides 5.9x and 9.4x (17.1x and 28.7x) faster and higher energy efficiency than DNN.",
+            "vi": "**MỤC V-C: HIỆU NĂNG HUẤN LUYỆN & SUY LUẬN TRÊN FPGA SO VỚI DNN:**\n\n* Giảm trung bình **13.1×** số vòng lặp hội tụ so với HDC truyền thống.\n* So với huấn luyện DNN trên FPGA: OnlineHD `single-pass` chạy **nhanh gấp 17.1×** và **tiết kiệm năng lượng gấp 28.7×** (chế độ `iterative` nhanh gấp **5.9×** và tiết kiệm điện **9.4×**).\n* Ở pha suy luận (*Inference*): nhanh hơn **3.5×** và tiết kiệm năng lượng **6.9×** so với DNN nhờ thay khối nhân DSP bằng phép toán bitwise trên LUT.",
+            "insight": "Số liệu thực nghiệm định lượng trực tiếp hiệu quả thay thế DSP bằng LUT trên FPGA."
+          }
+        ]
+      },
+      "6": {
+        "title": "Trang 6: Tích Năng Lượng – Độ Trễ (EDP Bảng II) & Chống Lỗi Phần Cứng 8.5× (Bảng III)",
+        "badge": "BẢNG II EDP & BẢNG III ĐỘ BỀN",
+        "sections": [
+          {
+            "id": "ohd-p6-table2",
+            "tag": "HÌNH 9 & BẢNG II: TỐI ƯU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) THEO ĐỘ RỘNG BIT",
+            "en": "TABLE II: IMPACT OF BIT PRECISION ON CPU & FPGA EFFICIENCY. Energy-Delay Product (EDP) of FPGA and CPU running OnlineHD using different hypervector precision.",
+            "vi": "**HÌNH 9 & BẢNG II: ĐỐI CHIẾU TÍCH NĂNG LƯỢNG – ĐỘ TRỄ (EDP) GIỮA CPU VÀ FPGA:**\n\n* **Trên CPU (`ARM Cortex-A53`):** EDP thấp nhất (tốt nhất, `1.0×`) ở `32-bit` với $D = 1.2\\text{K}$ chiều, và xấu dần lên `4.02×` ở `1-bit` ($D = 8.8\\text{K}$) do CPU tốn cùng chu kỳ lệnh cho phép tính 1-bit lẫn 32-bit.\n* **Trên FPGA (`Kintex-7`):** Xu hướng đảo ngược hoàn toàn — càng giảm số bit thì EDP càng giảm mạnh từ `12.90×` (`32-bit`) xuống **`4.08×` (`2-bit`, $D = 7.5\\text{K}$)** và **`4.19×` (`1-bit`, $D = 8.8\\text{K}$)** nhờ khai thác triệt để tính song song mức bit trên LUT và giảm nghẽn băng thông bộ nhớ ngoài.",
+            "insight": "Bảng II là minh chứng kiến trúc rất đắt giá khi biện luận lựa chọn độ rộng bit phần cứng trên FPGA."
+          },
+          {
+            "id": "ohd-p6-table3",
+            "tag": "BẢNG III & MỤC VI: CHỐNG NHIỄU LỖI PHẦN CỨNG GẤP 8.5× & KẾT LUẬN",
+            "en": "During 10% hardware error, OnlineHD robustness is 8.5x and 3.8x higher than DNN and OnlineHD using 8-bit precision elements, respectively. TABLE III: ONLINEHD QUALITY LOSS USING NOISY HARDWARE.",
+            "vi": "**BẢNG III & KẾT LUẬN: ĐỘ SỤT GIẢM CHẤT LƯỢNG KHI PHẦN CỨNG BỊ LỖI BIT (1% → 15%):**\n\n* Tại tỷ lệ lỗi phần cứng **1% – 2%**: DNN mất `3.9% – 9.4%` độ chính xác, trong khi **OnlineHD `1-bit` mất `0.0%`**!\n* Tại tỷ lệ lỗi phần cứng khắc nghiệt **10%**: DNN sụp đổ mất **`26.4%`** độ chính xác, còn OnlineHD `1-bit` chỉ giảm nhẹ ~`3.1%` — đạt độ bền phần cứng cao gấp **8.5×** so với DNN và gấp **3.8×** so với biểu diễn `8-bit`.",
+            "insight": "Khép lại trọn vẹn bộ 3 bài báo gốc của dự án: OnlineHD (DATE 2021 — nền tảng học một lượt thích ứng & độ bền 1-bit) → Glasgow (Springer 2022 — bài toán Radar té ngã & sụp đổ chuyển phòng) → ImageHD (USC 2024 — kiến trúc FPGA CNN INT8 + HDC gom cụm)."
           }
         ]
       }

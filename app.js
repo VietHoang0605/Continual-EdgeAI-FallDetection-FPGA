@@ -136,19 +136,19 @@ const WebReport = (function () {
 
     const metaEl = document.getElementById('active-week-meta');
     if (metaEl) {
-      metaEl.textContent = 'Kho đối chiếu song ngữ nguyên bản hai công trình nền tảng: ImageHD (ĐH Nam California, USC 2024) và Radar FMCW Continual Learning (ĐH Glasgow, Springer 2022).';
+      metaEl.textContent = 'Kho đối chiếu song ngữ nguyên bản ba công trình nền tảng: ImageHD (ĐH Nam California, USC 2024), Radar FMCW Continual Learning (ĐH Glasgow, Springer 2022) và OnlineHD Single-Pass Adaptive HDC (UC San Diego / UC Irvine, DATE 2021).';
     }
 
     const captionSpecEl = document.getElementById('intro-caption-spec');
     if (captionSpecEl) {
-      captionSpecEl.textContent = 'USC 2024 & Glasgow 2022 · 31 Trang';
+      captionSpecEl.textContent = 'USC 2024 · Glasgow 2022 · DATE 2021 · 37 Trang';
     }
 
     renderKpiStrip([
-      { value: '31 Trang', label: 'Bài báo khoa học gốc', sub: '10 trang USC + 21 trang Glasgow' },
-      { value: '100% Nguyên bản', label: 'Độ chuẩn định dạng', sub: 'Giữ nguyên đồ thị, bảng biểu, công thức' },
-      { value: '56.19% Sụp đổ', label: 'Bảng 12 (Trang 19 Glasgow)', sub: 'Căn cứ khẳng định tính đột phá đề tài' },
-      { value: '383× Tiết kiệm', label: 'Hiệu năng ImageHD', sub: 'Tối ưu năng lượng so với GPU/CPU' },
+      { value: '37 Trang', label: '3 Bài báo khoa học gốc', sub: '10 trang USC + 21 Glasgow + 6 DATE' },
+      { value: '100% Nguyên bản', label: 'Độ chuẩn định dạng', sub: 'Khung dịch thuật học thuật gắn cố định' },
+      { value: '+12.1% & 8.5×', label: 'OnlineHD (DATE 2021)', sub: 'Chống bão hòa 1 lượt · Bền lỗi bit 8.5×' },
+      { value: '56.19% → 383×', label: 'Glasgow 2022 & USC 2024', sub: 'Khắc phục đổi phòng · Tối ưu năng lượng' },
     ]);
   }
 
@@ -1387,7 +1387,15 @@ const WebReport = (function () {
       "walker": "Khung tập đi bằng kim loại của người cao tuổi (tạo phản xạ radar rất mạnh)",
       "walking stick": "Gậy chống của người già (tạo nhịp bước bất đối xứng 3 pha)",
       "table 12": "Bảng 12 Trang 19 bài báo Glasgow chứng minh AI sụp đổ 56.19% khi đổi phòng",
-      "sparsity": "Độ thưa của ma trận trọng số hoặc vector kích hoạt"
+      "sparsity": "Độ thưa của ma trận trọng số hoặc vector kích hoạt",
+      "onlinehd": "Khung huấn luyện siêu chiều thích ứng một lượt chống bão hòa mô hình (DATE 2021)",
+      "single-pass": "Huấn luyện một lượt duy nhất qua từng mẫu dữ liệu luồng (không lưu tập mẫu cũ)",
+      "single-pass learning": "Học trực tuyến một lượt (chỉ nhìn qua mỗi mẫu dữ liệu đúng một lần)",
+      "single-pass training": "Huấn luyện trực tuyến một lượt (không cần bộ nhớ ngoài lưu tập mẫu)",
+      "model saturation": "Hiện tượng bão hòa mô hình hypervector khi cộng dồn ngây thơ các mẫu phổ biến",
+      "holographic": "Phân bố toàn ảnh: thông tin trải đều độc lập trên toàn bộ D = 10.000 chiều",
+      "energy-delay product": "Tích Năng lượng – Độ trễ (EDP), chỉ số đánh giá đồng thời tốc độ và điện năng",
+      "edp": "Tích Năng lượng – Độ Trễ (Energy-Delay Product)"
     },
 
     searchState: {
@@ -1411,7 +1419,6 @@ const WebReport = (function () {
         if (savedPage && !isNaN(parseInt(savedPage))) this.activePage = parseInt(savedPage);
       } catch (e) {}
 
-      this.initDraggableHud();
       this.initSearchInputEvents();
       this.initFullscreenEvents();
     },
@@ -1511,8 +1518,10 @@ const WebReport = (function () {
     },
 
     togglePaperSwitch() {
-      const nextId = this.activePaperId === 'usc-2024' ? 'glasgow-2022' : 'usc-2024';
-      this.selectPaper(nextId);
+      if (!window.PAPERS_DATA || window.PAPERS_DATA.length === 0) return;
+      const curIdx = window.PAPERS_DATA.findIndex(p => p.id === this.activePaperId);
+      const nextIdx = (curIdx + 1) % window.PAPERS_DATA.length;
+      this.selectPaper(window.PAPERS_DATA[nextIdx].id);
     },
 
     showFullscreenIslandBriefly() {
@@ -1536,7 +1545,6 @@ const WebReport = (function () {
 
       this.renderPaperTabs(paper);
       this.renderNavControls(paper);
-      this.renderQuickChips(paper);
       this.renderPdfPane(paper);
       this.renderPaginationStrip(paper);
     },
@@ -1560,9 +1568,9 @@ const WebReport = (function () {
 
       if (badgeContainer) {
         badgeContainer.innerHTML = `
-          <span class="paper-meta-pill">🏛️ ${currentPaper.affiliation}</span>
-          <span class="paper-meta-pill">📅 Năm ${currentPaper.year}</span>
-          <span class="paper-meta-pill">📚 ${currentPaper.totalPages} Trang gốc</span>
+          <span class="paper-meta-pill">${escapeHtml(currentPaper.affiliation)}</span>
+          <span class="paper-meta-pill"> · Năm ${escapeHtml(currentPaper.year)}</span>
+          <span class="paper-meta-pill"> · ${currentPaper.totalPages} Trang gốc</span>
         `;
       }
     },
@@ -1595,44 +1603,14 @@ const WebReport = (function () {
       const islandBadge = document.getElementById('fs-island-paper-badge');
       const islandCounter = document.getElementById('fs-island-page-counter');
       const islandZoom = document.getElementById('fs-island-zoom-pill');
-      if (islandBadge) islandBadge.textContent = paper.id === 'usc-2024' ? 'USC 2024 ⇄' : 'GLASGOW 2022 ⇄';
+      const badgeMap = {
+        'usc-2024': 'USC 2024 ⇄',
+        'glasgow-2022': 'GLASGOW 2022 ⇄',
+        'onlinehd-2021': 'ONLINEHD 2021 ⇄'
+      };
+      if (islandBadge) islandBadge.textContent = badgeMap[paper.id] || `${paper.code} ⇄`;
       if (islandCounter) islandCounter.textContent = `Trang ${this.activePage} / ${paper.totalPages}`;
-      if (islandZoom) islandZoom.textContent = `🔍 ${Math.round(this.pdfZoom * 100)}%`;
-    },
-
-    renderQuickChips(paper) {
-      const container = document.getElementById('quick-jump-chips');
-      if (!container) return;
-
-      let chips = [];
-      if (paper.id === 'usc-2024') {
-        chips = [
-          { page: 1, label: '🎯 Abstract & Bảng I (So sánh CL)', gold: true },
-          { page: 3, label: '🧠 Gom cụm Top-M BRAM' },
-          { page: 4, label: '⚡ Thuật toán 1 & Hình 1 Vi Mạch', gold: true },
-          { page: 7, label: '🔋 Công suất 3.7W & INT8' },
-          { page: 8, label: '🏆 Bảng VII: So sánh FPGA vs GPU', gold: true }
-        ];
-      } else {
-        chips = [
-          { page: 1, label: '📄 Abstract & Dữ liệu INSHEP' },
-          { page: 3, label: '📡 Radar Ancortek 5.8 GHz' },
-          { page: 6, label: '📊 Phổ vi-Doppler 6 Hành động' },
-          { page: 14, label: '🦯 Khung tập đi P20 (Walker)' },
-          { page: 17, label: '🔬 Autoencoder 88.3%' },
-          { page: 19, label: '⭐ BẢNG 12: SỤP ĐỔ 56.19% KHI ĐỔI PHÒNG', gold: true }
-        ];
-      }
-
-      let html = '<span style="font-size: 11px; color: #64748b; font-weight: 700;">ĐIỂM NÓNG:</span>';
-      chips.forEach(c => {
-        html += `
-          <span class="jump-chip ${c.gold ? 'highlight-gold' : ''}" onclick="WebReport.goToPage(${c.page})">
-            ${c.label}
-          </span>
-        `;
-      });
-      container.innerHTML = html;
+      if (islandZoom) islandZoom.textContent = `${Math.round(this.pdfZoom * 100)}%`;
     },
 
     normalizePageLines(lines) {
@@ -1798,15 +1776,11 @@ const WebReport = (function () {
       let html = '';
       for (let i = 1; i <= paper.totalPages; i++) {
         const isActive = i === this.activePage;
-        let specialStar = '';
-        if (paper.id === 'glasgow-2022' && i === 19) specialStar = '⭐';
-        if (paper.id === 'usc-2024' && (i === 4 || i === 8)) specialStar = '⚡';
-
         html += `
           <button class="page-pill-btn ${isActive ? 'active' : ''}" 
                   onclick="WebReport.goToPage(${i})" 
                   title="Nhảy tới Trang ${i}">
-            ${specialStar ? specialStar + ' ' : ''}${i}
+            ${i}
           </button>
         `;
       }
@@ -1817,6 +1791,7 @@ const WebReport = (function () {
       this.activePaperId = paperId;
       this.activePage = 1;
       this.closePdfSearch();
+      this.closeTranslationHud();
       try {
         localStorage.setItem('nckh_paper_id', paperId);
         localStorage.setItem('nckh_paper_page', '1');
@@ -2202,18 +2177,21 @@ const WebReport = (function () {
       const queryWords = normQuery.split(' ').filter(w => w.length > 2);
       if (queryWords.length === 0) return null;
 
-      // 1. Heading & Anchor Patterns
+      // 1. Paper-Scoped Heading & Anchor Patterns
       const headingPatterns = [
-        { re: /^(?:b\.\s*motivation|motivation\s+and\s+challenges)/i, vi: '<strong>B. ĐỘNG LỰC & THÁCH THỨC NGHIÊN CỨU:</strong>\n\nHọc liên tục tại biên cần vượt qua giới hạn khắt khe của bộ nhớ BRAM và giải quyết hiện tượng quên lãng tai hại (Catastrophic Forgetting).' },
-        { re: /^(?:table\s+i|comparison\s+of\s+representative\s+continual)/i, vi: '<strong>BẢNG I: SO SÁNH CÁC KIẾN TRÚC TỰ HỌC TẠI BIÊN:</strong>\n\nĐối chuẩn các quy trình học liên tục tiêu biểu về cơ chế cập nhật, trần bộ nhớ mẫu (Bounded Memory) và khả năng triển khai phần cứng.' },
-        { re: /^(?:table\s+(?:vii|7)|end-to-end\s+performance\s+and\s+energy)/i, vi: '<strong>BẢNG VII: SO SÁNH HIỆU NĂNG TOÀN DIỆN VỚI CPU, GPU & JETSON:</strong>\n\nVi mạch FPGA ImageHD đạt mức tăng tốc 40.4x và tiết kiệm năng lượng 383x so với CPU và GPU.' },
-        { re: /^(?:table\s+12|accuracies\s+.*cross-room)/i, vi: '<strong>BẢNG 12: ĐỐI CHUẨN ĐỘ CHÍNH XÁC KHI ĐỔI PHÒNG (CROSS-ROOM):</strong>\n\nBằng chứng thực nghiệm quốc tế xác nhận mô hình AI sụp đổ tới 56.19% khi chuyển từ phòng thí nghiệm ra môi trường thực tế.' },
-        { re: /^(?:fig\.\s*2|overall\s+hardware\s+architecture)/i, vi: '<strong>HÌNH 2: TỔNG QUAN KIẾN TRÚC PHẦN CỨNG VI MẠCH IMAGEHD TRÊN FPGA:</strong>\n\nBao gồm 3 phân hệ chính: Trích xuất đặc trưng INT8, Mã hóa siêu chiều HEU và Học thích ứng HLU/CMU.' },
-        { re: /^(?:abstract|on-device\s+continual\s+learning\s+\(cl\)\s+enables)/i, vi: '<strong>TÓM TẮT BÀI BÁO (ABSTRACT):</strong>\n\nTự học liên tục tại biên (On-device Continual Learning) cho phép thiết bị thích nghi với các luồng dữ liệu biến thiên không dừng mà không cần huấn luyện lại ngoại tuyến (offline retraining), là yêu cầu sống còn cho Edge AI thời gian thực.' }
+        { paperId: 'usc-2024', re: /^(?:b\.\s*motivation|motivation\s+and\s+challenges)$/i, vi: '<strong>B. ĐỘNG LỰC & THÁCH THỨC NGHIÊN CỨU:</strong>\n\nHọc liên tục tại biên cần vượt qua giới hạn khắt khe của bộ nhớ BRAM và giải quyết hiện tượng quên lãng tai hại (Catastrophic Forgetting).' },
+        { paperId: 'usc-2024', re: /^(?:table\s+i$|comparison\s+of\s+representative\s+continual)/i, vi: '<strong>BẢNG I: SO SÁNH CÁC KIẾN TRÚC TỰ HỌC TẠI BIÊN:</strong>\n\nĐối chuẩn các quy trình học liên tục tiêu biểu về cơ chế cập nhật, trần bộ nhớ mẫu (Bounded Memory) và khả năng triển khai phần cứng.' },
+        { paperId: 'usc-2024', re: /^(?:table\s+(?:vii|7)$|end-to-end\s+performance\s+and\s+energy)/i, vi: '<strong>BẢNG VII: SO SÁNH HIỆU NĂNG TOÀN DIỆN VỚI CPU, GPU & JETSON:</strong>\n\nVi mạch FPGA ImageHD đạt mức tăng tốc 40.4× và tiết kiệm năng lượng 383× so với CPU và GPU.' },
+        { paperId: 'glasgow-2022', re: /^(?:table\s+12$|accuracies\s+.*cross-room)/i, vi: '<strong>BẢNG 12: ĐỐI CHUẨN ĐỘ CHÍNH XÁC KHI ĐỔI PHÒNG (CROSS-ROOM):</strong>\n\nBằng chứng thực nghiệm quốc tế xác nhận mô hình AI sụp đổ tới 56.19% khi chuyển từ phòng thí nghiệm ra môi trường thực tế.' },
+        { paperId: 'usc-2024', re: /^(?:fig\.\s*2$|overall\s+hardware\s+architecture)/i, vi: '<strong>HÌNH 2: TỔNG QUAN KIẾN TRÚC PHẦN CỨNG VI MẠCH IMAGEHD TRÊN FPGA:</strong>\n\nBao gồm 3 phân hệ chính: Trích xuất đặc trưng INT8, Mã hóa siêu chiều HEU và Học thích ứng HLU/CMU.' },
+        { paperId: 'usc-2024', re: /^(?:abstract$|on-device\s+continual\s+learning\s+\(cl\)\s+enables)/i, vi: '<strong>TÓM TẮT BÀI BÁO (ABSTRACT — IMAGEHD USC 2024):</strong>\n\nTự học liên tục tại biên (On-device Continual Learning) cho phép thiết bị thích nghi với các luồng dữ liệu biến thiên không dừng mà không cần huấn luyện lại ngoại tuyến (offline retraining), là yêu cầu sống còn cho Edge AI thời gian thực.' },
+        { paperId: 'onlinehd-2021', re: /^(?:iii\.\s*onlinehd\s+adaptive\s+learning|a\.\s*onlinehd\s+single-pass\s+training)$/i, vi: '<strong>MỤC III: HỌC THÍCH ỨNG MỘT LƯỢT ONLINEHD (ADAPTIVE SINGLE-PASS LEARNING):</strong>\n\nNhận diện mẫu phổ biến và cập nhật vector lớp theo trọng số độ lệch tương đồng (1 − δ) nhằm triệt tiêu hiện tượng bão hòa mô hình (model saturation) ngay trong 1 lượt học.' },
+        { paperId: 'onlinehd-2021', re: /^(?:table\s+ii$|impact\s+of\s+bit\s+precision\s+on\s+cpu)/i, vi: '<strong>BẢNG II: TÁC ĐỘNG CỦA ĐỘ RỘNG BIT LÊN HIỆU QUẢ EDP CỦA CPU & FPGA:</strong>\n\nTrên FPGA Kintex-7, giảm độ rộng bit xuống 1-bit / 2-bit ở không gian siêu chiều giúp giảm mạnh tích Năng lượng – Độ trễ (EDP xuống 4.08×–4.19×) nhờ khai thác song song mức bit trên LUT.' },
+        { paperId: 'onlinehd-2021', re: /^(?:table\s+iii$|onlinehd\s+quality\s+loss\s+using\s+noisy\s+hardware)/i, vi: '<strong>BẢNG III: ĐỘ BỀN CỦA ONLINEHD TRƯỚC LỖI NHIỄU PHẦN CỨNG:</strong>\n\nỞ mức lỗi phần cứng 10%, OnlineHD 1-bit bền vững gấp 8.5× so với DNN nhờ phân bố thông tin toàn ảnh (holographic) trên toàn bộ các chiều.' }
       ];
 
       for (const hp of headingPatterns) {
-        if (hp.re.test(cleanQuery)) {
+        if ((!hp.paperId || hp.paperId === paper.id) && hp.re.test(cleanQuery)) {
           return hp.vi;
         }
       }
@@ -2264,8 +2242,14 @@ const WebReport = (function () {
         [/\bđối chuẩn\b/gi, 'đối chuẩn thực nghiệm (benchmark)'],
 
         // HDC & Brain-inspired Computing
-        [/\bđiện toán siêu chiều\b/gi, 'Tính toán Siêu chiều (Hyperdimensional Computing - HDC)'],
-        [/\btính toán siêu chiều\b/gi, 'Tính toán Siêu chiều (Hyperdimensional Computing - HDC)'],
+        [/(?:điện toán|tính toán) siêu chiều(?:\s*\((?:Hyperdimensional Computing\s*-\s*)?HDC\))?/giu, 'Tính toán Siêu chiều (HDC)'],
+        [/mô hình một lần/giu, 'mô hình học một lượt (single-pass model)'],
+        [/khung đào tạo/giu, 'khung huấn luyện (training framework)'],
+        [/độ tương tự/giu, 'độ tương đồng'],
+        [/(?:tình trạng\s+|độ\s+)?bão hòa(?: của)? mô hình/giu, 'bão hòa mô hình hypervector (model saturation)'],
+        [/đào tạo một lần/giu, 'huấn luyện trực tuyến một lượt (single-pass training)'],
+        [/học một lần/giu, 'học trực tuyến một lượt (single-pass learning)'],
+        [/phân phối ba chiều/giu, 'phân bố toàn ảnh (holographic distribution)'],
         [/\btựa trực giao\b/gi, 'tính chất tựa trực giao (quasi-orthogonality)'],
         [/\bkhoảng cách hamming\b/gi, 'khoảng cách Hamming đo số bit khác biệt'],
         [/\bđộ tương đồng cosine\b/gi, 'độ tương đồng Cosine đo góc vector đặc trưng'],
@@ -2338,6 +2322,18 @@ const WebReport = (function () {
       return refined;
     },
 
+    formatTranslationOutput(rawHtmlOrMd) {
+      if (!rawHtmlOrMd) return '';
+      const s = String(rawHtmlOrMd).trim();
+      if (/\*\*|^[ \t]*[\*\-][ \t]+|^\|.+\|/m.test(s)) {
+        return formatMarkdown(s);
+      }
+      return s
+        .split(/\n{2,}/)
+        .map(p => `<p>${p.trim().replace(/\n/g, '<br />')}</p>`)
+        .join('');
+    },
+
     async showTranslationForText(rawText, pageNo) {
       let text = (rawText || '')
         .replace(/(\w+)-\s+(\w+)/g, '$1$2')
@@ -2352,21 +2348,32 @@ const WebReport = (function () {
                  .replace(/^(TABLE\s+[I|V|X\d]+:?[^\n]{0,50}?)\s+([A-Z][a-z])/g, '$1\n\n$2')
                  .replace(/^(Fig\.\s*\d+\.?[^\n]{0,50}?)\s+([A-Z][a-z])/g, '$1\n\n$2');
 
-      const hud = document.getElementById('floating-translation-hud');
       const srcEl = document.getElementById('hud-source-text');
       const transEl = document.getElementById('hud-trans-text');
+      const pageTagEl = document.getElementById('hud-page-tag');
 
-      if (!hud || !transEl) return;
+      if (!transEl) return;
       if (srcEl) srcEl.textContent = text;
 
-      transEl.innerHTML = '<span class="hud-loading-spinner"></span> <em>Đang dịch...</em>';
+      const ctxInfo = this.locateContext(text, pageNo);
+      if (pageTagEl) {
+        const tagLabel = ctxInfo && ctxInfo.tag && ctxInfo.tag !== `Trang ${pageNo}`
+          ? `Trang ${pageNo} · ${ctxInfo.tag}`
+          : `Trang ${pageNo}`;
+        pageTagEl.textContent = tagLabel;
+      }
 
-      hud.style.display = 'flex';
-      hud.classList.remove('hud-collapsed');
+      transEl.innerHTML = '<span class="hud-loading-spinner"></span> <em>Đang dịch đoạn văn bản đã chọn...</em>';
+      transEl.scrollTop = 0;
 
-      // 2. Perform Context-Aware Academic Translation
+      // Perform Context-Aware Academic Translation into Fixed Docked Panel
       const translated = await this.translateDirectly(text, pageNo);
-      transEl.innerHTML = translated;
+      transEl.innerHTML = this.formatTranslationOutput(translated);
+      transEl.scrollTop = 0;
+
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && /\$/.test(translated)) {
+        window.MathJax.typesetPromise([transEl]).catch(() => {});
+      }
     },
 
     async translateDirectly(text, pageNo) {
@@ -2419,62 +2426,33 @@ const WebReport = (function () {
       return refinedVi;
     },
 
-    toggleHudCollapse() {
-      const hud = document.getElementById('floating-translation-hud');
-      const btn = document.getElementById('hud-btn-collapse');
-      if (!hud) return;
-      hud.classList.toggle('hud-collapsed');
-      if (btn) {
-        btn.textContent = hud.classList.contains('hud-collapsed') ? '▢' : '−';
-      }
-    },
+    toggleHudCollapse() {},
 
     closeTranslationHud() {
-      const hud = document.getElementById('floating-translation-hud');
-      if (hud) hud.style.display = 'none';
+      const transEl = document.getElementById('hud-trans-text');
+      const srcEl = document.getElementById('hud-source-text');
+      const pageTagEl = document.getElementById('hud-page-tag');
+      if (srcEl) srcEl.textContent = '';
+      if (pageTagEl) pageTagEl.textContent = 'Chế độ chờ chọn văn bản';
+      if (transEl) {
+        transEl.innerHTML = '<span class="docked-trans-placeholder">Nhấp chuột vào một dòng hoặc bôi đen đoạn văn bản tiếng Anh bất kỳ trên trang PDF bên dưới để hiển thị bản dịch học thuật tiếng Việt cố định tại đây.</span>';
+        transEl.scrollTop = 0;
+      }
     },
 
     copyHudTranslation() {
       const transEl = document.getElementById('hud-trans-text');
       const copyBtn = document.getElementById('hud-btn-copy');
-      if (!transEl) return;
+      if (!transEl || transEl.querySelector('.docked-trans-placeholder')) return;
 
       const fullText = (transEl.innerText || '').trim();
+      if (!fullText) return;
       navigator.clipboard.writeText(fullText).then(() => {
         if (copyBtn) {
-          copyBtn.textContent = '✓';
-          setTimeout(() => { copyBtn.textContent = '📋'; }, 1500);
+          copyBtn.textContent = 'Đã chép ✓';
+          setTimeout(() => { copyBtn.textContent = 'Sao chép'; }, 1500);
         }
       });
-    },
-
-    initDraggableHud() {
-      const hud = document.getElementById('floating-translation-hud');
-      const handle = document.getElementById('hud-header');
-      if (!hud || !handle) return;
-
-      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
-      handle.onmousedown = (e) => {
-        if (e.target.tagName === 'BUTTON') return;
-        e.preventDefault();
-        pos3 = e.clientX;
-        pos4 = e.clientY;
-        document.onmouseup = () => {
-          document.onmouseup = null;
-          document.onmousemove = null;
-        };
-        document.onmousemove = (ev) => {
-          ev.preventDefault();
-          pos1 = pos3 - ev.clientX;
-          pos2 = pos4 - ev.clientY;
-          pos3 = ev.clientX;
-          pos4 = ev.clientY;
-          hud.style.top = Math.max(10, Math.min(window.innerHeight - 80, hud.offsetTop - pos2)) + "px";
-          hud.style.left = Math.max(10, Math.min(window.innerWidth - 300, hud.offsetLeft - pos1)) + "px";
-          hud.style.bottom = 'auto';
-          hud.style.right = 'auto';
-        };
-      };
     }
   };
 
@@ -2566,9 +2544,9 @@ const WebReport = (function () {
   function setupSelectionTranslate() {
     document.addEventListener('mouseup', (e) => {
       if (currentWeekIndex !== PAPER_READER_INDEX) return;
-      const hud = document.getElementById('floating-translation-hud');
+      const dockedPanel = document.getElementById('docked-translation-panel');
       const searchBar = document.getElementById('pdf-floating-search-bar');
-      if (hud && hud.contains(e.target)) return;
+      if (dockedPanel && dockedPanel.contains(e.target)) return;
       if (searchBar && searchBar.contains(e.target)) return;
 
       const sel = window.getSelection();

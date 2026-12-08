@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=w5t53" />
+  <link rel="stylesheet" href="styles.css?v=onlinehd2021" />
 </head>
 <body>
 
@@ -132,7 +132,7 @@
 
     <hr class="header-divider" style="display:none;" />
 
-    <!-- BILINGUAL SCIENTIFIC PAPER READER (USC 2024 & GLASGOW 2022) -->
+    <!-- BILINGUAL SCIENTIFIC PAPER READER (USC 2024 · GLASGOW 2022 · ONLINEHD DATE 2021) -->
     <section class="bilingual-paper-reader-section" id="bilingual-paper-reader-section" style="display: none;">
       <div class="paper-controls-card">
         <div class="paper-switcher-bar">
@@ -169,8 +169,21 @@
           </div>
         </div>
 
-        <div class="paper-quick-chips-row">
-          <div class="quick-jump-chips" id="quick-jump-chips"></div>
+        <div id="docked-translation-panel" class="docked-translation-panel" aria-live="polite">
+          <div class="docked-trans-header">
+            <div class="docked-trans-title-group">
+              <span class="docked-trans-label">Khung dịch thuật học thuật</span>
+              <span class="docked-trans-tag" id="hud-page-tag">Chế độ chờ chọn văn bản</span>
+            </div>
+            <div class="docked-trans-actions">
+              <button type="button" class="docked-trans-btn" id="hud-btn-copy" onclick="WebReport.copyHudTranslation()" title="Sao chép bản dịch">Sao chép</button>
+              <button type="button" class="docked-trans-btn" id="hud-btn-clear" onclick="WebReport.closeTranslationHud()" title="Xóa nội dung dịch hiện tại [Esc]">Xóa</button>
+            </div>
+          </div>
+          <div class="docked-trans-body" id="hud-trans-text">
+            <span class="docked-trans-placeholder">Nhấp chuột vào một dòng hoặc bôi đen đoạn văn bản tiếng Anh bất kỳ trên trang PDF bên dưới để hiển thị bản dịch học thuật tiếng Việt cố định tại đây.</span>
+          </div>
+          <div id="hud-source-text" style="display: none;"></div>
         </div>
       </div>
 
@@ -216,7 +229,7 @@
             <span class="pane-header-meta" id="pdf-page-meta-info">150 DPI Vector Rasterization</span>
           </div>
           <div class="pane-pdf-header-right">
-            <span class="pane-header-hint">Bôi đen văn bản để mở ô dịch thuật học thuật</span>
+            <span class="pane-header-hint">Nhấp vào dòng hoặc bôi đen đoạn văn bản để hiển thị bản dịch tại khung cố định phía trên</span>
             <button type="button" class="paper-btn btn-exit-fs-mini" onclick="WebReport.exitPdfFullscreen()" title="Thoát toàn màn hình [Esc]">Thoát [Esc]</button>
           </div>
         </div>
@@ -262,24 +275,9 @@
     <div class="lightbox-hint">Cuộn chuột: Phóng to / Thu nhỏ · Kéo chuột: Di chuyển sơ đồ · ESC: Đóng</div>
   </div>
 
-  <div id="floating-translation-hud" class="floating-translation-hud" style="display: none;">
-    <div class="hud-top-bar" id="hud-header">
-      <div class="hud-top-left">
-        <span class="hud-box-label">Dịch nghĩa theo ngữ cảnh học thuật:</span>
-      </div>
-      <div class="hud-top-actions">
-        <button type="button" class="hud-btn-mini" id="hud-btn-copy" onclick="WebReport.copyHudTranslation()" title="Sao chép bản dịch">Sao chép</button>
-        <button type="button" class="hud-btn-mini hud-btn-close" onclick="WebReport.closeTranslationHud()" title="Đóng [Esc]" aria-label="Đóng">&times;</button>
-      </div>
-    </div>
-    <div class="hud-trans-text" id="hud-trans-text">...</div>
-    <div id="hud-source-text" style="display: none;"></div>
-    <div id="hud-page-tag" style="display: none;"></div>
-  </div>
-
-  <script src="report_data.js?v=w5t53"></script>
-  <script src="papers_data.js"></script>
+  <script src="report_data.js?v=onlinehd2021"></script>
+  <script src="papers_data.js?v=onlinehd2021"></script>
   <script src="accum_sim.js"></script>
-  <script src="app.js?v=w5t53"></script>
+  <script src="app.js?v=onlinehd2021"></script>
 </body>
 </html>

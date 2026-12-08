@@ -103,8 +103,8 @@ const WebReport = (function () {
         spec: '31 Phân đoạn · Grid512 · Δ +19.1%',
       },
       4: {
-        lead: 'Khung tính toán kiến trúc phần cứng DE10-Nano Cyclone V (50 MHz): phân biệt f_clk vs. F_max, chốt Throughput = 1 / L_avg đồng nhất ImageHD Table VII, DSE nhân ma trận 4×4 INT8, 3 chế độ BRAM M10K và đánh đổi Area–Delay cho h = a + b + 5.',
-        spec: 'T5.1 · F_max · Area–Delay Sign-Off',
+        lead: 'Kiến trúc phần cứng FPGA/ASIC Tuần 5: Task T5.1 chốt f_clk vs. F_max, Throughput = 1 / L_avg khớp ImageHD Table VII, PE 4×4 INT8, BRAM M10K & Area–Delay; nối tiếp Task T5.3 giải phẫu tích chập Conv2D, DCU/PCU, trọng số FP32 · INT8 · BNN (0 DSP) và Row/Window Buffer qua video 24:14 (46 phân đoạn).',
+        spec: 'T5.1 & T5.3 · Conv2D · DCU/PCU · BNN',
       },
     };
     const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[4] || introCopyMap[3];
@@ -171,6 +171,7 @@ const WebReport = (function () {
     const workspaceEl = document.getElementById('editorial-workspace');
     const tocContainer = document.getElementById('master-toc-container');
     const chaptersContainer = document.getElementById('chapters-stream-container');
+    const outlineContainer = document.getElementById('article-outline-container');
     const divider = document.querySelector('.header-divider');
     const readerContainer = document.getElementById('bilingual-paper-reader-section');
 
@@ -178,6 +179,7 @@ const WebReport = (function () {
       if (workspaceEl) workspaceEl.style.display = 'none';
       if (tocContainer) tocContainer.style.display = 'none';
       if (chaptersContainer) chaptersContainer.style.display = 'none';
+      if (outlineContainer) outlineContainer.style.display = 'none';
       if (divider) divider.style.display = 'none';
       if (readerContainer) readerContainer.style.display = 'flex';
 
@@ -189,6 +191,7 @@ const WebReport = (function () {
       if (workspaceEl) workspaceEl.style.display = '';
       if (tocContainer) tocContainer.style.display = '';
       if (chaptersContainer) chaptersContainer.style.display = 'block';
+      if (outlineContainer) outlineContainer.style.display = '';
       if (divider) divider.style.display = 'none';
 
       if (window.WEEKS_DATA && window.WEEKS_DATA[weekIdx]) {
@@ -208,8 +211,38 @@ const WebReport = (function () {
     }
   }
 
+  function resolveInitialHashLocation() {
+    const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!rawHash || !Array.isArray(window.WEEKS_DATA)) return null;
+    for (let wIdx = 0; wIdx < window.WEEKS_DATA.length; wIdx++) {
+      const w = window.WEEKS_DATA[wIdx];
+      if (w.id === rawHash) {
+        return { weekIndex: wIdx, topicIndex: 0, anchorId: null };
+      }
+      const topics = w.topics || [];
+      for (let tIdx = 0; tIdx < topics.length; tIdx++) {
+        const t = topics[tIdx];
+        if (t.id === rawHash || `chapter-${t.id}` === rawHash) {
+          return { weekIndex: wIdx, topicIndex: tIdx, anchorId: `chapter-${t.id}` };
+        }
+        if ((t.htmlContent || '').includes(`id="${rawHash}"`)) {
+          return { weekIndex: wIdx, topicIndex: tIdx, anchorId: rawHash };
+        }
+      }
+    }
+    return null;
+  }
+
   function init() {
     PaperReader.init();
+    const hashLoc = resolveInitialHashLocation();
+    if (hashLoc) {
+      currentWeekIndex = hashLoc.weekIndex;
+      currentTopicIndex = hashLoc.topicIndex;
+      try {
+        localStorage.setItem('nckh_active_week_v3', currentWeekIndex);
+      } catch (e) {}
+    }
     if (currentWeekIndex === PAPER_READER_INDEX) {
       switchWeek(PAPER_READER_INDEX);
     } else {
@@ -220,6 +253,12 @@ const WebReport = (function () {
       renderMasterTOC();
       renderAllChaptersStream();
       renderQuickTOCDrawer();
+      if (hashLoc && hashLoc.anchorId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(hashLoc.anchorId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
     setupScrollProgress();
     setupKeyboardShortcuts();
@@ -235,8 +274,19 @@ const WebReport = (function () {
     }));
   }
 
-  // Mục lục phẳng tối giản: chỉ giữ danh sách chuyên đề, đánh dấu chuyên đề đang xem
+  // Mục lục chuyên đề cột trái chuẩn Mẫu B
   function renderMasterTOC() {
+    const titleEl = document.getElementById('master-toc-title');
+    if (titleEl) {
+      const weekGroupTitles = {
+        0: 'Tuần 01 · Nền tảng Thuật toán',
+        1: 'Tuần 02 · Radar Glasgow',
+        2: 'Tuần 03 · K-Means RTL',
+        3: 'Tuần 04 · Vector & Grid512',
+        4: 'Tuần 05 · Kiến trúc Hệ thống',
+      };
+      titleEl.textContent = weekGroupTitles[currentWeekIndex] || 'Chuyên đề trong tuần';
+    }
     const container = document.getElementById('master-toc-list');
     if (!container) return;
     const entries = getMajorTopicEntries();
@@ -316,146 +366,182 @@ const WebReport = (function () {
     return `<ul class="detail-bullets">${parts.map((p) => `<li>${p}</li>`).join('')}</ul>`;
   }
 
-  function buildTopicDetailHtml(topic) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = topic.htmlContent || '';
+  const TECH_ACRONYMS = new Set([
+    'FPGA', 'ASIC', 'RTL', 'IP', 'HDC', 'DSP', 'BRAM', 'SRAM', 'CNN', 'BNN', 'ONNX',
+    'INT8', 'FP32', 'FMCW', 'CVD', 'GAP', 'STA', 'PLL', 'MUX', 'ADD', 'DFF', 'FSM',
+    'XOR', 'RMW', 'DMA', 'M10K', 'ALMS', 'ALM', 'USC', 'IEEE', 'II', 'PE', 'PPA',
+    'SP', 'SDP', 'TDP', 'FIFO', 'SOC', 'CPU', 'GPU', 'NMI', 'ACC', 'FAR', 'FPS',
+    'MHZ', 'GHZ', 'KB', 'MB', 'NS', 'MS', 'T5.1', 'T5.3', 'T5.4', 'V3.1', '1D', '2D', '3D',
+    'DCU', 'PCU', 'CONV2D', 'IMAGEHD', 'W', 'MAC',
+    'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'
+  ]);
 
-    const h2Count = tmp.querySelectorAll(':scope > h2').length;
-    const h3Count = tmp.querySelectorAll(':scope > h3').length;
-    const splitTag = h2Count === 1 && h3Count >= 2 ? 'H3' : 'H2';
+  function normalizeScreamingCaps(text) {
+    const s = cleanText(text || '');
+    if (!s) return '';
+    const letters = s.replace(/[^A-Za-zÀ-ỹ]/g, '');
+    if (letters.length < 6) return s;
+    const upperCount = letters.replace(/[^A-ZÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]/g, '').length;
+    if (upperCount / letters.length < 0.72) return s;
 
-    const units = [];
-    let currentUnit = null;
-    let skippedSubtitleH2 = false;
-
-    Array.from(tmp.children).forEach((node) => {
-      const tag = node.tagName;
-      if (tag === 'H1') return;
-      if (splitTag === 'H3' && tag === 'H2' && !skippedSubtitleH2) {
-        skippedSubtitleH2 = true;
-        return;
+    const lower = s.toLocaleLowerCase('vi-VN');
+    let capitalizeNext = true;
+    return lower.replace(/([A-Za-zÀ-ỹ0-9_+-]+(?:\.[A-Za-zÀ-ỹ0-9_+-]+)*)|([:·—–(-]\s*|\.\s+)/g, (match, word, sep) => {
+      if (sep) {
+        capitalizeNext = true;
+        return sep;
       }
-      if (tag === 'HR' && (!currentUnit || currentUnit.nodes.length === 0)) return;
-
-      if (tag === splitTag) {
-        currentUnit = {
-          id: node.id || '',
-          title: cleanText(node.textContent),
-          nodes: [],
-        };
-        units.push(currentUnit);
-        return;
+      const up = word.toUpperCase();
+      if (TECH_ACRONYMS.has(up)) {
+        capitalizeNext = false;
+        if (up === 'MHZ') return 'MHz';
+        if (up === 'GHZ') return 'GHz';
+        if (up === 'ALMS') return 'ALMs';
+        if (up === 'SOC') return 'SoC';
+        if (up === 'IMAGEHD') return 'ImageHD';
+        if (up === 'CONV2D') return 'Conv2D';
+        return up;
       }
-
-      if (!currentUnit) {
-        currentUnit = {
-          id: `${topic.id}-overview`,
-          title: 'Tổng quan & Tóm tắt điều hành',
-          nodes: [],
-        };
-        units.push(currentUnit);
+      if (capitalizeNext) {
+        capitalizeNext = false;
+        return word.charAt(0).toLocaleUpperCase('vi-VN') + word.slice(1);
       }
-
-      currentUnit.nodes.push(node);
+      return word;
     });
-
-    const nonEmptyUnits = units.filter((u) => u.nodes.length > 0);
-    if (nonEmptyUnits.length === 0) {
-      return `<div class="chapter-body-content">${topic.htmlContent || ''}</div>`;
-    }
-
-    const prepareUnitBody = (unit) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'chapter-body-content sub-detail-body';
-
-      unit.nodes.forEach((n) => {
-        const clone = n.cloneNode(true);
-        if (clone.tagName === 'P' && !clone.closest('.module-datasheet-fn')) {
-          const structured = structureLongParagraphHtml(clone.innerHTML);
-          if (structured !== clone.innerHTML) {
-            const holder = document.createElement('div');
-            holder.innerHTML = structured;
-            wrap.appendChild(holder.firstElementChild);
-            return;
-          }
-        }
-        wrap.appendChild(clone);
-      });
-
-      let hasMermaid = false;
-      wrap.querySelectorAll('pre code.language-mermaid, pre.mermaid').forEach((codeEl) => {
-        hasMermaid = true;
-        const preEl = codeEl.tagName === 'PRE' ? codeEl : codeEl.parentElement;
-        const div = document.createElement('div');
-        div.className = 'mermaid';
-        div.dataset.mermaidPending = 'true';
-        div.dataset.mermaidCode = codeEl.textContent.trim();
-        div.textContent = 'Đang chuẩn bị sơ đồ...';
-        div.title = 'Nhấp để phóng to sơ đồ';
-        div.onclick = () => {
-          const svg = div.querySelector('svg');
-          if (svg) openSvgLightbox(svg);
-        };
-        preEl.replaceWith(div);
-      });
-
-      const hasSim = wrap.querySelector('#plinko-canvas, #hdc-survey-canvas, #accum-vector-sim, .plinko-interactive-card') !== null;
-      const hasImg = wrap.querySelector('img') !== null;
-      const hasTable = wrap.querySelector('table') !== null;
-      const cues = [];
-      if (hasSim) cues.push('Mô phỏng tương tác');
-      if (hasMermaid) cues.push('Biểu đồ');
-      if (hasImg) cues.push('Sơ đồ / Hình ảnh');
-      if (hasTable) cues.push('Bảng số liệu');
-
-      const dsCard = wrap.querySelector('.module-datasheet-fn');
-      const customTeaser = dsCard ? (dsCard.getAttribute('data-teaser') || '') : '';
-      const firstPara = wrap.querySelector('p, li');
-      const preview = customTeaser || (firstPara ? cleanText(firstPara.textContent) : '');
-      const teaser = cues.length > 0 ? `[${cues.join(' · ')}] ${preview}` : preview;
-
-      return { bodyHtml: wrap.innerHTML, teaser };
-    };
-
-    if (nonEmptyUnits.length === 1) {
-      const prepared = prepareUnitBody(nonEmptyUnits[0]);
-      return `<div class="chapter-body-content">${prepared.bodyHtml}</div>`;
-    }
-
-    const subItemsHtml = nonEmptyUnits
-      .map((u) => {
-        const prepared = prepareUnitBody(u);
-        return `
-          <div class="sub-dispatch-item" ${u.id ? `id="${escapeHtml(u.id)}"` : ''} data-expanded="false">
-            <button type="button" class="sub-dispatch-trigger" aria-expanded="false" onclick="WebReport.toggleSubItem(this)">
-              <span class="sub-trigger-main">
-                <span class="sub-headline">${escapeHtml(u.title)}</span>
-                <span class="sub-teaser">${escapeHtml(trimClause(prepared.teaser, 115))}</span>
-              </span>
-              <span class="dispatch-chevron" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </button>
-            <div class="sub-dispatch-detail" hidden>
-              <div class="chapter-body-content sub-detail-body">
-                ${prepared.bodyHtml}
-              </div>
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-
-    return `
-      <div class="sub-toolbar">
-        <span class="issue-stats">${nonEmptyUnits.length} phần nội dung · Bấm vào từng mục để xem chi tiết</span>
-        <button type="button" class="toolbar-btn" data-all-sub-expanded="false" onclick="WebReport.toggleAllSubItems(this)">Mở tất cả phần</button>
-      </div>
-      <div class="sub-dispatch-list">${subItemsHtml}</div>
-    `;
   }
 
-  // Master-Detail: chỉ hiển thị 1 chuyên đề đang chọn ở khung đọc bên phải
+  function formatOutlineHeadingHtml(rawText) {
+    let s = cleanText(rawText || '');
+    // Convert common inline LaTeX math tokens inside headings into clean plain tokens first
+    s = s.replace(/\$([^$]+)\$/g, (_, mathInner) => {
+      return mathInner
+        .replace(/\\text\{([^}]*)\}/g, '$1')
+        .replace(/\\mathrm\{([^}]*)\}/g, '$1')
+        .replace(/\\mathbf\{([^}]*)\}/g, '$1')
+        .replace(/\\max\b/g, 'max')
+        .replace(/\\min\b/g, 'min')
+        .replace(/\\times\b/g, '×')
+        .replace(/\\rightarrow\b|\\to\b/g, '→')
+        .replace(/\\le\b/g, '≤')
+        .replace(/\\ge\b/g, '≥');
+    });
+    s = normalizeScreamingCaps(s);
+    if (s.length > 54) {
+      s = s.replace(/\s*\([^)]{10,}\)\s*$/, '').trim();
+    }
+    s = trimClause(s, 58);
+
+    let safe = escapeHtml(s);
+    safe = safe
+      .replace(/\b([fFTL])_\{([^}]+)\}/g, '<em>$1</em><sub>$2</sub>')
+      .replace(/\b([fFTL])_([A-Za-z0-9]+)\b/g, '<em>$1</em><sub>$2</sub>')
+      .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+    return safe;
+  }
+
+  let activeOutlineHeadings = [];
+
+  function updateOutlineScrollSpy() {
+    if (currentWeekIndex === PAPER_READER_INDEX || activeOutlineHeadings.length === 0) return;
+    const links = Array.from(document.querySelectorAll('#article-outline-list a'));
+    if (links.length === 0) return;
+
+    let currentId = activeOutlineHeadings[0].id;
+    for (const h of activeOutlineHeadings) {
+      if (h.getBoundingClientRect().top <= 128) {
+        currentId = h.id;
+      }
+    }
+    links.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('data-target-id') === currentId);
+    });
+  }
+
+  function renderArticleOutline(panelEl) {
+    const listEl = document.getElementById('article-outline-list');
+    if (!listEl || !panelEl) return;
+
+    const bodyEl = panelEl.querySelector('.chapter-body-content');
+    if (!bodyEl) {
+      listEl.innerHTML = '';
+      activeOutlineHeadings = [];
+      return;
+    }
+
+    const h2List = Array.from(bodyEl.querySelectorAll(':scope > h2[id]:not(.doc-lede-heading)'));
+    const h3List = Array.from(bodyEl.querySelectorAll(':scope > h3[id]'));
+    let selector = ':scope > h2[id]:not(.doc-lede-heading), :scope > h3[id], .review-question-card[id]';
+    let primaryTag = 'H2';
+
+    if (h2List.length <= 1 && h3List.length >= 2) {
+      selector = ':scope > h3[id], :scope > h4[id], .review-question-card[id]';
+      primaryTag = 'H3';
+    }
+
+    const headings = Array.from(bodyEl.querySelectorAll(selector));
+    activeOutlineHeadings = headings;
+
+    if (headings.length === 0) {
+      listEl.innerHTML = '<li class="outline-empty">Đọc liền mạch toàn bài</li>';
+      return;
+    }
+
+    listEl.innerHTML = headings
+      .map((h, idx) => {
+        const isRqCard = h.classList.contains('review-question-card');
+        const isSub = isRqCard || h.tagName !== primaryTag;
+        let rawHeadingText = h.textContent;
+        if (isRqCard) {
+          const rqNum = h.querySelector('.rq-num');
+          const rqTitle = h.querySelector('.rq-title');
+          rawHeadingText = `${rqNum ? rqNum.textContent.trim() : ''} · ${rqTitle ? rqTitle.textContent.trim() : ''}`;
+        }
+        const labelHtml = formatOutlineHeadingHtml(rawHeadingText);
+        const cls = [isSub ? 'outline-sub' : '', idx === 0 ? 'active' : ''].filter(Boolean).join(' ');
+        return `<li><a href="#${escapeHtml(h.id)}" data-target-id="${escapeHtml(h.id)}" class="${cls}" onclick="WebReport.scrollToAnchor('${escapeHtml(h.id)}'); return false;">${labelHtml}</a></li>`;
+      })
+      .join('');
+  }
+
+  // Open-Scroll Technical Specification Body (Direction B — zero nested accordions, zero paragraph chopping)
+  function buildTopicDetailHtml(topic) {
+    const wrap = document.createElement('div');
+    wrap.className = 'chapter-body-content';
+    wrap.innerHTML = topic.htmlContent || '';
+
+    // Hide duplicate top-level H1 visually while keeping its anchor ID in the DOM
+    const firstH1 = wrap.querySelector(':scope > h1');
+    if (firstH1) {
+      firstH1.classList.add('sr-only-heading');
+    }
+
+    // If a report uses a single H2 right at the top as a subtitle before H3 sections, style it quietly
+    const topH2s = wrap.querySelectorAll(':scope > h2');
+    const topH3s = wrap.querySelectorAll(':scope > h3');
+    if (topH2s.length === 1 && topH3s.length >= 2) {
+      topH2s[0].classList.add('doc-lede-heading');
+    }
+
+    // Convert Mermaid code blocks into deferred interactive diagram containers
+    wrap.querySelectorAll('pre code.language-mermaid, pre.mermaid').forEach((codeEl) => {
+      const preEl = codeEl.tagName === 'PRE' ? codeEl : codeEl.parentElement;
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.dataset.mermaidPending = 'true';
+      div.dataset.mermaidCode = codeEl.textContent.trim();
+      div.textContent = 'Đang chuẩn bị sơ đồ...';
+      div.title = 'Nhấp để phóng to sơ đồ';
+      div.onclick = () => {
+        const svg = div.querySelector('svg');
+        if (svg) openSvgLightbox(svg);
+      };
+      preEl.replaceWith(div);
+    });
+
+    return wrap.outerHTML;
+  }
+
+  // Master-Detail Open-Scroll Specification View (Direction B)
   function renderAllChaptersStream() {
     const container = document.getElementById('chapters-stream-container');
     if (!container) return;
@@ -467,8 +553,8 @@ const WebReport = (function () {
     if (currentTopicIndex < 0 || currentTopicIndex >= total) currentTopicIndex = 0;
 
     const topic = REPORT_DATABASE[currentTopicIndex];
-    const headline = topic.menuTitle || topic.shortTitle || topic.title;
-    const summary = trimClause(topic.summary || '', 160);
+    const headline = topic.shortTitle || topic.menuTitle || topic.title;
+    const summary = cleanText(topic.summary || '');
     const detailInner = buildTopicDetailHtml(topic);
 
     const prevDisabled = currentTopicIndex === 0 ? 'disabled' : '';
@@ -476,38 +562,30 @@ const WebReport = (function () {
 
     container.innerHTML = `
       <article class="active-topic-panel topic-detail" id="chapter-${escapeHtml(topic.id)}">
-        <header class="active-topic-header">
-          <div class="active-topic-meta">Chuyên đề ${currentTopicIndex + 1} / ${total}${topic.readTime ? ` · ${escapeHtml(topic.readTime)} đọc` : ''}</div>
+        <header class="doc-header active-topic-header">
           <h2 class="active-topic-title">${escapeHtml(headline)}</h2>
-          ${summary ? `<p class="active-topic-summary">${escapeHtml(summary)}</p>` : ''}
+          ${summary ? `<p class="doc-subtitle active-topic-summary">${escapeHtml(summary)}</p>` : ''}
+          <div class="spec-ribbon">
+            <span><strong>Hạng mục:</strong> Chuyên đề ${currentTopicIndex + 1} / ${total}${topic.code ? ` · ${escapeHtml(normalizeScreamingCaps(topic.code))}` : ''}</span>
+            ${topic.category ? `<span><strong>Nhóm:</strong> ${escapeHtml(normalizeScreamingCaps(topic.category))}</span>` : ''}
+            ${topic.readTime ? `<span><strong>Thời lượng đọc:</strong> ${escapeHtml(topic.readTime)}</span>` : ''}
+          </div>
         </header>
         <div class="active-topic-body">
           ${detailInner}
         </div>
         <footer class="chapter-pager">
           <button type="button" class="pager-btn" ${prevDisabled} onclick="WebReport.selectTopic(${currentTopicIndex - 1})">← Chuyên đề trước</button>
-          <span class="pager-status">${currentTopicIndex + 1} / ${total}</span>
+          <span class="pager-status">Chuyên đề ${currentTopicIndex + 1} / ${total}</span>
           <button type="button" class="pager-btn" ${nextDisabled} onclick="WebReport.selectTopic(${currentTopicIndex + 1})">Chuyên đề tiếp theo →</button>
         </footer>
       </article>
     `;
 
     const panelEl = container.querySelector('.active-topic-panel');
+    renderArticleOutline(panelEl);
     activateDetailContent(panelEl);
-
-    // Tự động mở phần đầu tiên đối với các chuyên đề Tuần 4 & Tuần 5 để hiển thị ngay nội dung trực quan
-    if (panelEl && topic.id === 'tuan04-01') {
-      const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
-      subs.forEach((s) => {
-        if (s.querySelector('#master-video-player-root') || s === subs[0]) {
-          setSubExpanded(s, true);
-        }
-      });
-    } else if (panelEl && (topic.id === 'tuan04-02' || topic.id === 'tuan05-01')) {
-      const subs = Array.from(panelEl.querySelectorAll('.sub-dispatch-item'));
-      if (subs[0]) setSubExpanded(subs[0], true);
-      if (subs[1]) setSubExpanded(subs[1], true);
-    }
+    updateOutlineScrollSpy();
   }
 
   function isElementVisibleInStream(node) {
@@ -673,6 +751,175 @@ const WebReport = (function () {
     }
   }
 
+  function initT53VideoPlayer(rootEl) {
+    if (!rootEl || rootEl.dataset.playerInit === 'true') return;
+    const timeline = Array.isArray(window.WEEK5_T53_TIMELINE) ? window.WEEK5_T53_TIMELINE : [];
+    rootEl.dataset.playerInit = 'true';
+
+    const getChapterKey = (seg) => {
+      const ch = String(seg.chapter || '').trim();
+      if (ch === 'Chương V') return 'CH5';
+      if (ch === 'Chương IV') return 'CH4';
+      if (ch === 'Chương III') return 'CH3';
+      if (ch === 'Chương II') return 'CH2';
+      return 'CH1';
+    };
+
+    const isWeightSegment = (seg) => {
+      const idx = Number(seg.idx || 0);
+      return idx >= 19 && idx <= 22;
+    };
+
+    const countByKey = (key) => {
+      if (key === 'ALL') return timeline.length;
+      if (key === 'WTYP') return timeline.filter(isWeightSegment).length;
+      return timeline.filter((s) => getChapterKey(s) === key).length;
+    };
+
+    const filterDefs = [
+      { key: 'ALL', label: `Tất cả (${countByKey('ALL')})` },
+      { key: 'CH1', label: `Chương I (${countByKey('CH1')})` },
+      { key: 'CH2', label: `Chương II (${countByKey('CH2')})` },
+      { key: 'CH3', label: `Chương III (${countByKey('CH3')})` },
+      { key: 'WTYP', label: `FP32 · INT8 · BNN (${countByKey('WTYP')})` },
+      { key: 'CH4', label: `Chương IV (${countByKey('CH4')})` },
+      { key: 'CH5', label: `Chương V (${countByKey('CH5')})` },
+    ];
+
+    const firstSeg = timeline[0];
+    const weightFirstIdx = timeline.findIndex((s) => Number(s.idx) === 19);
+
+    rootEl.innerHTML = `
+      <div class="master-video-shell t53-video-shell">
+        <div class="master-video-topbar">
+          <div class="master-video-now">
+            <span class="master-now-badge" id="t53-now-badge">${firstSeg ? escapeHtml(firstSeg.mmss_range) : '00:00 – 24:14'}</span>
+            <span class="master-now-title" id="t53-now-title">${firstSeg ? escapeHtml(firstSeg.label) : 'Báo cáo Toàn diện Tuần 5: Tích chập CNN, Trọng số W & Kiến trúc FPGA'}</span>
+          </div>
+          <div class="master-video-controls-bar">
+            ${weightFirstIdx >= 0 ? `<button type="button" class="master-jump-btn" id="t53-jump-weights" title="Nhảy thẳng tới cụm 4 cảnh Giải phẫu Trọng số FP32 · INT8 · BNN (11:29 – 12:59)">FP32 · INT8 · BNN (11:29)</button>` : ''}
+            <div class="master-speed-group" role="group" aria-label="Tốc độ phát video">
+              <button type="button" class="master-speed-btn active" data-rate="1">1.0×</button>
+              <button type="button" class="master-speed-btn" data-rate="1.25">1.25×</button>
+              <button type="button" class="master-speed-btn" data-rate="1.5">1.5×</button>
+            </div>
+          </div>
+        </div>
+        <div class="master-video-stage">
+          <video id="t53-presentation-video" controls playsinline preload="metadata" poster="images/w5/t53_video_poster.jpg">
+            <source src="media/Tuan5_Bao_Cao_Tich_Chap_CNN_FPGA_1080p60_web.mp4" type="video/mp4" />
+            Trình duyệt không hỗ trợ phát thẻ video HTML5.
+          </video>
+        </div>
+        <div class="master-timeline-panel">
+          <div class="master-timeline-header">
+            <span class="master-timeline-heading">Mục lục ${timeline.length} phân đoạn tương tác · 24:14 (Bấm để nhảy mốc)</span>
+            <div class="master-timeline-filters" id="t53-timeline-filters">
+              ${filterDefs.map((f, i) => `<button type="button" class="timeline-filter-pill ${i === 0 ? 'active' : ''}" data-part="${f.key}">${escapeHtml(f.label)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="master-timeline-grid" id="t53-timeline-grid">
+            ${timeline.map((seg, i) => {
+              const startClock = String(seg.mmss_range || '00:00').split('–')[0].trim();
+              const weightFlag = isWeightSegment(seg) ? 'true' : 'false';
+              return `
+                <button type="button" class="timeline-seg-btn ${i === 0 ? 'is-active' : ''}" data-idx="${i}" data-seg-num="${seg.idx}" data-start="${seg.abs_start}" data-end="${seg.abs_end}" data-part="${getChapterKey(seg)}" data-wtyp="${weightFlag}">
+                  <span class="timeline-seg-time">${escapeHtml(startClock)}</span>
+                  <span class="timeline-seg-body">
+                    <span class="timeline-seg-title">${escapeHtml(seg.label)}</span>
+                    <span class="timeline-seg-meta">#${String(seg.idx).padStart(2, '0')} · ${escapeHtml(seg.chapter)} · ${escapeHtml(seg.mmss_range)} (${Number(seg.duration).toFixed(1)} s)</span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const videoEl = rootEl.querySelector('#t53-presentation-video');
+    const nowBadge = rootEl.querySelector('#t53-now-badge');
+    const nowTitle = rootEl.querySelector('#t53-now-title');
+    const jumpWeightsBtn = rootEl.querySelector('#t53-jump-weights');
+    const segButtons = Array.from(rootEl.querySelectorAll('.timeline-seg-btn'));
+    const filterButtons = Array.from(rootEl.querySelectorAll('.timeline-filter-pill'));
+    const speedButtons = Array.from(rootEl.querySelectorAll('.master-speed-btn'));
+
+    speedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate || '1');
+        if (videoEl) videoEl.playbackRate = rate;
+        speedButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    const applyFilter = (partKey) => {
+      filterButtons.forEach((b) => b.classList.toggle('active', (b.dataset.part || 'ALL') === partKey));
+      segButtons.forEach((sb) => {
+        const match =
+          partKey === 'ALL' ||
+          (partKey === 'WTYP' ? sb.dataset.wtyp === 'true' : sb.dataset.part === partKey);
+        sb.style.display = match ? '' : 'none';
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.part || 'ALL');
+      });
+    });
+
+    const setActiveIdx = (activeIdx) => {
+      segButtons.forEach((b, idx) => b.classList.toggle('is-active', idx === activeIdx));
+      const activeSeg = timeline[activeIdx];
+      if (activeSeg && nowBadge && nowTitle) {
+        nowBadge.textContent = activeSeg.mmss_range;
+        nowTitle.textContent = activeSeg.label;
+      }
+    };
+
+    const seekToSegmentIndex = (idx) => {
+      const seg = timeline[idx];
+      if (!seg) return;
+      setActiveIdx(idx);
+      if (videoEl) {
+        try {
+          videoEl.currentTime = Number(seg.abs_start) || 0;
+        } catch (e) {}
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      const targetBtn = segButtons[idx];
+      if (targetBtn && targetBtn.style.display !== 'none') {
+        targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    if (jumpWeightsBtn && weightFirstIdx >= 0) {
+      jumpWeightsBtn.addEventListener('click', () => {
+        applyFilter('WTYP');
+        seekToSegmentIndex(weightFirstIdx);
+      });
+    }
+
+    segButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx || '0', 10);
+        seekToSegmentIndex(idx);
+      });
+    });
+
+    if (videoEl) {
+      videoEl.addEventListener('timeupdate', () => {
+        const t = videoEl.currentTime || 0;
+        const foundIdx = timeline.findIndex((seg) => t >= Number(seg.abs_start) - 0.05 && t < Number(seg.abs_end));
+        if (foundIdx >= 0) {
+          setActiveIdx(foundIdx);
+        }
+      });
+    }
+  }
+
   function activateDetailContent(detailEl) {
     if (!detailEl || !isElementVisibleInStream(detailEl)) return;
 
@@ -743,6 +990,11 @@ const WebReport = (function () {
     const masterVideoRoot = detailEl.querySelector('#master-video-player-root');
     if (masterVideoRoot && isElementVisibleInStream(masterVideoRoot) && !masterVideoRoot.dataset.playerInit) {
       initMasterVideoPlayer(masterVideoRoot);
+    }
+
+    const t53VideoRoot = detailEl.querySelector('#t53-video-player-root');
+    if (t53VideoRoot && isElementVisibleInStream(t53VideoRoot) && !t53VideoRoot.dataset.playerInit) {
+      initT53VideoPlayer(t53VideoRoot);
     }
   }
 
@@ -2334,7 +2586,7 @@ const WebReport = (function () {
     });
   }
 
-  // Thiết lập thanh tiến độ cuộn
+  // Thiết lập thanh tiến độ cuộn & Scrollspy mục lục bài viết (Mẫu B)
   function setupScrollProgress() {
     window.addEventListener('scroll', () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -2342,7 +2594,8 @@ const WebReport = (function () {
       const percent = docHeight > 0 ? (scrolled / docHeight) * 100 : 0;
       const bar = document.getElementById('read-progress-bar');
       if (bar) bar.style.width = percent + '%';
-    });
+      updateOutlineScrollSpy();
+    }, { passive: true });
   }
 
   // Phím tắt bàn phím

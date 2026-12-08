@@ -14,6 +14,7 @@ docs_dir_w4_web = r"D:\NCKH\Web_Report\docs_w4"
 docs_dir_w4_dsp = r"D:\NCKH\docs\tuan_5\03_conv_bnn_notes"
 docs_dir_w5_web = r"D:\NCKH\Web_Report\docs_w5"
 master_timeline_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\output_master\master_timeline.json"
+t53_manifest_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\package_master_tuan5_convolution_report\subtitles\master_tuan5_manifest.json"
 web_dir = r"D:\NCKH\Web_Report"
 output_js = os.path.join(web_dir, "report_data.js")
 
@@ -55,9 +56,10 @@ files_order_w4 = [
     ("01_giai_ma_toan_tuyen_xu_ly_tin_hieu_radar_den_grid512.md", docs_dir_w4_dsp)
 ]
 
-# Tuần 5: Task T5.1 — Bản chất Phần cứng FPGA/ASIC & Đánh đổi Area–Delay
+# Tuần 5: Task T5.1 (Bản chất Phần cứng) & Task T5.3 (Tích chập Conv2D, DCU/PCU, Trọng số FP32/INT8/BNN & FPGA)
 files_order_w5 = [
-    ("01_t5_1_ban_chat_phan_cung_de10_nano.md", docs_dir_w5_web)
+    ("01_t5_1_ban_chat_phan_cung_de10_nano.md", docs_dir_w5_web),
+    ("02_t5_3_tich_chap_cnn_trong_so_va_kien_truc_fpga.md", docs_dir_w5_web)
 ]
 
 md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
@@ -71,35 +73,29 @@ def callout_replacer(match):
     clean_body = re.sub(r'^[ \t]*>[ \t]?', '', body_text, flags=re.MULTILINE).strip()
 
     css_class = "callout-intuition"
-    icon = "💡"
-    label = "TRỰC GIÁC VẬT LÝ & GHI NHỚ"
+    label = "Ghi chú kỹ thuật"
     
     if alert_type == "NOTE":
         css_class = "callout-intuition"
-        icon = "🧠"
-        label = "TRỰC GIÁC & TRẠNG THÁI XÁC MINH"
+        label = "Ghi chú xác minh"
     elif alert_type == "TIP":
         css_class = "callout-breakthrough"
-        icon = "🎯"
-        label = "ĐỘT PHÁ TƯ DUY & KỶ LỤC KỸ THUẬT"
+        label = "Điểm nhấn kỹ thuật"
     elif alert_type == "IMPORTANT":
         css_class = "callout-mechanism"
-        icon = "⚡"
-        label = "CƠ CHẾ VI MẠCH & MẮT XÍCH NHÂN QUẢ"
+        label = "Cơ chế phần cứng"
     elif alert_type == "WARNING":
         css_class = "callout-warning"
-        icon = "⚠️"
-        label = "CẠM BẪY KỸ THUẬT & LƯU Ý SỐNG CÒN"
+        label = "Lưu ý thiết kế"
     elif alert_type == "CAUTION":
         css_class = "callout-defense"
-        icon = "🗣️"
-        label = "LUẬN ĐIỂM VÀNG BẢO VỆ TRƯỚC HỘI ĐỒNG"
+        label = "Luận điểm trọng tâm"
 
     callout_md_converter.reset()
     rendered_body = callout_md_converter.convert(clean_body) if clean_body else ""
     rendered_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', rendered_body, flags=re.DOTALL)
         
-    return f'<div class="callout-box {css_class}"><div class="callout-title"><span class="callout-icon">{icon}</span> {label}</div><div class="callout-body">{rendered_body}</div></div>'
+    return f'<div class="callout-box {css_class}"><div class="callout-title">{label}</div><div class="callout-body">{rendered_body}</div></div>'
 
 def sanitize_latex(text):
     text = re.sub(r'\\text\{\\textbf\{([^}]+)\}\}', r'\\mathbf{\1}', text)
@@ -181,19 +177,10 @@ def preprocess_week2_markdown(content, fname):
             badge_sub = 'TỔNG HỢP MA TRẬN PHỔ VI DOPPLER LƯỢNG TỬ INT8 128x128 (16 KB)'
 
         return f"""
-<div class="interactive-diagram-card" style="margin: 32px 0;">
-  <div class="diagram-card-header">
-    <span class="badge-tech">DỮ LIỆU THỰC NGHIỆM RADAR FMCW 5.8 GHz</span>
-    <span class="badge-status">{badge_sub}</span>
-  </div>
-  <div class="diagram-img-wrap" style="text-align: center; background: #ffffff; padding: 14px; border-radius: 8px; overflow: hidden; border: 1px solid #e6e4dd;">
-    <img src="{img_url}" alt="{alt_text}" class="responsive-diagram-img" style="max-width: 100% !important; height: auto; display: block; margin: 0 auto; border-radius: 6px;" />
-  </div>
-  <div class="diagram-card-footer">
-    <span><strong>{alt_text}</strong> <em>(Nhấp chuột vào hình để phóng to toàn màn hình)</em></span>
-    <span>Cyclone V SoC DE10-Nano</span>
-  </div>
-</div>
+<figure class="figure-plate">
+  <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
+  <figcaption><strong>{html.escape(alt_text)}</strong> — <span>Dữ liệu thực nghiệm Radar FMCW 5.8 GHz (Nhấp chuột vào hình để phóng to)</span></figcaption>
+</figure>
 """
 
     content = re.sub(r'!\[(.*?)\]\((.*?\.png)\)', wrap_markdown_image, content)
@@ -208,19 +195,16 @@ def preprocess_week2_markdown(content, fname):
     if fname == "01_phan_tich_du_lieu_bai_bao_cu_va_nghich_ly_te_nga.md":
         ascii_box_pattern = r'```\s*\n\s*KỊCH BẢN THẢM HỌA KHI KHÔNG HỌC DÁNG NGỒI/CÚI CỦA CỤ GIÀ:[\s\S]*?```'
         callout_html = """
-<div class="callout-box callout-warning" style="margin: 24px 0;">
-  <div class="callout-title"><span class="callout-icon">🚨</span> KỊCH BẢN THẢM HỌA: NGUY CƠ BÁO ĐỘNG GIẢ NẾU KHÔNG TỰ HỌC DÁNG NGỒI / CÚI</div>
+<div class="callout-box callout-warning" style="margin: 22px 0;">
+  <div class="callout-title">Tình huống thực tế: Nguy cơ báo động giả nếu không tự học dáng Ngồi / Cúi</div>
   <div class="callout-body">
-    <p><strong>• Ban đầu trong phòng thí nghiệm:</strong> Ngăn <em>"Ngồi xuống"</em> chỉ chứa mẫu của Thanh niên trẻ (ngồi êm ái, kiểm soát cơ bắp tốt).</p>
-    <p><strong>• Ngoài đời thực:</strong> Cụ già 85 tuổi bị yếu cơ đùi. Mỗi khi cụ <strong>NGỒI PHỊCH XUỐNG GHẾ SOFA</strong>, cơ thể cụ buông rơi xuống đệm khá nhanh rồi dừng đột ngột!</p>
-    <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; padding: 14px 18px; margin: 14px 0;">
-      <p style="margin-bottom: 8px; font-weight: 700; color: #fca5a5;">Khi mang lá phiếu 10.000 bit của cú "Ngồi phịch" đó đi chấm điểm:</p>
-      <p style="margin: 4px 0;">1. <strong>So với Ngăn Ngồi xuống</strong> (chỉ biết thanh niên): Do cụ ngồi kiểu buông người $\\implies$ Điểm tương đồng chỉ đạt <span class="hl-chip hl-asic" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.4);">71%</span>!</p>
-      <p style="margin: 4px 0;">2. <strong>So với Ngăn Té ngã:</strong> Do có gia tốc rơi xuống ghế khá nhanh $\\implies$ Điểm giống Té ngã đạt <span class="hl-chip hl-radar" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border-color: rgba(245, 158, 11, 0.4);">76%</span>!</p>
-    </div>
-    <div style="background: rgba(220, 38, 38, 0.2); border-left: 4px solid #ef4444; border-radius: 4px; padding: 10px 14px; color: #fecdd3; font-weight: 700;">
-      💥 HẬU QUẢ: Ngăn Té ngã ($S_1 = 76\\%$) đánh bại Ngăn Ngồi ($S_2 = 71\\%$) với cách biệt $5\\% \\implies$ CÒI BÁO ĐỘNG HÚ INH ỎI, XE CẤP CỨU CHẠY ĐẾN... NHƯNG CỤ ĐANG NGỒI XEM TIVI!
-    </div>
+    <p><strong>Ban đầu trong phòng thí nghiệm:</strong> Cụm <em>"Ngồi xuống"</em> chỉ chứa mẫu của tình nguyện viên trẻ (ngồi êm ái, kiểm soát cơ đùi tốt).</p>
+    <p><strong>Ngoài đời thực:</strong> Cụ già 85 tuổi yếu cơ đùi. Mỗi khi cụ <strong>ngồi phịch xuống ghế sofa</strong>, cơ thể hạ trọng tâm nhanh rồi dừng đột ngột:</p>
+    <ul>
+      <li><strong>So với cụm Ngồi xuống</strong> (chỉ biết mẫu thanh niên): Điểm tương đồng sụt xuống còn <strong>71%</strong>.</li>
+      <li><strong>So với cụm Té ngã:</strong> Do có gia tốc rơi nhanh lúc buông người, điểm tương đồng vọt lên <strong>76%</strong>.</li>
+    </ul>
+    <p><strong>Hệ quả:</strong> Cụm Té ngã ($S_1 = 76\\%$) vượt qua cụm Ngồi ($S_2 = 71\\%$) với cách biệt $5\\%$, kích hoạt báo động giả dù người dùng chỉ đang ngồi nghỉ.</p>
   </div>
 </div>
 """
@@ -511,19 +495,10 @@ def preprocess_week4_markdown(content, fname):
         img_url = f"images/w4/{base_name}"
 
         fig_card = f"""
-<div class="ieee-figure-card">
-  <div class="ieee-figure-header">
-    <span>ĐỒ THỊ THỰC NGHIỆM CHUẨN IEEE 300 DPI · NỀN TRẮNG #FFFFFF</span>
-    <span class="ieee-figure-badge">100% Dữ liệu thật Glasgow</span>
-  </div>
-  <div class="ieee-figure-stage">
-    <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
-  </div>
-  <div class="ieee-figure-footer">
-    <span><strong>{html.escape(alt_text)}</strong></span>
-    <span>Nhấp ảnh để phóng to toàn màn hình</span>
-  </div>
-</div>
+<figure class="figure-plate">
+  <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
+  <figcaption><strong>{html.escape(alt_text)}</strong> — <span>Đồ thị thực nghiệm chuẩn IEEE 300 DPI trên dữ liệu Glasgow (Nhấp ảnh để phóng to)</span></figcaption>
+</figure>
 """
         anim = anim_after_figure.get(base_name)
         if anim:
@@ -579,27 +554,11 @@ def preprocess_week5_markdown(content, fname):
         raw_url = match.group(2).strip()
         base_name = raw_url.split('/')[-1]
         img_url = f"images/w5/{base_name}"
-        is_wavedrom = "timing_" in base_name
-        header_title = (
-            "GIẢN ĐỒ TIMING WAVEDROM CHUẨN CHU KỲ · NỀN TRẮNG #FFFFFF"
-            if is_wavedrom
-            else "SƠ ĐỒ MẠCH / KIẾN TRÚC DRAW.IO CHUẨN IEEE · NỀN TRẮNG #FFFFFF"
-        )
-        badge_txt = "WaveDrom · Total Issues: 0" if is_wavedrom else "Cyclone V DE10-Nano · 0 Lỗi hình học"
         return f"""
-<div class="ieee-figure-card">
-  <div class="ieee-figure-header">
-    <span>{header_title}</span>
-    <span class="ieee-figure-badge">{badge_txt}</span>
-  </div>
-  <div class="ieee-figure-stage">
-    <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
-  </div>
-  <div class="ieee-figure-footer">
-    <span><strong>{html.escape(alt_text)}</strong></span>
-    <span>Nhấp ảnh để phóng to rõ từng ký hiệu</span>
-  </div>
-</div>
+<figure class="figure-plate">
+  <img src="{img_url}" alt="{html.escape(alt_text, quote=True)}" loading="lazy" />
+  <figcaption><strong>{html.escape(alt_text)}</strong></figcaption>
+</figure>
 """
 
     content = re.sub(r'!\[([^\n]+)\]\(([^)\s]+\.png)\)', wrap_w5_figure, content)
@@ -695,9 +654,40 @@ def process_file(fpath, fname, week_num=1):
     # Wrap tables in responsive div
     html_body = re.sub(r'(<table>.*?</table>)', r'<div class="table-responsive">\1</div>', html_body, flags=re.DOTALL)
 
-    # Keep Weeks 3-4 clean of green/blue inline badge noise; preserve highlight_terms for Weeks 1-2
-    if week_num in (1, 2):
-        html_body = highlight_terms(html_body)
+    # Apply Direction B 4-Layer Editorial Hierarchy:
+    # 1) Protect tables and existing <figure class="literature-quote"> blocks
+    protected_blocks = []
+    def _save_block(m):
+        protected_blocks.append(m.group(0))
+        return f"___DIRB_BLOCK_{len(protected_blocks)-1}___"
+
+    html_body = re.sub(r'<table[\s\S]*?</table>|<figure class="literature-quote">[\s\S]*?</figure>', _save_block, html_body)
+
+    # 2) Wrap standalone display equations (<p>$$...$$</p>) into numbered .equation-stage cards
+    eq_counter = [0]
+    def _wrap_eq_stage(m):
+        eq_counter[0] += 1
+        return (
+            f'<div class="equation-stage">'
+            f'<div class="equation-math">{m.group(1)}</div>'
+            f'<span class="equation-num">Eq. ({eq_counter[0]})</span>'
+            f'</div>'
+        )
+    html_body = re.sub(r'<p>\s*(\$\$[\s\S]*?\$\$)\s*</p>', _wrap_eq_stage, html_body)
+
+    # 3) Wrap standard Markdown blockquotes into .literature-quote cards
+    html_body = re.sub(
+        r'<blockquote>\s*([\s\S]*?)\s*</blockquote>',
+        r'<figure class="literature-quote"><blockquote>\1</blockquote></figure>',
+        html_body
+    )
+
+    # 4) Mark opening lead paragraph right after h1/h2 as .section-lead
+    html_body = re.sub(r'(<h[12][^>]*>[\s\S]*?</h[12]>\s*)<p>', r'\1<p class="section-lead">', html_body)
+
+    # Restore protected tables & custom literature-quote blocks
+    for idx in range(len(protected_blocks) - 1, -1, -1):
+        html_body = html_body.replace(f"___DIRB_BLOCK_{idx}___", protected_blocks[idx])
 
     return {
         "id": topic_id,
@@ -771,6 +761,13 @@ for fname, base_dir in files_order_w5:
         print(f"WARNING: Missing Week 5 file: {fpath}")
 print(f"Processed {len(week5_topics)} topics for Week 5.")
 
+week5_t53_timeline = []
+if os.path.exists(t53_manifest_json):
+    with open(t53_manifest_json, encoding='utf-8') as t5fp:
+        t5_data = json.load(t5fp)
+        week5_t53_timeline = t5_data.get("segments", [])
+print(f"Loaded Week 5 T5.3 video timeline: {len(week5_t53_timeline)} segments.")
+
 weeks_data = [
     {
         "id": "tuan-01",
@@ -839,16 +836,16 @@ weeks_data = [
     {
         "id": "tuan-05",
         "badge": "TUẦN 05",
-        "tabTitle": "TUẦN 05: KIẾN TRÚC PHẦN CỨNG FPGA/ASIC — TASK T5.1",
-        "shortTitle": "Tuần 05: Bản chất Phần cứng & Đánh đổi Area–Delay",
-        "date": "03/12/2026 - 05/12/2026",
+        "tabTitle": "TUẦN 05: KIẾN TRÚC PHẦN CỨNG FPGA/ASIC — TASK T5.1 & TASK T5.3",
+        "shortTitle": "Tuần 05: Bản chất Phần cứng, Tích chập CNN & FPGA",
+        "date": "03/12/2026 - 08/12/2026",
         "icon": "🔬",
-        "summary": "Task T5.1 hoàn thiện: phân biệt rạch ròi f_clk vs. F_max (50 MHz vs. 60.74 MHz), Pipeline 4 tầng gấp 3× Throughput trên cùng xung 50 MHz kèm WaveDrom, chuẩn đo II Avalon-ST, chốt công thức Throughput = 1 / L_avg khớp 100% ImageHD Section VII-D & Table VII, DSE nhân ma trận 4×4 INT8, 3 chế độ BRAM M10K (SP/SDP/TDP) và nghiệm thu Area–Delay cho h = a + b + 5.",
+        "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 xác lập khung định lượng f_clk vs. F_max, Throughput = 1 / L_avg khớp ImageHD Table VII, PE 4×4 INT8, BRAM M10K & Area–Delay; nối tiếp Task T5.3 với Video báo cáo 24:14 (1080p60 · 5 chương · 46 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
         "kpis": [
-            { "label": "Pipeline 4 tầng @ 50 MHz", "value": "3× Throughput", "sub": "16.67 → 50.0 MS/s (F_max 95.24 MHz)", "color": "#1d4ed8" },
-            { "label": "Batch-1 Radar Glasgow", "value": "Throughput = 1/L_avg", "sub": "~290 FPS (khớp ImageHD Table VII)", "color": "#047857" },
-            { "label": "Chống tràn MAC 4×4 INT8", "value": "18-bit signed", "sub": "17-bit tràn tại +65.536 → 2×Scalar 136.9 MHz", "color": "#9a3412" },
-            { "label": "Tài nguyên h = a + b + 5", "value": "2 ADD · 20 ns", "sub": "Thắng tuyệt đối @ 50 MHz (243.9 MHz)", "color": "#0f766e" }
+            { "label": "Pipeline 4 tầng & Batch-1", "value": "3× · 1/L_avg", "sub": "50.0 MS/s @ 50 MHz · Khớp Table VII", "color": "#1d4ed8" },
+            { "label": "Video Báo cáo T5.3 (1080p60)", "value": "24:14 · 46 Cảnh", "sub": "5 chương Conv2D · W · DCU/PCU · FPGA", "color": "#047857" },
+            { "label": "Tách kênh ImageHD & BNN", "value": "Giảm 8–9× MAC", "sub": "DCU 3×3 + PCU 1×1 · XNOR BNN 0 DSP", "color": "#9a3412" },
+            { "label": "Chống tràn MAC & Row Buffer", "value": "18-bit · 3 Dòng", "sub": "Window 3×3 mỗi clk · 0.48 ms ZCU104", "color": "#0f766e" }
         ],
         "topics": week5_topics
     }
@@ -863,6 +860,8 @@ js_content = f"""// ============================================================
 window.WEEKS_DATA = {json.dumps(weeks_data, ensure_ascii=False, indent=2)};
 
 window.WEEK4_MASTER_TIMELINE = {json.dumps(week4_timeline, ensure_ascii=False, indent=2)};
+
+window.WEEK5_T53_TIMELINE = {json.dumps(week5_t53_timeline, ensure_ascii=False, indent=2)};
 
 // Backward compatibility: Default active topics (Week 5 by default or switched dynamically)
 window.REPORT_DATABASE = window.WEEKS_DATA[4].topics;

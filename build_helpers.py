@@ -259,6 +259,16 @@ TOPIC_META = {
         "readTime": "12 phút",
         "icon": "🔬",
         "summary": "Khung phân tích phần cứng T5.1 trên Cyclone V DE10-Nano (50 MHz): tách bạch f_clk vs. F_max qua Pipeline 4 tầng & WaveDrom (3× Throughput), chốt chuẩn đo II Avalon-ST và công thức Throughput = 1 / L_avg khớp 100% ImageHD Section VII-D & Table VII, DSE nhân ma trận 4×4 INT8 (18-bit chống tràn), 3 chế độ BRAM M10K (SP/SDP/TDP) và nghiệm thu đánh đổi Area–Delay cho h = a + b + 5."
+    },
+    "02_t5_3_tich_chap_cnn_trong_so_va_kien_truc_fpga.md": {
+        "id": "tuan05-02",
+        "code": "TASK T5.3 · TÍCH CHẬP CNN, TRỌNG SỐ W & FPGA (TUẦN 5)",
+        "menuTitle": "02. Task T5.3: Tích chập Conv2D, DCU/PCU, Trọng số FP32/INT8/BNN & FPGA",
+        "shortTitle": "Task T5.3: Tích chập Conv2D, Trọng số W & Kiến trúc FPGA",
+        "category": "TUẦN 5 · TÍCH CHẬP ĐA KÊNH, LƯỢNG TỬ HÓA & PHẦN CỨNG IMAGEHD",
+        "readTime": "25 phút",
+        "icon": "🎬",
+        "summary": "Video báo cáo toàn diện Tuần 5 (24:14 · 1080p60 · 5 chương · 46 phân đoạn Vietsub) giải phẫu tích chập Conv2D, cầu nối đại số Kernel = Ma trận W, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác trực tuyến và bộ 4 câu hỏi trọng tâm nghiệm thu Task T5.3."
     }
 }
 

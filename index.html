@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     window.MathJax = {
@@ -44,7 +44,7 @@
           titleColor: '#0C1222',
           edgeLabelBackground: '#FFFFFF',
           nodeTextColor: '#0C1222',
-          fontFamily: "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
           fontSize: '14px'
         },
         flowchart: {
@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=w5t53" />
 </head>
 <body>
 
@@ -109,16 +109,25 @@
     </section>
 
     <div class="editorial-workspace" id="editorial-workspace">
-      <aside class="master-toc-card" id="master-toc-container" aria-label="Mục lục">
-        <div class="master-toc-header">
-          <h2 class="master-toc-title" id="master-toc-title">Mục lục</h2>
+      <aside class="master-toc-card docs-sidebar" id="master-toc-container" aria-label="Danh mục chuyên đề">
+        <div class="sidebar-sticky">
+          <div class="master-toc-header">
+            <h2 class="master-toc-title" id="master-toc-title">Chuyên đề trong tuần</h2>
+          </div>
+          <div class="master-toc-content" id="master-toc-list"></div>
         </div>
-        <div class="master-toc-content" id="master-toc-list"></div>
       </aside>
 
-      <div id="chapters-stream-container" class="reading-stream">
+      <div id="chapters-stream-container" class="reading-stream docs-main">
         <!-- Injected dynamically by app.js -->
       </div>
+
+      <aside class="docs-outline" id="article-outline-container" aria-label="Mục lục bài viết">
+        <div class="outline-sticky">
+          <div class="outline-heading">Mục lục bài viết</div>
+          <ul class="outline-list" id="article-outline-list"></ul>
+        </div>
+      </aside>
     </div>
 
     <hr class="header-divider" style="display:none;" />
@@ -268,9 +277,9 @@
     <div id="hud-page-tag" style="display: none;"></div>
   </div>
 
-  <script src="report_data.js"></script>
+  <script src="report_data.js?v=w5t53"></script>
   <script src="papers_data.js"></script>
   <script src="accum_sim.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=w5t53"></script>
 </body>
 </html>

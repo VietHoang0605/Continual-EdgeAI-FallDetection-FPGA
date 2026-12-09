@@ -594,7 +594,7 @@ const WebReport = (function () {
 
   function fitWideEquations(rootEl) {
     const scope = rootEl || document;
-    const containers = scope.querySelectorAll('.equation-math > mjx-container[display="true"]');
+    const containers = scope.querySelectorAll('.chapter-body-content mjx-container[display="true"]');
     const isDesktop = window.innerWidth >= 768;
     containers.forEach((mjx) => {
       mjx.style.fontSize = '';

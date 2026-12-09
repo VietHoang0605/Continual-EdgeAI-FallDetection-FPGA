@@ -253,12 +253,12 @@ TOPIC_META = {
     "01_t5_1_ban_chat_phan_cung_de10_nano.md": {
         "id": "tuan05-01",
         "code": "TASK T5.1 · KIẾN TRÚC PHẦN CỨNG (TUẦN 5)",
-        "menuTitle": "01. Task T5.1: Latency · Throughput · PE · Area–Delay",
-        "shortTitle": "Task T5.1 — Latency · Throughput · PE · Area–Delay",
+        "menuTitle": "01. Task T5.1: Latency · Throughput · PE · Area–Delay · Định cỡ PE",
+        "shortTitle": "Task T5.1 — Latency · Throughput · PE · Area–Delay · Xác định PE",
         "category": "TUẦN 5 · KHUNG PHÂN TÍCH KIẾN TRÚC HỆ THỐNG FPGA",
-        "readTime": "10 phút",
+        "readTime": "12 phút",
         "icon": "🔬",
-        "summary": "Báo cáo trọng tâm T5.1 trên Cyclone V DE10-Nano (50 MHz): 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) đối chiếu Pipeline 4 tầng & ImageHD Table VII · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL từ Scalar MAC đến Dot-4 PE, 18-bit acc & BRAM M10K SP/SDP/TDP) · 4. Đánh đổi Area–Delay cho h = a + b + 5."
+        "summary": "Báo cáo chuẩn hóa T5.1 trên Cyclone V DE10-Nano (50 MHz): 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL, 18-bit acc & BRAM M10K) · 4. Area–Delay cho h = a + b + 5 · 5. Công thức tổng quát xác định cấu hình PE (II_max, M_min ≤ M ≤ M_max, N_PE × K_op/PE)."
     },
     "02_t5_3_tich_chap_cnn_trong_so_va_kien_truc_fpga.md": {
         "id": "tuan05-02",

@@ -174,3 +174,32 @@ $$\mathbf{A} = \begin{bmatrix} a_{11} & a_{12} & a_{13} & a_{14} \\ a_{21} & a_{
   1. **Dự toán ngân sách kiến trúc (`Architectural Budgeting`)** trong `15` phút trước khi viết RTL (chốt hệ số nhân bản `P` và mức gấp mạch `II` vừa khít tài nguyên chip).
   2. **Chia để trị (`Divide & Conquer`):** Tính chuẩn `1 PE + BRAM`, nối chuỗi qua `Avalon-ST`, thông lượng toàn ống dẫn quyết định bởi mắt xích chậm nhất $\min(\text{Throughput}_{\text{clk}})$.
   3. **Bắt bệnh STA (`Timing Triage`):** Khi `Negative Slack`, biết ngay phải chẻ cây cộng nhị phân, chèn `Pipeline` giữ `1 mẫu/clk`, hay dùng `Multicycle Path` hạ xuống `1/II mẫu/clk`.
+
+---
+
+## 5. Xác định `PE`
+
+> **Trọng tâm — Công thức định cỡ `PE` cho bài toán phần cứng:**
+> $$\text{II}_{\max} = \left\lfloor \frac{f_{\text{clk}}}{\text{Throughput}_{\text{req}}} \right\rfloor, \qquad M_{\min} = \left\lceil \frac{W}{\text{II}_{\max}} \right\rceil \le M \le M_{\max}, \qquad M = N_{\text{PE}} \times K_{\text{op/PE}}$$
+
+### Giải thích ký hiệu
+- **$f_{\text{clk}}$ (`Hz` hay `clk/s`):** Tần số xung nhịp thực tế cấp cho mạch.
+- **$\text{Throughput}_{\text{req}}$ (`tác vụ/s`):** Thông lượng tối thiểu đề bài yêu cầu.
+- **$\text{II}_{\max}$ (`clk/tác vụ`):** Quỹ chu kỳ xung nhịp tối đa cho phép trên `1` tác vụ ($\text{II} \le \text{II}_{\max}$).
+- **$W$ (`phép toán/tác vụ`):** Tổng số phép toán cơ sở (ở vòng lặp trong cùng) để hoàn thành trọn `1` tác vụ.
+- **$M$ (`phép toán/clk`):** Tổng số phép toán cơ sở phần cứng thực hiện song song trong `1` chu kỳ `clk` (suy ra $\text{II} = \lceil W / M \rceil$ và $\text{Throughput}_{\text{clk}} = 1 / \text{II}$).
+- **$M_{\min},\; M_{\max}$ (`phép toán/clk`):** Sàn độ song song tối thiểu để đạt tốc độ yêu cầu và trần tối đa theo ngân sách tài nguyên phần cứng (`DSP`, `ALM`, cổng đọc `BRAM`).
+- **$N_{\text{PE}}$:** Số lượng khối `PE` đặt chạy song song.
+- **$K_{\text{op/PE}}$:** Số phép toán cơ sở gom bên trong `1` khối `PE`.
+
+### Áp dụng vào bài toán Nhân ma trận `4 × 4 INT8`
+1. **Thông số đầu bài:** Phép toán cơ sở là `MAC`; $W = 16 \times 4 = 64\text{ MAC/ma trận}$; $f_{\text{clk}} = 50 \times 10^6\text{ Hz}$; $\text{Throughput}_{\text{req}} = 10^6\text{ ma trận/s}$; ngân sách tối đa `4 DSP` $\implies M_{\max} = 4\text{ MAC/clk}$.
+2. **Thay vào công thức:**
+   $$\text{II}_{\max} = \left\lfloor \frac{50 \times 10^6}{10^6} \right\rfloor = \mathbf{50\text{ clk/ma trận}} \quad \Longrightarrow \quad M_{\min} = \left\lceil \frac{64}{50} \right\rceil = \mathbf{2\text{ MAC/clk}} \quad \Longrightarrow \quad \mathbf{2 \le M \le 4}$$
+3. **Suy ra cấu hình `PE` ($M = N_{\text{PE}} \times K_{\text{op/PE}}$):**
+   - **$M = 1 < M_{\min}$** ($1 \times 1$ = `1 × Scalar MAC PE`): $\text{II} = 64 > 50 \implies$ **Loại ngay từ công thức**.
+   - **Chọn sàn tiết kiệm tài nguyên $M = 2$** (`2 DSP`, $\text{II} = 64/2 = 32\text{ clk}$, $\text{Throughput}_{\text{clk}} = 1/32\text{ ma trận/clk}$):
+     - Tách $N_{\text{PE}} \times K_{\text{op/PE}} = 2 \times 1 \implies$ **`2 × Scalar MAC PE`** (tối ưu băng thông đọc `BRAM` `24 bit/clk` nhờ phát chung $a_{1k}$, $F_{\max} = 136.9\text{ MHz}$).
+     - Gộp $N_{\text{PE}} \times K_{\text{op/PE}} = 1 \times 2 \implies$ **`1 × Dot-2 PE`** (đọc `32 bit/clk`, $F_{\max} = 109.9\text{ MHz}$).
+   - **Chọn trần tốc độ $M = 4$** (`4 DSP`, $\text{II} = 64/4 = 16\text{ clk}$, $\text{Throughput}_{\text{clk}} = 1/16\text{ ma trận/clk}$):
+     - Gộp $N_{\text{PE}} \times K_{\text{op/PE}} = 1 \times 4 \implies$ **`1 × Dot-4 PE`** (đọc `64 bit/clk`, xong `1` phần tử $c_{ij}$ mỗi `clk`).

@@ -556,8 +556,10 @@ def preprocess_week5_markdown(content, fname):
         content
     )
 
-    # Normalize 3-space nested sub-bullets inside numbered lists to 4-space so python-markdown keeps <ol> + nested <ul> continuous
+    # Normalize 3-space & 5-space nested sub-bullets / equations inside numbered lists to 4-space & 8-space so python-markdown keeps <ol> + nested <ul> continuous
+    content = re.sub(r'(?m)^     ([-*]\s+)', r'        \1', content)
     content = re.sub(r'(?m)^   ([-*]\s+)', r'    \1', content)
+    content = re.sub(r'(?m)^   (\$\$)', r'    \1', content)
 
     def wrap_w5_figure(match):
         raw_indent = match.group(1) or ''

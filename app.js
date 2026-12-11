@@ -103,7 +103,7 @@ const WebReport = (function () {
         spec: '31 Phân đoạn · Grid512 · Δ +19.1%',
       },
       4: {
-        lead: 'Kiến trúc phần cứng FPGA/ASIC Tuần 5: Task T5.1 chốt f_clk vs. F_max, Throughput = 1 / L_avg khớp ImageHD Table VII, PE 4×4 INT8, BRAM M10K & Area–Delay; nối tiếp Task T5.3 giải phẫu tích chập Conv2D, DCU/PCU, trọng số FP32 · INT8 · BNN (0 DSP) và Row/Window Buffer qua video 24:14 (46 phân đoạn).',
+        lead: 'Kiến trúc phần cứng FPGA/ASIC Tuần 5: Task T5.1 chuẩn hóa f_clk vs. F_max, Latency, Throughput_clk = P / II, mảng PE 4×4 INT8, Area–Delay & công thức định cỡ PE; nối tiếp Task T5.3 giải phẫu tích chập Conv2D, DCU/PCU, trọng số FP32 · INT8 · BNN (0 DSP) và Row/Window Buffer qua video 20:28 (41 phân đoạn).',
         spec: 'T5.1 & T5.3 · Conv2D · DCU/PCU · BNN',
       },
     };
@@ -794,8 +794,9 @@ const WebReport = (function () {
     };
 
     const isWeightSegment = (seg) => {
-      const idx = Number(seg.idx || 0);
-      return idx >= 19 && idx <= 22;
+      const key = String(seg.key || '');
+      if (/^18[b-e]_wtyp_/i.test(key)) return true;
+      return String(seg.label || '').includes('Giải phẫu Trọng số W');
     };
 
     const countByKey = (key) => {
@@ -815,17 +816,22 @@ const WebReport = (function () {
     ];
 
     const firstSeg = timeline[0];
-    const weightFirstIdx = timeline.findIndex((s) => Number(s.idx) === 19);
+    const lastSeg = timeline[timeline.length - 1];
+    const totalClock = lastSeg ? String(lastSeg.mmss_range || '20:28').split('–').slice(-1)[0].trim() : '20:28';
+    const weightFirstIdx = timeline.findIndex(isWeightSegment);
+    const weightSegs = timeline.filter(isWeightSegment);
+    const weightStartClock = weightSegs.length ? String(weightSegs[0].mmss_range || '09:56').split('–')[0].trim() : '09:56';
+    const weightEndClock = weightSegs.length ? String(weightSegs[weightSegs.length - 1].mmss_range || '11:26').split('–').slice(-1)[0].trim() : '11:26';
 
     rootEl.innerHTML = `
       <div class="master-video-shell t53-video-shell">
         <div class="master-video-topbar">
           <div class="master-video-now">
-            <span class="master-now-badge" id="t53-now-badge">${firstSeg ? escapeHtml(firstSeg.mmss_range) : '00:00 – 24:14'}</span>
+            <span class="master-now-badge" id="t53-now-badge">${firstSeg ? escapeHtml(firstSeg.mmss_range) : `00:00 – ${escapeHtml(totalClock)}`}</span>
             <span class="master-now-title" id="t53-now-title">${firstSeg ? escapeHtml(firstSeg.label) : 'Báo cáo Toàn diện Tuần 5: Tích chập CNN, Trọng số W & Kiến trúc FPGA'}</span>
           </div>
           <div class="master-video-controls-bar">
-            ${weightFirstIdx >= 0 ? `<button type="button" class="master-jump-btn" id="t53-jump-weights" title="Nhảy thẳng tới cụm 4 cảnh Giải phẫu Trọng số FP32 · INT8 · BNN (11:29 – 12:59)">FP32 · INT8 · BNN (11:29)</button>` : ''}
+            ${weightFirstIdx >= 0 ? `<button type="button" class="master-jump-btn" id="t53-jump-weights" title="Nhảy thẳng tới cụm ${weightSegs.length} cảnh Giải phẫu Trọng số FP32 · INT8 · BNN (${escapeHtml(weightStartClock)} – ${escapeHtml(weightEndClock)})">FP32 · INT8 · BNN (${escapeHtml(weightStartClock)})</button>` : ''}
             <div class="master-speed-group" role="group" aria-label="Tốc độ phát video">
               <button type="button" class="master-speed-btn active" data-rate="1">1.0×</button>
               <button type="button" class="master-speed-btn" data-rate="1.25">1.25×</button>
@@ -834,14 +840,14 @@ const WebReport = (function () {
           </div>
         </div>
         <div class="master-video-stage">
-          <video id="t53-presentation-video" controls playsinline preload="metadata" poster="images/w5/t53_video_poster.jpg">
-            <source src="media/Tuan5_Bao_Cao_Tich_Chap_CNN_FPGA_1080p60_web.mp4" type="video/mp4" />
+          <video id="t53-presentation-video" controls playsinline preload="metadata" poster="images/w5/t53_video_poster.jpg?v=2028">
+            <source src="media/Tuan5_Bao_Cao_Tich_Chap_CNN_FPGA_1080p60_web.mp4?v=2028" type="video/mp4" />
             Trình duyệt không hỗ trợ phát thẻ video HTML5.
           </video>
         </div>
         <div class="master-timeline-panel">
           <div class="master-timeline-header">
-            <span class="master-timeline-heading">Mục lục ${timeline.length} phân đoạn tương tác · 24:14 (Bấm để nhảy mốc)</span>
+            <span class="master-timeline-heading">Mục lục ${timeline.length} phân đoạn tương tác · ${escapeHtml(totalClock)} (Bấm để nhảy mốc)</span>
             <div class="master-timeline-filters" id="t53-timeline-filters">
               ${filterDefs.map((f, i) => `<button type="button" class="timeline-filter-pill ${i === 0 ? 'active' : ''}" data-part="${f.key}">${escapeHtml(f.label)}</button>`).join('')}
             </div>
@@ -911,11 +917,20 @@ const WebReport = (function () {
       if (!seg) return;
       setActiveIdx(idx);
       if (videoEl) {
-        try {
-          videoEl.currentTime = Number(seg.abs_start) || 0;
-        } catch (e) {}
-        const p = videoEl.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        const targetSec = Number(seg.abs_start) || 0;
+        const applySeek = () => {
+          try {
+            videoEl.currentTime = targetSec;
+          } catch (e) {}
+          const p = videoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+        if (videoEl.readyState >= 1) {
+          applySeek();
+        } else {
+          videoEl.addEventListener('loadedmetadata', applySeek, { once: true });
+          videoEl.load();
+        }
       }
       const targetBtn = segButtons[idx];
       if (targetBtn && targetBtn.style.display !== 'none') {

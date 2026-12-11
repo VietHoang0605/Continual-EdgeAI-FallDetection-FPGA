@@ -4,19 +4,19 @@ Chuyên đề Task T5.3 kết nối trực tiếp bản chất toán học của
 
 ---
 
-## 1. Video Báo cáo Toàn diện Tuần 5 (24:14 · 1080p60 · 5 Chương · 46 Phân đoạn)
+## 1. Video Báo cáo Toàn diện Tuần 5 (20:28 · 1080p60 · 5 Chương · 41 Phân đoạn)
 
-Bản video thuyết trình chuyên đề dài **24 phút 14 giây** (`1454.41 s`, độ phân giải `1920 × 1080 @ 60 fps`, âm thanh `44.1 kHz Stereo AAC`, phụ đề tiếng Việt chuẩn `libass` kèm `Softsub SRT`) trình bày xuyên suốt 5 chương từ định nghĩa tích chập, bộ lọc biên ảnh, giải phẫu ba định dạng trọng số `FP32 · INT8 · BNN` (`11:29 – 12:59`), thực nghiệm trực tiếp mạng CNN nhiều tầng đến kiến trúc phần cứng FPGA *ImageHD*. Sử dụng bảng mục lục tương tác bên dưới khung hình để nhảy tức thì tới từng phân đoạn:
+Bản video thuyết trình chuyên đề dài **20 phút 28 giây** (`1227.62 s`, độ phân giải `1920 × 1080 @ 60 fps`, âm thanh `44.1 kHz Stereo AAC`, `260` câu phụ đề tiếng Việt chuẩn `libass`) trình bày xuyên suốt 5 chương tinh gọn từ định nghĩa tích chập không lật ngược Kernel, trượt từng bước bộ lọc biên `[+1, 0, -1]` & chuyển sang trọng số BNN `{-1, +1}`, giải phẫu ba định dạng trọng số `FP32 · INT8 · BNN` (`09:56 – 11:26`) cùng cầu nối đại số $y = W \cdot x$ dùng nhất quán Kernel thuần BNN, thực nghiệm click trực tiếp trên CNN Explainer đến kiến trúc phần cứng FPGA *ImageHD*. Sử dụng bảng mục lục tương tác bên dưới khung hình để nhảy tức thì tới từng phân đoạn:
 
 <div id="t53-video-player-root"></div>
 
 | Chương | Phân đoạn | Khung thời gian | Trọng tâm kiến thức & đối chiếu phần cứng |
 | :--- | :---: | :---: | :--- |
-| **Chương I — Bản chất Tích chập** | 01 – 04 | 00:00 – 03:31 | Định nghĩa tích chập từ hai dãy số và quy ước cửa sổ trượt không lật ngược Kernel trong AI & FPGA. |
-| **Chương II — Tách biên ảnh thật** | 05 – 11 | 03:31 – 07:21 | Giải phẫu dải điểm ảnh thực, bộ lọc Sobel `[+1, 0, -1]`, phép trượt `6×6 → 4×4` và 5 bước trong 1 tầng tích chập. |
-| **Chương III — Trọng số $W$ & Cầu nối Kernel** | 12 – 32 | 07:21 – 17:51 | Ma trận trọng số `784 × 16`, đối chiếu **FP32 · INT8 · BNN (0 DSP)** (`11:29 – 12:59`), cầu nối đại số Toeplitz $y = W \cdot x$ nén 15.7 triệu ô xuống 9 hệ số và công thức ghép đa lát Lớp 2 (`Cộng kênh → Bias → ReLU`). |
-| **Chương IV — Thực nghiệm CNN Explainer** | 33 – 39 | 17:51 – 21:41 | Mổ xẻ trực tiếp mạng `TinyVGG` từ 3 kênh RGB qua ReLU, MaxPool `2×2`, Flatten (1690) tới Softmax (`87.98%`) và chu trình huấn luyện 4 bước. |
-| **Chương V — Đa kênh & FPGA *ImageHD*** | 40 – 46 | 21:41 – 24:14 | Chi phí tích chập chuẩn (288 MAC/điểm), phép tách đôi **DCU (`3×3`) + PCU (`1×1`)** giảm 8–9× MAC, truyền dòng FIFO Tile `32×32` và kiến trúc **3 Row Buffer + Window `3×3` INT8** (`0.48 ms`). |
+| **Chương I — Bản chất Tích chập & Không lật Kernel** | 01 – 04 | 00:00 – 01:50 | Định nghĩa tích chập từ hai dãy số `(1, 2, 3) * (4, 5, 6)` và chốt quy ước trong AI & FPGA: cửa sổ trượt **không lật ngược Kernel**. |
+| **Chương II — Biên ảnh thật, `[+1, 0, -1]` & Ma trận `4×4`** | 05 – 11 | 01:50 – 06:07 | Phóng to 35 pixel ảnh thật (`252 → 11`), trượt từng bước `[+1, 0, -1]` tạo vector đầu ra `y = [0, 0, +100, +100, 0]`, chuyển sang trọng số BNN `{-1, +1}` & Sobel `3×3`, phép trượt `6×6 → 4×4` và 5 bước trong 1 tầng tích chập. |
+| **Chương III — Góc nghiêng, 3 Loại Trọng số $W$ & Cầu nối Kernel `3×3`** | 12 – 27 | 06:07 – 14:05 | Giải mã góc nghiêng (`90°, 0°, 45°`), ma trận trọng số `784 × 16`, đối chiếu **FP32 · INT8 · BNN (`0 DSP`)** (`09:56 – 11:26`), cầu nối đại số Toeplitz $y = W \cdot x$ dùng nhất quán Kernel thuần BNN `[[-1,-1,-1], [+1,+1,+1], [-1,-1,-1]]` nén 15.7 triệu ô xuống 9 hệ số và bắt dính đỉnh ngang số `'7'`. |
+| **Chương IV — Thực nghiệm Click trực tiếp CNN Explainer** | 28 – 34 | 14:05 – 17:54 | Mổ xẻ trực tiếp mạng `TinyVGG` (Cốc *Espresso `87.98%`*) từ 3 kênh RGB qua ReLU, MaxPool `2×2`, bản đồ toàn số `0`, Flatten (`1690`) tới Softmax (`87.98%`) và quy trình huấn luyện 4 bước. |
+| **Chương V — Đa kênh & Kiến trúc Phần cứng FPGA *ImageHD*** | 35 – 41 | 17:54 – 20:28 | Cửa sổ `3×3` trên 3 kênh RGB, chi phí tích chập chuẩn (`288 MAC/điểm`), phép tách đôi **DCU (`3×3`) + PCU (`1×1`)** giảm 8–9× MAC, truyền dòng FIFO Tile `32×32` và kiến trúc **3 Row Buffer + Window `3×3` INT8** (`0.48 ms`). |
 
 ---
 

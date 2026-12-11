@@ -919,11 +919,11 @@ weeks_data = [
         "shortTitle": "Tuần 05: Bản chất Phần cứng, Tích chập CNN & FPGA",
         "date": "03/12/2026 - 08/12/2026",
         "icon": "🔬",
-        "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 chuẩn hóa trực diện 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL) · 4. Area–Delay; nối tiếp Task T5.3 với Video báo cáo 24:14 (1080p60 · 5 chương · 46 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
+        "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 chuẩn hóa trực diện 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL) · 4. Area–Delay · 5. Công thức định cỡ PE; nối tiếp Task T5.3 với Video báo cáo 20:28 (1080p60 · 5 chương · 41 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
         "kpis": [
             { "label": "Thông lượng thuần RTL", "value": "P / II mẫu/clk", "sub": "Pipeline 4 tầng: 1 mẫu/clk (3× @ 50 MHz)", "color": "#1d4ed8" },
-            { "label": "DSE Mảng PE 4×4 (64 MAC)", "value": "1/64 → 1/16", "sub": "4 sơ đồ RTL: Scalar · Dot-2 · 2×Scalar · Dot-4", "color": "#0f766e" },
-            { "label": "Video Báo cáo T5.3 (1080p60)", "value": "24:14 · 46 Cảnh", "sub": "5 chương Conv2D · W · DCU/PCU · FPGA", "color": "#047857" },
+            { "label": "Định cỡ PE 4×4 (64 MAC)", "value": "2 ≤ M ≤ 4", "sub": "4 sơ đồ RTL: Scalar · Dot-2 · 2×Scalar · Dot-4", "color": "#0f766e" },
+            { "label": "Video Báo cáo T5.3 (1080p60)", "value": "20:28 · 41 Cảnh", "sub": "5 chương Conv2D · W · DCU/PCU · FPGA", "color": "#047857" },
             { "label": "Tách kênh ImageHD & BNN", "value": "Giảm 8–9× MAC", "sub": "DCU 3×3 + PCU 1×1 · 18-bit acc · 3 Row Buffer", "color": "#9a3412" }
         ],
         "topics": week5_topics

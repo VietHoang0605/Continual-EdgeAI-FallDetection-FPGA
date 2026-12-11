@@ -3545,7 +3545,9 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .master-jump-btn {

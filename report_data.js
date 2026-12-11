@@ -1869,7 +1869,7 @@ window.WEEKS_DATA = [
     "shortTitle": "Tuần 05: Bản chất Phần cứng, Tích chập CNN & FPGA",
     "date": "03/12/2026 - 08/12/2026",
     "icon": "🔬",
-    "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 chuẩn hóa trực diện 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL) · 4. Area–Delay; nối tiếp Task T5.3 với Video báo cáo 24:14 (1080p60 · 5 chương · 46 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
+    "summary": "2 chuyên đề kiến trúc cốt lõi Tuần 5: Task T5.1 chuẩn hóa trực diện 0. f_clk vs. F_max · 1. Latency · 2. Throughput → Throughput_clk = P / II (mẫu/clk) · 3. PE nhân ma trận 4×4 INT8 (64 MAC, 4 sơ đồ mạch RTL) · 4. Area–Delay · 5. Công thức định cỡ PE; nối tiếp Task T5.3 với Video báo cáo 20:28 (1080p60 · 5 chương · 41 phân đoạn) giải phẫu Conv2D, DCU/PCU, Trọng số FP32 · INT8 · BNN (0 DSP), 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
     "kpis": [
       {
         "label": "Thông lượng thuần RTL",
@@ -1878,14 +1878,14 @@ window.WEEKS_DATA = [
         "color": "#1d4ed8"
       },
       {
-        "label": "DSE Mảng PE 4×4 (64 MAC)",
-        "value": "1/64 → 1/16",
+        "label": "Định cỡ PE 4×4 (64 MAC)",
+        "value": "2 ≤ M ≤ 4",
         "sub": "4 sơ đồ RTL: Scalar · Dot-2 · 2×Scalar · Dot-4",
         "color": "#0f766e"
       },
       {
         "label": "Video Báo cáo T5.3 (1080p60)",
-        "value": "24:14 · 46 Cảnh",
+        "value": "20:28 · 41 Cảnh",
         "sub": "5 chương Conv2D · W · DCU/PCU · FPGA",
         "color": "#047857"
       },
@@ -2017,9 +2017,9 @@ window.WEEKS_DATA = [
         "menuTitle": "02. Task T5.3: Tích chập Conv2D, DCU/PCU, Trọng số FP32/INT8/BNN & FPGA",
         "shortTitle": "Task T5.3: Tích chập Conv2D, Trọng số W & Kiến trúc FPGA",
         "category": "TUẦN 5 · TÍCH CHẬP ĐA KÊNH, LƯỢNG TỬ HÓA & PHẦN CỨNG IMAGEHD",
-        "readTime": "25 phút",
+        "readTime": "22 phút",
         "icon": "🎬",
-        "summary": "Video báo cáo toàn diện Tuần 5 (24:14 · 1080p60 · 5 chương · 46 phân đoạn Vietsub) giải phẫu tích chập Conv2D, cầu nối đại số Kernel = Ma trận W, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác trực tuyến và bộ 4 câu hỏi trọng tâm nghiệm thu Task T5.3.",
+        "summary": "Video báo cáo toàn diện Tuần 5 (20:28 · 1080p60 · 5 chương · 41 phân đoạn · 260 câu Vietsub) giải phẫu tích chập Conv2D không lật Kernel, trượt từng bước [+1, 0, -1] & chuyển sang trọng số BNN {-1, +1}, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), cầu nối đại số Kernel BNN = Ma trận W, phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu.",
         "toc": [
           {
             "level": 1,
@@ -2028,8 +2028,8 @@ window.WEEKS_DATA = [
           },
           {
             "level": 2,
-            "title": "1. Video Báo cáo Toàn diện Tuần 5 (24:14 · 1080p60 · 5 Chương · 46 Phân đoạn)",
-            "anchor": "tuan05-02-1-video-báo-cáo-toàn-diện-tuần-5-2414-1080p60-5-chương-46-phân-đoạn"
+            "title": "1. Video Báo cáo Toàn diện Tuần 5 (20:28 · 1080p60 · 5 Chương · 41 Phân đoạn)",
+            "anchor": "tuan05-02-1-video-báo-cáo-toàn-diện-tuần-5-2028-1080p60-5-chương-41-phân-đoạn"
           },
           {
             "level": 2,
@@ -2043,7 +2043,7 @@ window.WEEKS_DATA = [
           }
         ],
         "placeholders": [],
-        "htmlContent": "<h1 id=\"tuan05-02-task-t53-nghiên-cứu-tích-chập-conv2d-dcupcu-trọng-số-fp32-int8-bnn-kiến-trúc-phần-cứng-fpga\" class=\"report-heading\">Task T5.3 — Nghiên cứu Tích chập (Conv2D, DCU/PCU), Trọng số (FP32 · INT8 · BNN) &amp; Kiến trúc Phần cứng FPGA</h1>\n<p class=\"section-lead\">Chuyên đề Task T5.3 kết nối trực tiếp bản chất toán học của phép tích chập hai chiều (Conv2D) và cấu trúc trọng số mạng nơ-ron ($y = W \\cdot x + b$) với kỹ thuật tách kênh Depthwise/Pointwise (DCU/PCU), lượng tử hóa INT8, mạng nhị phân 1-bit (BNN) và kiến trúc bộ đệm dòng (Row/Window Buffer) trên chip FPGA của hệ thống <em>ImageHD</em>.</p>\n<hr />\n<h2 id=\"tuan05-02-1-video-báo-cáo-toàn-diện-tuần-5-2414-1080p60-5-chương-46-phân-đoạn\" class=\"report-heading\">1. Video Báo cáo Toàn diện Tuần 5 (24:14 · 1080p60 · 5 Chương · 46 Phân đoạn)</h2>\n<p class=\"section-lead\">Bản video thuyết trình chuyên đề dài <strong>24 phút 14 giây</strong> (<code>1454.41 s</code>, độ phân giải <code>1920 × 1080 @ 60 fps</code>, âm thanh <code>44.1 kHz Stereo AAC</code>, phụ đề tiếng Việt chuẩn <code>libass</code> kèm <code>Softsub SRT</code>) trình bày xuyên suốt 5 chương từ định nghĩa tích chập, bộ lọc biên ảnh, giải phẫu ba định dạng trọng số <code>FP32 · INT8 · BNN</code> (<code>11:29 – 12:59</code>), thực nghiệm trực tiếp mạng CNN nhiều tầng đến kiến trúc phần cứng FPGA <em>ImageHD</em>. Sử dụng bảng mục lục tương tác bên dưới khung hình để nhảy tức thì tới từng phân đoạn:</p>\n<div id=\"t53-video-player-root\"></div>\n\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Chương</th>\n<th style=\"text-align: center;\">Phân đoạn</th>\n<th style=\"text-align: center;\">Khung thời gian</th>\n<th style=\"text-align: left;\">Trọng tâm kiến thức &amp; đối chiếu phần cứng</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương I — Bản chất Tích chập</strong></td>\n<td style=\"text-align: center;\">01 – 04</td>\n<td style=\"text-align: center;\">00:00 – 03:31</td>\n<td style=\"text-align: left;\">Định nghĩa tích chập từ hai dãy số và quy ước cửa sổ trượt không lật ngược Kernel trong AI &amp; FPGA.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương II — Tách biên ảnh thật</strong></td>\n<td style=\"text-align: center;\">05 – 11</td>\n<td style=\"text-align: center;\">03:31 – 07:21</td>\n<td style=\"text-align: left;\">Giải phẫu dải điểm ảnh thực, bộ lọc Sobel <code>[+1, 0, -1]</code>, phép trượt <code>6×6 → 4×4</code> và 5 bước trong 1 tầng tích chập.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương III — Trọng số $W$ &amp; Cầu nối Kernel</strong></td>\n<td style=\"text-align: center;\">12 – 32</td>\n<td style=\"text-align: center;\">07:21 – 17:51</td>\n<td style=\"text-align: left;\">Ma trận trọng số <code>784 × 16</code>, đối chiếu <strong>FP32 · INT8 · BNN (0 DSP)</strong> (<code>11:29 – 12:59</code>), cầu nối đại số Toeplitz $y = W \\cdot x$ nén 15.7 triệu ô xuống 9 hệ số và công thức ghép đa lát Lớp 2 (<code>Cộng kênh → Bias → ReLU</code>).</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương IV — Thực nghiệm CNN Explainer</strong></td>\n<td style=\"text-align: center;\">33 – 39</td>\n<td style=\"text-align: center;\">17:51 – 21:41</td>\n<td style=\"text-align: left;\">Mổ xẻ trực tiếp mạng <code>TinyVGG</code> từ 3 kênh RGB qua ReLU, MaxPool <code>2×2</code>, Flatten (1690) tới Softmax (<code>87.98%</code>) và chu trình huấn luyện 4 bước.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương V — Đa kênh &amp; FPGA <em>ImageHD</em></strong></td>\n<td style=\"text-align: center;\">40 – 46</td>\n<td style=\"text-align: center;\">21:41 – 24:14</td>\n<td style=\"text-align: left;\">Chi phí tích chập chuẩn (288 MAC/điểm), phép tách đôi <strong>DCU (<code>3×3</code>) + PCU (<code>1×1</code>)</strong> giảm 8–9× MAC, truyền dòng FIFO Tile <code>32×32</code> và kiến trúc <strong>3 Row Buffer + Window <code>3×3</code> INT8</strong> (<code>0.48 ms</code>).</td>\n</tr>\n</tbody>\n</table></div>\n<hr />\n<h2 id=\"tuan05-02-2-phòng-thí-nghiệm-tương-tác-trực-quan-trên-trình-duyệt\" class=\"report-heading\">2. Phòng Thí nghiệm Tương tác Trực quan trên Trình duyệt</h2>\n<p class=\"section-lead\">Hai công cụ mô phỏng trực tuyến dưới đây cho phép tự tay thay đổi ma trận hệ số và quan sát trực tiếp dòng chảy dữ liệu qua từng tầng tích chập ngay trên trình duyệt:</p>\n<div class=\"interactive-resource-grid\">\n  <a class=\"resource-link-card\" href=\"https://setosa.io/ev/image-kernels/\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <div class=\"resource-card-top\">\n      <span class=\"resource-domain-tag\">Setosa.io · Victor Powell</span>\n      <span class=\"resource-ext-arrow\">Mở thực hành ↗</span>\n    </div>\n    <div class=\"resource-card-title\">Image Kernels Explained Visually</div>\n    <p class=\"resource-card-desc\">Tự tay nhập 9 con số vào ma trận Kernel 3×3 (chế độ <code>custom</code>) và rê chuột trực tiếp trên ảnh thật để quan sát từng phép nhân–cộng cửa sổ trượt bắt dính biên dọc, ngang, chéo ở một tầng xử lý ảnh cơ sở.</p>\n    <div class=\"resource-card-url\">https://setosa.io/ev/image-kernels/</div>\n  </a>\n  <a class=\"resource-link-card\" href=\"https://poloclub.github.io/cnn-explainer/\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <div class=\"resource-card-top\">\n      <span class=\"resource-domain-tag\">Georgia Tech Polo Club</span>\n      <span class=\"resource-ext-arrow\">Mở thực hành ↗</span>\n    </div>\n    <div class=\"resource-card-title\">CNN Explainer — Convolutional Neural Network in Browser</div>\n    <p class=\"resource-card-desc\">Mổ xẻ trực tiếp mạng CNN nhiều tầng (<code>TinyVGG</code>) nhận diện vật thể thật (như chiếc cốc <em>Espresso 87.98%</em>) từ 3 kênh màu RGB, các lát Kernel 3×3 cố định, cộng gộp đa kênh + Bias, khóa phi tuyến ReLU, gộp cực đại MaxPool 2×2 đến tầng Flatten &amp; Softmax.</p>\n    <div class=\"resource-card-url\">https://poloclub.github.io/cnn-explainer/</div>\n  </a>\n</div>\n\n<hr />\n<h2 id=\"tuan05-02-3-bộ-4-câu-hỏi-trọng-tâm-nghiệm-thu-task-t53\" class=\"report-heading\">3. Bộ 4 Câu hỏi Trọng tâm Nghiệm thu Task T5.3</h2>\n<p class=\"section-lead\">Bộ câu hỏi mở dưới đây dùng để tự ôn luyện, hệ thống hóa bản chất vật lý – toán học – vi mạch và trình bày nghiệm thu trực tiếp cho chặng Task T5.3:</p>\n<div class=\"review-question-deck\">\n  <section class=\"review-question-card\" id=\"t53-cau-1\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 01</span>\n      <h3 class=\"rq-title\">Bản chất phép tính Tích chập (Conv2D), Kích thước đầu ra &amp; Mối liên hệ Kernel – Trọng số $W$</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Trong mạng AI, mỗi bước trượt của Kernel trên ảnh thực hiện phép toán gì, và kích thước bản đồ đặc trưng đầu ra phụ thuộc vào những thông số nào của ảnh đầu vào và Kernel (<em>Padding</em>, <em>Stride</em>)?</li>\n      <li>Tại sao nói chiếc Kernel trượt và ma trận trọng số $W$ trong phương trình mạng nơ-ron $y = W \\cdot x + b$ thực chất là một, nhưng trên máy tính và FPGA người ta chỉ lưu Kernel chứ không lưu cả ma trận $W$?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-2\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 02</span>\n      <h3 class=\"rq-title\">Ghép Đa kênh trong CNN &amp; Lý do <em>ImageHD</em> tách đôi Depthwise (DCU) + Pointwise (PCU)</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Từ các tầng có nhiều kênh đặc trưng ($C_{in}$ kênh đầu vào, tạo ra $C_{out}$ kênh đầu ra), một bộ lọc tích chập chuẩn xử lý các kênh đó như thế nào để ra được 1 tấm bản đồ đầu ra, và hai thành phần <em>Bias</em> cùng <em>ReLU</em> đóng vai trò gì ngay sau phép cộng kênh?</li>\n      <li>So với tích chập chuẩn đa kênh, việc <em>ImageHD</em> tách thành 2 công đoạn <strong>Depthwise 3×3 (<code>DCU</code>)</strong> và <strong>Pointwise 1×1 (<code>PCU</code>)</strong> thay đổi cách tính như thế nào và vì sao lại tiết kiệm lớn số phép nhân–cộng (<code>MAC</code>) trên FPGA?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-3\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 03</span>\n      <h3 class=\"rq-title\">Kiến trúc Bộ nhớ đệm Cửa sổ trượt &amp; Bài toán Lượng tử hóa INT8 / Tràn bit trên FPGA</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Khi dữ liệu ảnh chảy tuần tự từng pixel vào chip FPGA, tổ chức <strong><code>Row Buffer</code> + <code>Window Buffer</code></strong> hoạt động ra sao để cấp trọn cửa sổ 3×3 trong mỗi chu kỳ mà không gây nghẽn băng thông đọc đi đọc lại từ bộ nhớ chính?</li>\n      <li>Khi chuyển trọng số từ <code>FP32</code> sang <code>INT8</code> để chạy trên khối nhân <code>DSP</code> của FPGA, nguy cơ <strong>tràn bit</strong> phát sinh ở khâu nào của phép tích chập và phần cứng cần thiết kế độ rộng thanh ghi / cơ chế gì để xử lý?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-4\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 04</span>\n      <h3 class=\"rq-title\">Mạng Nơ-ron Nhị phân (BNN): Bản gốc FP32 lúc Huấn luyện &amp; Mạch thực thi 0 DSP trên FPGA</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Tại sao trong suốt quá trình huấn luyện BNN, ta bắt buộc phải giữ file trọng số <code>FP32</code> để cập nhật rồi khi huấn luyện xong mới nén sang <code>1-bit</code>, mà không thể vứt bỏ <code>FP32</code> ngay từ lúc đang học?</li>\n      <li>Khi đưa mô hình BNN đã huấn luyện xuống FPGA, giá trị toán học $\\{-1, +1\\}$ được mã hóa thành bit vật lý và thực thi phép nhân, phép cộng tích lũy cùng khâu cắt ngưỡng qua những khối mạch logic nào để <strong>tốn 0 khối <code>DSP</code></strong> (và cổng logic nhân của BNN khác gì với cổng <code>XOR</code> trong khối K-Means của chúng ta)?</li>\n    </ol>\n  </section>\n</div>"
+        "htmlContent": "<h1 id=\"tuan05-02-task-t53-nghiên-cứu-tích-chập-conv2d-dcupcu-trọng-số-fp32-int8-bnn-kiến-trúc-phần-cứng-fpga\" class=\"report-heading\">Task T5.3 — Nghiên cứu Tích chập (Conv2D, DCU/PCU), Trọng số (FP32 · INT8 · BNN) &amp; Kiến trúc Phần cứng FPGA</h1>\n<p class=\"section-lead\">Chuyên đề Task T5.3 kết nối trực tiếp bản chất toán học của phép tích chập hai chiều (Conv2D) và cấu trúc trọng số mạng nơ-ron ($y = W \\cdot x + b$) với kỹ thuật tách kênh Depthwise/Pointwise (DCU/PCU), lượng tử hóa INT8, mạng nhị phân 1-bit (BNN) và kiến trúc bộ đệm dòng (Row/Window Buffer) trên chip FPGA của hệ thống <em>ImageHD</em>.</p>\n<hr />\n<h2 id=\"tuan05-02-1-video-báo-cáo-toàn-diện-tuần-5-2028-1080p60-5-chương-41-phân-đoạn\" class=\"report-heading\">1. Video Báo cáo Toàn diện Tuần 5 (20:28 · 1080p60 · 5 Chương · 41 Phân đoạn)</h2>\n<p class=\"section-lead\">Bản video thuyết trình chuyên đề dài <strong>20 phút 28 giây</strong> (<code>1227.62 s</code>, độ phân giải <code>1920 × 1080 @ 60 fps</code>, âm thanh <code>44.1 kHz Stereo AAC</code>, <code>260</code> câu phụ đề tiếng Việt chuẩn <code>libass</code>) trình bày xuyên suốt 5 chương tinh gọn từ định nghĩa tích chập không lật ngược Kernel, trượt từng bước bộ lọc biên <code>[+1, 0, -1]</code> &amp; chuyển sang trọng số BNN <code>{-1, +1}</code>, giải phẫu ba định dạng trọng số <code>FP32 · INT8 · BNN</code> (<code>09:56 – 11:26</code>) cùng cầu nối đại số $y = W \\cdot x$ dùng nhất quán Kernel thuần BNN, thực nghiệm click trực tiếp trên CNN Explainer đến kiến trúc phần cứng FPGA <em>ImageHD</em>. Sử dụng bảng mục lục tương tác bên dưới khung hình để nhảy tức thì tới từng phân đoạn:</p>\n<div id=\"t53-video-player-root\"></div>\n\n<div class=\"table-responsive\"><table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Chương</th>\n<th style=\"text-align: center;\">Phân đoạn</th>\n<th style=\"text-align: center;\">Khung thời gian</th>\n<th style=\"text-align: left;\">Trọng tâm kiến thức &amp; đối chiếu phần cứng</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương I — Bản chất Tích chập &amp; Không lật Kernel</strong></td>\n<td style=\"text-align: center;\">01 – 04</td>\n<td style=\"text-align: center;\">00:00 – 01:50</td>\n<td style=\"text-align: left;\">Định nghĩa tích chập từ hai dãy số <code>(1, 2, 3) * (4, 5, 6)</code> và chốt quy ước trong AI &amp; FPGA: cửa sổ trượt <strong>không lật ngược Kernel</strong>.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương II — Biên ảnh thật, <code>[+1, 0, -1]</code> &amp; Ma trận <code>4×4</code></strong></td>\n<td style=\"text-align: center;\">05 – 11</td>\n<td style=\"text-align: center;\">01:50 – 06:07</td>\n<td style=\"text-align: left;\">Phóng to 35 pixel ảnh thật (<code>252 → 11</code>), trượt từng bước <code>[+1, 0, -1]</code> tạo vector đầu ra <code>y = [0, 0, +100, +100, 0]</code>, chuyển sang trọng số BNN <code>{-1, +1}</code> &amp; Sobel <code>3×3</code>, phép trượt <code>6×6 → 4×4</code> và 5 bước trong 1 tầng tích chập.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương III — Góc nghiêng, 3 Loại Trọng số $W$ &amp; Cầu nối Kernel <code>3×3</code></strong></td>\n<td style=\"text-align: center;\">12 – 27</td>\n<td style=\"text-align: center;\">06:07 – 14:05</td>\n<td style=\"text-align: left;\">Giải mã góc nghiêng (<code>90°, 0°, 45°</code>), ma trận trọng số <code>784 × 16</code>, đối chiếu <strong>FP32 · INT8 · BNN (<code>0 DSP</code>)</strong> (<code>09:56 – 11:26</code>), cầu nối đại số Toeplitz $y = W \\cdot x$ dùng nhất quán Kernel thuần BNN <code>[[-1,-1,-1], [+1,+1,+1], [-1,-1,-1]]</code> nén 15.7 triệu ô xuống 9 hệ số và bắt dính đỉnh ngang số <code>'7'</code>.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương IV — Thực nghiệm Click trực tiếp CNN Explainer</strong></td>\n<td style=\"text-align: center;\">28 – 34</td>\n<td style=\"text-align: center;\">14:05 – 17:54</td>\n<td style=\"text-align: left;\">Mổ xẻ trực tiếp mạng <code>TinyVGG</code> (Cốc <em>Espresso <code>87.98%</code></em>) từ 3 kênh RGB qua ReLU, MaxPool <code>2×2</code>, bản đồ toàn số <code>0</code>, Flatten (<code>1690</code>) tới Softmax (<code>87.98%</code>) và quy trình huấn luyện 4 bước.</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><strong>Chương V — Đa kênh &amp; Kiến trúc Phần cứng FPGA <em>ImageHD</em></strong></td>\n<td style=\"text-align: center;\">35 – 41</td>\n<td style=\"text-align: center;\">17:54 – 20:28</td>\n<td style=\"text-align: left;\">Cửa sổ <code>3×3</code> trên 3 kênh RGB, chi phí tích chập chuẩn (<code>288 MAC/điểm</code>), phép tách đôi <strong>DCU (<code>3×3</code>) + PCU (<code>1×1</code>)</strong> giảm 8–9× MAC, truyền dòng FIFO Tile <code>32×32</code> và kiến trúc <strong>3 Row Buffer + Window <code>3×3</code> INT8</strong> (<code>0.48 ms</code>).</td>\n</tr>\n</tbody>\n</table></div>\n<hr />\n<h2 id=\"tuan05-02-2-phòng-thí-nghiệm-tương-tác-trực-quan-trên-trình-duyệt\" class=\"report-heading\">2. Phòng Thí nghiệm Tương tác Trực quan trên Trình duyệt</h2>\n<p class=\"section-lead\">Hai công cụ mô phỏng trực tuyến dưới đây cho phép tự tay thay đổi ma trận hệ số và quan sát trực tiếp dòng chảy dữ liệu qua từng tầng tích chập ngay trên trình duyệt:</p>\n<div class=\"interactive-resource-grid\">\n  <a class=\"resource-link-card\" href=\"https://setosa.io/ev/image-kernels/\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <div class=\"resource-card-top\">\n      <span class=\"resource-domain-tag\">Setosa.io · Victor Powell</span>\n      <span class=\"resource-ext-arrow\">Mở thực hành ↗</span>\n    </div>\n    <div class=\"resource-card-title\">Image Kernels Explained Visually</div>\n    <p class=\"resource-card-desc\">Tự tay nhập 9 con số vào ma trận Kernel 3×3 (chế độ <code>custom</code>) và rê chuột trực tiếp trên ảnh thật để quan sát từng phép nhân–cộng cửa sổ trượt bắt dính biên dọc, ngang, chéo ở một tầng xử lý ảnh cơ sở.</p>\n    <div class=\"resource-card-url\">https://setosa.io/ev/image-kernels/</div>\n  </a>\n  <a class=\"resource-link-card\" href=\"https://poloclub.github.io/cnn-explainer/\" target=\"_blank\" rel=\"noopener noreferrer\">\n    <div class=\"resource-card-top\">\n      <span class=\"resource-domain-tag\">Georgia Tech Polo Club</span>\n      <span class=\"resource-ext-arrow\">Mở thực hành ↗</span>\n    </div>\n    <div class=\"resource-card-title\">CNN Explainer — Convolutional Neural Network in Browser</div>\n    <p class=\"resource-card-desc\">Mổ xẻ trực tiếp mạng CNN nhiều tầng (<code>TinyVGG</code>) nhận diện vật thể thật (như chiếc cốc <em>Espresso 87.98%</em>) từ 3 kênh màu RGB, các lát Kernel 3×3 cố định, cộng gộp đa kênh + Bias, khóa phi tuyến ReLU, gộp cực đại MaxPool 2×2 đến tầng Flatten &amp; Softmax.</p>\n    <div class=\"resource-card-url\">https://poloclub.github.io/cnn-explainer/</div>\n  </a>\n</div>\n\n<hr />\n<h2 id=\"tuan05-02-3-bộ-4-câu-hỏi-trọng-tâm-nghiệm-thu-task-t53\" class=\"report-heading\">3. Bộ 4 Câu hỏi Trọng tâm Nghiệm thu Task T5.3</h2>\n<p class=\"section-lead\">Bộ câu hỏi mở dưới đây dùng để tự ôn luyện, hệ thống hóa bản chất vật lý – toán học – vi mạch và trình bày nghiệm thu trực tiếp cho chặng Task T5.3:</p>\n<div class=\"review-question-deck\">\n  <section class=\"review-question-card\" id=\"t53-cau-1\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 01</span>\n      <h3 class=\"rq-title\">Bản chất phép tính Tích chập (Conv2D), Kích thước đầu ra &amp; Mối liên hệ Kernel – Trọng số $W$</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Trong mạng AI, mỗi bước trượt của Kernel trên ảnh thực hiện phép toán gì, và kích thước bản đồ đặc trưng đầu ra phụ thuộc vào những thông số nào của ảnh đầu vào và Kernel (<em>Padding</em>, <em>Stride</em>)?</li>\n      <li>Tại sao nói chiếc Kernel trượt và ma trận trọng số $W$ trong phương trình mạng nơ-ron $y = W \\cdot x + b$ thực chất là một, nhưng trên máy tính và FPGA người ta chỉ lưu Kernel chứ không lưu cả ma trận $W$?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-2\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 02</span>\n      <h3 class=\"rq-title\">Ghép Đa kênh trong CNN &amp; Lý do <em>ImageHD</em> tách đôi Depthwise (DCU) + Pointwise (PCU)</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Từ các tầng có nhiều kênh đặc trưng ($C_{in}$ kênh đầu vào, tạo ra $C_{out}$ kênh đầu ra), một bộ lọc tích chập chuẩn xử lý các kênh đó như thế nào để ra được 1 tấm bản đồ đầu ra, và hai thành phần <em>Bias</em> cùng <em>ReLU</em> đóng vai trò gì ngay sau phép cộng kênh?</li>\n      <li>So với tích chập chuẩn đa kênh, việc <em>ImageHD</em> tách thành 2 công đoạn <strong>Depthwise 3×3 (<code>DCU</code>)</strong> và <strong>Pointwise 1×1 (<code>PCU</code>)</strong> thay đổi cách tính như thế nào và vì sao lại tiết kiệm lớn số phép nhân–cộng (<code>MAC</code>) trên FPGA?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-3\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 03</span>\n      <h3 class=\"rq-title\">Kiến trúc Bộ nhớ đệm Cửa sổ trượt &amp; Bài toán Lượng tử hóa INT8 / Tràn bit trên FPGA</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Khi dữ liệu ảnh chảy tuần tự từng pixel vào chip FPGA, tổ chức <strong><code>Row Buffer</code> + <code>Window Buffer</code></strong> hoạt động ra sao để cấp trọn cửa sổ 3×3 trong mỗi chu kỳ mà không gây nghẽn băng thông đọc đi đọc lại từ bộ nhớ chính?</li>\n      <li>Khi chuyển trọng số từ <code>FP32</code> sang <code>INT8</code> để chạy trên khối nhân <code>DSP</code> của FPGA, nguy cơ <strong>tràn bit</strong> phát sinh ở khâu nào của phép tích chập và phần cứng cần thiết kế độ rộng thanh ghi / cơ chế gì để xử lý?</li>\n    </ol>\n  </section>\n  <section class=\"review-question-card\" id=\"t53-cau-4\">\n    <div class=\"rq-header\">\n      <span class=\"rq-num\">Câu 04</span>\n      <h3 class=\"rq-title\">Mạng Nơ-ron Nhị phân (BNN): Bản gốc FP32 lúc Huấn luyện &amp; Mạch thực thi 0 DSP trên FPGA</h3>\n    </div>\n    <ol class=\"rq-sublist\">\n      <li>Tại sao trong suốt quá trình huấn luyện BNN, ta bắt buộc phải giữ file trọng số <code>FP32</code> để cập nhật rồi khi huấn luyện xong mới nén sang <code>1-bit</code>, mà không thể vứt bỏ <code>FP32</code> ngay từ lúc đang học?</li>\n      <li>Khi đưa mô hình BNN đã huấn luyện xuống FPGA, giá trị toán học $\\{-1, +1\\}$ được mã hóa thành bit vật lý và thực thi phép nhân, phép cộng tích lũy cùng khâu cắt ngưỡng qua những khối mạch logic nào để <strong>tốn 0 khối <code>DSP</code></strong> (và cổng logic nhân của BNN khác gì với cổng <code>XOR</code> trong khối K-Means của chúng ta)?</li>\n    </ol>\n  </section>\n</div>"
       }
     ]
   }
@@ -2480,441 +2480,391 @@ window.WEEK5_T53_TIMELINE = [
     "idx": 3,
     "key": "03_3b1b_two_methods",
     "chapter": "Chương I",
-    "label": "3Blue1Brown: Hai cách tính & Ví dụ (1, 2, 3) * (4, 5, 6)",
+    "label": "3Blue1Brown: Ví dụ cụ thể phép Tích chập (1, 2, 3) * (4, 5, 6)",
     "abs_start": 49.2,
-    "duration": 144.1,
-    "abs_end": 193.3,
-    "mmss_range": "00:49 – 03:13"
+    "duration": 47.8,
+    "abs_end": 97.0,
+    "mmss_range": "00:49 – 01:37"
   },
   {
     "idx": 4,
     "key": "04_manim_which_method_ai",
     "chapter": "Chương I",
     "label": "Định hướng AI & FPGA: Cửa sổ trượt không lật ngược Kernel",
-    "abs_start": 193.3,
-    "duration": 17.85,
-    "abs_end": 211.15,
-    "mmss_range": "03:13 – 03:31"
+    "abs_start": 97.0,
+    "duration": 13.3,
+    "abs_end": 110.3,
+    "mmss_range": "01:37 – 01:50"
   },
   {
     "idx": 5,
     "key": "05_ch2_title_v2",
     "chapter": "Chương II",
     "label": "Mở đầu Chương II: Biên ảnh thật, [+1, 0, −1] & Ma trận 4×4",
-    "abs_start": 211.15,
+    "abs_start": 110.3,
     "duration": 3.8,
-    "abs_end": 214.95,
-    "mmss_range": "03:31 – 03:35"
+    "abs_end": 114.1,
+    "mmss_range": "01:50 – 01:54"
   },
   {
     "idx": 6,
     "key": "06_manim_real_photo_edge",
     "chapter": "Chương II",
     "label": "Phóng to 35 pixel ảnh thật (252 → 11) & Mục đích tìm biên",
-    "abs_start": 214.95,
+    "abs_start": 114.1,
     "duration": 18.7,
-    "abs_end": 233.65,
-    "mmss_range": "03:35 – 03:54"
+    "abs_end": 132.8,
+    "mmss_range": "01:54 – 02:13"
   },
   {
     "idx": 7,
     "key": "07_manim_origin_1_0_m1",
     "chapter": "Chương II",
-    "label": "Nguồn gốc toán học của [+1, 0, −1] & Bộ lọc Sobel 3×3",
-    "abs_start": 233.65,
-    "duration": 23.3,
-    "abs_end": 256.95,
-    "mmss_range": "03:54 – 04:17"
+    "label": "Nguồn gốc [+1, 0, −1], Trượt từng bước, Chuyển sang BNN {−1, +1} & Sobel 3×3",
+    "abs_start": 132.8,
+    "duration": 50.317,
+    "abs_end": 183.117,
+    "mmss_range": "02:13 – 03:03"
   },
   {
     "idx": 8,
     "key": "08_3b1b_sobel_edges_cnn",
     "chapter": "Chương II",
     "label": "3Blue1Brown: Trượt bộ lọc Dương–Âm tách biên dọc & biên ngang",
-    "abs_start": 256.95,
+    "abs_start": 183.117,
     "duration": 118.2,
-    "abs_end": 375.15,
-    "mmss_range": "04:17 – 06:15"
+    "abs_end": 301.317,
+    "mmss_range": "03:03 – 05:01"
   },
   {
     "idx": 9,
     "key": "09_manim_ai_learns_kernel",
     "chapter": "Chương II",
     "label": "Cách mạng AI tự học cấu trúc [+1, 0, −1] từ số ngẫu nhiên",
-    "abs_start": 375.15,
+    "abs_start": 301.317,
     "duration": 14.2,
-    "abs_end": 389.35,
-    "mmss_range": "06:15 – 06:29"
+    "abs_end": 315.517,
+    "mmss_range": "05:01 – 05:16"
   },
   {
     "idx": 10,
     "key": "10_manim_first_last_4x4",
     "chapter": "Chương II",
     "label": "Giải phẫu Ô đầu (0, 0) = 140 & Ô cuối (3, 3) = 0 (6×6 → 4×4)",
-    "abs_start": 389.35,
+    "abs_start": 315.517,
     "duration": 31.467,
-    "abs_end": 420.817,
-    "mmss_range": "06:29 – 07:01"
+    "abs_end": 346.983,
+    "mmss_range": "05:16 – 05:47"
   },
   {
     "idx": 11,
     "key": "11_manim_5steps_conv_layer",
     "chapter": "Chương II",
     "label": "Tổng kết 5 bước hoàn chỉnh bên trong 1 tầng tích chập AI",
-    "abs_start": 420.817,
+    "abs_start": 346.983,
     "duration": 20.45,
-    "abs_end": 441.267,
-    "mmss_range": "07:01 – 07:21"
+    "abs_end": 367.433,
+    "mmss_range": "05:47 – 06:07"
   },
   {
     "idx": 12,
-    "key": "12_ch3_title_v3",
+    "key": "12_ch3_title_v4",
     "chapter": "Chương III",
-    "label": "Mở đầu Chương III: Trọng số W (FP32 · INT8 · BNN), Cầu nối Kernel & Công thức Ghép Lớp 2",
-    "abs_start": 441.267,
+    "label": "Mở đầu Chương III: Góc nghiêng, 3 Loại Trọng số W (FP32 · INT8 · BNN) & Cầu nối Kernel 3×3",
+    "abs_start": 367.433,
     "duration": 3.8,
-    "abs_end": 445.067,
-    "mmss_range": "07:21 – 07:25"
+    "abs_end": 371.233,
+    "mmss_range": "06:07 – 06:11"
   },
   {
     "idx": 13,
     "key": "13_manim_angles_blindness",
     "chapter": "Chương III",
     "label": "Giải mã góc nghiêng (90°, 0°, 45°) & Điểm mù nét ngang 0°",
-    "abs_start": 445.067,
+    "abs_start": 371.233,
     "duration": 25.7,
-    "abs_end": 470.767,
-    "mmss_range": "07:25 – 07:51"
+    "abs_end": 396.933,
+    "mmss_range": "06:11 – 06:37"
   },
   {
     "idx": 14,
     "key": "14_3b1b_ch1_layers",
     "chapter": "Chương III",
     "label": "3Blue1Brown Ch.1: Phân rã chữ số 9, 8, 4 thành vòng tròn & nét thẳng",
-    "abs_start": 470.767,
+    "abs_start": 396.933,
     "duration": 51.5,
-    "abs_end": 522.267,
-    "mmss_range": "07:51 – 08:42"
+    "abs_end": 448.433,
+    "mmss_range": "06:37 – 07:28"
   },
   {
     "idx": 15,
     "key": "15_3b1b_ch1_little_edges",
     "chapter": "Chương III",
     "label": "3Blue1Brown Ch.1: Tách vòng tròn thành 5 nét biên ở 5 góc độ",
-    "abs_start": 522.267,
+    "abs_start": 448.433,
     "duration": 46.75,
-    "abs_end": 569.017,
-    "mmss_range": "08:42 – 09:29"
+    "abs_end": 495.183,
+    "mmss_range": "07:28 – 08:15"
   },
   {
     "idx": 16,
-    "key": "16_manim_why_not_hardcode",
-    "chapter": "Chương III",
-    "label": "Vì sao không gõ cứng [+1, 0, −1]? (Lớp 2+ khâu ghép 16 kênh)",
-    "abs_start": 569.017,
-    "duration": 18.7,
-    "abs_end": 587.717,
-    "mmss_range": "09:29 – 09:48"
-  },
-  {
-    "idx": 17,
     "key": "17_3b1b_ch1_weights_grid",
     "chapter": "Chương III",
     "label": "3Blue1Brown Ch.1: Lưới 784 trọng số W Xanh–Đỏ–Đen của 1 nơ-ron",
-    "abs_start": 587.717,
+    "abs_start": 495.183,
     "duration": 64.7,
-    "abs_end": 652.417,
-    "mmss_range": "09:48 – 10:52"
+    "abs_end": 559.883,
+    "mmss_range": "08:15 – 09:20"
   },
   {
-    "idx": 18,
+    "idx": 17,
     "key": "18_3b1b_ch1_784x16",
     "chapter": "Chương III",
     "label": "3Blue1Brown Ch.1: Mở rộng 16 nơ-ron (784 × 16 = 12.544 trọng số)",
-    "abs_start": 652.417,
+    "abs_start": 559.883,
     "duration": 36.25,
-    "abs_end": 688.667,
-    "mmss_range": "10:52 – 11:29"
+    "abs_end": 596.133,
+    "mmss_range": "09:20 – 09:56"
   },
   {
-    "idx": 19,
+    "idx": 18,
     "key": "18b_wtyp_act1_three_types",
     "chapter": "Chương III",
     "label": "Giải phẫu Trọng số W (1/4): Soi 1 sợi dây trong 784×16 — FP32 (32-bit) vs. INT8 (8-bit) vs. BNN (1-bit)",
-    "abs_start": 688.667,
+    "abs_start": 596.133,
     "duration": 22.3,
-    "abs_end": 710.967,
-    "mmss_range": "11:29 – 11:51"
+    "abs_end": 618.433,
+    "mmss_range": "09:56 – 10:18"
   },
   {
-    "idx": 20,
+    "idx": 19,
     "key": "18c_wtyp_act2_fp32_shadow_train",
     "chapter": "Chương III",
     "label": "Giải phẫu Trọng số W (2/4): Vì sao phải giữ File W_FP32 ngầm khi huấn luyện BNN rồi mới xuất 1-bit?",
-    "abs_start": 710.967,
+    "abs_start": 618.433,
     "duration": 24.35,
-    "abs_end": 735.317,
-    "mmss_range": "11:51 – 12:15"
+    "abs_end": 642.783,
+    "mmss_range": "10:18 – 10:43"
   },
   {
-    "idx": 21,
+    "idx": 20,
     "key": "18d_wtyp_act3_bnn_fpga_datapath",
     "chapter": "Chương III",
     "label": "Giải phẫu Trọng số W (3/4): Thực thi BNN trên FPGA — Dàn XNOR (0 DSP) + PopCount + Gộp ngưỡng C ≥ T",
-    "abs_start": 735.317,
+    "abs_start": 642.783,
     "duration": 25.5,
-    "abs_end": 760.817,
-    "mmss_range": "12:15 – 12:41"
+    "abs_end": 668.283,
+    "mmss_range": "10:43 – 11:08"
   },
   {
-    "idx": 22,
+    "idx": 21,
     "key": "18e_wtyp_act4_tradeoff",
     "chapter": "Chương III",
     "label": "Giải phẫu Trọng số W (4/4): Bảng đánh đổi FP32 · INT8 (ImageHD) · BNN 1-bit trên FPGA",
-    "abs_start": 760.817,
+    "abs_start": 668.283,
     "duration": 18.0,
-    "abs_end": 778.817,
-    "mmss_range": "12:41 – 12:59"
+    "abs_end": 686.283,
+    "mmss_range": "11:08 – 11:26"
   },
   {
-    "idx": 23,
+    "idx": 22,
     "key": "19_manim_w_to_kernel",
     "chapter": "Chương III",
     "label": "Cắt ô 3×3 từ W thành Kernel: Dùng chung tọa độ vs. 16 bộ lọc riêng",
-    "abs_start": 778.817,
+    "abs_start": 686.283,
     "duration": 24.4,
-    "abs_end": 803.217,
-    "mmss_range": "12:59 – 13:23"
+    "abs_end": 710.683,
+    "mmss_range": "11:26 – 11:51"
   },
   {
-    "idx": 24,
+    "idx": 23,
     "key": "19b_keqw_act1_two_worlds",
     "chapter": "Chương III",
     "label": "Cầu nối Đại số (1/4): Mạng dây y = W·x vs. Khuôn trượt & Duỗi lưới 2D thành cột nơ-ron",
-    "abs_start": 803.217,
+    "abs_start": 710.683,
     "duration": 22.1,
-    "abs_end": 825.317,
-    "mmss_range": "13:23 – 13:45"
+    "abs_end": 732.783,
+    "mmss_range": "11:51 – 12:13"
   },
   {
-    "idx": 25,
+    "idx": 24,
     "key": "19c_keqw_act2_toeplitz_w",
     "chapter": "Chương III",
     "label": "Cầu nối Đại số (2/4): 4 bước trượt của Kernel đóng dấu thành 4 hàng bậc thang của Ma trận W",
-    "abs_start": 825.317,
+    "abs_start": 732.783,
     "duration": 28.85,
-    "abs_end": 854.167,
-    "mmss_range": "13:45 – 14:14"
+    "abs_end": 761.633,
+    "mmss_range": "12:13 – 12:42"
   },
   {
-    "idx": 26,
+    "idx": 25,
     "key": "19d_keqw_act3_numeric_wires",
     "chapter": "Chương III",
     "label": "Cầu nối Đại số (3/4): Kiểm chứng số (+20, 0, +20, 0) & Cắt tỉa 20 sợi dây w = 0",
-    "abs_start": 854.167,
+    "abs_start": 761.633,
     "duration": 23.3,
-    "abs_end": 877.467,
-    "mmss_range": "14:14 – 14:37"
+    "abs_end": 784.933,
+    "mmss_range": "12:42 – 13:05"
   },
   {
-    "idx": 27,
+    "idx": 26,
     "key": "19e_keqw_act4_stack_fpga",
     "chapter": "Chương III",
     "label": "Cầu nối Đại số (4/4): Xếp chồng đa Kernel trong W & Nén 15,7 triệu ô xuống 9 con số trên FPGA",
-    "abs_start": 877.467,
+    "abs_start": 784.933,
     "duration": 21.9,
-    "abs_end": 899.367,
-    "mmss_range": "14:37 – 14:59"
+    "abs_end": 806.833,
+    "mmss_range": "13:05 – 13:27"
   },
   {
-    "idx": 28,
+    "idx": 27,
     "key": "20_manim_digit7_deep_dive",
     "chapter": "Chương III",
     "label": "Đào sâu dải Đỏ–Xanh–Đỏ bắt dính đỉnh ngang số '7' ở mọi độ cao",
-    "abs_start": 899.367,
+    "abs_start": 806.833,
     "duration": 37.75,
-    "abs_end": 937.117,
-    "mmss_range": "14:59 – 15:37"
+    "abs_end": 844.583,
+    "mmss_range": "13:27 – 14:05"
   },
   {
-    "idx": 29,
-    "key": "20b_frmla_act1_layers_kernels",
-    "chapter": "Chương III",
-    "label": "Giải phẫu từng Lớp Nơ-ron gắn với Kernel & 2 Tấm Nơ-ron sau Lớp 1",
-    "abs_start": 937.117,
-    "duration": 37.15,
-    "abs_end": 974.267,
-    "mmss_range": "15:37 – 16:14"
-  },
-  {
-    "idx": 30,
-    "key": "20c_frmla_act2_why_combine_l2",
-    "chapter": "Chương III",
-    "label": "Vì sao ghép lên Nơ-ron Lớp 2 (Góc số '7') phải dùng Kernel đa lát (W_A, W_B)?",
-    "abs_start": 974.267,
-    "duration": 30.2,
-    "abs_end": 1004.467,
-    "mmss_range": "16:14 – 16:44"
-  },
-  {
-    "idx": 31,
-    "key": "20d_frmla_act3_pipeline",
-    "chapter": "Chương III",
-    "label": "Giải phẫu 3 trạm của Công thức Lớp 2: Cộng kênh (+) → Bias (−12) → ReLU",
-    "abs_start": 1004.467,
-    "duration": 26.7,
-    "abs_end": 1031.167,
-    "mmss_range": "16:44 – 17:11"
-  },
-  {
-    "idx": 32,
-    "key": "20e_frmla_act4_dependency",
-    "chapter": "Chương III",
-    "label": "Thí nghiệm Bật/Tắt chứng minh sự phụ thuộc sống còn của CNN vào Công thức",
-    "abs_start": 1031.167,
-    "duration": 40.2,
-    "abs_end": 1071.367,
-    "mmss_range": "17:11 – 17:51"
-  },
-  {
-    "idx": 33,
+    "idx": 28,
     "key": "21_ch4_cnn_explainer_title",
     "chapter": "Chương IV",
     "label": "Mở đầu Chương IV: Thực nghiệm Click trực tiếp CNN Explainer (Cốc Espresso)",
-    "abs_start": 1071.367,
+    "abs_start": 844.583,
     "duration": 4.0,
-    "abs_end": 1075.367,
-    "mmss_range": "17:51 – 17:55"
+    "abs_end": 848.583,
+    "mmss_range": "14:05 – 14:09"
   },
   {
-    "idx": 34,
+    "idx": 29,
     "key": "22_esprs_b01_rgb_conv1",
     "chapter": "Chương IV",
     "label": "Click trực tiếp #1: 3 Kênh màu RGB, 3 Kernel 3×3 cố định & Hòa trộn Bias ở Lớp 1",
-    "abs_start": 1075.367,
+    "abs_start": 848.583,
     "duration": 44.333,
-    "abs_end": 1119.7,
-    "mmss_range": "17:55 – 18:40"
+    "abs_end": 892.917,
+    "mmss_range": "14:09 – 14:53"
   },
   {
-    "idx": 35,
+    "idx": 30,
     "key": "23_esprs_b02_relu_maxpool",
     "chapter": "Chương IV",
     "label": "Click trực tiếp #2: Vai trò phi tuyến của ReLU & Cắt giảm 4 lần số Pixel tại MaxPool 2×2",
-    "abs_start": 1119.7,
+    "abs_start": 892.917,
     "duration": 43.5,
-    "abs_end": 1163.2,
-    "mmss_range": "18:40 – 19:23"
+    "abs_end": 936.417,
+    "mmss_range": "14:53 – 15:36"
   },
   {
-    "idx": 36,
+    "idx": 31,
     "key": "24_esprs_b03_zero_maps_flip",
     "chapter": "Chương IV",
     "label": "Click thực nghiệm #3: Giải mã bản đồ toàn số 0 & Chiếc cốc đỏ (Đối chứng Xe Thể Thao)",
-    "abs_start": 1163.2,
+    "abs_start": 936.417,
     "duration": 42.167,
-    "abs_end": 1205.367,
-    "mmss_range": "19:23 – 20:05"
+    "abs_end": 978.583,
+    "mmss_range": "15:36 – 16:19"
   },
   {
-    "idx": 37,
+    "idx": 32,
     "key": "25_esprs_b04_blur_softmax",
     "chapter": "Chương IV",
     "label": "Click trực tiếp #4: Vì sao càng sâu càng nhòe (13×13) & Tầng Flatten (1690) → Softmax 87.98%",
-    "abs_start": 1205.367,
+    "abs_start": 978.583,
     "duration": 34.3,
-    "abs_end": 1239.667,
-    "mmss_range": "20:05 – 20:40"
+    "abs_end": 1012.883,
+    "mmss_range": "16:19 – 16:53"
   },
   {
-    "idx": 38,
+    "idx": 33,
     "key": "26_esprs_scene_a_parts",
     "chapter": "Chương IV",
     "label": "Giải mã Bí ẩn #5: Vì sao CNN thật không tách 'Miệng · Thân · Quai' như 3Blue1Brown?",
-    "abs_start": 1239.667,
+    "abs_start": 1012.883,
     "duration": 28.3,
-    "abs_end": 1267.967,
-    "mmss_range": "20:40 – 21:08"
+    "abs_end": 1041.183,
+    "mmss_range": "16:53 – 17:21"
   },
   {
-    "idx": 39,
+    "idx": 34,
     "key": "27_esprs_scene_b_training",
     "chapter": "Chương IV",
     "label": "Toàn cảnh Quy trình Học 4 Bước của AI (Epoch 0 → Loss → Backpropagation → 87.98%)",
-    "abs_start": 1267.967,
+    "abs_start": 1041.183,
     "duration": 32.6,
-    "abs_end": 1300.567,
-    "mmss_range": "21:08 – 21:41"
+    "abs_end": 1073.783,
+    "mmss_range": "17:21 – 17:54"
   },
   {
-    "idx": 40,
+    "idx": 35,
     "key": "28_ch5_fpga_title",
     "chapter": "Chương V",
     "label": "Mở đầu Chương V: Đa kênh & Kiến trúc Phần cứng FPGA ImageHD",
-    "abs_start": 1300.567,
+    "abs_start": 1073.783,
     "duration": 3.8,
-    "abs_end": 1304.367,
-    "mmss_range": "21:41 – 21:44"
+    "abs_end": 1077.583,
+    "mmss_range": "17:54 – 17:58"
   },
   {
-    "idx": 41,
+    "idx": 36,
     "key": "22_3b1b_rgb_3x3",
     "chapter": "Chương V",
     "label": "3Blue1Brown: Cửa sổ trượt 3×3 trên 3 kênh màu R, G, B",
-    "abs_start": 1304.367,
+    "abs_start": 1077.583,
     "duration": 49.8,
-    "abs_end": 1354.167,
-    "mmss_range": "21:44 – 22:34"
+    "abs_end": 1127.383,
+    "mmss_range": "17:58 – 18:47"
   },
   {
-    "idx": 42,
+    "idx": 37,
     "key": "23_manim_std_conv_cost",
     "chapter": "Chương V",
     "label": "Nút thắt chi phí tích chập chuẩn đa kênh (288 phép MAC/điểm)",
-    "abs_start": 1354.167,
+    "abs_start": 1127.383,
     "duration": 16.2,
-    "abs_end": 1370.367,
-    "mmss_range": "22:34 – 22:50"
+    "abs_end": 1143.583,
+    "mmss_range": "18:47 – 19:04"
   },
   {
-    "idx": 43,
+    "idx": 38,
     "key": "24_manim_dcu_pcu_split",
     "chapter": "Chương V",
     "label": "Cú tách đôi của ImageHD: DCU (3×3) + PCU (1×1) giảm 8–9 lần MAC",
-    "abs_start": 1370.367,
+    "abs_start": 1143.583,
     "duration": 23.65,
-    "abs_end": 1394.017,
-    "mmss_range": "22:50 – 23:14"
+    "abs_end": 1167.233,
+    "mmss_range": "19:04 – 19:27"
   },
   {
-    "idx": 44,
+    "idx": 39,
     "key": "25_manim_inverted_residual",
     "chapter": "Chương V",
     "label": "Khối Dư Đảo truyền dòng FIFO & Chia gạch Tile 32×32 nội chip",
-    "abs_start": 1394.017,
+    "abs_start": 1167.233,
     "duration": 16.45,
-    "abs_end": 1410.467,
-    "mmss_range": "23:14 – 23:30"
+    "abs_end": 1183.683,
+    "mmss_range": "19:27 – 19:44"
   },
   {
-    "idx": 45,
+    "idx": 40,
     "key": "26_3b1b_cpu_runtime",
     "chapter": "Chương V",
     "label": "3Blue1Brown: Nút thắt thời gian chạy tích chập trên CPU (4.87s)",
-    "abs_start": 1410.467,
+    "abs_start": 1183.683,
     "duration": 21.0,
-    "abs_end": 1431.467,
-    "mmss_range": "23:30 – 23:51"
+    "abs_end": 1204.683,
+    "mmss_range": "19:44 – 20:05"
   },
   {
-    "idx": 46,
+    "idx": 41,
     "key": "27_manim_fpga_buffers_int8",
     "chapter": "Chương V",
     "label": "Kiến trúc FPGA ImageHD: 3 Row Buffer, Window 3×3 & INT8 (0.48 ms)",
-    "abs_start": 1431.467,
+    "abs_start": 1204.683,
     "duration": 22.9,
-    "abs_end": 1454.367,
-    "mmss_range": "23:51 – 24:14"
+    "abs_end": 1227.583,
+    "mmss_range": "20:05 – 20:28"
   }
 ];
 

@@ -266,9 +266,9 @@ TOPIC_META = {
         "menuTitle": "02. Task T5.3: Tích chập Conv2D, DCU/PCU, Trọng số FP32/INT8/BNN & FPGA",
         "shortTitle": "Task T5.3: Tích chập Conv2D, Trọng số W & Kiến trúc FPGA",
         "category": "TUẦN 5 · TÍCH CHẬP ĐA KÊNH, LƯỢNG TỬ HÓA & PHẦN CỨNG IMAGEHD",
-        "readTime": "25 phút",
+        "readTime": "22 phút",
         "icon": "🎬",
-        "summary": "Video báo cáo toàn diện Tuần 5 (24:14 · 1080p60 · 5 chương · 46 phân đoạn Vietsub) giải phẫu tích chập Conv2D, cầu nối đại số Kernel = Ma trận W, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác trực tuyến và bộ 4 câu hỏi trọng tâm nghiệm thu Task T5.3."
+        "summary": "Video báo cáo toàn diện Tuần 5 (20:28 · 1080p60 · 5 chương · 41 phân đoạn · 260 câu Vietsub) giải phẫu tích chập Conv2D không lật Kernel, trượt từng bước [+1, 0, -1] & chuyển sang trọng số BNN {-1, +1}, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), cầu nối đại số Kernel BNN = Ma trận W, phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu."
     }
 }
 

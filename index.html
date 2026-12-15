@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=t53v2028" />
+  <link rel="stylesheet" href="styles.css?v=zoomfix1" />
 </head>
 <body>
 
@@ -281,14 +281,21 @@
   </div>
 
   <div id="img-lightbox">
+    <div class="lightbox-controls" id="lightbox-controls">
+      <button type="button" id="lightbox-zoom-out" title="Thu nhỏ (−)">−</button>
+      <span id="lightbox-zoom-label">100%</span>
+      <button type="button" id="lightbox-zoom-in" title="Phóng to (+)">+</button>
+      <button type="button" id="lightbox-zoom-reset" title="Đặt lại vừa màn hình">Đặt lại</button>
+    </div>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
     <img id="lightbox-img-element" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Phóng to sơ đồ" />
-    <div class="lightbox-hint">Cuộn chuột: Phóng to / Thu nhỏ · Kéo chuột: Di chuyển sơ đồ · ESC: Đóng</div>
+    <div id="lightbox-svg-stage" aria-label="Phóng to sơ đồ vector"></div>
+    <div class="lightbox-hint">Cuộn chuột hoặc bấm + / − để phóng to (tới 1000%) · Kéo chuột để di chuyển · Nhấp đúp để đặt lại · ESC: Đóng</div>
   </div>
 
   <script src="report_data.js?v=t53v2028"></script>
   <script src="papers_data.js?v=ctxselect2"></script>
   <script src="accum_sim.js"></script>
-  <script src="app.js?v=t53v2028"></script>
+  <script src="app.js?v=zoomfix1"></script>
 </body>
 </html>

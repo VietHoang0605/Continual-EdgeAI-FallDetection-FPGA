@@ -966,8 +966,20 @@ const WebReport = (function () {
   function activateDetailContent(detailEl) {
     if (!detailEl || !isElementVisibleInStream(detailEl)) return;
 
-    // 1. Deferred Mermaid rendering only inside visible containers
-    const pendingMermaids = Array.from(detailEl.querySelectorAll('.mermaid[data-mermaid-pending="true"]')).filter(isElementVisibleInStream);
+    // 1. Deferred Mermaid rendering only inside visible containers + click-to-zoom binding
+    const allMermaids = Array.from(detailEl.querySelectorAll('.mermaid')).filter(isElementVisibleInStream);
+    allMermaids.forEach((node) => {
+      if (!node.dataset.zoomBound) {
+        node.dataset.zoomBound = 'true';
+        node.title = 'Nhấp để phóng to sơ đồ';
+        node.addEventListener('click', () => {
+          const svg = node.querySelector('svg');
+          if (svg) openSvgLightbox(svg);
+        });
+      }
+    });
+
+    const pendingMermaids = allMermaids.filter((node) => node.dataset.mermaidPending === 'true');
     pendingMermaids.forEach(async (node) => {
       const code = node.dataset.mermaidCode || '';
       node.removeAttribute('data-mermaid-pending');
@@ -1170,11 +1182,21 @@ const WebReport = (function () {
   let startPanX = 0, startPanY = 0;
   let translatePanX = 0, translatePanY = 0;
   let currentPanRAF = null;
+  let lightboxMode = 'img'; // 'img' | 'svg'
+
+  function getActiveLightboxTarget() {
+    if (lightboxMode === 'svg') {
+      return document.getElementById('lightbox-svg-stage');
+    }
+    return document.getElementById('lightbox-img-element');
+  }
 
   function updateLightboxTransform() {
-    const modalImg = document.getElementById('lightbox-img-element');
-    if (!modalImg) return;
-    modalImg.style.transform = `scale(${lightboxScale}) translate(${translatePanX / lightboxScale}px, ${translatePanY / lightboxScale}px)`;
+    const target = getActiveLightboxTarget();
+    if (!target) return;
+    target.style.transform = `translate(${translatePanX}px, ${translatePanY}px) scale(${lightboxScale})`;
+    const lbl = document.getElementById('lightbox-zoom-label');
+    if (lbl) lbl.textContent = `${Math.round(lightboxScale * 100)}%`;
   }
 
   function resetLightboxTransform() {
@@ -1187,7 +1209,14 @@ const WebReport = (function () {
   function openLightbox(src) {
     const modal = document.getElementById('img-lightbox');
     const modalImg = document.getElementById('lightbox-img-element');
+    const svgStage = document.getElementById('lightbox-svg-stage');
     if (!modal || !modalImg) return;
+    lightboxMode = 'img';
+    if (svgStage) {
+      svgStage.style.display = 'none';
+      svgStage.innerHTML = '';
+    }
+    modalImg.style.display = 'block';
     modalImg.src = src;
     if (src && src.toLowerCase().includes('.svg') && !src.toLowerCase().includes('horizontal') && !src.toLowerCase().includes('kmeans_core_schematic')) {
       modalImg.style.background = '#0b1120';
@@ -1212,44 +1241,86 @@ const WebReport = (function () {
   function openSvgLightbox(svgElement) {
     const modal = document.getElementById('img-lightbox');
     const modalImg = document.getElementById('lightbox-img-element');
-    if (!modal || !modalImg) return;
+    const svgStage = document.getElementById('lightbox-svg-stage');
+    if (!modal || !svgStage || !svgElement) return;
 
+    lightboxMode = 'svg';
+    if (modalImg) modalImg.style.display = 'none';
+
+    const origId = svgElement.getAttribute('id');
     const clonedSvg = svgElement.cloneNode(true);
-    if (!clonedSvg.getAttribute('xmlns')) {
-      clonedSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    if (origId) {
+      const lbId = `${origId}-lightbox`;
+      clonedSvg.setAttribute('id', lbId);
+      clonedSvg.querySelectorAll('style').forEach((st) => {
+        st.textContent = st.textContent.replaceAll(`#${origId}`, `#${lbId}`);
+      });
     }
+    // Ensure crisp vector scaling at any zoom level (including Mermaid foreignObject HTML labels)
+    if (!clonedSvg.getAttribute('viewBox')) {
+      const bb = svgElement.getBoundingClientRect();
+      if (bb.width > 0 && bb.height > 0) {
+        clonedSvg.setAttribute('viewBox', `0 0 ${bb.width} ${bb.height}`);
+      }
+    }
+    clonedSvg.style.maxWidth = 'none';
     clonedSvg.style.backgroundColor = '#ffffff';
 
-    const svgData = new XMLSerializer().serializeToString(clonedSvg);
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    const URL = window.URL || window.webkitURL || window;
-    const blobURL = URL.createObjectURL(svgBlob);
-
-    modalImg.src = blobURL;
-    modalImg.style.background = '#ffffff';
-    modalImg.style.padding = '25px';
-    modalImg.style.width = '';
-    modalImg.style.height = '';
+    svgStage.innerHTML = '';
+    svgStage.appendChild(clonedSvg);
+    svgStage.style.display = 'flex';
     modal.style.display = 'flex';
     resetLightboxTransform();
   }
 
   function closeLightbox() {
     const modal = document.getElementById('img-lightbox');
+    const svgStage = document.getElementById('lightbox-svg-stage');
     if (modal) modal.style.display = 'none';
+    if (svgStage) {
+      svgStage.style.display = 'none';
+      svgStage.innerHTML = '';
+    }
     resetLightboxTransform();
   }
 
   function setupLightboxEvents() {
     const modal = document.getElementById('img-lightbox');
     const modalImg = document.getElementById('lightbox-img-element');
+    const svgStage = document.getElementById('lightbox-svg-stage');
     const closeBtn = document.getElementById('lightbox-close');
+    const zoomInBtn = document.getElementById('lightbox-zoom-in');
+    const zoomOutBtn = document.getElementById('lightbox-zoom-out');
+    const zoomResetBtn = document.getElementById('lightbox-zoom-reset');
     if (!modal || !modalImg) return;
 
     if (closeBtn) {
       closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         closeLightbox();
+      });
+    }
+
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxScale = Math.min(10.0, lightboxScale * 1.35);
+        updateLightboxTransform();
+      });
+    }
+
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxScale = Math.max(0.35, lightboxScale / 1.35);
+        updateLightboxTransform();
+      });
+    }
+
+    if (zoomResetBtn) {
+      zoomResetBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetLightboxTransform();
       });
     }
 
@@ -1261,28 +1332,44 @@ const WebReport = (function () {
 
     modal.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const zoomSensitivity = 0.15;
+      const target = getActiveLightboxTarget();
+      if (!target) return;
+      const zoomSensitivity = 0.18;
       const delta = e.deltaY < 0 ? (1 + zoomSensitivity) : (1 - zoomSensitivity);
       const prevScale = lightboxScale;
-      lightboxScale *= delta;
-      lightboxScale = Math.max(0.35, Math.min(lightboxScale, 4.0));
+      lightboxScale = Math.max(0.35, Math.min(lightboxScale * delta, 10.0));
 
-      const rect = modalImg.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
       const mouseX = e.clientX - (rect.left + rect.width / 2);
       const mouseY = e.clientY - (rect.top + rect.height / 2);
       const scaleRatio = lightboxScale / prevScale;
-      translatePanX -= mouseX * (scaleRatio - 1) / prevScale;
-      translatePanY -= mouseY * (scaleRatio - 1) / prevScale;
+      translatePanX -= mouseX * (scaleRatio - 1);
+      translatePanY -= mouseY * (scaleRatio - 1);
 
       updateLightboxTransform();
-    });
+    }, { passive: false });
 
-    modalImg.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      isDraggingLightbox = true;
-      startPanX = e.clientX - translatePanX;
-      startPanY = e.clientY - translatePanY;
-    });
+    const bindDragAndDblClick = (el) => {
+      if (!el) return;
+      el.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        isDraggingLightbox = true;
+        startPanX = e.clientX - translatePanX;
+        startPanY = e.clientY - translatePanY;
+      });
+      el.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        if (Math.abs(lightboxScale - 1) < 0.05) {
+          lightboxScale = 2.5;
+          updateLightboxTransform();
+        } else {
+          resetLightboxTransform();
+        }
+      });
+    };
+
+    bindDragAndDblClick(modalImg);
+    bindDragAndDblClick(svgStage);
 
     window.addEventListener('mouseup', () => {
       isDraggingLightbox = false;
@@ -1296,6 +1383,12 @@ const WebReport = (function () {
         translatePanY = e.clientY - startPanY;
         updateLightboxTransform();
       });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeLightbox();
+      }
     });
   }
 

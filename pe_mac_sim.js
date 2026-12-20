@@ -1,6 +1,7 @@
 // ==============================================================================
-// pe_mac · Interactive Water-Pipe RTL Visualizer (V3 4-DFF & Systolic Array 2x2)
-// Matches D:\NCKH\FPGA\pe_mac\rtl\pe_mac.sv & docs\pe_mac_ui_mockup_v2.jpg
+// pe_mac · Interactive Water-Pipe RTL Visualizer V2
+// Glass-pipe 2-layer rendering, cylindrical DFF tanks, handwheel EN valves,
+// WaveDrom-style SVG waveform strip, and slow 4-stage sequential animation.
 // ==============================================================================
 (function () {
   const WAVE_SCENARIO = [
@@ -8,7 +9,7 @@
     { cycle: 1, rst_n: 1, in_valid: 0, in_first: 0, in_last: 0, a_in: 0, b_in: 0, label: 'Idle sau Reset' },
     { cycle: 2, rst_n: 1, in_valid: 1, in_first: 1, in_last: 0, a_in: 2, b_in: 3, label: 'c00[0]: in_first=1 (2×3=6)' },
     { cycle: 3, rst_n: 1, in_valid: 1, in_first: 0, in_last: 0, a_in: -3, b_in: 2, label: 'c00[1]: 6 + (-3×2) = 0' },
-    { cycle: 4, rst_n: 1, in_valid: 0, in_first: 0, in_last: 0, a_in: 99, b_in: 99, label: 'STALL (in_valid=0): đóng băng FF' },
+    { cycle: 4, rst_n: 1, in_valid: 0, in_first: 0, in_last: 0, a_in: 99, b_in: 99, label: 'STALL (in_valid=0): khóa van EN, giữ nguyên FF' },
     { cycle: 5, rst_n: 1, in_valid: 1, in_first: 0, in_last: 0, a_in: 4, b_in: -1, label: 'c00[2]: 0 + (4×-1) = -4' },
     { cycle: 6, rst_n: 1, in_valid: 1, in_first: 0, in_last: 1, a_in: 5, b_in: 2, label: 'c00[3]: -4 + (5×2) = 6 (in_last=1)' },
     { cycle: 7, rst_n: 1, in_valid: 1, in_first: 1, in_last: 0, a_in: 1, b_in: 7, label: 'Back-to-back II=1: c01[0] (1×7=7)' },
@@ -51,219 +52,373 @@
     return trace;
   }
 
+  // Helper: 2-layer transparent glass pipe with specular highlight
+  function glassPipe(d, type, cls = '') {
+    const isCtrl = type === 'ctrl';
+    const outerCls = isCtrl ? 'pm-glass-outer-ctrl' : 'pm-glass-outer-data';
+    const innerCls = isCtrl ? 'pm-glass-inner-ctrl' : 'pm-glass-inner-data';
+    return `
+      <path d="${d}" class="${outerCls}"/>
+      <path d="${d}" class="${innerCls} ${cls}"/>
+      <path d="${d}" class="pm-glass-gloss"/>
+    `;
+  }
+
+  // Helper: Mechanical handwheel valve icon
+  function valveIcon(x, y, isOpen) {
+    const col = isOpen ? '#16A34A' : '#DC2626';
+    const bg = isOpen ? '#DCFCE7' : '#FEE2E2';
+    const txt = isOpen ? 'EN=1 (Mở)' : 'EN=0 (Khóa)';
+    return `
+      <g transform="translate(${x}, ${y})" class="pm-valve ${isOpen ? 'is-open' : 'is-locked'}">
+        <line x1="0" y1="-12" x2="0" y2="2" stroke="${col}" stroke-width="2.6"/>
+        <ellipse cx="0" cy="-14" rx="11" ry="4" fill="${bg}" stroke="${col}" stroke-width="2"/>
+        <line x1="-11" y1="-14" x2="11" y2="-14" stroke="${col}" stroke-width="1.8"/>
+        <rect x="-5" y="-2" width="10" height="8" rx="2" fill="${bg}" stroke="${col}" stroke-width="1.6"/>
+        <text x="0" y="21" text-anchor="middle" fill="${col}" class="pm-en-lbl">${txt}</text>
+      </g>
+    `;
+  }
+
+  // Helper: Cylindrical glass-tank DFF
+  function dffTank(id, x, y, val, isCtrl, isWait, isLatch, isLocked) {
+    const fillGrad = isCtrl ? 'url(#pmCtrlWater)' : 'url(#pmBlueWater)';
+    const rimStroke = isLatch ? '#EA580C' : (isWait ? '#2563EB' : '#475569');
+    const waterY = isLatch ? 18 : 24;
+    const waterH = 66 - waterY - 4;
+    const cls = isLatch ? 'is-latching' : (isLocked ? 'is-locked-shake' : '');
+    return `
+      <g transform="translate(${x}, ${y})" class="pm-tank-grp ${cls}">
+        <text x="44" y="-10" text-anchor="middle" class="pm-dff-title">${id}</text>
+        <rect x="0" y="0" width="88" height="66" rx="10" class="pm-dff-tank" style="stroke:${rimStroke}"/>
+        <ellipse cx="44" cy="4" rx="43" ry="5" fill="#F8FAFC" stroke="${rimStroke}" stroke-width="1.5"/>
+        <rect x="4" y="${waterY}" width="80" height="${waterH}" rx="7" fill="${fillGrad}"/>
+        <ellipse cx="44" cy="${waterY}" rx="40" ry="4" fill="${isCtrl ? '#FDBA74' : '#93C5FD'}" opacity="0.85"/>
+        <text x="44" y="49" text-anchor="middle" class="pm-dff-val">${val}</text>
+        <text x="8" y="20" class="pm-dff-pin ${isWait ? 'is-wait' : ''}">D</text>
+        <text x="80" y="20" text-anchor="end" class="pm-dff-pin">Q</text>
+        <polygon points="39,66 44,58 49,66" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.5"/>
+      </g>
+    `;
+  }
+
   function mount(root) {
     if (!root || root.dataset.pemacInit === 'true') return;
     root.dataset.pemacInit = 'true';
 
     const trace = computeSingleStepTrace();
     let activeTab = 'single'; // 'single' | 'systolic'
-    let cycleIdx = 6; // Default highlight Cycle 6 (matches mockup!)
+    let cycleIdx = 6; // Default Cycle 6 (matches mockup)
     let sysCycleIdx = 4;
     let isPlaying = false;
-    let playTimer = null;
-    let speed = 1;
-    let phase = 2; // 1: combinational flow, 2: clk latch
+    let stageTimer = null;
+    let speed = 1; // 0.5, 1, 2
+    // Single PE: stage 0 = settled/steady, 1..4 = 4 sequential stages
+    let stage = 0;
+    let sysStage = 0; // 0 = settled, 1..3 = sequential handoff stages
 
-    // Editable custom overrides for Cycle view
     let inputs = { ...WAVE_SCENARIO[cycleIdx] };
-    let regs = { ...trace[cycleIdx].pre };
+    // Displayed latched register state (updates only at Stage 4!)
+    let regs = { ...trace[cycleIdx].post };
+    // Target post state for current step animation
+    let pendingTarget = null;
 
-    function syncFromScenario(idx) {
-      cycleIdx = Math.max(0, Math.min(WAVE_SCENARIO.length - 1, idx));
-      inputs = { ...WAVE_SCENARIO[cycleIdx] };
-      regs = { ...trace[cycleIdx].pre };
+    function clearTimers() {
+      if (stageTimer) { clearTimeout(stageTimer); stageTimer = null; }
     }
 
-    function stepForward() {
-      if (activeTab === 'single') {
-        if (cycleIdx < WAVE_SCENARIO.length - 1) {
-          const nextIdx = cycleIdx + 1;
-          // Apply clock edge to current regs, then load next scenario inputs
-          const cur = evalComb();
-          if (!inputs.rst_n) {
-            regs = { acc_out: 0, out_valid: 0, a_out: 0, b_out: 0 };
-          } else {
-            regs.out_valid = cur.last_fire;
-            if (inputs.in_valid) {
-              regs.acc_out = cur.acc_next;
-              regs.a_out = inputs.a_in;
-              regs.b_out = inputs.b_in;
-            }
-          }
-          cycleIdx = nextIdx;
-          inputs = { ...WAVE_SCENARIO[cycleIdx] };
-        } else {
-          syncFromScenario(0);
-        }
-        triggerTwoPhase();
-      } else {
-        sysCycleIdx = (sysCycleIdx + 1) % SYSTOLIC_STEPS.length;
-        triggerTwoPhase();
-      }
+    function stopPlay() {
+      isPlaying = false;
+      clearTimers();
     }
 
-    function evalComb() {
-      const prod = inputs.a_in * inputs.b_in;
-      const acc_fb = inputs.in_first ? 0 : regs.acc_out;
+    function stageDurationMs() {
+      return Math.round(800 / speed);
+    }
+
+    function evalComb(inp, r) {
+      const prod = inp.a_in * inp.b_in;
+      const acc_fb = inp.in_first ? 0 : r.acc_out;
       const acc_next = acc_fb + prod;
-      const last_fire = inputs.in_valid && inputs.in_last ? 1 : 0;
+      const last_fire = inp.in_valid && inp.in_last ? 1 : 0;
       return { prod, acc_fb, acc_next, last_fire };
     }
 
-    function triggerTwoPhase() {
-      phase = 1;
+    function jumpToCycle(idx) {
+      stopPlay();
+      cycleIdx = Math.max(0, Math.min(WAVE_SCENARIO.length - 1, idx));
+      inputs = { ...WAVE_SCENARIO[cycleIdx] };
+      regs = { ...trace[cycleIdx].post };
+      stage = 0;
+      pendingTarget = null;
       render();
-      setTimeout(() => {
-        phase = 2;
+    }
+
+    function jumpToSysCycle(idx) {
+      stopPlay();
+      sysCycleIdx = Math.max(0, Math.min(SYSTOLIC_STEPS.length - 1, idx));
+      sysStage = 0;
+      render();
+    }
+
+    function computeNextRegs(inp, r) {
+      const c = evalComb(inp, r);
+      if (!inp.rst_n) return { acc_out: 0, out_valid: 0, a_out: 0, b_out: 0 };
+      return {
+        out_valid: c.last_fire,
+        acc_out: inp.in_valid ? c.acc_next : r.acc_out,
+        a_out: inp.in_valid ? inp.a_in : r.a_out,
+        b_out: inp.in_valid ? inp.b_in : r.b_out
+      };
+    }
+
+    function startSingleStepAnimation(fromUserEdit) {
+      clearTimers();
+      if (!fromUserEdit) {
+        const nextIdx = (cycleIdx + 1) % WAVE_SCENARIO.length;
+        if (nextIdx === 0) {
+          cycleIdx = 0;
+          inputs = { ...WAVE_SCENARIO[0] };
+          regs = { acc_out: 0, out_valid: 0, a_out: 0, b_out: 0 };
+          stage = 4;
+          render();
+          stageTimer = setTimeout(() => {
+            stage = 0;
+            render();
+            if (isPlaying) startSingleStepAnimation(false);
+          }, stageDurationMs());
+          return;
+        }
+        cycleIdx = nextIdx;
+        inputs = { ...WAVE_SCENARIO[cycleIdx] };
+        // Keep regs as OLD values from previous cycle during stages 1..3!
+      }
+      pendingTarget = computeNextRegs(inputs, regs);
+      stage = 1;
+      render();
+
+      const d = stageDurationMs();
+      stageTimer = setTimeout(() => {
+        stage = 2;
         render();
-      }, Math.max(180, Math.round(380 / speed)));
+        stageTimer = setTimeout(() => {
+          stage = 3;
+          render();
+          stageTimer = setTimeout(() => {
+            // Stage 4: posedge clk latches new values into 4 DFFs!
+            regs = { ...pendingTarget };
+            pendingTarget = null;
+            stage = 4;
+            render();
+            stageTimer = setTimeout(() => {
+              stage = 0;
+              render();
+              if (isPlaying) startSingleStepAnimation(false);
+            }, d);
+          }, d);
+        }, d);
+      }, d);
+    }
+
+    function startSysStepAnimation() {
+      clearTimers();
+      sysCycleIdx = (sysCycleIdx + 1) % SYSTOLIC_STEPS.length;
+      sysStage = 1;
+      render();
+      const d = stageDurationMs();
+      stageTimer = setTimeout(() => {
+        sysStage = 2;
+        render();
+        stageTimer = setTimeout(() => {
+          sysStage = 3;
+          render();
+          stageTimer = setTimeout(() => {
+            sysStage = 0;
+            render();
+            if (isPlaying) startSysStepAnimation();
+          }, d);
+        }, d);
+      }, d);
     }
 
     function togglePlay() {
       if (isPlaying) {
-        clearInterval(playTimer);
-        playTimer = null;
-        isPlaying = false;
+        stopPlay();
         render();
         return;
       }
       isPlaying = true;
       render();
-      playTimer = setInterval(() => {
-        stepForward();
-      }, Math.max(550, Math.round(1350 / speed)));
+      if (activeTab === 'single') {
+        startSingleStepAnimation(false);
+      } else {
+        startSysStepAnimation();
+      }
+    }
+
+    function stageBannerText() {
+      if (activeTab === 'single') {
+        const c = evalComb(inputs, regs);
+        if (stage === 1) return `Chặng 1/4: Nạp a_in=${inputs.a_in}, b_in=${inputs.b_in} → Bộ nhân (×) & hồi tiếp acc_reg=${regs.acc_out} → MUX, in_valid/in_last → AND`;
+        if (stage === 2) return `Chặng 2/4: Tích prod=${c.prod} & acc_fb=${c.acc_fb} hội tụ tại Bộ cộng (+) → acc_next=${c.acc_next}`;
+        if (stage === 3) return `Chặng 3/4: Dữ liệu acc_next=${c.acc_next}, last_fire=${c.last_fire} DỪNG CHỜ ngay trước cửa D của 4 bể DFF (FF vẫn giữ giá trị cũ!)`;
+        if (stage === 4) return inputs.in_valid
+          ? `Chặng 4/4: Sườn lên posedge clk! Van EN=1 (Mở) → Chốt đồng loạt vào 4 bể DFF & đẩy ra Q!`
+          : `Chặng 4/4: Sườn lên posedge clk! STALL (EN=0 Khóa) → Chặn rác (${inputs.a_in}), giữ nguyên giá trị cũ trong bể!`;
+        return inputs.label;
+      } else {
+        const s = SYSTOLIC_STEPS[sysCycleIdx];
+        if (sysStage === 1) return `Chặng 1/3: Dữ liệu A, B và a_out, b_out từ PE hàng xóm đang chảy qua ống kính tới cửa D`;
+        if (sysStage === 2) return `Chặng 2/3: Các PE nhân cộng tổ hợp tại cửa D, chuẩn bị sườn lên posedge clk`;
+        if (sysStage === 3) return `Chặng 3/3: Sườn lên posedge clk chốt giá trị acc mới vào PE00..PE11!`;
+        return s.label;
+      }
     }
 
     function renderSingleSvg() {
-      const c = evalComb();
-      const post = !inputs.rst_n
-        ? { acc_out: 0, out_valid: 0, a_out: 0, b_out: 0 }
-        : {
-            acc_out: inputs.in_valid ? c.acc_next : regs.acc_out,
-            out_valid: c.last_fire,
-            a_out: inputs.in_valid ? inputs.a_in : regs.a_out,
-            b_out: inputs.in_valid ? inputs.b_in : regs.b_out
-          };
-      const disp = phase === 2 ? post : regs;
-      const enColor = inputs.in_valid ? '#15803D' : '#DC2626';
-      const enText = inputs.in_valid ? 'EN=1 (Mở)' : 'EN=0 (Khóa)';
-      const p1Cls = phase === 1 ? 'pemac-flow-active' : '';
-      const p2Cls = phase === 2 ? 'pemac-clk-active' : '';
+      const c = evalComb(inputs, regs);
+      const enOpen = inputs.in_valid === 1 && inputs.rst_n === 1;
+      const isWaitD = stage === 3;
+      const isLatch = stage === 4;
+      const isLockedLatch = isLatch && !enOpen;
+
+      const s1Act = stage === 1 ? 'pm-flow-active' : '';
+      const s2Act = stage === 2 ? 'pm-flow-active' : '';
+      const s3Act = stage === 3 ? 'pm-flow-active' : '';
+      const s4Clk = stage === 4 ? 'pm-clk-active' : '';
+
+      // Droplet positions per stage
+      const droplets = [];
+      if (stage === 1) {
+        droplets.push({ x: 185, y: 72, txt: `${inputs.a_in}`, ctrl: false });
+        droplets.push({ x: 205, y: 126, txt: `${inputs.a_in}`, ctrl: false });
+        droplets.push({ x: 195, y: 178, txt: `${inputs.b_in}`, ctrl: false });
+        droplets.push({ x: 355, y: 292, txt: `${regs.acc_out}`, ctrl: false });
+        droplets.push({ x: 320, y: 472, txt: `${inputs.in_valid}`, ctrl: true });
+        droplets.push({ x: 320, y: 504, txt: `${inputs.in_last}`, ctrl: true });
+      } else if (stage === 2) {
+        droplets.push({ x: 460, y: 178, txt: `${c.prod}`, ctrl: false });
+        droplets.push({ x: 554, y: 245, txt: `${c.acc_fb}`, ctrl: false });
+      } else if (stage === 3) {
+        droplets.push({ x: 782, y: 72, txt: `${inputs.a_in}`, ctrl: false });
+        droplets.push({ x: 782, y: 178, txt: `${c.acc_next}`, ctrl: false });
+        droplets.push({ x: 782, y: 388, txt: `${inputs.b_in}`, ctrl: false });
+        droplets.push({ x: 782, y: 488, txt: `${c.last_fire}`, ctrl: true });
+      } else if (stage === 4) {
+        droplets.push({ x: 784, y: 300, txt: '↑CLK', ctrl: true });
+        droplets.push({ x: 945, y: 72, txt: `${regs.a_out}`, ctrl: false });
+        droplets.push({ x: 945, y: 178, txt: `${regs.acc_out}`, ctrl: false });
+        droplets.push({ x: 945, y: 388, txt: `${regs.b_out}`, ctrl: false });
+        droplets.push({ x: 945, y: 488, txt: `${regs.out_valid}`, ctrl: true });
+      }
 
       return `
-        <svg viewBox="0 0 980 430" class="pemac-svg" role="img" aria-label="Sơ đồ ống nước 4-DFF bên trong khối pe_mac">
+        <svg viewBox="0 0 1040 572" class="pemac-svg" role="img" aria-label="Sơ đồ ống dẫn nước RTL 4-DFF bên trong 1 khối pe_mac">
           <defs>
-            <linearGradient id="pmWater" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.78"/>
-              <stop offset="100%" stop-color="#2563EB" stop-opacity="0.92"/>
+            <linearGradient id="pmBlueWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#2563EB" stop-opacity="0.95"/>
             </linearGradient>
-            <linearGradient id="pmCtrl" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#EA580C" stop-opacity="0.92"/>
+            <linearGradient id="pmCtrlWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FED7AA" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#EA580C" stop-opacity="0.95"/>
             </linearGradient>
           </defs>
 
-          <!-- Data Pipes (#1D4ED8) -->
-          <path d="M 35 66 H 748" class="pm-pipe-data ${p1Cls}" />
-          <path d="M 190 66 V 132 H 242" class="pm-pipe-data ${p1Cls}" />
-          <path d="M 35 150 H 242" class="pm-pipe-data ${p1Cls}" />
-          <path d="M 140 150 V 274 H 748" class="pm-pipe-data ${p1Cls}" />
-          <path d="M 278 150 H 492" class="pm-pipe-data ${p1Cls}" />
-          <path d="M 528 150 H 748" class="pm-pipe-data ${p1Cls}" />
+          <!-- Data Glass Pipes (#3B82F6) -->
+          ${glassPipe('M 46 72 H 804', 'data', `${s1Act} ${s3Act}`)}
+          ${glassPipe('M 205 72 V 160 H 264', 'data', s1Act)}
+          ${glassPipe('M 46 178 H 264', 'data', s1Act)}
+          ${glassPipe('M 156 178 V 388 H 804', 'data', `${s1Act} ${s3Act}`)}
+          ${glassPipe('M 308 178 H 532', 'data', s2Act)}
+          ${glassPipe('M 576 178 H 804', 'data', s3Act)}
           <!-- Feedback acc_out -> MUX(0) -> Adder -->
-          <path d="M 826 150 H 860 V 196 H 286 V 230 H 386" class="pm-pipe-data" />
-          <path d="M 442 242 H 510 V 168" class="pm-pipe-data ${p1Cls}" />
+          ${glassPipe('M 892 178 H 926 V 226 H 316 V 292 H 408', 'data', s1Act)}
+          ${glassPipe('M 464 304 H 554 V 200', 'data', s2Act)}
           <!-- Outputs Q -->
-          <path d="M 826 66 H 945" class="pm-pipe-data" />
-          <path d="M 826 150 H 945" class="pm-pipe-data" />
-          <path d="M 826 274 H 945" class="pm-pipe-data" />
+          ${glassPipe('M 892 72 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
+          ${glassPipe('M 892 178 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
+          ${glassPipe('M 892 388 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
 
-          <!-- Control & Clock Pipes (#EA580C) -->
-          <path d="M 35 352 H 410" class="pm-pipe-ctrl ${p1Cls}" />
-          <path d="M 35 376 H 410" class="pm-pipe-ctrl ${p1Cls}" />
-          <path d="M 456 364 H 748" class="pm-pipe-ctrl ${p1Cls}" />
-          <path d="M 826 364 H 945" class="pm-pipe-ctrl" />
+          <!-- Control Glass Pipes (#EA580C) -->
+          ${glassPipe('M 46 472 H 414', 'ctrl', s1Act)}
+          ${glassPipe('M 46 504 H 414', 'ctrl', s1Act)}
+          ${glassPipe('M 468 488 H 804', 'ctrl', s3Act)}
+          ${glassPipe('M 892 488 H 1004', 'ctrl', isLatch ? 'pm-flow-active' : '')}
           <!-- in_first -> MUX select -->
-          <path d="M 340 278 H 414 V 262" class="pm-pipe-ctrl" />
-          <!-- in_valid -> EN valves -->
-          <path d="M 240 352 V 322 H 696 V 84 H 748" class="pm-pipe-ctrl-thin" />
-          <path d="M 696 168 H 748" class="pm-pipe-ctrl-thin" />
-          <path d="M 696 290 H 748" class="pm-pipe-ctrl-thin" />
-          <!-- Clock bus -->
-          <path d="M 35 410 H 716 V 95 H 748" class="pm-pipe-ctrl ${p2Cls}" />
-          <path d="M 716 179 H 748" class="pm-pipe-ctrl ${p2Cls}" />
-          <path d="M 716 301 H 748" class="pm-pipe-ctrl ${p2Cls}" />
-          <path d="M 716 394 H 748" class="pm-pipe-ctrl ${p2Cls}" />
+          <path d="M 270 354 H 436 V 324" class="pm-wire-ctrl-solid"/>
+          <!-- in_valid -> EN bus (x=706, completely clear of clk x=784) -->
+          <path d="M 270 472 V 426 H 706 V 92 H 804" class="pm-wire-en-dashed"/>
+          <path d="M 706 198 H 804" class="pm-wire-en-dashed"/>
+          <path d="M 706 408 H 804" class="pm-wire-en-dashed"/>
+          <!-- Clock Spine (y=546, spine x=784, taps to bottom >clk of each tank at x=848) -->
+          ${glassPipe('M 58 546 H 784 V 114 H 848 V 106', 'ctrl', s4Clk)}
+          <path d="M 784 220 H 848 V 212" class="pm-clk-tap ${s4Clk}"/>
+          <path d="M 784 430 H 848 V 422" class="pm-clk-tap ${s4Clk}"/>
+          <path d="M 784 530 H 848 V 522" class="pm-clk-tap ${s4Clk}"/>
 
-          <!-- Operators with Live Math Labels on Top -->
-          <g transform="translate(260, 150)">
-            <rect x="-56" y="-44" width="112" height="22" rx="6" class="pm-math-pill"/>
-            <text x="0" y="-29" text-anchor="middle" class="pm-math-txt">${inputs.a_in} × ${inputs.b_in} = ${c.prod}</text>
-            <circle r="18" class="pm-op-circle"/>
-            <text x="0" y="6" text-anchor="middle" class="pm-op-sym">×</text>
+          <!-- Operators with Math Badges -->
+          <g transform="translate(286, 178)" class="${stage === 1 ? 'pm-op-glow' : ''}">
+            <rect x="-58" y="-52" width="116" height="24" rx="7" class="pm-math-pill"/>
+            <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${inputs.a_in} × ${inputs.b_in} = ${c.prod}</text>
+            <circle r="22" class="pm-op-circle"/>
+            <text x="0" y="7" text-anchor="middle" class="pm-op-sym">×</text>
           </g>
 
-          <g transform="translate(510, 150)">
-            <rect x="-66" y="-44" width="132" height="22" rx="6" class="pm-math-pill"/>
-            <text x="0" y="-29" text-anchor="middle" class="pm-math-txt">${c.acc_fb} + ${c.prod} = ${c.acc_next}</text>
-            <circle r="18" class="pm-op-circle"/>
-            <text x="0" y="6" text-anchor="middle" class="pm-op-sym">+</text>
+          <g transform="translate(554, 178)" class="${stage === 2 ? 'pm-op-glow' : ''}">
+            <rect x="-68" y="-52" width="136" height="24" rx="7" class="pm-math-pill"/>
+            <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${c.acc_fb} + ${c.prod} = ${c.acc_next}</text>
+            <circle r="22" class="pm-op-circle"/>
+            <text x="0" y="7" text-anchor="middle" class="pm-op-sym">+</text>
           </g>
 
           <!-- MUX 2:1 -->
-          <g transform="translate(414, 242)">
-            <rect x="-48" y="-42" width="96" height="20" rx="6" class="pm-math-pill"/>
-            <text x="0" y="-28" text-anchor="middle" class="pm-math-txt">sel=${inputs.in_first} → ${c.acc_fb}</text>
-            <polygon points="-28,-20 28,-12 28,12 -28,20" class="pm-mux-shape"/>
-            <text x="-18" y="-7" class="pm-mux-pin">0</text>
-            <text x="-18" y="13" class="pm-mux-pin">1</text>
-            <text x="4" y="4" text-anchor="middle" class="pm-mux-lbl">MUX</text>
-            <text x="-42" y="13" text-anchor="end" class="pm-const-zero">0</text>
+          <g transform="translate(436, 304)" class="${stage === 1 ? 'pm-op-glow' : ''}">
+            <rect x="-54" y="-52" width="108" height="22" rx="7" class="pm-math-pill"/>
+            <text x="0" y="-37" text-anchor="middle" class="pm-math-txt">sel=${inputs.in_first} → ${c.acc_fb}</text>
+            <polygon points="-28,-24 28,-14 28,14 -28,24" class="pm-mux-shape"/>
+            <text x="-18" y="-9" class="pm-mux-pin">0</text>
+            <text x="-18" y="15" class="pm-mux-pin">1</text>
+            <text x="4" y="4" text-anchor="middle" class="pm-mux-lbl">MUX 2:1</text>
+            <text x="-44" y="16" text-anchor="end" class="pm-const-zero">0</text>
           </g>
 
           <!-- AND Gate -->
-          <g transform="translate(432, 364)">
-            <rect x="-54" y="-38" width="108" height="20" rx="6" class="pm-math-pill-ctrl"/>
-            <text x="0" y="-24" text-anchor="middle" class="pm-math-txt-ctrl">${inputs.in_valid} &amp; ${inputs.in_last} = ${c.last_fire}</text>
-            <path d="M -22,-15 H 4 A 18,15 0 0,1 4,15 H -22 Z" class="pm-and-shape"/>
-            <text x="-2" y="4" text-anchor="middle" class="pm-and-lbl">AND</text>
+          <g transform="translate(440, 488)" class="${stage === 1 ? 'pm-op-glow' : ''}">
+            <rect x="-56" y="-44" width="112" height="22" rx="7" class="pm-math-pill-ctrl"/>
+            <text x="0" y="-29" text-anchor="middle" class="pm-math-txt-ctrl">${inputs.in_valid} &amp; ${inputs.in_last} = ${c.last_fire}</text>
+            <path d="M -26,-18 H 4 A 22,18 0 0,1 4,18 H -26 Z" class="pm-and-shape"/>
+            <text x="-3" y="5" text-anchor="middle" class="pm-and-lbl">AND</text>
           </g>
 
-          <!-- 4 Glass-Tank DFFs -->
-          ${[
-            { id: 'DFF_A', y: 42, val: disp.a_out, hasEn: true, isCtrl: false },
-            { id: 'DFF_ACC', y: 126, val: disp.acc_out, hasEn: true, isCtrl: false },
-            { id: 'DFF_B', y: 248, val: disp.b_out, hasEn: true, isCtrl: false },
-            { id: 'DFF_VALID', y: 344, val: disp.out_valid, hasEn: false, isCtrl: true }
-          ].map((d) => `
-            <g transform="translate(748, ${d.y})">
-              <text x="39" y="-6" text-anchor="middle" class="pm-dff-title">${d.id}</text>
-              <rect x="0" y="0" width="78" height="58" rx="8" class="pm-dff-tank"/>
-              <rect x="4" y="22" width="70" height="32" rx="5" fill="${d.isCtrl ? 'url(#pmCtrl)' : 'url(#pmWater)'}"/>
-              <text x="39" y="44" text-anchor="middle" class="pm-dff-val">${d.val}</text>
-              <text x="7" y="16" class="pm-dff-pin">D</text>
-              <text x="71" y="16" text-anchor="end" class="pm-dff-pin">Q</text>
-              ${d.hasEn ? `<circle cx="-11" cy="42" r="5.5" fill="${enColor}"/><text x="-11" y="56" text-anchor="middle" fill="${enColor}" class="pm-en-lbl">${enText}</text>` : ''}
-            </g>
-          `).join('')}
+          <!-- 4 Cylindrical Glass-Tank DFFs -->
+          ${dffTank('DFF_A', 804, 40, regs.a_out, false, isWaitD, isLatch && enOpen, isLockedLatch)}
+          ${dffTank('DFF_ACC', 804, 146, regs.acc_out, false, isWaitD, isLatch && enOpen, isLockedLatch)}
+          ${dffTank('DFF_B', 804, 356, regs.b_out, false, isWaitD, isLatch && enOpen, isLockedLatch)}
+          ${dffTank('DFF_VALID', 804, 456, regs.out_valid, true, isWaitD, isLatch, false)}
 
-          <!-- Live Value Labels on Pipes -->
+          <!-- 3 Mechanical Handwheel EN Valves (DFF_VALID has NO EN!) -->
+          ${valveIcon(746, 92, enOpen)}
+          ${valveIcon(746, 198, enOpen)}
+          ${valveIcon(746, 408, enOpen)}
+
+          <!-- Live Value Pills (zero overlap!) -->
           ${[
-            [110, 66, `a_in = ${inputs.a_in}`, false],
-            [108, 150, `b_in = ${inputs.b_in}`, false],
-            [385, 150, `prod = ${c.prod}`, false],
-            [625, 150, `acc_next = ${c.acc_next}`, false],
-            [595, 196, `acc_reg = ${regs.acc_out}`, false],
-            [495, 242, `acc_fb = ${c.acc_fb}`, false],
-            [610, 274, `b_in = ${inputs.b_in}`, false],
-            [200, 352, `in_valid = ${inputs.in_valid}`, true],
-            [200, 376, `in_last = ${inputs.in_last}`, true],
-            [595, 364, `last_fire = ${c.last_fire}`, true],
-            [310, 278, `in_first = ${inputs.in_first}`, true],
-            [890, 66, `a_out = ${disp.a_out}`, false],
-            [890, 150, `acc_out = ${disp.acc_out}`, false],
-            [890, 274, `b_out = ${disp.b_out}`, false],
-            [890, 364, `out_valid = ${disp.out_valid}`, true]
+            [116, 72, `a_in = ${inputs.a_in}`, false],
+            [116, 178, `b_in = ${inputs.b_in}`, false],
+            [420, 178, `prod = ${c.prod}`, false],
+            [670, 178, `acc_next = ${c.acc_next}`, false],
+            [640, 226, `acc_reg = ${regs.acc_out}`, false],
+            [554, 252, `acc_fb = ${c.acc_fb}`, false],
+            [600, 388, `b_in = ${inputs.b_in}`, false],
+            [332, 354, `in_first = ${inputs.in_first}`, true],
+            [190, 472, `in_valid = ${inputs.in_valid}`, true],
+            [190, 504, `in_last = ${inputs.in_last}`, true],
+            [600, 488, `last_fire = ${c.last_fire}`, true],
+            [952, 72, `a_out = ${regs.a_out}`, false],
+            [952, 178, `acc_out = ${regs.acc_out}`, false],
+            [952, 388, `b_out = ${regs.b_out}`, false],
+            [952, 488, `out_valid = ${regs.out_valid}`, true]
           ].map(([x, y, txt, isCtrl]) => `
             <g transform="translate(${x}, ${y})">
               <rect x="-54" y="-11" width="108" height="22" rx="11" class="${isCtrl ? 'pm-tag-ctrl' : 'pm-tag-data'}"/>
@@ -271,58 +426,69 @@
             </g>
           `).join('')}
 
-          <text x="16" y="414" class="pm-clk-lbl">clk</text>
+          <!-- Animated Traveling Droplets -->
+          ${droplets.map((d) => `
+            <g transform="translate(${d.x}, ${d.y})" class="pm-droplet">
+              <circle r="13" fill="${d.ctrl ? '#EA580C' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="var(--font-mono)" font-size="10" font-weight="800">${d.txt}</text>
+            </g>
+          `).join('')}
+
+          <text x="18" y="550" class="pm-clk-lbl">clk</text>
         </svg>
       `;
     }
 
     function renderSystolicSvg() {
       const s = SYSTOLIC_STEPS[sysCycleIdx];
+      const prev = SYSTOLIC_STEPS[Math.max(0, sysCycleIdx - 1)];
+      const disp = (sysStage === 1 || sysStage === 2) ? prev : s;
+      const flowCls = sysStage === 1 ? 'pm-flow-active' : '';
       const tiles = [
-        { id: 'PE00', x: 185, y: 56, d: s.pe.p00, c: 'c00' },
-        { id: 'PE01', x: 525, y: 56, d: s.pe.p01, c: 'c01' },
-        { id: 'PE10', x: 185, y: 226, d: s.pe.p10, c: 'c10' },
-        { id: 'PE11', x: 525, y: 226, d: s.pe.p11, c: 'c11' }
+        { id: 'PE00', x: 195, y: 66, d: disp.pe.p00, c: 'c00' },
+        { id: 'PE01', x: 540, y: 66, d: disp.pe.p01, c: 'c01' },
+        { id: 'PE10', x: 195, y: 246, d: disp.pe.p10, c: 'c10' },
+        { id: 'PE11', x: 540, y: 246, d: disp.pe.p11, c: 'c11' }
       ];
       return `
-        <svg viewBox="0 0 920 398" class="pemac-svg" role="img" aria-label="Mảng Systolic Array 2x2 nhân ma trận tái sử dụng a_out và b_out">
-          <!-- Horizontal A pipes -->
-          <path d="M 35 110 H 185" class="pm-pipe-data"/>
-          <path d="M 375 110 H 525" class="pm-pipe-data"/>
-          <path d="M 35 280 H 185" class="pm-pipe-data"/>
-          <path d="M 375 280 H 525" class="pm-pipe-data"/>
-          <!-- Vertical B pipes -->
-          <path d="M 280 24 V 56" class="pm-pipe-data"/>
-          <path d="M 280 174 V 226" class="pm-pipe-data"/>
-          <path d="M 620 24 V 56" class="pm-pipe-data"/>
-          <path d="M 620 174 V 226" class="pm-pipe-data"/>
+        <svg viewBox="0 0 960 415" class="pemac-svg" role="img" aria-label="Mảng Systolic Array 2x2 nhân ma trận tái sử dụng a_out và b_out">
+          <!-- Horizontal A Glass Pipes -->
+          ${glassPipe('M 35 125 H 195', 'data', flowCls)}
+          ${glassPipe('M 390 125 H 540', 'data', flowCls)}
+          ${glassPipe('M 35 305 H 195', 'data', flowCls)}
+          ${glassPipe('M 390 305 H 540', 'data', flowCls)}
+          <!-- Vertical B Glass Pipes -->
+          ${glassPipe('M 292 24 V 66', 'data', flowCls)}
+          ${glassPipe('M 292 186 V 246', 'data', flowCls)}
+          ${glassPipe('M 637 24 V 66', 'data', flowCls)}
+          ${glassPipe('M 637 186 V 246', 'data', flowCls)}
 
           <!-- Skew FFs -->
-          <rect x="80" y="260" width="66" height="38" rx="6" class="pm-skew-box"/>
-          <text x="113" y="284" text-anchor="middle" class="pm-skew-txt">Skew FF</text>
-          <rect x="572" y="14" width="96" height="24" rx="6" class="pm-skew-box"/>
-          <text x="620" y="30" text-anchor="middle" class="pm-skew-txt">Skew FF (1 clk)</text>
+          <rect x="78" y="286" width="68" height="38" rx="7" class="pm-skew-box"/>
+          <text x="112" y="309" text-anchor="middle" class="pm-skew-txt">Skew FF</text>
+          <rect x="588" y="14" width="98" height="24" rx="7" class="pm-skew-box"/>
+          <text x="637" y="30" text-anchor="middle" class="pm-skew-txt">Skew FF (1 clk)</text>
 
           ${tiles.map((t) => `
             <g transform="translate(${t.x}, ${t.y})">
-              <rect x="0" y="0" width="190" height="118" rx="10" class="pm-sys-tile ${t.d.ov ? 'is-done' : ''}"/>
+              <rect x="0" y="0" width="195" height="120" rx="11" class="pm-sys-tile ${t.d.ov ? 'is-done' : ''} ${sysStage === 3 ? 'is-latch' : ''}"/>
               <text x="12" y="22" class="pm-sys-name">${t.id} (${t.c})</text>
-              <rect x="132" y="8" width="48" height="18" rx="9" fill="${t.d.ov ? '#DCFCE7' : '#F1F5F9'}" stroke="${t.d.ov ? '#16A34A' : '#CBD5E1'}"/>
-              <text x="156" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="${t.d.ov ? '#15803D' : '#64748B'}">${t.d.ov ? 'VALID' : 'RUN'}</text>
-              <text x="95" y="64" text-anchor="middle" class="pm-sys-acc">${t.d.acc}</text>
-              <text x="95" y="84" text-anchor="middle" class="pm-sys-sub">a_out=${t.d.a} · b_out=${t.d.b}</text>
-              <text x="95" y="102" text-anchor="middle" class="pm-sys-sub2">${t.id === 'PE11' ? 'Tái sử dụng 100% từ PE10 &amp; PE01' : 'Chuyền tay 1 clk'}</text>
+              <rect x="135" y="8" width="50" height="18" rx="9" fill="${t.d.ov ? '#DCFCE7' : '#F1F5F9'}" stroke="${t.d.ov ? '#16A34A' : '#CBD5E1'}"/>
+              <text x="160" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="${t.d.ov ? '#15803D' : '#64748B'}">${t.d.ov ? 'VALID' : 'RUN'}</text>
+              <text x="97" y="66" text-anchor="middle" class="pm-sys-acc">${t.d.acc}</text>
+              <text x="97" y="86" text-anchor="middle" class="pm-sys-sub">a_out=${t.d.a} · b_out=${t.d.b}</text>
+              <text x="97" y="104" text-anchor="middle" class="pm-sys-sub2">${t.id === 'PE11' ? 'Tái sử dụng 100% từ PE10 &amp; PE01' : 'Chuyền tay 1 clk'}</text>
             </g>
           `).join('')}
 
           <!-- Live Handoff Pills -->
           ${[
-            [95, 110, `A[0,*]=${s.a00}`],
-            [450, 110, `a_out=${s.pe.p00.a}`],
-            [450, 280, `a_out=${s.pe.p10.a}`],
-            [280, 38, `B[*,0]=${s.b00}`],
-            [280, 200, `b_out=${s.pe.p00.b}`],
-            [620, 200, `b_out=${s.pe.p01.b}`]
+            [95, 125, `A[0,*]=${s.a00}`],
+            [465, 125, `a_out=${disp.pe.p00.a}`],
+            [465, 305, `a_out=${disp.pe.p10.a}`],
+            [292, 42, `B[*,0]=${s.b00}`],
+            [292, 216, `b_out=${disp.pe.p00.b}`],
+            [637, 216, `b_out=${disp.pe.p01.b}`]
           ].map(([x, y, txt]) => `
             <g transform="translate(${x}, ${y})">
               <rect x="-46" y="-11" width="92" height="22" rx="11" class="pm-tag-data"/>
@@ -330,79 +496,143 @@
             </g>
           `).join('')}
 
-          <!-- Output Matrix C = A x B Summary -->
-          <g transform="translate(755, 86)">
-            <rect x="0" y="0" width="145" height="195" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
-            <text x="72" y="24" text-anchor="middle" class="pm-sys-name">C = A × B</text>
-            <text x="72" y="46" text-anchor="middle" class="pm-sys-sub">[[1,2],[3,4]] × [[5,6],[7,8]]</text>
-            <text x="42" y="96" text-anchor="middle" class="pm-mat-cell">${s.pe.p00.acc}</text>
-            <text x="104" y="96" text-anchor="middle" class="pm-mat-cell">${s.pe.p01.acc}</text>
-            <text x="42" y="148" text-anchor="middle" class="pm-mat-cell">${s.pe.p10.acc}</text>
-            <text x="104" y="148" text-anchor="middle" class="pm-mat-cell">${s.pe.p11.acc}</text>
-            <text x="72" y="178" text-anchor="middle" class="pm-sys-sub2">Kỳ vọng: [19,22; 43,50]</text>
+          <!-- Output Matrix C = A x B -->
+          <g transform="translate(775, 108)">
+            <rect x="0" y="0" width="155" height="200" rx="11" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="77" y="25" text-anchor="middle" class="pm-sys-name">C = A × B</text>
+            <text x="77" y="47" text-anchor="middle" class="pm-sys-sub">[[1,2],[3,4]] × [[5,6],[7,8]]</text>
+            <text x="44" y="98" text-anchor="middle" class="pm-mat-cell">${disp.pe.p00.acc}</text>
+            <text x="110" y="98" text-anchor="middle" class="pm-mat-cell">${disp.pe.p01.acc}</text>
+            <text x="44" y="150" text-anchor="middle" class="pm-mat-cell">${disp.pe.p10.acc}</text>
+            <text x="110" y="150" text-anchor="middle" class="pm-mat-cell">${disp.pe.p11.acc}</text>
+            <text x="77" y="182" text-anchor="middle" class="pm-sys-sub2">Kỳ vọng: [19,22; 43,50]</text>
           </g>
         </svg>
       `;
     }
 
-    function renderWaveformStrip() {
+    // Real WaveDrom-style SVG waveform strip!
+    function renderWaveformSvg() {
+      const lw = 86;
       if (activeTab === 'single') {
-        const cols = trace.map((t, idx) => `
-          <button type="button" class="pm-wave-col ${idx === cycleIdx ? 'is-active' : ''}" data-cyc="${idx}">
-            <span class="pm-wc-hdr">C${idx}</span>
-            <span class="pm-wc-bit ${t.in_valid ? 'hi' : 'lo'}">${t.in_valid}</span>
-            <span class="pm-wc-bit ${t.in_last ? 'hi' : 'lo'}">${t.in_last}</span>
-            <span class="pm-wc-val">${t.post.acc_out}</span>
-            <span class="pm-wc-bit ${t.post.out_valid ? 'hi-ok' : 'lo'}">${t.post.out_valid}</span>
-          </button>
+        const n = trace.length;
+        const cw = 82;
+        const w = lw + n * cw;
+        const h = 166;
+        const rowY = [24, 50, 78, 106, 134]; // clk, in_valid, in_last, acc_out, out_valid
+
+        // Build square wave path helper
+        const sqPath = (vals, yBase) => {
+          const hi = yBase + 4, lo = yBase + 18;
+          let d = `M ${lw} ${vals[0] ? hi : lo}`;
+          for (let i = 0; i < n; i++) {
+            const x0 = lw + i * cw, x1 = x0 + cw;
+            const y = vals[i] ? hi : lo;
+            if (i > 0 && (vals[i] ? 1 : 0) !== (vals[i - 1] ? 1 : 0)) d += ` V ${y}`;
+            d += ` H ${x1}`;
+          }
+          return d;
+        };
+
+        // Clock square wave (high first half, low second half of each cycle)
+        let clkPath = `M ${lw} ${rowY[0] + 18}`;
+        for (let i = 0; i < n; i++) {
+          const x0 = lw + i * cw, xm = x0 + cw / 2, x1 = x0 + cw;
+          clkPath += ` V ${rowY[0] + 4} H ${xm} V ${rowY[0] + 18} H ${x1}`;
+        }
+
+        const accBus = trace.map((t, i) => {
+          const x0 = lw + i * cw, x1 = x0 + cw;
+          const y0 = rowY[3] + 2, ym = rowY[3] + 12, y1 = rowY[3] + 22;
+          const val = (i === cycleIdx && stage >= 1 && stage <= 3) ? t.pre.acc_out : t.post.acc_out;
+          return `
+            <polygon points="${x0 + 4},${y0} ${x1 - 4},${y0} ${x1},${ym} ${x1 - 4},${y1} ${x0 + 4},${y1} ${x0},${ym}"
+              fill="${i === cycleIdx ? '#EFF6FF' : '#FFFFFF'}" stroke="#64748B" stroke-width="1.2"/>
+            <text x="${x0 + cw / 2}" y="${rowY[3] + 16}" text-anchor="middle" class="pm-wd-bus-txt">${val}</text>
+          `;
+        }).join('');
+
+        const hitCols = trace.map((_, i) => `
+          <rect x="${lw + i * cw}" y="0" width="${cw}" height="${h}" fill="transparent" class="pm-wd-hit" data-cyc="${i}"/>
+          <text x="${lw + i * cw + cw / 2}" y="16" text-anchor="middle" class="pm-wd-cyc ${i === cycleIdx ? 'is-act' : ''}">C${i}</text>
+          <line x1="${lw + i * cw}" y1="0" x2="${lw + i * cw}" y2="${h}" stroke="#E2E8F0" stroke-width="1"/>
         `).join('');
+
+        const actX = lw + cycleIdx * cw;
         return `
-          <div class="pm-wave-strip">
-            <div class="pm-wave-labels">
-              <span>Cycle</span><span>in_valid</span><span>in_last</span><span>acc_out</span><span>out_valid</span>
-            </div>
-            <div class="pm-wave-cols">${cols}</div>
+          <div class="pm-wd-wrap">
+            <svg viewBox="0 0 ${w} ${h}" class="pm-wd-svg" role="img" aria-label="Đồ thị sóng WaveDrom tương tác chu kỳ C0 đến C10">
+              <rect x="${actX}" y="0" width="${cw}" height="${h}" fill="#FFF7ED"/>
+              <line x1="${actX}" y1="0" x2="${actX + cw}" y2="0" stroke="#EA580C" stroke-width="3"/>
+              ${rowY.map((y) => `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#EDF1F5" stroke-width="1"/>`).join('')}
+              ${hitCols}
+              <text x="12" y="${rowY[0] + 15}" class="pm-wd-lbl">clk</text>
+              <text x="12" y="${rowY[1] + 15}" class="pm-wd-lbl">in_valid</text>
+              <text x="12" y="${rowY[2] + 15}" class="pm-wd-lbl">in_last</text>
+              <text x="12" y="${rowY[3] + 16}" class="pm-wd-lbl">acc_out</text>
+              <text x="12" y="${rowY[4] + 15}" class="pm-wd-lbl">out_valid</text>
+              <path d="${clkPath}" fill="none" stroke="#475569" stroke-width="1.6"/>
+              <path d="${sqPath(trace.map((t) => t.in_valid), rowY[1])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+              <path d="${sqPath(trace.map((t) => t.in_last), rowY[2])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+              ${accBus}
+              <path d="${sqPath(trace.map((t, i) => (i === cycleIdx && stage >= 1 && stage <= 3) ? t.pre.out_valid : t.post.out_valid), rowY[4])}" fill="none" stroke="#16A34A" stroke-width="2"/>
+              <line x1="${actX + cw / 2}" y1="22" x2="${actX + cw / 2}" y2="${h}" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+        `;
+      } else {
+        const n = SYSTOLIC_STEPS.length;
+        const cw = 158;
+        const w = lw + n * cw;
+        const h = 140;
+        const keys = ['p00', 'p01', 'p10', 'p11'];
+        const labels = ['PE00 (c00)', 'PE01 (c01)', 'PE10 (c10)', 'PE11 (c11)'];
+        const rowY = [24, 52, 80, 108];
+        const actX = lw + sysCycleIdx * cw;
+
+        const busRows = keys.map((k, rIdx) => SYSTOLIC_STEPS.map((st, i) => {
+          const x0 = lw + i * cw, x1 = x0 + cw;
+          const y0 = rowY[rIdx] + 3, ym = rowY[rIdx] + 13, y1 = rowY[rIdx] + 23;
+          const ov = st.pe[k].ov;
+          return `
+            <polygon points="${x0 + 5},${y0} ${x1 - 5},${y0} ${x1},${ym} ${x1 - 5},${y1} ${x0 + 5},${y1} ${x0},${ym}"
+              fill="${ov ? '#DCFCE7' : (i === sysCycleIdx ? '#EFF6FF' : '#FFFFFF')}" stroke="${ov ? '#16A34A' : '#64748B'}" stroke-width="1.2"/>
+            <text x="${x0 + cw / 2}" y="${rowY[rIdx] + 17}" text-anchor="middle" class="pm-wd-bus-txt" style="fill:${ov ? '#15803D' : '#1D4ED8'}">${st.pe[k].acc}${ov ? ' ✓' : ''}</text>
+          `;
+        }).join('')).join('');
+
+        return `
+          <div class="pm-wd-wrap">
+            <svg viewBox="0 0 ${w} ${h}" class="pm-wd-svg" role="img" aria-label="Đồ thị sóng Systolic 2x2 từ C0 đến C4">
+              <rect x="${actX}" y="0" width="${cw}" height="${h}" fill="#FFF7ED"/>
+              <line x1="${actX}" y1="0" x2="${actX + cw}" y2="0" stroke="#EA580C" stroke-width="3"/>
+              ${SYSTOLIC_STEPS.map((_, i) => `
+                <rect x="${lw + i * cw}" y="0" width="${cw}" height="${h}" fill="transparent" class="pm-wd-hit" data-syscyc="${i}"/>
+                <text x="${lw + i * cw + cw / 2}" y="16" text-anchor="middle" class="pm-wd-cyc ${i === sysCycleIdx ? 'is-act' : ''}">Cycle ${i}</text>
+                <line x1="${lw + i * cw}" y1="0" x2="${lw + i * cw}" y2="${h}" stroke="#E2E8F0" stroke-width="1"/>
+              `).join('')}
+              ${labels.map((lb, rIdx) => `<text x="10" y="${rowY[rIdx] + 17}" class="pm-wd-lbl">${lb}</text>`).join('')}
+              ${busRows}
+            </svg>
           </div>
         `;
       }
-      const cols = SYSTOLIC_STEPS.map((st, idx) => `
-        <button type="button" class="pm-wave-col ${idx === sysCycleIdx ? 'is-active' : ''}" data-scyc="${idx}">
-          <span class="pm-wc-hdr">C${idx}</span>
-          <span class="pm-wc-val">${st.pe.p00.acc}</span>
-          <span class="pm-wc-val">${st.pe.p01.acc}</span>
-          <span class="pm-wc-val">${st.pe.p10.acc}</span>
-          <span class="pm-wc-val">${st.pe.p11.acc}</span>
-        </button>
-      `).join('');
-      return `
-        <div class="pm-wave-strip">
-          <div class="pm-wave-labels">
-            <span>Cycle</span><span>PE00 (c00)</span><span>PE01 (c01)</span><span>PE10 (c10)</span><span>PE11 (c11)</span>
-          </div>
-          <div class="pm-wave-cols">${cols}</div>
-        </div>
-      `;
     }
 
     function render() {
-      const badgeTxt = activeTab === 'single'
+      const statusText = activeTab === 'single'
         ? `Cycle ${cycleIdx} / 10 · 50 MHz`
         : `Cycle ${sysCycleIdx} / 4 · Systolic 2×2`;
-      const descTxt = activeTab === 'single'
-        ? WAVE_SCENARIO[cycleIdx].label
-        : SYSTOLIC_STEPS[sysCycleIdx].label;
 
       root.innerHTML = `
         <div class="pemac-shell">
           <div class="pemac-header">
-            <div class="pemac-brand">
-              <span class="pemac-brand-title">pe_mac · Interactive Water-Pipe RTL Visualizer</span>
-            </div>
+            <div class="pemac-brand-title">pe_mac · Interactive Water-Pipe RTL Visualizer</div>
             <div class="pemac-tabs" role="tablist">
               <button type="button" class="pemac-tab ${activeTab === 'single' ? 'active' : ''}" data-tab="single">1. Bên trong 1 PE (4-DFF)</button>
               <button type="button" class="pemac-tab ${activeTab === 'systolic' ? 'active' : ''}" data-tab="systolic">2. Mảng Systolic 2×2</button>
             </div>
-            <div class="pemac-status-pill">${badgeTxt}</div>
+            <div class="pemac-status-pill">${statusText}</div>
           </div>
 
           <div class="pemac-toolbar">
@@ -410,79 +640,98 @@
               <button type="button" class="pemac-btn" id="pm-play-btn">${isPlaying ? '⏸ Pause' : '▶ Play'}</button>
               <button type="button" class="pemac-btn pemac-btn-primary" id="pm-step-btn">▶ Step +1 clk</button>
               <button type="button" class="pemac-btn" id="pm-reset-btn">↺ Reset</button>
-              <label class="pemac-speed-wrap">
-                <input type="range" id="pm-speed" min="0.5" max="2" step="0.5" value="${speed}"/>
-                <span>${speed}×</span>
-              </label>
+              <div class="pemac-speed-pills" role="group" aria-label="Tốc độ mô phỏng">
+                ${[0.5, 1, 2].map((sp) => `<button type="button" class="pemac-sp-btn ${speed === sp ? 'active' : ''}" data-sp="${sp}">${sp}x</button>`).join('')}
+              </div>
             </div>
             ${activeTab === 'single' ? `
               <div class="pemac-inputs-bar">
                 <button type="button" class="pemac-bit-btn ${inputs.in_valid ? 'on' : ''}" data-bit="in_valid">in_valid=${inputs.in_valid}</button>
                 <button type="button" class="pemac-bit-btn ${inputs.in_first ? 'on' : ''}" data-bit="in_first">in_first=${inputs.in_first}</button>
                 <button type="button" class="pemac-bit-btn ${inputs.in_last ? 'on' : ''}" data-bit="in_last">in_last=${inputs.in_last}</button>
-                <label class="pemac-num-wrap">a_in=<input type="number" id="pm-a-in" min="-128" max="127" value="${inputs.a_in}"/></label>
-                <label class="pemac-num-wrap">b_in=<input type="number" id="pm-b-in" min="-128" max="127" value="${inputs.b_in}"/></label>
+                <label class="pemac-num-wrap">a_in=<input type="number" id="pm-a-in" min="-128" max="127" value="${inputs.a_in}"></label>
+                <label class="pemac-num-wrap">b_in=<input type="number" id="pm-b-in" min="-128" max="127" value="${inputs.b_in}"></label>
               </div>
-            ` : `<div class="pemac-step-note">${descTxt}</div>`}
+            ` : ''}
+          </div>
+
+          <div class="pemac-stage-banner">
+            <span class="pemac-stage-dot ${stage > 0 || sysStage > 0 ? 'is-live' : ''}"></span>
+            <span>${stageBannerText()}</span>
           </div>
 
           <div class="pemac-stage">
             ${activeTab === 'single' ? renderSingleSvg() : renderSystolicSvg()}
           </div>
 
-          ${renderWaveformStrip()}
+          ${renderWaveformSvg()}
         </div>
       `;
 
       // Bind events
-      root.querySelectorAll('.pemac-tab').forEach((b) => {
-        b.onclick = () => {
-          activeTab = b.dataset.tab;
-          if (isPlaying) togglePlay();
+      root.querySelectorAll('.pemac-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPlay();
+          stage = 0;
+          sysStage = 0;
+          activeTab = btn.dataset.tab;
           render();
-        };
+        });
       });
-      root.querySelector('#pm-play-btn').onclick = togglePlay;
-      root.querySelector('#pm-step-btn').onclick = stepForward;
-      root.querySelector('#pm-reset-btn').onclick = () => {
-        if (isPlaying) togglePlay();
-        if (activeTab === 'single') syncFromScenario(0);
-        else sysCycleIdx = 0;
-        phase = 2;
-        render();
-      };
-      root.querySelector('#pm-speed').oninput = (e) => {
-        speed = parseFloat(e.target.value || '1');
-        render();
-      };
-      root.querySelectorAll('.pemac-bit-btn').forEach((b) => {
-        b.onclick = () => {
-          const k = b.dataset.bit;
-          inputs[k] = inputs[k] ? 0 : 1;
-          phase = 1;
-          render();
-        };
-      });
-      const aEl = root.querySelector('#pm-a-in');
-      const bEl = root.querySelector('#pm-b-in');
-      if (aEl) aEl.onchange = () => { inputs.a_in = Math.max(-128, Math.min(127, parseInt(aEl.value || '0', 10))); phase = 1; render(); };
-      if (bEl) bEl.onchange = () => { inputs.b_in = Math.max(-128, Math.min(127, parseInt(bEl.value || '0', 10))); phase = 1; render(); };
 
-      root.querySelectorAll('.pm-wave-col[data-cyc]').forEach((col) => {
-        col.onclick = () => {
-          if (isPlaying) togglePlay();
-          syncFromScenario(parseInt(col.dataset.cyc, 10));
-          phase = 2;
-          render();
-        };
+      root.querySelector('#pm-play-btn').addEventListener('click', togglePlay);
+      root.querySelector('#pm-step-btn').addEventListener('click', () => {
+        stopPlay();
+        if (activeTab === 'single') startSingleStepAnimation(false);
+        else startSysStepAnimation();
       });
-      root.querySelectorAll('.pm-wave-col[data-scyc]').forEach((col) => {
-        col.onclick = () => {
-          if (isPlaying) togglePlay();
-          sysCycleIdx = parseInt(col.dataset.scyc, 10);
-          phase = 2;
+      root.querySelector('#pm-reset-btn').addEventListener('click', () => {
+        if (activeTab === 'single') jumpToCycle(0);
+        else jumpToSysCycle(0);
+      });
+
+      root.querySelectorAll('.pemac-sp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          speed = parseFloat(btn.dataset.sp);
           render();
-        };
+        });
+      });
+
+      root.querySelectorAll('.pemac-bit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPlay();
+          const k = btn.dataset.bit;
+          inputs[k] = inputs[k] ? 0 : 1;
+          inputs.rst_n = 1;
+          inputs.label = 'Chế độ tự chỉnh tay';
+          startSingleStepAnimation(true);
+        });
+      });
+
+      const aInput = root.querySelector('#pm-a-in');
+      const bInput = root.querySelector('#pm-b-in');
+      if (aInput) {
+        aInput.addEventListener('change', () => {
+          stopPlay();
+          inputs.a_in = Math.max(-128, Math.min(127, parseInt(aInput.value || '0', 10)));
+          inputs.rst_n = 1;
+          startSingleStepAnimation(true);
+        });
+      }
+      if (bInput) {
+        bInput.addEventListener('change', () => {
+          stopPlay();
+          inputs.b_in = Math.max(-128, Math.min(127, parseInt(bInput.value || '0', 10)));
+          inputs.rst_n = 1;
+          startSingleStepAnimation(true);
+        });
+      }
+
+      root.querySelectorAll('.pm-wd-hit[data-cyc]').forEach((el) => {
+        el.addEventListener('click', () => jumpToCycle(parseInt(el.dataset.cyc, 10)));
+      });
+      root.querySelectorAll('.pm-wd-hit[data-syscyc]').forEach((el) => {
+        el.addEventListener('click', () => jumpToSysCycle(parseInt(el.dataset.syscyc, 10)));
       });
     }
 

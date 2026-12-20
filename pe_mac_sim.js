@@ -119,8 +119,8 @@
     let sysStage = 0; // 0 = settled, 1..3 = sequential handoff stages
 
     let inputs = { ...WAVE_SCENARIO[cycleIdx] };
-    // Displayed latched register state (updates only at Stage 4!)
-    let regs = { ...trace[cycleIdx].post };
+    // Displayed latched register state DURING cycleIdx = trace[cycleIdx].pre (Latency = 1 clk!)
+    let regs = { ...trace[cycleIdx].pre };
     // Target post state for current step animation
     let pendingTarget = null;
 
@@ -207,7 +207,7 @@
       stopPlay();
       cycleIdx = Math.max(0, Math.min(WAVE_SCENARIO.length - 1, idx));
       inputs = { ...WAVE_SCENARIO[cycleIdx] };
-      regs = { ...trace[cycleIdx].post };
+      regs = { ...trace[cycleIdx].pre };
       stage = 0;
       pendingTarget = null;
       render();
@@ -234,24 +234,13 @@
     function startSingleStepAnimation(fromUserEdit) {
       clearTimers();
       if (!fromUserEdit) {
-        const nextIdx = (cycleIdx + 1) % WAVE_SCENARIO.length;
-        if (nextIdx === 0) {
-          cycleIdx = 0;
-          inputs = { ...WAVE_SCENARIO[0] };
-          regs = { acc_out: 0, out_valid: 0, a_out: 0, b_out: 0 };
-          stage = 4;
-          render();
-          stageTimer = setTimeout(() => {
-            stage = 0;
-            render();
-            if (isPlaying) startSingleStepAnimation(false);
-          }, stageDurationMs());
+        if (cycleIdx >= WAVE_SCENARIO.length - 1) {
+          jumpToCycle(0);
+          if (isPlaying) startSingleStepAnimation(false);
           return;
         }
-        cycleIdx = nextIdx;
-        inputs = { ...WAVE_SCENARIO[cycleIdx] };
-        // Keep regs as OLD values from previous cycle during stages 1..3!
       }
+      // Stages 1..3 animate the combinational logic of the CURRENT cycleIdx while DFFs hold regs (pre)
       pendingTarget = computeNextRegs(inputs, regs);
       stage = 1;
       render();
@@ -264,9 +253,13 @@
           stage = 3;
           render();
           stageTimer = setTimeout(() => {
-            // Stage 4: posedge clk latches new values into 4 DFFs!
+            // Stage 4: posedge clk latches new values into 4 DFFs & advances cursor to cycleIdx + 1!
             regs = { ...pendingTarget };
             pendingTarget = null;
+            if (!fromUserEdit && cycleIdx < WAVE_SCENARIO.length - 1) {
+              cycleIdx += 1;
+              inputs = { ...WAVE_SCENARIO[cycleIdx] };
+            }
             stage = 4;
             render();
             stageTimer = setTimeout(() => {
@@ -579,19 +572,20 @@
       `;
     }
 
-    // Real WaveDrom-style SVG waveform strip!
+    // Real WaveDrom-style SVG waveform strip (11 signals, true 1-clk pipeline latency!)
     function renderWaveformSvg() {
-      const lw = 86;
+      const lw = 104;
       if (activeTab === 'single') {
         const n = trace.length;
-        const cw = 82;
+        const cw = 80;
         const w = lw + n * cw;
-        const h = 166;
-        const rowY = [24, 50, 78, 106, 134]; // clk, in_valid, in_last, acc_out, out_valid
+        const rh = 26;
+        const topY = 22;
+        const rowY = Array.from({ length: 11 }, (_, k) => topY + k * rh);
+        const h = topY + 11 * rh + 6;
 
-        // Build square wave path helper
         const sqPath = (vals, yBase) => {
-          const hi = yBase + 4, lo = yBase + 18;
+          const hi = yBase + 4, lo = yBase + 20;
           let d = `M ${lw} ${vals[0] ? hi : lo}`;
           for (let i = 0; i < n; i++) {
             const x0 = lw + i * cw, x1 = x0 + cw;
@@ -602,49 +596,69 @@
           return d;
         };
 
-        // Clock square wave (high first half, low second half of each cycle)
-        let clkPath = `M ${lw} ${rowY[0] + 18}`;
+        let clkPath = `M ${lw} ${rowY[0] + 20}`;
         for (let i = 0; i < n; i++) {
           const x0 = lw + i * cw, xm = x0 + cw / 2, x1 = x0 + cw;
-          clkPath += ` V ${rowY[0] + 4} H ${xm} V ${rowY[0] + 18} H ${x1}`;
+          clkPath += ` V ${rowY[0] + 4} H ${xm} V ${rowY[0] + 20} H ${x1}`;
         }
 
-        const accBus = trace.map((t, i) => {
+        const busRow = (yBase, getter, isOutValidHighlight = false) => trace.map((t, i) => {
           const x0 = lw + i * cw, x1 = x0 + cw;
-          const y0 = rowY[3] + 2, ym = rowY[3] + 12, y1 = rowY[3] + 22;
-          const val = (i === cycleIdx && stage >= 1 && stage <= 3) ? t.pre.acc_out : t.post.acc_out;
+          const y0 = yBase + 2, ym = yBase + 13, y1 = yBase + 24;
+          const val = getter(t, i);
+          const isX = val === 'x';
+          const isHiOk = isOutValidHighlight && t.pre.out_valid === 1;
+          const fill = isHiOk ? '#DCFCE7' : (isX ? '#F1F5F9' : (i === cycleIdx ? '#EFF6FF' : '#FFFFFF'));
+          const stroke = isHiOk ? '#16A34A' : '#64748B';
+          const txtCol = isHiOk ? '#15803D' : (isX ? '#94A3B8' : '#1D4ED8');
           return `
             <polygon points="${x0 + 4},${y0} ${x1 - 4},${y0} ${x1},${ym} ${x1 - 4},${y1} ${x0 + 4},${y1} ${x0},${ym}"
-              fill="${i === cycleIdx ? '#EFF6FF' : '#FFFFFF'}" stroke="#64748B" stroke-width="1.2"/>
-            <text x="${x0 + cw / 2}" y="${rowY[3] + 16}" text-anchor="middle" class="pm-wd-bus-txt">${val}</text>
+              fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
+            <text x="${x0 + cw / 2}" y="${yBase + 17}" text-anchor="middle" class="pm-wd-bus-txt" style="fill:${txtCol}">${val}</text>
           `;
         }).join('');
 
         const hitCols = trace.map((_, i) => `
           <rect x="${lw + i * cw}" y="0" width="${cw}" height="${h}" fill="transparent" class="pm-wd-hit" data-cyc="${i}"/>
-          <text x="${lw + i * cw + cw / 2}" y="16" text-anchor="middle" class="pm-wd-cyc ${i === cycleIdx ? 'is-act' : ''}">C${i}</text>
+          <text x="${lw + i * cw + cw / 2}" y="15" text-anchor="middle" class="pm-wd-cyc ${i === cycleIdx ? 'is-act' : ''}">C${i}</text>
           <line x1="${lw + i * cw}" y1="0" x2="${lw + i * cw}" y2="${h}" stroke="#E2E8F0" stroke-width="1"/>
         `).join('');
+
+        const rowDefs = [
+          { lbl: 'clk', cls: '' },
+          { lbl: 'rst_n', cls: 'is-ctrl' },
+          { lbl: 'in_valid', cls: 'is-ctrl' },
+          { lbl: 'in_first', cls: 'is-ctrl' },
+          { lbl: 'in_last', cls: 'is-ctrl' },
+          { lbl: 'a_in[7:0]', cls: 'is-data' },
+          { lbl: 'b_in[7:0]', cls: 'is-data' },
+          { lbl: 'acc_out[31:0]', cls: 'is-data' },
+          { lbl: 'out_valid', cls: 'is-ok' },
+          { lbl: 'a_out[7:0]', cls: 'is-data' },
+          { lbl: 'b_out[7:0]', cls: 'is-data' }
+        ];
 
         const actX = lw + cycleIdx * cw;
         return `
           <div class="pm-wd-wrap">
-            <svg viewBox="0 0 ${w} ${h}" class="pm-wd-svg" role="img" aria-label="Đồ thị sóng WaveDrom tương tác chu kỳ C0 đến C10">
+            <svg viewBox="0 0 ${w} ${h}" class="pm-wd-svg" role="img" aria-label="Đồ thị sóng WaveDrom 11 tín hiệu từ C0 đến C10">
               <rect x="${actX}" y="0" width="${cw}" height="${h}" fill="#FFF7ED"/>
               <line x1="${actX}" y1="0" x2="${actX + cw}" y2="0" stroke="#EA580C" stroke-width="3"/>
               ${rowY.map((y) => `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#EDF1F5" stroke-width="1"/>`).join('')}
               ${hitCols}
-              <text x="12" y="${rowY[0] + 15}" class="pm-wd-lbl">clk</text>
-              <text x="12" y="${rowY[1] + 15}" class="pm-wd-lbl">in_valid</text>
-              <text x="12" y="${rowY[2] + 15}" class="pm-wd-lbl">in_last</text>
-              <text x="12" y="${rowY[3] + 16}" class="pm-wd-lbl">acc_out</text>
-              <text x="12" y="${rowY[4] + 15}" class="pm-wd-lbl">out_valid</text>
+              ${rowDefs.map((r, idx) => `<text x="10" y="${rowY[idx] + 17}" class="pm-wd-lbl ${r.cls}">${r.lbl}</text>`).join('')}
               <path d="${clkPath}" fill="none" stroke="#475569" stroke-width="1.6"/>
-              <path d="${sqPath(trace.map((t) => t.in_valid), rowY[1])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
-              <path d="${sqPath(trace.map((t) => t.in_last), rowY[2])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
-              ${accBus}
-              <path d="${sqPath(trace.map((t, i) => (i === cycleIdx && stage >= 1 && stage <= 3) ? t.pre.out_valid : t.post.out_valid), rowY[4])}" fill="none" stroke="#16A34A" stroke-width="2"/>
-              <line x1="${actX + cw / 2}" y1="22" x2="${actX + cw / 2}" y2="${h}" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <path d="${sqPath(trace.map((t) => t.rst_n), rowY[1])}" fill="none" stroke="#64748B" stroke-width="1.7"/>
+              <path d="${sqPath(trace.map((t) => t.in_valid), rowY[2])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+              <path d="${sqPath(trace.map((t) => t.in_first), rowY[3])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+              <path d="${sqPath(trace.map((t) => t.in_last), rowY[4])}" fill="none" stroke="#EA580C" stroke-width="1.8"/>
+              ${busRow(rowY[5], (t) => (t.in_valid ? t.a_in : 'x'))}
+              ${busRow(rowY[6], (t) => (t.in_valid ? t.b_in : 'x'))}
+              ${busRow(rowY[7], (t) => t.pre.acc_out, true)}
+              <path d="${sqPath(trace.map((t) => t.pre.out_valid), rowY[8])}" fill="none" stroke="#16A34A" stroke-width="2"/>
+              ${busRow(rowY[9], (t) => t.pre.a_out)}
+              ${busRow(rowY[10], (t) => t.pre.b_out)}
+              <line x1="${actX + cw / 2}" y1="20" x2="${actX + cw / 2}" y2="${h}" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="3 2"/>
             </svg>
           </div>
         `;

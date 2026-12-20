@@ -4598,6 +4598,9 @@ mjx-container[display="true"] {
   font-weight: 700;
   fill: #334155;
 }
+.pm-wd-lbl.is-data { fill: #1D4ED8; }
+.pm-wd-lbl.is-ctrl { fill: #C2410C; }
+.pm-wd-lbl.is-ok { fill: #15803D; }
 
 .pm-wd-cyc {
   font-family: var(--font-mono);

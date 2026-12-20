@@ -869,5 +869,147 @@
     render();
   }
 
-  window.PeMacWaterSim = { mount };
+  const WAVEDROM_SOURCES = {
+    single: {
+      title: 'pe_mac_timing.wavedrom.json (1 PE V3 4-DFF · Latency = 1 clk)',
+      json: {
+        signal: [
+          ['CLK/RST', { name: 'clk', wave: 'p..........' }, { name: 'rst_n', wave: '01.........' }],
+          {},
+          [
+            'INPUT',
+            { name: 'in_valid', wave: '0.1.01...0.' },
+            { name: 'in_first', wave: '0.10...10..' },
+            { name: 'in_last', wave: '0.....10...' },
+            { name: 'a_in[7:0]', wave: 'x.==x====x.', data: ['2', '-3', '4', '5', '1', '-2'] },
+            { name: 'b_in[7:0]', wave: 'x.==x====x.', data: ['3', '2', '-1', '2', '7', '3'] }
+          ],
+          {},
+          [
+            'OUTPUT (DFF_ACC / VALID / SYSTOLIC)',
+            { name: 'acc_out[31:0]', wave: '=..==.=34=.', data: ['0', '6', '0', '-4', '6', '7', '1'] },
+            { name: 'out_valid', wave: '0......10..' },
+            { name: 'a_out[7:0]', wave: '=..==.====.', data: ['0', '2', '-3', '4', '5', '1', '-2'] },
+            { name: 'b_out[7:0]', wave: '=..==.====.', data: ['0', '3', '2', '-1', '2', '7', '3'] }
+          ]
+        ],
+        head: { text: 'pe_mac V3 (PPA-Optimized 4-DFF, 1-Stage Pipeline, Latency = 1 clk)' },
+        foot: { tock: 0 },
+        config: { hscale: 2 }
+      }
+    },
+    systolic: {
+      title: 'systolic_2x2_reuse.wavedrom.json (Mảng Systolic 2×2 · Tái sử dụng a_out/b_out)',
+      json: {
+        signal: [
+          { name: 'clk', wave: 'p....' },
+          {},
+          [
+            'BRAM -> Mép Mảng (Skew 1 clk)',
+            { name: 'A[0,*] -> PE00.a_in', wave: '==x..', data: ['1', '2'] },
+            { name: 'B[*,0] -> PE00.b_in', wave: '==x..', data: ['5', '7'] },
+            { name: 'A[1,*] -> PE10.a_in', wave: 'x==x.', data: ['3', '4'] },
+            { name: 'B[*,1] -> PE01.b_in', wave: 'x==x.', data: ['6', '8'] }
+          ],
+          {},
+          [
+            'Tái sử dụng nội mảng (a_out / b_out)',
+            { name: 'PE00.a_out -> PE01.a_in', wave: '=44..', data: ['0', '1', '2'] },
+            { name: 'PE00.b_out -> PE10.b_in', wave: '=55..', data: ['0', '5', '7'] },
+            { name: 'PE10.a_out -> PE11.a_in', wave: '=.44.', data: ['0', '3', '4'] },
+            { name: 'PE01.b_out -> PE11.b_in', wave: '=.55.', data: ['0', '6', '8'] }
+          ],
+          {},
+          [
+            'Kết quả tích lũy C = A x B',
+            { name: 'PE00.acc (c00)', wave: '==3..', data: ['0', '5', '19'] },
+            { name: 'PE01.acc (c01)', wave: '=.=3.', data: ['0', '6', '22'] },
+            { name: 'PE10.acc (c10)', wave: '=.=3.', data: ['0', '15', '43'] },
+            { name: 'PE11.acc (c11)', wave: '=..=3', data: ['0', '18', '50'] }
+          ]
+        ],
+        head: { text: 'Systolic Array 2x2: A=[[1,2],[3,4]] x B=[[5,6],[7,8]] -> Tái sử dụng a_out & b_out' },
+        foot: { tock: 0 },
+        config: { hscale: 2 }
+      }
+    }
+  };
+
+  function mountWaveDrom(root) {
+    if (!root || root.dataset.wdInit === 'true') return;
+    root.dataset.wdInit = 'true';
+    let activeKey = 'single';
+
+    function renderWdv() {
+      const entry = WAVEDROM_SOURCES[activeKey];
+      const jsonStr = JSON.stringify(entry.json, null, 2);
+      root.innerHTML = `
+        <div class="pemac-wdv-card">
+          <div class="pemac-wdv-hdr">
+            <div class="pemac-wdv-title">Giản đồ Timing WaveDrom Gốc (1 PE &amp; Mảng Systolic 2×2)</div>
+            <div class="pemac-tabs" role="tablist">
+              <button type="button" class="pemac-tab ${activeKey === 'single' ? 'active' : ''}" data-wdk="single">1. 1 PE (4-DFF)</button>
+              <button type="button" class="pemac-tab ${activeKey === 'systolic' ? 'active' : ''}" data-wdk="systolic">2. Mảng Systolic 2×2</button>
+            </div>
+          </div>
+          <div class="pemac-wdv-bar">
+            <span class="pemac-wdv-file">${entry.title}</span>
+            <div class="pemac-wdv-actions">
+              <button type="button" class="pemac-btn" id="pm-wdv-zoom">🔍 Phóng to Lightbox</button>
+              <button type="button" class="pemac-btn pemac-btn-primary" id="pm-wdv-copy">📋 Copy JSON</button>
+              <a class="pemac-btn pemac-wdv-link" href="https://wavedrom.com/editor.html" target="_blank" rel="noopener noreferrer">Mở WaveDrom Editor ↗</a>
+            </div>
+          </div>
+          <div class="pemac-wdv-stage" title="Nhấp để phóng to Lightbox">
+            <div id="pm_wd_render_0"></div>
+          </div>
+          <details class="pemac-wdv-details">
+            <summary>Xem / đối chiếu mã nguồn JSON gốc (${activeKey === 'single' ? 'pe_mac_timing.wavedrom.json' : 'systolic_2x2_reuse.wavedrom.json'})</summary>
+            <pre class="pemac-wdv-pre"><code>${jsonStr.replace(/</g, '&lt;')}</code></pre>
+          </details>
+        </div>
+      `;
+
+      // Render crisp SVG via local WaveDrom library
+      if (window.WaveDrom && typeof window.WaveDrom.RenderWaveForm === 'function') {
+        try {
+          window.WaveDrom.RenderWaveForm(0, JSON.parse(jsonStr), 'pm_wd_render_');
+        } catch (err) {
+          console.error('WaveDrom render error:', err);
+        }
+      }
+
+      root.querySelectorAll('.pemac-tab[data-wdk]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeKey = btn.dataset.wdk;
+          renderWdv();
+        });
+      });
+
+      const stageEl = root.querySelector('.pemac-wdv-stage');
+      const openZoom = () => {
+        const svg = stageEl && stageEl.querySelector('svg');
+        if (svg && window.WebReport && typeof window.WebReport.openSvgLightbox === 'function') {
+          window.WebReport.openSvgLightbox(svg);
+        }
+      };
+      if (stageEl) stageEl.addEventListener('click', openZoom);
+      const zoomBtn = root.querySelector('#pm-wdv-zoom');
+      if (zoomBtn) zoomBtn.addEventListener('click', openZoom);
+
+      const copyBtn = root.querySelector('#pm-wdv-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(jsonStr).then(() => {
+            copyBtn.textContent = '✓ Đã copy JSON';
+            setTimeout(() => { copyBtn.textContent = '📋 Copy JSON'; }, 1800);
+          }).catch(() => {});
+        });
+      }
+    }
+
+    renderWdv();
+  }
+
+  window.PeMacWaterSim = { mount, mountWaveDrom };
 })();

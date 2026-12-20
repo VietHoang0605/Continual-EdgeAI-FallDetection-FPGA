@@ -63,6 +63,8 @@ D:\NCKH\FPGA\pe_mac\
 
 ## 3. Giản đồ Timing WaveDrom & Sơ đồ Khối Tái sử dụng 2×2
 
+<div id="pe-mac-wavedrom-viewer"></div>
+
 1. **WaveDrom cho 1 khối `pe_mac` (`docs/pe_mac_timing.wavedrom.json` — Bản V3 4-DFF):**
    - Mở trực tiếp trên `https://wavedrom.com/editor.html`.
    - Đã kiểm định từng sườn lên `Cycle 0..10` (`0` lỗi lệch chu kỳ):

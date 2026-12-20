@@ -1062,6 +1062,13 @@ const WebReport = (function () {
         if (window.PeMacWaterSim && window.PeMacWaterSim.mount) window.PeMacWaterSim.mount(peMacSimEl);
       });
     }
+
+    const peMacWdEl = detailEl.querySelector('#pe-mac-wavedrom-viewer');
+    if (peMacWdEl && isElementVisibleInStream(peMacWdEl) && !peMacWdEl.dataset.wdInit) {
+      requestAnimationFrame(() => {
+        if (window.PeMacWaterSim && window.PeMacWaterSim.mountWaveDrom) window.PeMacWaterSim.mountWaveDrom(peMacWdEl);
+      });
+    }
   }
 
   function setTopicExpanded(topicEl, expand) {
@@ -3487,6 +3494,7 @@ const WebReport = (function () {
     copyHudSourceText: () => PaperReader.copyHudSourceText(),
     copyHudTranslation: () => PaperReader.copyHudTranslation(),
     getPaperReader: () => PaperReader,
+    openSvgLightbox: (svgEl) => openSvgLightbox(svgEl),
   };
   window.PaperReader = PaperReader;
 })();

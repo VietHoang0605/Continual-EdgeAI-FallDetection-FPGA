@@ -4429,6 +4429,9 @@ mjx-container[display="true"] {
   stroke-dasharray: 14 7;
   animation: pmFlow 0.75s linear infinite;
 }
+.pm-glass-inner-data.pm-flow-hold {
+  stroke: #60A5FA;
+}
 
 .pm-glass-outer-ctrl {
   fill: none;

@@ -345,6 +345,8 @@
       const s2Act = stage === 2 ? 'pm-flow-active' : '';
       const s3Act = stage === 3 ? 'pm-flow-active' : '';
       const s4Clk = stage === 4 ? 'pm-clk-active' : '';
+      const holdBypass = stage === 2 || stage === 3;
+      const bypassCls = stage === 1 ? 'pm-flow-active' : (holdBypass ? 'pm-flow-hold' : '');
 
       // Droplet positions per stage
       const droplets = [];
@@ -385,10 +387,10 @@
           </defs>
 
           <!-- Data Glass Pipes (#3B82F6) -->
-          ${glassPipe('M 46 72 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${inputs.a_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 46 72 H 804', 'data', bypassCls, `data-anim-stage="1" data-anim-val="${inputs.a_in}" data-anim-ctrl="0"`)}
           ${glassPipe('M 205 72 V 160 H 264', 'data', s1Act, `data-anim-stage="1" data-anim-val="${inputs.a_in}" data-anim-ctrl="0"`)}
           ${glassPipe('M 46 178 H 264', 'data', s1Act, `data-anim-stage="1" data-anim-val="${inputs.b_in}" data-anim-ctrl="0"`)}
-          ${glassPipe('M 156 178 V 388 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${inputs.b_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 156 178 V 388 H 804', 'data', bypassCls, `data-anim-stage="1" data-anim-val="${inputs.b_in}" data-anim-ctrl="0"`)}
           ${glassPipe('M 308 178 H 532', 'data', s2Act, `data-anim-stage="2" data-anim-val="${c.prod}" data-anim-ctrl="0"`)}
           ${glassPipe('M 576 178 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${c.acc_next}" data-anim-ctrl="0"`)}
           <!-- Feedback acc_out -> MUX(0) -> Adder -->
@@ -485,6 +487,17 @@
             </g>
           `).join('')}
 
+          <!-- Static Parked Droplets at DFF_A / DFF_B during Stages 2 & 3 -->
+          ${holdBypass ? `
+            <g class="pm-droplet" transform="translate(792, 72)">
+              <circle r="13" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="var(--font-mono)" font-size="10" font-weight="800">${inputs.a_in}</text>
+            </g>
+            <g class="pm-droplet" transform="translate(792, 388)">
+              <circle r="13" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="var(--font-mono)" font-size="10" font-weight="800">${inputs.b_in}</text>
+            </g>
+          ` : ''}
           <!-- Animated Traveling Droplets (driven by requestAnimationFrame) -->
           <g id="pm-raf-droplets"></g>
 

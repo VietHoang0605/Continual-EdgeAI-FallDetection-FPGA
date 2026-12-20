@@ -13,6 +13,7 @@ docs_dir_w3_web = r"D:\NCKH\Web_Report\docs_w3"
 docs_dir_w4_web = r"D:\NCKH\Web_Report\docs_w4"
 docs_dir_w4_dsp = r"D:\NCKH\docs\tuan_5\03_conv_bnn_notes"
 docs_dir_w5_web = r"D:\NCKH\Web_Report\docs_w5"
+docs_dir_w6_web = r"D:\NCKH\Web_Report\docs_w6"
 master_timeline_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\output_master\master_timeline.json"
 t53_manifest_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\package_master_tuan5_convolution_report\subtitles\master_tuan5_manifest.json"
 web_dir = r"D:\NCKH\Web_Report"
@@ -60,6 +61,10 @@ files_order_w4 = [
 files_order_w5 = [
     ("01_t5_1_ban_chat_phan_cung_de10_nano.md", docs_dir_w5_web),
     ("02_t5_3_tich_chap_cnn_trong_so_va_kien_truc_fpga.md", docs_dir_w5_web)
+]
+
+files_order_w6 = [
+    ("01_pe_mac_rtl_systolic_visualizer.md", docs_dir_w6_web)
 ]
 
 md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
@@ -847,6 +852,16 @@ if os.path.exists(t53_manifest_json):
         week5_t53_timeline = t5_data.get("segments", [])
 print(f"Loaded Week 5 T5.3 video timeline: {len(week5_t53_timeline)} segments.")
 
+print("Processing Week 6 topics...")
+week6_topics = []
+for fname, base_dir in files_order_w6:
+    fpath = os.path.join(base_dir, fname)
+    if os.path.exists(fpath):
+        week6_topics.append(process_file(fpath, fname, week_num=6))
+    else:
+        print(f"WARNING: Missing Week 6 file: {fpath}")
+print(f"Processed {len(week6_topics)} topics for Week 6.")
+
 weeks_data = [
     {
         "id": "tuan-01",
@@ -927,6 +942,22 @@ weeks_data = [
             { "label": "Tách kênh ImageHD & BNN", "value": "Giảm 8–9× MAC", "sub": "DCU 3×3 + PCU 1×1 · 18-bit acc · 3 Row Buffer", "color": "#9a3412" }
         ],
         "topics": week5_topics
+    },
+    {
+        "id": "tuan-06",
+        "badge": "TUẦN 06",
+        "tabTitle": "TUẦN 06: THIẾT KẾ KHỐI PE_MAC (4-DFF PPA) & MẢNG SYSTOLIC 2×2",
+        "shortTitle": "Tuần 06: pe_mac RTL & Water-Pipe Visualizer",
+        "date": "16/12/2026 - 20/12/2026",
+        "icon": "🚰",
+        "summary": "Thiết kế khối MAC có dấu tái sử dụng cao pe_mac V3 (4-DFF PPA: 49 FF/PE, tiết kiệm 40% FF so với V2, Latency = 1 clk, II = 1 clk không chu kỳ trống), tích hợp Mô hình Ống Nước Tương tác (1 PE 4-DFF & Mảng Systolic 2×2) đồng bộ WaveDrom Cycle 0..10, RTL SystemVerilog sạch 0 Errors/Warnings và kiểm chứng cocotb + NumPy.",
+        "kpis": [
+            { "label": "Kiến trúc V3 tối ưu PPA", "value": "4-DFF · 49 FF", "sub": "Tiết kiệm 40% FF/PE (81 → 49 FF)", "color": "#1d4ed8" },
+            { "label": "Hiệu năng Pipeline RTL", "value": "Lat=1 · II=1", "sub": "Zero-bubble in_first · Hỗ trợ Stall", "color": "#0f766e" },
+            { "label": "Biên dịch ModelSim ASE", "value": "0 Err / 0 Warn", "sub": "pe_mac.sv (INT8 signed → 32-bit acc)", "color": "#047857" },
+            { "label": "Tái sử dụng Systolic 2×2", "value": "a_out · b_out", "sub": "A×B = [[19,22],[43,50]] · cocotb 3/3 PASS", "color": "#9a3412" }
+        ],
+        "topics": week6_topics
     }
 ]
 
@@ -952,8 +983,8 @@ window.GLOBAL_PROJECT_INFO = {{
   author: "Trương Công Việt Hoàng (Lead System Architect)",
   academicYear: "2026",
   targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
-  totalWeeks: 5,
-  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics) + len(week5_topics)}
+  totalWeeks: 6,
+  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics) + len(week5_topics) + len(week6_topics)}
 }};
 """
 

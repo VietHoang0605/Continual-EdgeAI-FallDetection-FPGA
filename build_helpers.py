@@ -269,6 +269,16 @@ TOPIC_META = {
         "readTime": "22 phút",
         "icon": "🎬",
         "summary": "Video báo cáo toàn diện Tuần 5 (20:28 · 1080p60 · 5 chương · 41 phân đoạn · 260 câu Vietsub) giải phẫu tích chập Conv2D không lật Kernel, trượt từng bước [+1, 0, -1] & chuyển sang trọng số BNN {-1, +1}, 3 định dạng trọng số FP32 · INT8 · BNN (0 DSP), cầu nối đại số Kernel BNN = Ma trận W, phép tách đôi DCU (3×3) + PCU (1×1) và bộ đệm 3 Row Buffer trên FPGA, kèm 2 phòng thí nghiệm tương tác và 4 câu hỏi trọng tâm nghiệm thu."
+    },
+    "01_pe_mac_rtl_systolic_visualizer.md": {
+        "id": "tuan06-01",
+        "code": "TUẦN 06 · PE_MAC RTL & MÔ HÌNH ỐNG NƯỚC SYSTOLIC 2×2",
+        "menuTitle": "01. pe_mac V3 (4-DFF) & Water-Pipe RTL Visualizer",
+        "shortTitle": "pe_mac V3 (4-DFF) · Mô hình Ống nước & Systolic Array 2×2",
+        "category": "TUẦN 6 · THIẾT KẾ RTL PE_MAC, WAVEDROM & KIỂM CHỨNG COCOTB",
+        "readTime": "16 phút",
+        "icon": "🚰",
+        "summary": "Mô hình mô phỏng ống nước tương tác trực tiếp (1 PE 4-DFF & Mảng Systolic 2×2) đồng bộ WaveDrom Cycle 0..10 (có STALL + Back-to-back II=1), kèm Đặc tả kỹ thuật V3 (giảm 40% FF: 81 → 49 FF/PE), biên bản Design Review, RTL SystemVerilog sạch 0 Errors/Warnings và kiểm chứng cocotb + NumPy."
     }
 }
 

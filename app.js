@@ -4,7 +4,7 @@
 // ==============================================================================
 
 const WebReport = (function () {
-  const PAPER_READER_INDEX = 5;
+  const PAPER_READER_INDEX = 6;
   let bookmarkedPlaceholders = {};
   let currentWeekIndex = 4;
   let currentTopicIndex = 0;
@@ -105,6 +105,10 @@ const WebReport = (function () {
       4: {
         lead: 'Kiến trúc phần cứng FPGA/ASIC Tuần 5: Task T5.1 chuẩn hóa f_clk vs. F_max, Latency, Throughput_clk = P / II, mảng PE 4×4 INT8, Area–Delay & công thức định cỡ PE; nối tiếp Task T5.3 giải phẫu tích chập Conv2D, DCU/PCU, trọng số FP32 · INT8 · BNN (0 DSP) và Row/Window Buffer qua video 20:28 (41 phân đoạn).',
         spec: 'T5.1 & T5.3 · Conv2D · DCU/PCU · BNN',
+      },
+      5: {
+        lead: 'Tuần 6 — Thiết kế khối nhân cộng tích lũy pe_mac V3 (4-DFF PPA, 49 FF/PE, Latency = 1 clk, II = 1 clk) & Mô hình mô phỏng ống nước tương tác (1 PE 4-DFF + Mảng Systolic 2×2 tái sử dụng a_out/b_out), kiểm chứng WaveDrom và cocotb + NumPy.',
+        spec: 'pe_mac V3 · 4-DFF · Systolic 2×2',
       },
     };
     const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[4] || introCopyMap[3];
@@ -1050,6 +1054,13 @@ const WebReport = (function () {
     const t53VideoRoot = detailEl.querySelector('#t53-video-player-root');
     if (t53VideoRoot && isElementVisibleInStream(t53VideoRoot) && !t53VideoRoot.dataset.playerInit) {
       initT53VideoPlayer(t53VideoRoot);
+    }
+
+    const peMacSimEl = detailEl.querySelector('#pe-mac-water-sim');
+    if (peMacSimEl && isElementVisibleInStream(peMacSimEl) && !peMacSimEl.dataset.pemacInit) {
+      requestAnimationFrame(() => {
+        if (window.PeMacWaterSim && window.PeMacWaterSim.mount) window.PeMacWaterSim.mount(peMacSimEl);
+      });
     }
   }
 

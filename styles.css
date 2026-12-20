@@ -4177,3 +4177,375 @@ mjx-container[display="true"] {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ================== PE_MAC INTERACTIVE WATER-PIPE VISUALIZER ================== */
+.pemac-shell {
+  margin: 18px 0 26px 0;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.pemac-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.pemac-brand-title {
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: #0C1222;
+  letter-spacing: -0.01em;
+}
+
+.pemac-tabs {
+  display: inline-flex;
+  background: #EDF1F5;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 3px;
+}
+
+.pemac-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pemac-tab.active {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.pemac-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #15803D;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pemac-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.pemac-ctrl-group,
+.pemac-inputs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.pemac-btn {
+  appearance: none;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pemac-btn:hover {
+  border-color: #1D4ED8;
+  color: #1D4ED8;
+}
+
+.pemac-btn-primary {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.pemac-btn-primary:hover {
+  background: #1E40AF;
+  color: #FFFFFF;
+}
+
+.pemac-speed-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #475569;
+  margin-left: 4px;
+}
+
+.pemac-speed-wrap input[type="range"] {
+  width: 72px;
+  accent-color: #1D4ED8;
+}
+
+.pemac-bit-btn {
+  appearance: none;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #475569;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pemac-bit-btn.on {
+  background: #FFF7ED;
+  border-color: #EA580C;
+  color: #C2410C;
+}
+
+.pemac-num-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.pemac-num-wrap input {
+  width: 46px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0F172A;
+  text-align: center;
+}
+
+.pemac-step-note {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.pemac-stage {
+  background: #FFFFFF;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+.pemac-svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.pm-pipe-data {
+  fill: none;
+  stroke: #93C5FD;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pm-pipe-data.pemac-flow-active {
+  stroke: #1D4ED8;
+  stroke-dasharray: 12 6;
+  animation: pmFlow 0.7s linear infinite;
+}
+
+.pm-pipe-ctrl {
+  fill: none;
+  stroke: #FDBA74;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pm-pipe-ctrl.pemac-flow-active,
+.pm-pipe-ctrl.pemac-clk-active {
+  stroke: #EA580C;
+  stroke-dasharray: 10 5;
+  animation: pmFlow 0.6s linear infinite;
+}
+
+.pm-pipe-ctrl-thin {
+  fill: none;
+  stroke: #EA580C;
+  stroke-width: 2.2;
+  stroke-dasharray: 4 3;
+}
+
+@keyframes pmFlow {
+  to { stroke-dashoffset: -18; }
+}
+
+.pm-op-circle {
+  fill: #EFF6FF;
+  stroke: #1D4ED8;
+  stroke-width: 2.2;
+}
+
+.pm-op-sym {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #0F172A;
+}
+
+.pm-mux-shape,
+.pm-and-shape {
+  fill: #F8FAFC;
+  stroke: #1D4ED8;
+  stroke-width: 2;
+}
+
+.pm-and-shape {
+  fill: #FFF7ED;
+  stroke: #EA580C;
+}
+
+.pm-mux-pin { font-size: 10px; font-weight: 700; fill: #64748B; }
+.pm-mux-lbl, .pm-and-lbl { font-size: 11px; font-weight: 700; fill: #0F172A; }
+.pm-const-zero { font-size: 12px; font-weight: 700; fill: #0F172A; font-family: var(--font-mono); }
+
+.pm-math-pill { fill: #EFF6FF; stroke: #93C5FD; stroke-width: 1.2; }
+.pm-math-txt { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; fill: #1E40AF; }
+.pm-math-pill-ctrl { fill: #FFF7ED; stroke: #FDBA74; stroke-width: 1.2; }
+.pm-math-txt-ctrl { font-family: var(--font-mono); font-size: 11px; font-weight: 700; fill: #C2410C; }
+
+.pm-dff-tank { fill: #FFFFFF; stroke: #475569; stroke-width: 2; }
+.pm-dff-title { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+.pm-dff-val { font-family: var(--font-mono); font-size: 17px; font-weight: 800; fill: #FFFFFF; }
+.pm-dff-pin { font-family: var(--font-mono); font-size: 10px; font-weight: 700; fill: #64748B; }
+.pm-en-lbl { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; }
+
+.pm-tag-data { fill: #FFFFFF; stroke: #60A5FA; stroke-width: 1.3; }
+.pm-tag-txt-data { font-family: var(--font-mono); font-size: 11px; font-weight: 700; fill: #1D4ED8; }
+.pm-tag-ctrl { fill: #FFFFFF; stroke: #FB923C; stroke-width: 1.3; }
+.pm-tag-txt-ctrl { font-family: var(--font-mono); font-size: 11px; font-weight: 700; fill: #C2410C; }
+.pm-clk-lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: #EA580C; }
+
+.pm-sys-tile { fill: #FFFFFF; stroke: #1D4ED8; stroke-width: 2; }
+.pm-sys-tile.is-done { fill: #F0FDF4; stroke: #16A34A; }
+.pm-sys-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: #0F172A; }
+.pm-sys-acc { font-family: var(--font-mono); font-size: 28px; font-weight: 800; fill: #1D4ED8; }
+.pm-sys-tile.is-done .pm-sys-acc { fill: #15803D; }
+.pm-sys-sub { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: #475569; }
+.pm-sys-sub2 { font-size: 10.5px; fill: #64748B; }
+.pm-skew-box { fill: #FFF7ED; stroke: #EA580C; stroke-width: 1.5; }
+.pm-skew-txt { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; fill: #C2410C; }
+.pm-mat-cell { font-family: var(--font-mono); font-size: 22px; font-weight: 800; fill: #0F172A; }
+
+.pm-wave-strip {
+  display: flex;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  overflow-x: auto;
+}
+
+.pm-wave-labels {
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+  border-right: 1px solid #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.pm-wave-labels span {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  display: block;
+  border-bottom: 1px solid #EDF1F5;
+  white-space: nowrap;
+}
+
+.pm-wave-cols {
+  display: flex;
+  flex: 1;
+}
+
+.pm-wave-col {
+  appearance: none;
+  border: none;
+  border-right: 1px solid #E2E8F0;
+  background: transparent;
+  flex: 1;
+  min-width: 52px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.pm-wave-col:hover { background: #EFF6FF; }
+.pm-wave-col.is-active { background: #FFF7ED; box-shadow: inset 0 2px 0 #EA580C; }
+.pm-wave-col span {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: block;
+  border-bottom: 1px solid #EDF1F5;
+  text-align: center;
+  width: 100%;
+}
+.pm-wc-hdr { font-weight: 700; color: #0F172A; }
+.pm-wc-bit.hi { color: #EA580C; font-weight: 700; }
+.pm-wc-bit.hi-ok { color: #15803D; font-weight: 800; background: #DCFCE7; }
+.pm-wc-bit.lo { color: #94A3B8; }
+.pm-wc-val { color: #1D4ED8; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .pemac-tabs {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .pemac-tab {
+    flex: 1 1 0;
+    text-align: center;
+    white-space: normal;
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+  .pemac-svg {
+    min-width: 0;
+  }
+}

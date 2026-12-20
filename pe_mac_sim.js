@@ -52,14 +52,14 @@
     return trace;
   }
 
-  // Helper: 2-layer transparent glass pipe with specular highlight
-  function glassPipe(d, type, cls = '') {
+  // Helper: 2-layer transparent glass pipe with specular highlight & optional RAF stage fill
+  function glassPipe(d, type, cls = '', animAttr = '') {
     const isCtrl = type === 'ctrl';
     const outerCls = isCtrl ? 'pm-glass-outer-ctrl' : 'pm-glass-outer-data';
     const innerCls = isCtrl ? 'pm-glass-inner-ctrl' : 'pm-glass-inner-data';
     return `
       <path d="${d}" class="${outerCls}"/>
-      <path d="${d}" class="${innerCls} ${cls}"/>
+      <path d="${d}" class="${innerCls} ${cls}" ${animAttr}/>
       <path d="${d}" class="pm-glass-gloss"/>
     `;
   }
@@ -112,6 +112,7 @@
     let sysCycleIdx = 4;
     let isPlaying = false;
     let stageTimer = null;
+    let rafId = null;
     let speed = 1; // 0.5, 1, 2
     // Single PE: stage 0 = settled/steady, 1..4 = 4 sequential stages
     let stage = 0;
@@ -125,6 +126,7 @@
 
     function clearTimers() {
       if (stageTimer) { clearTimeout(stageTimer); stageTimer = null; }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     }
 
     function stopPlay() {
@@ -133,7 +135,64 @@
     }
 
     function stageDurationMs() {
-      return Math.round(800 / speed);
+      return Math.round(1700 / speed);
+    }
+
+    // Smooth requestAnimationFrame droplet + trailing water-fill along active SVG paths
+    function runStageRaf(activeStageNum, durationMs) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      const svg = root.querySelector('.pemac-svg');
+      const layer = root.querySelector('#pm-raf-droplets');
+      if (!svg || !layer) return;
+
+      const paths = Array.from(svg.querySelectorAll(`path[data-anim-stage="${activeStageNum}"]`));
+      if (!paths.length) return;
+
+      const items = paths.map((p) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'pm-droplet');
+        const isCtrl = p.dataset.animCtrl === '1';
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', '13');
+        c.setAttribute('fill', isCtrl ? '#EA580C' : '#1D4ED8');
+        c.setAttribute('stroke', '#FFFFFF');
+        c.setAttribute('stroke-width', '2');
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', '0');
+        t.setAttribute('y', '4');
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('fill', '#FFFFFF');
+        t.setAttribute('font-family', 'var(--font-mono)');
+        t.setAttribute('font-size', '10');
+        t.setAttribute('font-weight', '800');
+        t.textContent = p.dataset.animVal || '';
+        g.appendChild(c);
+        g.appendChild(t);
+        layer.appendChild(g);
+        return { p, len, g };
+      });
+
+      const t0 = performance.now();
+      const fillDur = Math.max(200, durationMs * 0.82);
+
+      function tick(now) {
+        const raw = Math.min(1, (now - t0) / fillDur);
+        const ease = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+        for (const it of items) {
+          it.p.style.strokeDashoffset = `${it.len * (1 - ease)}`;
+          const pt = it.p.getPointAtLength(ease * it.len);
+          it.g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        }
+        if (raw < 1) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
     }
 
     function evalComb(inp, r) {
@@ -326,25 +385,25 @@
           </defs>
 
           <!-- Data Glass Pipes (#3B82F6) -->
-          ${glassPipe('M 46 72 H 804', 'data', `${s1Act} ${s3Act}`)}
-          ${glassPipe('M 205 72 V 160 H 264', 'data', s1Act)}
-          ${glassPipe('M 46 178 H 264', 'data', s1Act)}
-          ${glassPipe('M 156 178 V 388 H 804', 'data', `${s1Act} ${s3Act}`)}
-          ${glassPipe('M 308 178 H 532', 'data', s2Act)}
-          ${glassPipe('M 576 178 H 804', 'data', s3Act)}
+          ${glassPipe('M 46 72 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${inputs.a_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 205 72 V 160 H 264', 'data', s1Act, `data-anim-stage="1" data-anim-val="${inputs.a_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 46 178 H 264', 'data', s1Act, `data-anim-stage="1" data-anim-val="${inputs.b_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 156 178 V 388 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${inputs.b_in}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 308 178 H 532', 'data', s2Act, `data-anim-stage="2" data-anim-val="${c.prod}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 576 178 H 804', 'data', s3Act, `data-anim-stage="3" data-anim-val="${c.acc_next}" data-anim-ctrl="0"`)}
           <!-- Feedback acc_out -> MUX(0) -> Adder -->
-          ${glassPipe('M 892 178 H 926 V 226 H 316 V 292 H 408', 'data', s1Act)}
-          ${glassPipe('M 464 304 H 554 V 200', 'data', s2Act)}
+          ${glassPipe('M 892 178 H 926 V 226 H 316 V 292 H 408', 'data', s1Act, `data-anim-stage="1" data-anim-val="${regs.acc_out}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 464 304 H 554 V 200', 'data', s2Act, `data-anim-stage="2" data-anim-val="${c.acc_fb}" data-anim-ctrl="0"`)}
           <!-- Outputs Q -->
-          ${glassPipe('M 892 72 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
-          ${glassPipe('M 892 178 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
-          ${glassPipe('M 892 388 H 1004', 'data', isLatch ? 'pm-flow-active' : '')}
+          ${glassPipe('M 892 72 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.a_out}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 892 178 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.acc_out}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 892 388 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.b_out}" data-anim-ctrl="0"`)}
 
           <!-- Control Glass Pipes (#EA580C) -->
-          ${glassPipe('M 46 472 H 414', 'ctrl', s1Act)}
-          ${glassPipe('M 46 504 H 414', 'ctrl', s1Act)}
-          ${glassPipe('M 468 488 H 804', 'ctrl', s3Act)}
-          ${glassPipe('M 892 488 H 1004', 'ctrl', isLatch ? 'pm-flow-active' : '')}
+          ${glassPipe('M 46 472 H 414', 'ctrl', s1Act, `data-anim-stage="1" data-anim-val="${inputs.in_valid}" data-anim-ctrl="1"`)}
+          ${glassPipe('M 46 504 H 414', 'ctrl', s1Act, `data-anim-stage="1" data-anim-val="${inputs.in_last}" data-anim-ctrl="1"`)}
+          ${glassPipe('M 468 488 H 804', 'ctrl', s3Act, `data-anim-stage="3" data-anim-val="${c.last_fire}" data-anim-ctrl="1"`)}
+          ${glassPipe('M 892 488 H 1004', 'ctrl', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.out_valid}" data-anim-ctrl="1"`)}
           <!-- in_first -> MUX select -->
           <path d="M 270 354 H 436 V 324" class="pm-wire-ctrl-solid"/>
           <!-- in_valid -> EN bus (x=706, completely clear of clk x=784) -->
@@ -352,7 +411,7 @@
           <path d="M 706 198 H 804" class="pm-wire-en-dashed"/>
           <path d="M 706 408 H 804" class="pm-wire-en-dashed"/>
           <!-- Clock Spine (y=546, spine x=784, taps to bottom >clk of each tank at x=848) -->
-          ${glassPipe('M 58 546 H 784 V 114 H 848 V 106', 'ctrl', s4Clk)}
+          ${glassPipe('M 58 546 H 784 V 114 H 848 V 106', 'ctrl', s4Clk, `data-anim-stage="4" data-anim-val="↑CLK" data-anim-ctrl="1"`)}
           <path d="M 784 220 H 848 V 212" class="pm-clk-tap ${s4Clk}"/>
           <path d="M 784 430 H 848 V 422" class="pm-clk-tap ${s4Clk}"/>
           <path d="M 784 530 H 848 V 522" class="pm-clk-tap ${s4Clk}"/>
@@ -426,13 +485,8 @@
             </g>
           `).join('')}
 
-          <!-- Animated Traveling Droplets -->
-          ${droplets.map((d) => `
-            <g transform="translate(${d.x}, ${d.y})" class="pm-droplet">
-              <circle r="13" fill="${d.ctrl ? '#EA580C' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="2"/>
-              <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="var(--font-mono)" font-size="10" font-weight="800">${d.txt}</text>
-            </g>
-          `).join('')}
+          <!-- Animated Traveling Droplets (driven by requestAnimationFrame) -->
+          <g id="pm-raf-droplets"></g>
 
           <text x="18" y="550" class="pm-clk-lbl">clk</text>
         </svg>
@@ -453,15 +507,15 @@
       return `
         <svg viewBox="0 0 960 415" class="pemac-svg" role="img" aria-label="Mảng Systolic Array 2x2 nhân ma trận tái sử dụng a_out và b_out">
           <!-- Horizontal A Glass Pipes -->
-          ${glassPipe('M 35 125 H 195', 'data', flowCls)}
-          ${glassPipe('M 390 125 H 540', 'data', flowCls)}
-          ${glassPipe('M 35 305 H 195', 'data', flowCls)}
-          ${glassPipe('M 390 305 H 540', 'data', flowCls)}
+          ${glassPipe('M 35 125 H 195', 'data', flowCls, `data-anim-stage="1" data-anim-val="${s.a00}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 390 125 H 540', 'data', flowCls, `data-anim-stage="1" data-anim-val="${disp.pe.p00.a}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 35 305 H 195', 'data', flowCls, `data-anim-stage="1" data-anim-val="${s.a10_raw}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 390 305 H 540', 'data', flowCls, `data-anim-stage="1" data-anim-val="${disp.pe.p10.a}" data-anim-ctrl="0"`)}
           <!-- Vertical B Glass Pipes -->
-          ${glassPipe('M 292 24 V 66', 'data', flowCls)}
-          ${glassPipe('M 292 186 V 246', 'data', flowCls)}
-          ${glassPipe('M 637 24 V 66', 'data', flowCls)}
-          ${glassPipe('M 637 186 V 246', 'data', flowCls)}
+          ${glassPipe('M 292 24 V 66', 'data', flowCls, `data-anim-stage="1" data-anim-val="${s.b00}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 292 186 V 246', 'data', flowCls, `data-anim-stage="1" data-anim-val="${disp.pe.p00.b}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 637 24 V 66', 'data', flowCls, `data-anim-stage="1" data-anim-val="${s.b01_raw}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 637 186 V 246', 'data', flowCls, `data-anim-stage="1" data-anim-val="${disp.pe.p01.b}" data-anim-ctrl="0"`)}
 
           <!-- Skew FFs -->
           <rect x="78" y="286" width="68" height="38" rx="7" class="pm-skew-box"/>
@@ -507,6 +561,7 @@
             <text x="110" y="150" text-anchor="middle" class="pm-mat-cell">${disp.pe.p11.acc}</text>
             <text x="77" y="182" text-anchor="middle" class="pm-sys-sub2">Kỳ vọng: [19,22; 43,50]</text>
           </g>
+          <g id="pm-raf-droplets"></g>
         </svg>
       `;
     }
@@ -733,6 +788,12 @@
       root.querySelectorAll('.pm-wd-hit[data-syscyc]').forEach((el) => {
         el.addEventListener('click', () => jumpToSysCycle(parseInt(el.dataset.syscyc, 10)));
       });
+
+      if (activeTab === 'single' && stage > 0) {
+        runStageRaf(stage, stageDurationMs());
+      } else if (activeTab === 'systolic' && sysStage === 1) {
+        runStageRaf(1, stageDurationMs());
+      }
     }
 
     render();

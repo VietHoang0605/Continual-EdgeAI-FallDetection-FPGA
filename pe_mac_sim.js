@@ -116,6 +116,7 @@
     let speed = 1; // 0.5, 1, 2
     // Single PE: stage 0 = settled/steady, 1..4 = 4 sequential stages
     let stage = 0;
+    let latchedInStage4 = false;
     let sysStage = 0; // 0 = settled, 1..3 = sequential handoff stages
 
     let inputs = { ...WAVE_SCENARIO[cycleIdx] };
@@ -135,18 +136,30 @@
     }
 
     function stageDurationMs() {
-      return Math.round(1700 / speed);
+      const map = { 0.5: 4500, 1: 2400, 2: 1200 };
+      return map[speed] || 2400;
     }
 
-    // Smooth requestAnimationFrame droplet + trailing water-fill along active SVG paths
-    function runStageRaf(activeStageNum, durationMs) {
+    function isNodeVisible(revealStage) {
+      if (stage === 0 || stage === 4) return true;
+      return stage > revealStage;
+    }
+
+    function revealAttr(revealStage, revealAt) {
+      const vis = isNodeVisible(revealStage);
+      return `class="pm-reveal ${vis ? 'is-shown' : 'is-hidden'}" data-reveal-stage="${revealStage}" data-reveal-at="${revealAt}"`;
+    }
+
+    // Smooth requestAnimationFrame droplet + trailing water-fill + progressive reveal
+    function runStageRaf(activeStageNum, durationMs, fillRatio = 0.85) {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       const svg = root.querySelector('.pemac-svg');
       const layer = root.querySelector('#pm-raf-droplets');
       if (!svg || !layer) return;
 
       const paths = Array.from(svg.querySelectorAll(`path[data-anim-stage="${activeStageNum}"]`));
-      if (!paths.length) return;
+      const reveals = Array.from(svg.querySelectorAll(`[data-reveal-stage="${activeStageNum}"]`));
+      if (!paths.length && !reveals.length) return;
 
       const items = paths.map((p) => {
         const len = p.getTotalLength();
@@ -176,7 +189,7 @@
       });
 
       const t0 = performance.now();
-      const fillDur = Math.max(200, durationMs * 0.82);
+      const fillDur = Math.max(200, durationMs * fillRatio);
 
       function tick(now) {
         const raw = Math.min(1, (now - t0) / fillDur);
@@ -185,6 +198,13 @@
           it.p.style.strokeDashoffset = `${it.len * (1 - ease)}`;
           const pt = it.p.getPointAtLength(ease * it.len);
           it.g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        }
+        for (const el of reveals) {
+          const thr = parseFloat(el.dataset.revealAt || '0.85');
+          if (raw >= thr) {
+            el.classList.remove('is-hidden');
+            el.classList.add('is-shown');
+          }
         }
         if (raw < 1) {
           rafId = requestAnimationFrame(tick);
@@ -242,6 +262,7 @@
       }
       // Stages 1..3 animate the combinational logic of the CURRENT cycleIdx while DFFs hold regs (pre)
       pendingTarget = computeNextRegs(inputs, regs);
+      latchedInStage4 = false;
       stage = 1;
       render();
 
@@ -253,20 +274,27 @@
           stage = 3;
           render();
           stageTimer = setTimeout(() => {
-            // Stage 4: posedge clk latches new values into 4 DFFs & advances cursor to cycleIdx + 1!
-            regs = { ...pendingTarget };
-            pendingTarget = null;
-            if (!fromUserEdit && cycleIdx < WAVE_SCENARIO.length - 1) {
-              cycleIdx += 1;
-              inputs = { ...WAVE_SCENARIO[cycleIdx] };
-            }
+            // Stage 4a: orange clk pulse travels to >clk first; at 70% it hits >clk and latches!
             stage = 4;
+            latchedInStage4 = false;
             render();
+            const clkTravel = Math.round(d * 0.65);
             stageTimer = setTimeout(() => {
-              stage = 0;
+              regs = { ...pendingTarget };
+              pendingTarget = null;
+              if (!fromUserEdit && cycleIdx < WAVE_SCENARIO.length - 1) {
+                cycleIdx += 1;
+                inputs = { ...WAVE_SCENARIO[cycleIdx] };
+              }
+              latchedInStage4 = true;
               render();
-              if (isPlaying) startSingleStepAnimation(false);
-            }, d);
+              stageTimer = setTimeout(() => {
+                stage = 0;
+                latchedInStage4 = false;
+                render();
+                if (isPlaying) startSingleStepAnimation(false);
+              }, Math.round(d * 0.55));
+            }, clkTravel);
           }, d);
         }, d);
       }, d);
@@ -330,16 +358,16 @@
     function renderSingleSvg() {
       const c = evalComb(inputs, regs);
       const enOpen = inputs.in_valid === 1 && inputs.rst_n === 1;
-      const isWaitD = stage === 3;
-      const isLatch = stage === 4;
-      const isLockedLatch = isLatch && !enOpen;
 
       const s1Act = stage === 1 ? 'pm-flow-active' : '';
       const s2Act = stage === 2 ? 'pm-flow-active' : '';
       const s3Act = stage === 3 ? 'pm-flow-active' : '';
       const s4Clk = stage === 4 ? 'pm-clk-active' : '';
-      const holdBypass = stage === 2 || stage === 3;
+      const holdBypass = stage === 2 || stage === 3 || (stage === 4 && !latchedInStage4);
       const bypassCls = stage === 1 ? 'pm-flow-active' : (holdBypass ? 'pm-flow-hold' : '');
+      const isWaitD = stage === 3 || (stage === 4 && !latchedInStage4);
+      const isLatch = stage === 4 && latchedInStage4;
+      const isLockedLatch = isLatch && !enOpen;
 
       // Droplet positions per stage
       const droplets = [];
@@ -390,15 +418,15 @@
           ${glassPipe('M 892 178 H 926 V 226 H 316 V 292 H 408', 'data', s1Act, `data-anim-stage="1" data-anim-val="${regs.acc_out}" data-anim-ctrl="0"`)}
           ${glassPipe('M 464 304 H 554 V 200', 'data', s2Act, `data-anim-stage="2" data-anim-val="${c.acc_fb}" data-anim-ctrl="0"`)}
           <!-- Outputs Q -->
-          ${glassPipe('M 892 72 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.a_out}" data-anim-ctrl="0"`)}
-          ${glassPipe('M 892 178 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.acc_out}" data-anim-ctrl="0"`)}
-          ${glassPipe('M 892 388 H 1004', 'data', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.b_out}" data-anim-ctrl="0"`)}
+          ${glassPipe('M 892 72 H 1004', 'data', isLatch ? 'pm-flow-active' : '', isLatch ? `data-anim-stage="4b" data-anim-val="${regs.a_out}" data-anim-ctrl="0"` : '')}
+          ${glassPipe('M 892 178 H 1004', 'data', isLatch ? 'pm-flow-active' : '', isLatch ? `data-anim-stage="4b" data-anim-val="${regs.acc_out}" data-anim-ctrl="0"` : '')}
+          ${glassPipe('M 892 388 H 1004', 'data', isLatch ? 'pm-flow-active' : '', isLatch ? `data-anim-stage="4b" data-anim-val="${regs.b_out}" data-anim-ctrl="0"` : '')}
 
           <!-- Control Glass Pipes (#EA580C) -->
           ${glassPipe('M 46 472 H 414', 'ctrl', s1Act, `data-anim-stage="1" data-anim-val="${inputs.in_valid}" data-anim-ctrl="1"`)}
           ${glassPipe('M 46 504 H 414', 'ctrl', s1Act, `data-anim-stage="1" data-anim-val="${inputs.in_last}" data-anim-ctrl="1"`)}
           ${glassPipe('M 468 488 H 804', 'ctrl', s3Act, `data-anim-stage="3" data-anim-val="${c.last_fire}" data-anim-ctrl="1"`)}
-          ${glassPipe('M 892 488 H 1004', 'ctrl', isLatch ? 'pm-flow-active' : '', `data-anim-stage="4" data-anim-val="${regs.out_valid}" data-anim-ctrl="1"`)}
+          ${glassPipe('M 892 488 H 1004', 'ctrl', isLatch ? 'pm-flow-active' : '', isLatch ? `data-anim-stage="4b" data-anim-val="${regs.out_valid}" data-anim-ctrl="1"` : '')}
           <!-- in_first -> MUX select -->
           <path d="M 270 354 H 436 V 324" class="pm-wire-ctrl-solid"/>
           <!-- in_valid -> EN bus (x=706, completely clear of clk x=784) -->
@@ -406,30 +434,36 @@
           <path d="M 706 198 H 804" class="pm-wire-en-dashed"/>
           <path d="M 706 408 H 804" class="pm-wire-en-dashed"/>
           <!-- Clock Spine (y=546, spine x=784, taps to bottom >clk of each tank at x=848) -->
-          ${glassPipe('M 58 546 H 784 V 114 H 848 V 106', 'ctrl', s4Clk, `data-anim-stage="4" data-anim-val="↑CLK" data-anim-ctrl="1"`)}
+          ${glassPipe('M 58 546 H 784 V 114 H 848 V 106', 'ctrl', s4Clk, (stage === 4 && !latchedInStage4) ? `data-anim-stage="4a" data-anim-val="↑CLK" data-anim-ctrl="1"` : '')}
           <path d="M 784 220 H 848 V 212" class="pm-clk-tap ${s4Clk}"/>
           <path d="M 784 430 H 848 V 422" class="pm-clk-tap ${s4Clk}"/>
           <path d="M 784 530 H 848 V 522" class="pm-clk-tap ${s4Clk}"/>
 
-          <!-- Operators with Math Badges -->
+          <!-- Operators with Progressive-Reveal Math Badges -->
           <g transform="translate(286, 178)" class="${stage === 1 ? 'pm-op-glow' : ''}">
-            <rect x="-58" y="-52" width="116" height="24" rx="7" class="pm-math-pill"/>
-            <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${inputs.a_in} × ${inputs.b_in} = ${c.prod}</text>
+            <g ${revealAttr(1, '0.85')}>
+              <rect x="-58" y="-52" width="116" height="24" rx="7" class="pm-math-pill"/>
+              <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${inputs.a_in} × ${inputs.b_in} = ${c.prod}</text>
+            </g>
             <circle r="22" class="pm-op-circle"/>
             <text x="0" y="7" text-anchor="middle" class="pm-op-sym">×</text>
           </g>
 
           <g transform="translate(554, 178)" class="${stage === 2 ? 'pm-op-glow' : ''}">
-            <rect x="-68" y="-52" width="136" height="24" rx="7" class="pm-math-pill"/>
-            <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${c.acc_fb} + ${c.prod} = ${c.acc_next}</text>
+            <g ${revealAttr(2, '0.85')}>
+              <rect x="-68" y="-52" width="136" height="24" rx="7" class="pm-math-pill"/>
+              <text x="0" y="-36" text-anchor="middle" class="pm-math-txt">${c.acc_fb} + ${c.prod} = ${c.acc_next}</text>
+            </g>
             <circle r="22" class="pm-op-circle"/>
             <text x="0" y="7" text-anchor="middle" class="pm-op-sym">+</text>
           </g>
 
           <!-- MUX 2:1 -->
           <g transform="translate(436, 304)" class="${stage === 1 ? 'pm-op-glow' : ''}">
-            <rect x="-54" y="-52" width="108" height="22" rx="7" class="pm-math-pill"/>
-            <text x="0" y="-37" text-anchor="middle" class="pm-math-txt">sel=${inputs.in_first} → ${c.acc_fb}</text>
+            <g ${revealAttr(1, '0.85')}>
+              <rect x="-54" y="-52" width="108" height="22" rx="7" class="pm-math-pill"/>
+              <text x="0" y="-37" text-anchor="middle" class="pm-math-txt">sel=${inputs.in_first} → ${c.acc_fb}</text>
+            </g>
             <polygon points="-28,-24 28,-14 28,14 -28,24" class="pm-mux-shape"/>
             <text x="-18" y="-9" class="pm-mux-pin">0</text>
             <text x="-18" y="15" class="pm-mux-pin">1</text>
@@ -439,8 +473,10 @@
 
           <!-- AND Gate -->
           <g transform="translate(440, 488)" class="${stage === 1 ? 'pm-op-glow' : ''}">
-            <rect x="-56" y="-44" width="112" height="22" rx="7" class="pm-math-pill-ctrl"/>
-            <text x="0" y="-29" text-anchor="middle" class="pm-math-txt-ctrl">${inputs.in_valid} &amp; ${inputs.in_last} = ${c.last_fire}</text>
+            <g ${revealAttr(1, '0.85')}>
+              <rect x="-56" y="-44" width="112" height="22" rx="7" class="pm-math-pill-ctrl"/>
+              <text x="0" y="-29" text-anchor="middle" class="pm-math-txt-ctrl">${inputs.in_valid} &amp; ${inputs.in_last} = ${c.last_fire}</text>
+            </g>
             <path d="M -26,-18 H 4 A 22,18 0 0,1 4,18 H -26 Z" class="pm-and-shape"/>
             <text x="-3" y="5" text-anchor="middle" class="pm-and-lbl">AND</text>
           </g>
@@ -456,27 +492,29 @@
           ${valveIcon(746, 198, enOpen)}
           ${valveIcon(746, 408, enOpen)}
 
-          <!-- Live Value Pills (zero overlap!) -->
+          <!-- Live Value Pills (with progressive reveal for downstream stages!) -->
           ${[
-            [116, 72, `a_in = ${inputs.a_in}`, false],
-            [116, 178, `b_in = ${inputs.b_in}`, false],
-            [420, 178, `prod = ${c.prod}`, false],
-            [670, 178, `acc_next = ${c.acc_next}`, false],
-            [640, 226, `acc_reg = ${regs.acc_out}`, false],
-            [554, 252, `acc_fb = ${c.acc_fb}`, false],
-            [600, 388, `b_in = ${inputs.b_in}`, false],
-            [332, 354, `in_first = ${inputs.in_first}`, true],
-            [190, 472, `in_valid = ${inputs.in_valid}`, true],
-            [190, 504, `in_last = ${inputs.in_last}`, true],
-            [600, 488, `last_fire = ${c.last_fire}`, true],
-            [952, 72, `a_out = ${regs.a_out}`, false],
-            [952, 178, `acc_out = ${regs.acc_out}`, false],
-            [952, 388, `b_out = ${regs.b_out}`, false],
-            [952, 488, `out_valid = ${regs.out_valid}`, true]
-          ].map(([x, y, txt, isCtrl]) => `
+            [116, 72, `a_in = ${inputs.a_in}`, false, 0, 0],
+            [116, 178, `b_in = ${inputs.b_in}`, false, 0, 0],
+            [420, 178, `prod = ${c.prod}`, false, 2, 0.35],
+            [670, 178, `acc_next = ${c.acc_next}`, false, 3, 0.35],
+            [640, 226, `acc_reg = ${regs.acc_out}`, false, 0, 0],
+            [554, 252, `acc_fb = ${c.acc_fb}`, false, 2, 0.35],
+            [600, 388, `b_in = ${inputs.b_in}`, false, 0, 0],
+            [332, 354, `in_first = ${inputs.in_first}`, true, 0, 0],
+            [190, 472, `in_valid = ${inputs.in_valid}`, true, 0, 0],
+            [190, 504, `in_last = ${inputs.in_last}`, true, 0, 0],
+            [600, 488, `last_fire = ${c.last_fire}`, true, 3, 0.35],
+            [952, 72, `a_out = ${regs.a_out}`, false, 0, 0],
+            [952, 178, `acc_out = ${regs.acc_out}`, false, 0, 0],
+            [952, 388, `b_out = ${regs.b_out}`, false, 0, 0],
+            [952, 488, `out_valid = ${regs.out_valid}`, true, 0, 0]
+          ].map(([x, y, txt, isCtrl, rStg, rAt]) => `
             <g transform="translate(${x}, ${y})">
-              <rect x="-54" y="-11" width="108" height="22" rx="11" class="${isCtrl ? 'pm-tag-ctrl' : 'pm-tag-data'}"/>
-              <text x="0" y="4" text-anchor="middle" class="${isCtrl ? 'pm-tag-txt-ctrl' : 'pm-tag-txt-data'}">${txt}</text>
+              <g ${rStg ? revealAttr(rStg, rAt) : ''}>
+                <rect x="-54" y="-11" width="108" height="22" rx="11" class="${isCtrl ? 'pm-tag-ctrl' : 'pm-tag-data'}"/>
+                <text x="0" y="4" text-anchor="middle" class="${isCtrl ? 'pm-tag-txt-ctrl' : 'pm-tag-txt-data'}">${txt}</text>
+              </g>
             </g>
           `).join('')}
 
@@ -817,7 +855,12 @@
       });
 
       if (activeTab === 'single' && stage > 0) {
-        runStageRaf(stage, stageDurationMs());
+        if (stage === 4) {
+          if (!latchedInStage4) runStageRaf('4a', Math.round(stageDurationMs() * 0.65), 0.95);
+          else runStageRaf('4b', Math.round(stageDurationMs() * 0.55), 0.85);
+        } else {
+          runStageRaf(stage, stageDurationMs());
+        }
       } else if (activeTab === 'systolic' && sysStage === 1) {
         runStageRaf(1, stageDurationMs());
       }

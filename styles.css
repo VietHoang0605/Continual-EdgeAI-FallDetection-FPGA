@@ -4522,6 +4522,16 @@ mjx-container[display="true"] {
   filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
 }
 
+.pm-reveal {
+  transition: opacity 0.25s ease;
+}
+.pm-reveal.is-hidden {
+  opacity: 0;
+}
+.pm-reveal.is-shown {
+  opacity: 1;
+}
+
 .pm-op-circle {
   fill: #EFF6FF;
   stroke: #1D4ED8;

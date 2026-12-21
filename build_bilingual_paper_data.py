@@ -11,6 +11,7 @@ import pymupdf
 pdf_usc_path = r"D:\NCKH\Web_Report\baibao.pdf" if os.path.exists(r"D:\NCKH\Web_Report\baibao.pdf") else r"D:\NCKH\baibao.pdf"
 pdf_glasgow_path = r"D:\NCKH\Web_Report\s00521-022-06886-2.pdf" if os.path.exists(r"D:\NCKH\Web_Report\s00521-022-06886-2.pdf") else r"D:\NCKH\s00521-022-06886-2.pdf"
 pdf_onlinehd_path = r"D:\NCKH\Web_Report\OnlineHD_HernandezCano_DATE2021.pdf"
+pdf_ecg_path = r"D:\NCKH\Web_Report\A_Multi-Class_ECG_Signal_Classifier_Using_a_Binari.pdf"
 output_js = r"D:\NCKH\Web_Report\papers_data.js"
 
 print("Compiling full bilingual paper database with line-level geometry...")
@@ -247,6 +248,9 @@ glasgow_pages = extract_page_data(doc_glasgow)
 
 doc_onlinehd = pymupdf.open(pdf_onlinehd_path)
 onlinehd_pages = extract_page_data(doc_onlinehd)
+
+doc_ecg = pymupdf.open(pdf_ecg_path)
+ecg_pages = extract_page_data(doc_ecg)
 
 # Define full translations for all 10 pages of USC 2024
 usc_translations = {
@@ -835,6 +839,266 @@ enrich_page_blocks(usc_pages, usc_translations)
 enrich_page_blocks(glasgow_pages, glasgow_translations)
 enrich_page_blocks(onlinehd_pages, onlinehd_translations)
 
+ecg_translations = {
+    1: {
+        "title": "Trang 1: Tiêu Đề, Tóm Tắt (Abstract) & Đặt Vấn Đề Phân Loại ECG Đa Lớp",
+        "badge": "ABSTRACT & BÀI TOÁN",
+        "sections": [
+            {
+                "id": "ecg-p1-title",
+                "tag": "TIÊU ĐỀ & TÁC GIẢ",
+                "en": "A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method Rui Zhang Ranran Zhou Zuting Zhong Haifeng Qi Yong Wang",
+                "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+                "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm)."
+            },
+            {
+                "id": "ecg-p1-abstract",
+                "tag": "TÓM TẮT (ABSTRACT)",
+                "en": "Binarized convolutional neural networks (bCNNs) are favored for the design of low-storage, low-power cardiac arrhythmia classifiers owing to their high weight compression rate. In this paper, an effective multi-classifier system is proposed for electrocardiogram (ECG) signals using a binarized depthwise separable convolutional neural network (bDSCNN) with the merged convolution–pooling (MCP) method.",
+                "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Bối cảnh:** Mạng tích chập nhị phân (`bCNN`) có tỷ lệ nén trọng số rất cao nhưng khi mở rộng từ phân loại nhị phân sang **phân loại ECG đa lớp (5 lớp)** thường bị sụt giảm độ chính xác.\n* **3 giải pháp kiến trúc cốt lõi của `bDSCNN`:**\n  1. Dùng lớp **Tích chập tách biệt theo chiều sâu nhị phân (`bDSC`: `DW + PW`)** để cắt giảm mạnh số tham số khi tăng độ phân giải ảnh.\n  2. Đề xuất **Phương pháp Gộp Tích chập & Gộp cực đại (`MCP`)** hợp nhất phép tích chập và Max-Pooling thành 1 tầng duy nhất để loại bỏ tính toán lặp.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch (*Blockwise Incremental Calculation*)** kết hợp đặc trưng **khoảng R-R** và **P-QRS-T** để triệt tiêu bộ nhớ đệm trung gian thừa.\n* **Kết quả thực nghiệm trên Intel Cyclone V DE1-SoC:** Đạt độ chính xác **5 lớp = `96,61%`**, `Macro-F1 = 89,08%`, công suất động **`20 µW`** (@ `100 KHz`); giảm tài nguyên **BRAM tối thiểu `2,94×`** và **LUT+REG tối thiểu `1,74×`** so với các bộ phân loại `bCNN` trước đây.",
+                "insight": "Con số 0 DSP, 3.799 LUT+REG và 20 µW chứng minh hiệu quả cực lớn của nhị phân hóa {0, 1} kết hợp kiến trúc cuốn chiếu theo khối gạch."
+            },
+            {
+                "id": "ecg-p1-intro",
+                "tag": "MỤC 1: ĐẶT VẤN ĐỀ THIẾT BỊ Y TẾ ĐEO TAY",
+                "en": "According to the World Health Organization, cardiovascular diseases (CVDs) are the leading cause of death, having been estimated to cause 17.9 million annual deaths globally. Limited by local data processing capability, early versions of wearable ECG monitoring devices transmit raw ECG data to health centers via wireless networks.",
+                "vi": "**MỤC 1: ĐỘNG LỰC & THÁCH THỨC THIẾT BỊ GIÁM SÁT ECG BIÊN:**\n\nTheo WHO, bệnh tim mạch gây ra ~17,9 triệu ca tử vong mỗi năm. Các thiết bị đeo đo ECG thế hệ cũ phải truyền thô dữ liệu qua mạng không dây về máy chủ gây **hao pin nghiêm trọng**, vì vậy xu hướng hiện đại là đưa bộ phân loại AI xử lý trực tiếp tại biên (*on-the-spot*).",
+                "insight": "Tương đồng trực tiếp với bài toán giám sát sức khỏe tại biên: xử lý cục bộ trên FPGA để giảm băng thông truyền dẫn và tiết kiệm năng lượng."
+            }
+        ]
+    },
+    2: {
+        "title": "Trang 2: Tổng Quan Các Công Trình Liên Quan & Lựa Chọn DSC Nhị Phân",
+        "badge": "TỔNG QUAN & ĐỘNG LỰC DSC",
+        "sections": [
+            {
+                "id": "ecg-p2-rel",
+                "tag": "MỤC 1 (TIẾP): HẠN CHẾ CỦA CNN ĐA BIT & bCNN CỔ ĐIỂN",
+                "en": "Considering the hardware resources and the power constraints of edge biomedical devices, using fewer bits for neural networks is desirable when the accuracy requirement permits. As an extreme case, a binarized CNN (bCNN) is expected to have the most concise format.",
+                "vi": "**SO SÁNH CÁC HƯỚNG TRIỂN KHAI PHẦN CỨNG:**\n\n* Các bộ phân loại dùng LSTM, SNN hay ANN dấu phẩy động / cố định `n-bit` đòi hỏi quá nhiều phép nhân phức tạp.\n* `bCNN` nén trọng số và kích hoạt xuống **1-bit**, giảm mạnh băng thông và bộ nhớ, nhưng đa số công trình `bCNN` trước đây chỉ dừng ở phân loại **2 lớp**.\n* Để nâng lên **5 lớp** mà không phình to phần cứng, nhóm tác giả đưa **Tích chập tách biệt theo chiều sâu (`DSC`: `DW` + `1×1 PW`)** vào mạng `bCNN`.",
+                "insight": "DSC tách phép tích chập 3D tốn kém thành tích chập theo kênh (DW) và trộn kênh 1×1 (PW) — nền tảng của MobileNet."
+            }
+        ]
+    },
+    3: {
+        "title": "Trang 3: Kiến Trúc SoC Tổng Thể (Hình 1) & 4 Đóng Góp Chính",
+        "badge": "HÌNH 1 · KIẾN TRÚC SOC",
+        "sections": [
+            {
+                "id": "ecg-p3-fig1",
+                "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN",
+                "en": "Figure 1. The SoC architecture with the bDSCNN model. Although this paper is only focused on bDSCNN, a complete ECG monitoring system also requires an analog front-end (AFE) for tasks such as signal amplification, DC blocking, anti-aliasing filtering",
+                "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+                "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1})."
+            }
+        ]
+    },
+    4: {
+        "title": "Trang 4: Thiết Kế Mô Hình bDSCNN (Hình 2), Công Thức (1)-(2) & Lớp BN",
+        "badge": "HÌNH 2 · CÔNG THỨC (1)-(2)",
+        "sections": [
+            {
+                "id": "ecg-p4-model",
+                "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN",
+                "en": "The structure of the bDSCNN model is shown in Figure 2. The inputs of the model include 2D ECG images and extracted R peak interval data, which are combined together to improve the classification accuracy.",
+                "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+                "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định."
+            },
+            {
+                "id": "ecg-p4-bn",
+                "tag": "CÔNG THỨC (2): CHUẨN HÓA LÔ (BATCH NORMALIZATION)",
+                "en": "Therefore, BN layers are inserted after the DSC and the FC layers. The value x is normalized with the BN layer as",
+                "vi": "**CHUẨN HÓA LÔ `BN` — CÔNG THỨC (2):**\n\n$$\\hat{x} = \\gamma \\frac{x - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}} + \\beta$$\n\nTrong đó $\\mu, \\sigma$ là trung bình và độ lệch chuẩn theo lô; $\\gamma, \\beta$ là tham số tỷ lệ và dịch chuyển học được; $\\epsilon$ tránh chia cho 0.",
+                "insight": "Ở pha suy luận phần cứng (Mục 2.2.3), toàn bộ phép tính dấu phẩy động này được gộp gọn thành 1 ngưỡng nguyên cho bộ so sánh COMP."
+            }
+        ]
+    },
+    5: {
+        "title": "Trang 5: Tập Dữ Liệu MIT-BIH, Cân Bằng Z-Score & Chuyển Ảnh 2D 32×32",
+        "badge": "MIT-BIH & ẢNH 32×32",
+        "sections": [
+            {
+                "id": "ecg-p5-data",
+                "tag": "MỤC 2.1.2: TẬP DỮ LIỆU MIT-BIH & CHUẨN AAMI 5 LỚP",
+                "en": "The MIT-BIH Arrhythmia Database, developed by the Massachusetts Institute of Technology and Beth Israel Hospital, is a widely utilized repository containing 48 digitized electrocardiogram signals",
+                "vi": "**TẬP DỮ LIỆU `MIT-BIH` & TĂNG CƯỜNG DỮ LIỆU Z-SCORE:**\n\n* Sử dụng 48 bản ghi ECG (tần số lấy mẫu `360 Hz`, độ phân giải `11-bit`) phân chia theo chuẩn **AAMI** thành 5 lớp: `N` (bình thường), `S` (trên thất), `V` (thất), `F` (hỗn hợp), `Q` (không xác định).\n* Áp dụng tăng cường dữ liệu **Z-score** cho các lớp thiểu số trong tập huấn luyện (tổng mẫu train tăng từ `56.273` lên `217.730`, cân bằng ~`18,85% – 20,63%`/lớp).\n* Lấy `300` mẫu quanh đỉnh R (`100` mẫu trái + `200` mẫu phải), chuyển thành ảnh nhị phân **`32 × 32 px`** để cân bằng giữa chi tiết sóng `P-QRS-T` và tài nguyên phần cứng.",
+                "insight": "Tập test giữ nguyên phân bố thực tế (không augment) để đánh giá khách quan độ chính xác và Macro-F1."
+            }
+        ]
+    },
+    6: {
+        "title": "Trang 6: Phân Bố Lớp (Hình 3-4) & Mở Đầu Thiết Kế Phần Cứng MCP",
+        "badge": "HÌNH 3-4 & THIẾT KẾ PHẦN CỨNG",
+        "sections": [
+            {
+                "id": "ecg-p6-hw",
+                "tag": "MỤC 2.2: HAI KỸ THUẬT TỐI ƯU PHẦN CỨNG CỐT LÕI",
+                "en": "First, instead of conducting convolution and max-pooling operations sequentially, an MCP method that merges the pooling with the convolution layer is proposed to save the number of operations. Second, a blockwise incremental calculation is designed",
+                "vi": "**MỤC 2.2: KIẾN TRÚC PHẦN CỨNG `bDSCNN` (HÌNH 3–4 & MỤC 2.2.1):**\n\n* **Hình 3–4:** Minh họa tỷ lệ cân bằng 5 lớp sau Z-score và ảnh ECG `32 × 32 px` giữ rõ các đỉnh sóng `P, Q, R, S, T`.\n* **Vấn đề của `Baseline` tuần tự:** Trượt 4 cửa sổ `3 × 3` (bước trượt `1`) trên vùng `4 × 4` để tạo `2 × 2` rồi mới `Max-Pooling 2 × 2` gây ra **rất nhiều phép tính trùng lặp** tại các điểm ảnh chồng lấn.\n* **Giải pháp:** Đề xuất **Gộp Tích chập & Gộp cực đại (`MCP`)** và **Tính toán cuốn chiếu theo khối gạch**.",
+                "insight": "Đây là điểm sáng kiến trúc phần cứng quan trọng nhất của bài báo: khai thác tính chất nhị phân {0, 1} để biến Max-Pooling thành cổng OR."
+            }
+        ]
+    },
+    7: {
+        "title": "Trang 7: Cơ Chế Gộp Tích Chập – Pooling (MCP, Hình 5) Giảm 3,6× Phép Tính",
+        "badge": "HÌNH 5 · PHƯƠNG PHÁP MCP",
+        "sections": [
+            {
+                "id": "ecg-p7-mcp",
+                "tag": "HÌNH 5: TÁI CẤU TRÚC KERNEL MCPK 4×4 (GIẢM 36 → 10 PHÉP AND)",
+                "en": "Figure 5. The proposed MCP method with kernel size of 4 × 4 and transposed stride of 2: (a) the comparison of parallel computations between “baseline” and MCP methods; (b) the reconstruction process of the proposed merged convolution–pooling kernel",
+                "vi": "**PHƯƠNG PHÁP GỘP TÍCH CHẬP – POOLING (`MCP`, HÌNH 5):**\n\n* **Ý tưởng cốt lõi:** Gộp 4 kernel `3 × 3` ban đầu thành **1 kernel tương đương `4 × 4` (`MCPK`)** với bước trượt `2`:\n  * Các vùng không chồng lấn giữ nguyên giá trị trọng số.\n  * Các vùng chồng lấn 2 lớp (`1×2` hoặc `2×1`) gộp bằng phép **`OR`** (vd: `J = B | A`).\n  * Các vùng chồng lấn 4 lớp (`2×2`) gộp bằng phép **`OR`** 4 ngõ (vd: `M = E | D | B | A`).\n* **Hiệu quả (Hình 5c):** Thay vì cần `4 × 9 = 36` phép `AND` ở cách truyền thống, `MCP` chỉ cần `1` khối PE `16` phép `AND`; sau khi **tỉa nhánh có trọng số `0` (*Pruning*)** chỉ còn **`10` phép `AND`** — **giảm `3,6×` số phép tính** mà đầu ra tương đương 100%!",
+                "insight": "Vì dữ liệu đầu vào và trọng số là nhị phân {0, 1}, phép Max-Pooling trên vùng chồng lấn chính là phép OR logic."
+            }
+        ]
+    },
+    8: {
+        "title": "Trang 8: Thuật Toán 1 (MCPK), Cắt Tỉa Phần Cứng (Hình 6) & Công Thức (3)-(4)",
+        "badge": "THUẬT TOÁN 1 & HÌNH 6",
+        "sections": [
+            {
+                "id": "ecg-p8-alg1",
+                "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0",
+                "en": "Algorithm 1: MCPK Weight Calculation. Figure 6. Illustration of the pruning process in the MCP method. Note that the proposed MCP method is not limited to convolution kernels with 3 × 3 size",
+                "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+                "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa."
+            }
+        ]
+    },
+    9: {
+        "title": "Trang 9: Tính Toán Cuốn Chiếu Theo Khối Gạch (Hình 7) — Giảm 90% Thanh Ghi",
+        "badge": "HÌNH 7 · BLOCKWISE",
+        "sections": [
+            {
+                "id": "ecg-p9-block",
+                "tag": "MỤC 2.2.2 & HÌNH 7: TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH",
+                "en": "To reduce computations and eliminate repetitive storage between the input image and the first FC (FC1) layer, a blockwise incremental calculation scheme is adopted in the hardware implementation.",
+                "vi": "**TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH (*BLOCKWISE INCREMENTAL*, HÌNH 7):**\n\n* Thay vì tính xong toàn bộ bản đồ đặc trưng của 1 tầng rồi lưu hết vào RAM/FF (`32×32`, `15×15×3`, `13×13×3`, `13×13×18`, `3.042`), phần cứng chia ảnh thành từng **khối gạch nhỏ `8×8`** và xử lý cuốn chiếu qua `MCP → DSC-DW → DSC-PW → cộng dồn từng phần vào FC1` (lặp `13×13 = 169` lần).\n* **Bộ nhớ trung gian thu gọn chỉ còn:** `8×8`, `3×3×3`, `1×1×3`, `1×1×18` và `18` phần tử — **giảm 90% thanh ghi lưu trữ bản đồ đặc trưng** (từ `5.285` xuống **`542` thanh ghi**).",
+                "insight": "Kỹ thuật kinh điển trên FPGA (tương tự Line-Buffer / Tiling) để triệt tiêu BRAM/FF đệm giữa các tầng CNN."
+            }
+        ]
+    },
+    10: {
+        "title": "Trang 10: Lập Lịch Pipeline Giữa Các Khối (Hình 8) & Công Thức Độ Trễ (6)-(8)",
+        "badge": "HÌNH 8 · PIPELINE",
+        "sections": [
+            {
+                "id": "ecg-p10-pipe",
+                "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE",
+                "en": "Figure 8. (a) The latency of traditional layer-by-layer calculation. (b) The latency of blockwise incremental calculation. (c) Pipeline scheduling for blockwise incremental calculation.",
+                "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+                "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer."
+            }
+        ]
+    },
+    11: {
+        "title": "Trang 11: Gộp Batch Normalization Thành Bộ So Sánh Ngưỡng COMP (Công Thức 10)",
+        "badge": "BN → COMP · MỤC 2.2.4",
+        "sections": [
+            {
+                "id": "ecg-p11-bn",
+                "tag": "MỤC 2.2.3 & CÔNG THỨC (10): BINARIZED-BN THÀNH BỘ SO SÁNH",
+                "en": "The BN transformation in the hardware can be simplified by combining the BN layer and the activation layer. Referring to (1) and (2), the combined activation function can be written as",
+                "vi": "**BIẾN ĐỔI `BN` + HÀM KÍCH HOẠT THÀNH BỘ SO SÁNH NGƯỠNG (`COMP`) — CÔNG THỨC (10):**\n\n$$\\text{Binarized-BN}(x) = \\begin{cases} 1, & \\text{nếu } x > \\left\\lfloor \\mu - \\frac{\\beta\\sqrt{\\sigma^2+\\epsilon}}{\\gamma} \\right\\rfloor \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n\nToàn bộ phép trừ, nhân, chia căn bậc hai của `BN` được tính trước trên phần mềm thành **1 hằng số nguyên ngưỡng** lưu trong BRAM; phần cứng chỉ cần **1 bộ so sánh `COMP`** (với `FC2-BN` dùng bảng tra `LUT`).",
+                "insight": "Đây là kỹ thuật tối ưu PPA cực mạnh cho BNN: loại bỏ 100% phép chia/nhân dấu phẩy động ở tầng BN."
+            }
+        ]
+    },
+    12: {
+        "title": "Trang 12: Sơ Đồ Phần Cứng Tổng Thể bDSCNN (Hình 9)",
+        "badge": "HÌNH 9 · KIẾN TRÚC PHẦN CỨNG",
+        "sections": [
+            {
+                "id": "ecg-p12-fig9",
+                "tag": "HÌNH 9: VI KIẾN TRÚC BỘ TĂNG TỐC PHẦN CỨNG bDSCNN",
+                "en": "Figure 9. The overall hardware architecture of the proposed bDSCNN. The FC1 module consists of 32 blocks, with each block containing a two-input AND gate, an accumulator, a register, and a comparator.",
+                "vi": "**HÌNH 9: SƠ ĐỒ PHẦN CỨNG TỔNG THỂ `bDSCNN`:**\n\n* **`MCP Module`:** 3 kernel dùng cổng `AND` + `COMP` tính từng khối gạch `8×8`.\n* **`DSC Module`:** Gồm `3` khối `DW` (mỗi khối 9 cổng `AND` 2 ngõ + `Popcount`) và `18` khối `PW+BN` (cổng `AND` 4-bit + bộ tích lũy + `COMP`).\n* **`FC1 Module` (32 khối song song):** Mỗi khối chỉ gồm **1 cổng `AND` 2 ngõ + 1 bộ cộng tích lũy + 1 thanh ghi `REG` + 1 bộ so sánh `COMP`**.\n* **`FC2 Module` + `FC2-BN LUT`:** Tính 5 lớp rồi đưa qua bộ so sánh tìm nhãn `one-hot` (`N, S, V, F, Q`).",
+                "insight": "Quan sát Hình 9: toàn bộ hệ thống không dùng bất kỳ bộ nhân phần cứng (DSP) nào — mọi phép nhân 1-bit đều là cổng AND."
+            }
+        ]
+    },
+    13: {
+        "title": "Trang 13: Bảng 1 Cấu Hình Phần Mềm/Phần Cứng & Chỉ Số Đánh Giá (Mục 3.1)",
+        "badge": "BẢNG 1 · CẤU HÌNH",
+        "sections": [
+            {
+                "id": "ecg-p13-t1",
+                "tag": "BẢNG 1 & MỤC 3.1: ĐỐI CHIẾU CẤU HÌNH SW vs. HW",
+                "en": "Table 1. Model configurations in software and hardware. To verify the effectiveness of the proposed bDSCNN, several models with different structures are trained, tested, and evaluated",
+                "vi": "**BẢNG 1: CẤU HÌNH PHẦN MỀM vs. PHẦN CỨNG `bDSCNN`:**\n\n* **Độ phân giải thanh ghi kết quả giảm mạnh nhờ Blockwise:** `MCP` chỉ cần `27` bit (thay vì `15×15×3`), `DSC-DW` chỉ `12` bit, `DSC-PW` chỉ `18` bit, `FC1` là `416` bit (`32×12-bit + 32-bit`), `FC2` là `5` bit.\n* **Kết quả tối ưu kênh:** Chọn `3` kênh cho tầng tích chập đầu (`MCP`) và `18` kênh cho tầng `DSC` giúp `bDSCNN` đạt `Acc = 96,61%`, `Macro-F1 = 89,08%`, `Loss = 0,1099` với chỉ `13.689` phép tích chập.",
+                "insight": "Bảng 1 cho thấy rõ kích thước thanh ghi trung gian cực nhỏ khi chuyển từ kiến trúc SW sang HW Blockwise."
+            }
+        ]
+    },
+    14: {
+        "title": "Trang 14: Bảng 2 (Ablation Study) & Bảng 3 (Ma Trận Nhầm Lẫn 5 Lớp ECG)",
+        "badge": "BẢNG 2 & BẢNG 3",
+        "sections": [
+            {
+                "id": "ecg-p14-t23",
+                "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN",
+                "en": "Table 2. The performance enhancements of different model structures for offline learning. Table 3. Confusion matrix and evaluation metrics for ECG heartbeats.",
+                "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+                "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán."
+            }
+        ]
+    },
+    15: {
+        "title": "Trang 15: Bảng 4 So Sánh Độ Phức Tạp Mô Hình & Giảm 90% Thanh Ghi",
+        "badge": "BẢNG 4 · SO SÁNH MÔ HÌNH",
+        "sections": [
+            {
+                "id": "ecg-p15-t4",
+                "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ",
+                "en": "Table 4. Model complexity and performance evaluation. To reduce the extra storage caused by higher image resolution for five-type ECG signal classification, the blockwise incremental calculation method is employed.",
+                "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+                "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit."
+            }
+        ]
+    },
+    16: {
+        "title": "Trang 16: Bảng 5 Kết Quả Triển Khai FPGA Intel DE1-SoC (0 DSP, 20 µW)",
+        "badge": "BẢNG 5 · KẾT QUẢ FPGA",
+        "sections": [
+            {
+                "id": "ecg-p16-t5",
+                "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC",
+                "en": "Table 5. FPGA performance evaluation of binarized-DSCNN-based heartbeat multi-classifier. Using the Altera Powerplay Power Analysis tool, the dynamic power and energy per classification are evaluated as 20 µW and 617.4 nJ",
+                "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+                "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW)."
+            }
+        ]
+    },
+    17: {
+        "title": "Trang 17: Thảo Luận (1D→2D, Patient-Specific vs. Patient-Wise Bảng 6) & Kết Luận",
+        "badge": "BẢNG 6 & KẾT LUẬN",
+        "sections": [
+            {
+                "id": "ecg-p17-disc",
+                "tag": "MỤC 4 & MỤC 5: BẢNG 6 SO SÁNH CHIA TẬP & KẾT LUẬN",
+                "en": "Table 6. Performance comparison between patient-specific and patient-wise dataset splitting methods. 5. Conclusions In this paper, an efficient bDSCNN model was proposed and implemented for the classification of multi-class ECG signals.",
+                "vi": "**MỤC 4 & 5: THẢO LUẬN & KẾT LUẬN (BẢNG 6):**\n\n* **Chuyển 1D → 2D (`32×32`):** Ảnh 2D cung cấp thêm thông tin không gian, cho phép lượng tử hóa cực đoan xuống `1-bit` mà vẫn giữ hình thái sóng P-QRS-T.\n* **Chia tập theo bệnh nhân (`Patient-wise` vs. `Patient-specific`, Bảng 6):** Khi đánh giá trên bệnh nhân hoàn toàn mới (`Patient-wise`), `Acc` đạt `92,1%` (`3.815` LUT+REG, `3.785` chu kỳ, `757 nJ`) — nhóm đề xuất hướng học thích ứng tại chip (*on-chip learning*) để bù sai khác cá nhân.\n* **Kết luận:** `bDSCNN` trên `DE1-SoC` đạt `96,61%` (5 lớp), `Macro-F1 = 89,08%`, `~3,8k` LUT+REG, `0` DSP và công suất động `20 µW`.",
+                "insight": "Nhận xét về sụt giảm độ chính xác khi chuyển sang bệnh nhân mới (Patient-wise) và đề xuất On-chip Learning liên kết trực tiếp với hướng Continual Learning/OnlineHD của nhóm!"
+            }
+        ]
+    }
+}
+
+for p_num in range(18, len(ecg_pages) + 1):
+    ecg_translations[p_num] = {
+        "title": f"Trang {p_num}: Tài Liệu Tham Khảo (References)",
+        "badge": "TÀI LIỆU THAM KHẢO",
+        "sections": [{
+            "id": f"ecg-p{p_num}-refs",
+            "tag": f"TÀI LIỆU THAM KHẢO (TRANG {p_num})",
+            "en": "References",
+            "vi": f"**DANH MỤC TÀI LIỆU THAM KHẢO (TRANG {p_num}/20):**\n\nLiệt kê các công trình nền tảng về xử lý tín hiệu ECG, mạng nơ-ron nhị phân (`BNN/bCNN`), tích chập tách biệt theo chiều sâu (`MobileNet/DSC`) và các bộ tăng tốc phần cứng FPGA/ASIC y sinh.\n\n*Sếp có thể bôi đen bất kỳ mục trích dẫn nào bên cột trái để xem chi tiết.*",
+            "insight": "Các trích dẫn [36], [46], [47], [49], [62], [63] là các mốc đối chuẩn trực tiếp trong Bảng 4 và Bảng 5."
+        }]
+    }
+
+enrich_page_blocks(ecg_pages, ecg_translations)
+
 # Combine into papers metadata
 papers_metadata = [
     {
@@ -887,6 +1151,23 @@ papers_metadata = [
         "summary": "Công trình nền tảng đề xuất cơ chế học trực tuyến một lượt thích ứng (Single-Pass Adaptive Learning) có trọng số (1 - δ) chống bão hòa hypervector trong HDC, tăng +12.1% độ chính xác một lượt, giảm 13.1× số vòng lặp và chống lỗi phần cứng gấp 8.5× so với DNN trên FPGA Kintex-7.",
         "pages": onlinehd_pages,
         "translations": onlinehd_translations
+    },
+    {
+        "id": "ecg-bdscnn-2024",
+        "code": "SENSORS 2024",
+        "shortTitle": "bDSCNN ECG — ĐH Sơn Đông",
+        "fullTitle": "A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method",
+        "authors": "Rui Zhang, Ranran Zhou, Zuting Zhong, Haifeng Qi, Yong Wang",
+        "affiliation": "School of Integrated Circuits, Shandong University, Jinan, China",
+        "year": "2024",
+        "journal": "Sensors 2024, 24, 7207 (MDPI, SCIE)",
+        "totalPages": len(ecg_pages),
+        "pdfFile": "A_Multi-Class_ECG_Signal_Classifier_Using_a_Binari.pdf",
+        "imageDir": "images/papers/ecg_bdscnn",
+        "badgeColor": "#ea580c",
+        "summary": "Bộ phân loại tín hiệu ECG 5 lớp dùng mạng bDSCNN nhị phân {0, 1} kết hợp gộp tích chập-pooling (MCP) và tính toán cuốn chiếu theo khối gạch trên FPGA Intel Cyclone V DE1-SoC: 0 DSP, 3.799 LUT+REG, công suất động 20 µW, độ chính xác 96,61% (Macro-F1 89,08%).",
+        "pages": ecg_pages,
+        "translations": ecg_translations
     }
 ]
 

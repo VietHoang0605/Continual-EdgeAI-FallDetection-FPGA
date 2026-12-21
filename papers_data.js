@@ -45067,5 +45067,23423 @@ window.PAPERS_DATA = [
         ]
       }
     }
+  },
+  {
+    "id": "ecg-bdscnn-2024",
+    "code": "SENSORS 2024",
+    "shortTitle": "bDSCNN ECG — ĐH Sơn Đông",
+    "fullTitle": "A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method",
+    "authors": "Rui Zhang, Ranran Zhou, Zuting Zhong, Haifeng Qi, Yong Wang",
+    "affiliation": "School of Integrated Circuits, Shandong University, Jinan, China",
+    "year": "2024",
+    "journal": "Sensors 2024, 24, 7207 (MDPI, SCIE)",
+    "totalPages": 20,
+    "pdfFile": "A_Multi-Class_ECG_Signal_Classifier_Using_a_Binari.pdf",
+    "imageDir": "images/papers/ecg_bdscnn",
+    "badgeColor": "#ea580c",
+    "summary": "Bộ phân loại tín hiệu ECG 5 lớp dùng mạng bDSCNN nhị phân {0, 1} kết hợp gộp tích chập-pooling (MCP) và tính toán cuốn chiếu theo khối gạch trên FPGA Intel Cyclone V DE1-SoC: 0 DSP, 3.799 LUT+REG, công suất động 20 µW, độ chính xác 96,61% (Macro-F1 89,08%).",
+    "pages": [
+      {
+        "pageNumber": 1,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 5.88,
+            "y": 12.58,
+            "w": 87.14,
+            "h": 5.92,
+            "text": "Article A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 6.0,
+            "y": 20.22,
+            "w": 58.12,
+            "h": 1.18,
+            "text": "Rui Zhang , Ranran Zhou * , Zuting Zhong, Haifeng Qi and Yong Wang *",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 27.83,
+            "y": 24.29,
+            "w": 65.66,
+            "h": 3.5,
+            "text": "School of Integrated Circuits, Shandong University, Jinan 250101, China; ruizhang2022@mail.sdu.edu.cn (R.Z.); zuting_zhong@mail.sdu.edu.cn (Z.Z.); hf_qi@sdu.edu.cn (H.Q.) * Correspondence: rzhou@sdu.edu.cn (R.Z.); yongw@sdu.edu.cn (Y.W.)",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 27.89,
+            "y": 29.81,
+            "w": 66.31,
+            "h": 27.26,
+            "text": "Abstract: Binarized convolutional neural networks (bCNNs) are favored for the design of low-storage, low-power cardiac arrhythmia classifiers owing to their high weight compression rate. However, multi-class classification of ECG signals based on bCNNs is challenging due to the accuracy loss introduced by the binarization operation. In this paper, an effective multi-classifier system is proposed for electrocardiogram (ECG) signals using a binarized depthwise separable convolutional neural network (bDSCNN) with the merged convolution–pooling (MCP) method. The binarized depthwise separable convolution layer is adopted to reduce the increased number of parameters in multi-classification systems. Instead of operating convolution and pooling sequentially as in a traditional convolutional neural network (CNN), the MCP method merges pooling together with convolution layers to reduce the number of computations. To further reduce hardware resources, this work employs blockwise incremental calculation to eliminate redundant storage with computations. In addition, the R peak interval data are integrated with P-QRS-T features to improve the classification accuracy. The proposed bDSCNN model is evaluated on an Intel DE1-SoC field-programmable gate array (FPGA), and the experimental results demonstrate that the proposed system achieves a five-class classification accuracy of 96.61% and a macro-F1 score of 89.08%, along with a dynamic power dissipation of 20 µW for five-category ECG signal classification. The hardware resource usage of BRAM and LUTs plus REGs is reduced by at least 2.94 and 1.74 times, respectively, compared with existing ECG classifiers using bCNN methods.",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.33,
+            "w": 19.49,
+            "h": 9.34,
+            "text": "Citation: Zhang, R.; Zhou, R.; Zhong, Z.; Qi, H.; Wang, Y. A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method. Sensors 2024, 24, 7207. https://doi.org/",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 27.95,
+            "y": 66.36,
+            "w": 11.44,
+            "h": 1.18,
+            "text": "1. Introduction"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 5.94,
+            "y": 67.25,
+            "w": 9.7,
+            "h": 0.83,
+            "text": "10.3390/s24227207"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 6.0,
+            "y": 69.38,
+            "w": 15.93,
+            "h": 0.83,
+            "text": "Academic Editor: Yvonne Tran"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 5.95,
+            "y": 71.62,
+            "w": 15.54,
+            "h": 5.08,
+            "text": "Received: 23 September 2024 Revised: 28 October 2024 Accepted: 8 November 2024 Published: 11 November 2024"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 5.95,
+            "y": 81.19,
+            "w": 19.78,
+            "h": 10.76,
+            "text": "Copyright: © 2024 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https:// creativecommons.org/licenses/by/ 4.0/)."
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 5.96,
+            "y": 96.78,
+            "w": 34.42,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207. https://doi.org/10.3390/s24227207"
+          },
+          {
+            "idx": 11,
+            "zone": 2,
+            "x": 69.15,
+            "y": 96.8,
+            "w": 24.8,
+            "h": 0.95,
+            "text": "https://www.mdpi.com/journal/sensors"
+          },
+          {
+            "idx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.97,
+            "w": 66.0,
+            "h": 2.61,
+            "text": "Keywords: binarized depthwise separable convolutional neural network (bDSCNN); ECG; blockwise incremental calculation; merged convolution–pooling method; multi-classifier; FPGA",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm).",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ"
+          },
+          {
+            "idx": 13,
+            "zone": 3,
+            "x": 27.89,
+            "y": 68.21,
+            "w": 66.36,
+            "h": 22.07,
+            "text": "According to the World Health Organization, cardiovascular diseases (CVDs) are the leading cause of death, having been estimated to cause 17.9 million annual deaths globally [1,2]. Thus, the detection of CVDs in their early stages can reduce later complications and save curative costs [3–5]. Unfortunately, early-stage CVDs usually have no obvious symptoms [6,7] and are easily overlooked. Recent research has shown that detecting early-stage CVDs using electrocardiogram (ECG) sensors [8–11] provides a feasible solution to realize real-time monitoring and can decrease death rates effectively. As a result, the development of wearable devices for ECG signal detection and classification has become a trend and is attracting more attention [12–19]. Limited by local data processing capability, early versions of wearable ECG monitoring devices transmit raw ECG data to health centers via wireless networks [14,20]. Although these central processing approaches can achieve high detection accuracy, continuous data transmission often consumes noticeable power, thus necessitating frequent battery recharges. In recent years, developing artificial intelligence (AI) techniques have provided an alternative way to detect heart arrhythmia on the spot [21–30]. For example,",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Bối cảnh:** Mạng tích chập nhị phân (`bCNN`) có tỷ lệ nén trọng số rất cao nhưng khi mở rộng từ phân loại nhị phân sang **phân loại ECG đa lớp (5 lớp)** thường bị sụt giảm độ chính xác.\n* **3 giải pháp kiến trúc cốt lõi của `bDSCNN`:**\n  1. Dùng lớp **Tích chập tách biệt theo chiều sâu nhị phân (`bDSC`: `DW + PW`)** để cắt giảm mạnh số tham số khi tăng độ phân giải ảnh.\n  2. Đề xuất **Phương pháp Gộp Tích chập & Gộp cực đại (`MCP`)** hợp nhất phép tích chập và Max-Pooling thành 1 tầng duy nhất để loại bỏ tính toán lặp.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch (*Blockwise Incremental Calculation*)** kết hợp đặc trưng **khoảng R-R** và **P-QRS-T** để triệt tiêu bộ nhớ đệm trung gian thừa.\n* **Kết quả thực nghiệm trên Intel Cyclone V DE1-SoC:** Đạt độ chính xác **5 lớp = `96,61%`**, `Macro-F1 = 89,08%`, công suất động **`20 µW`** (@ `100 KHz`); giảm tài nguyên **BRAM tối thiểu `2,94×`** và **LUT+REG tối thiểu `1,74×`** so với các bộ phân loại `bCNN` trước đây.",
+            "insight": "Con số 0 DSP, 3.799 LUT+REG và 20 µW chứng minh hiệu quả cực lớn của nhị phân hóa {0, 1} kết hợp kiến trúc cuốn chiếu theo khối gạch.",
+            "tag": "TÓM TẮT (ABSTRACT)"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 5.94,
+            "y": 12.58,
+            "w": 4.68,
+            "h": 1.18,
+            "text": "Article"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 5.88,
+            "y": 14.14,
+            "w": 87.14,
+            "h": 2.13,
+            "text": "A Multi-Class ECG Signal Classifier Using a Binarized Depthwise"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 6.0,
+            "y": 16.38,
+            "w": 83.55,
+            "h": 2.13,
+            "text": "Separable CNN with the Merged Convolution–Pooling Method"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 6.0,
+            "y": 20.22,
+            "w": 58.12,
+            "h": 1.18,
+            "text": "Rui Zhang , Ranran Zhou * , Zuting Zhong, Haifeng Qi and Yong Wang *"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.29,
+            "w": 65.54,
+            "h": 0.95,
+            "text": "School of Integrated Circuits, Shandong University, Jinan 250101, China; ruizhang2022@mail.sdu.edu.cn (R.Z.);"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 25.57,
+            "w": 37.62,
+            "h": 0.95,
+            "text": "zuting_zhong@mail.sdu.edu.cn (Z.Z.); hf_qi@sdu.edu.cn (H.Q.)"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.83,
+            "y": 26.83,
+            "w": 42.94,
+            "h": 0.96,
+            "text": "* Correspondence: rzhou@sdu.edu.cn (R.Z.); yongw@sdu.edu.cn (Y.W.)"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.89,
+            "y": 29.81,
+            "w": 66.25,
+            "h": 1.06,
+            "text": "Abstract: Binarized convolutional neural networks (bCNNs) are favored for the design of low-storage,"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.35,
+            "w": 66.19,
+            "h": 1.08,
+            "text": "low-power cardiac arrhythmia classifiers owing to their high weight compression rate. However,"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 32.89,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "multi-class classification of ECG signals based on bCNNs is challenging due to the accuracy loss"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 34.44,
+            "w": 66.0,
+            "h": 1.05,
+            "text": "introduced by the binarization operation. In this paper, an effective multi-classifier system is proposed"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 35.97,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "for electrocardiogram (ECG) signals using a binarized depthwise separable convolutional neural"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 37.52,
+            "w": 66.0,
+            "h": 1.06,
+            "text": "network (bDSCNN) with the merged convolution–pooling (MCP) method. The binarized depthwise"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 39.05,
+            "w": 66.25,
+            "h": 1.08,
+            "text": "separable convolution layer is adopted to reduce the increased number of parameters in multi-"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.95,
+            "y": 40.6,
+            "w": 66.0,
+            "h": 1.07,
+            "text": "classification systems. Instead of operating convolution and pooling sequentially as in a traditional"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 27.95,
+            "y": 42.14,
+            "w": 66.0,
+            "h": 1.07,
+            "text": "convolutional neural network (CNN), the MCP method merges pooling together with convolution"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 27.95,
+            "y": 43.67,
+            "w": 66.04,
+            "h": 1.08,
+            "text": "layers to reduce the number of computations. To further reduce hardware resources, this work"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 27.95,
+            "y": 45.21,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "employs blockwise incremental calculation to eliminate redundant storage with computations. In"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 27.95,
+            "y": 46.76,
+            "w": 66.0,
+            "h": 1.06,
+            "text": "addition, the R peak interval data are integrated with P-QRS-T features to improve the classification"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 12,
+            "zone": 0,
+            "x": 27.95,
+            "y": 48.3,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "accuracy. The proposed bDSCNN model is evaluated on an Intel DE1-SoC field-programmable"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 13,
+            "zone": 0,
+            "x": 27.95,
+            "y": 49.84,
+            "w": 66.0,
+            "h": 1.07,
+            "text": "gate array (FPGA), and the experimental results demonstrate that the proposed system achieves a"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 14,
+            "zone": 0,
+            "x": 27.95,
+            "y": 51.38,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "five-class classification accuracy of 96.61% and a macro-F1 score of 89.08%, along with a dynamic"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 15,
+            "zone": 0,
+            "x": 27.91,
+            "y": 52.85,
+            "w": 66.05,
+            "h": 1.13,
+            "text": "power dissipation of 20 µW for five-category ECG signal classification. The hardware resource usage"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 16,
+            "zone": 0,
+            "x": 27.95,
+            "y": 54.47,
+            "w": 66.0,
+            "h": 1.05,
+            "text": "of BRAM and LUTs plus REGs is reduced by at least 2.94 and 1.74 times, respectively, compared with"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 17,
+            "zone": 0,
+            "x": 27.95,
+            "y": 56.01,
+            "w": 30.96,
+            "h": 1.07,
+            "text": "existing ECG classifiers using bCNN methods."
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.33,
+            "w": 15.41,
+            "h": 0.84,
+            "text": "Citation: Zhang, R.; Zhou, R.;"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 58.75,
+            "w": 15.1,
+            "h": 0.83,
+            "text": "Zhong, Z.; Qi, H.; Wang, Y. A"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 60.17,
+            "w": 17.38,
+            "h": 0.83,
+            "text": "Multi-Class ECG Signal Classifier"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 61.59,
+            "w": 14.83,
+            "h": 0.83,
+            "text": "Using a Binarized Depthwise"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 63.0,
+            "w": 16.62,
+            "h": 0.83,
+            "text": "Separable CNN with the Merged"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 6.0,
+            "y": 64.41,
+            "w": 19.49,
+            "h": 0.84,
+            "text": "Convolution–Pooling Method. Sensors"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.82,
+            "w": 16.84,
+            "h": 0.84,
+            "text": "2024, 24, 7207. https://doi.org/"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 66.36,
+            "w": 11.44,
+            "h": 1.18,
+            "text": "1. Introduction"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.94,
+            "y": 67.25,
+            "w": 9.7,
+            "h": 0.83,
+            "text": "10.3390/s24227207"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 69.38,
+            "w": 15.93,
+            "h": 0.83,
+            "text": "Academic Editor: Yvonne Tran"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 71.62,
+            "w": 14.99,
+            "h": 0.83,
+            "text": "Received: 23 September 2024"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 73.04,
+            "w": 13.01,
+            "h": 0.83,
+            "text": "Revised: 28 October 2024"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 5.95,
+            "y": 74.46,
+            "w": 14.59,
+            "h": 0.83,
+            "text": "Accepted: 8 November 2024"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 75.87,
+            "w": 15.5,
+            "h": 0.83,
+            "text": "Published: 11 November 2024"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 81.19,
+            "w": 19.73,
+            "h": 0.84,
+            "text": "Copyright: © 2024 by the authors."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 82.61,
+            "w": 19.73,
+            "h": 0.84,
+            "text": "Licensee MDPI, Basel, Switzerland."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 84.03,
+            "w": 19.56,
+            "h": 0.84,
+            "text": "This article is an open access article"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 85.45,
+            "w": 18.77,
+            "h": 0.84,
+            "text": "distributed under the terms and"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 86.86,
+            "w": 19.52,
+            "h": 0.84,
+            "text": "conditions of the Creative Commons"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 5.95,
+            "y": 88.29,
+            "w": 19.78,
+            "h": 0.83,
+            "text": "Attribution (CC BY) license (https://"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 6.0,
+            "y": 89.7,
+            "w": 18.93,
+            "h": 0.84,
+            "text": "creativecommons.org/licenses/by/"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 7,
+            "zone": 1,
+            "x": 6.0,
+            "y": 91.12,
+            "w": 2.86,
+            "h": 0.83,
+            "text": "4.0/)."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 96.78,
+            "w": 34.42,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207. https://doi.org/10.3390/s24227207"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 69.15,
+            "y": 96.8,
+            "w": 24.8,
+            "h": 0.95,
+            "text": "https://www.mdpi.com/journal/sensors"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.97,
+            "w": 66.0,
+            "h": 1.06,
+            "text": "Keywords: binarized depthwise separable convolutional neural network (bDSCNN); ECG; blockwise"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 60.51,
+            "w": 56.68,
+            "h": 1.07,
+            "text": "incremental calculation; merged convolution–pooling method; multi-classifier; FPGA"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 68.21,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "According to the World Health Organization, cardiovascular diseases (CVDs) are"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 69.7,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "the leading cause of death, having been estimated to cause 17.9 million annual deaths"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.19,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "globally [1,2]. Thus, the detection of CVDs in their early stages can reduce later compli-"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 72.68,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "cations and save curative costs [3–5]. Unfortunately, early-stage CVDs usually have no"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.18,
+            "w": 66.28,
+            "h": 1.18,
+            "text": "obvious symptoms [6,7] and are easily overlooked. Recent research has shown that detect-"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.67,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "ing early-stage CVDs using electrocardiogram (ECG) sensors [8–11] provides a feasible"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.16,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "solution to realize real-time monitoring and can decrease death rates effectively. As a"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.67,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "result, the development of wearable devices for ECG signal detection and classification has"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 80.15,
+            "w": 41.12,
+            "h": 1.18,
+            "text": "become a trend and is attracting more attention [12–19]."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 31.52,
+            "y": 81.63,
+            "w": 62.71,
+            "h": 1.2,
+            "text": "Limited by local data processing capability, early versions of wearable ECG mon-"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 83.12,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "itoring devices transmit raw ECG data to health centers via wireless networks [14,20]."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.89,
+            "y": 84.61,
+            "w": 66.34,
+            "h": 1.2,
+            "text": "Although these central processing approaches can achieve high detection accuracy, con-"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.11,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "tinuous data transmission often consumes noticeable power, thus necessitating frequent"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.6,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "battery recharges. In recent years, developing artificial intelligence (AI) techniques have"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.9,
+            "y": 89.09,
+            "w": 66.26,
+            "h": 1.19,
+            "text": "provided an alternative way to detect heart arrhythmia on the spot [21–30]. For example,"
+          }
+        ]
+      },
+      {
+        "pageNumber": 2,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 10.65,
+            "w": 66.35,
+            "h": 7.16,
+            "text": "an adaptive 1D convolutional neural network (CNN) was deployed to realize feature extraction and classification for five-class ECG signals [23]. Moreover, a fuzzy neural network with wavelet transform [24] and a two-stage neural network [25] were proposed to detect premature ventricular beats. Also, a classifier with support vector machine (SVM), random forest (RF), and k-nearest neighbors (KNN) was presented to identify inter-patient atrial"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.88,
+            "y": 19.61,
+            "w": 66.24,
+            "h": 19.06,
+            "text": "Despite the above achievements, characteristics associated with traditional AI, such as multiple parameters and complex operations, still require noticeable hardware resources and power consumption, making its application a challenge in medical edge computing scenarios. Several recent works have focused on hardware implementation [31–37] to improve the efficiency of ECG classifiers. For example, a hybrid architecture consisting of long short-term memory (LSTM) cells and multilayer perceptrons (MLPs) was realized in an embedded device for ECG binary classification [31]. A lightweight spiking neural network (SNN) model was implemented on a field-programmable gate array (FPGA) platform to realize a five-classifier for ECG signals [35]. Another five-classifier was designed as an application-specific integrated circuit (ASIC) by using an artificial neural network (ANN) structure [36]. Although these systems can classify two or more types of ECG rhythms with relatively high accuracy, they often involve complex operations, such as numerous multiplication with floating-point or n-bit fixed-point operations, which could be simplified",
+            "vi": "**SO SÁNH CÁC HƯỚNG TRIỂN KHAI PHẦN CỨNG:**\n\n* Các bộ phân loại dùng LSTM, SNN hay ANN dấu phẩy động / cố định `n-bit` đòi hỏi quá nhiều phép nhân phức tạp.\n* `bCNN` nén trọng số và kích hoạt xuống **1-bit**, giảm mạnh băng thông và bộ nhớ, nhưng đa số công trình `bCNN` trước đây chỉ dừng ở phân loại **2 lớp**.\n* Để nâng lên **5 lớp** mà không phình to phần cứng, nhóm tác giả đưa **Tích chập tách biệt theo chiều sâu (`DSC`: `DW` + `1×1 PW`)** vào mạng `bCNN`.",
+            "insight": "DSC tách phép tích chập 3D tốn kém thành tích chập theo kênh (DW) và trộn kênh 1×1 (PW) — nền tảng của MobileNet.",
+            "tag": "MỤC 1 (TIẾP): HẠN CHẾ CỦA CNN ĐA BIT & bCNN CỔ ĐIỂN"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 27.9,
+            "y": 40.47,
+            "w": 66.12,
+            "h": 5.66,
+            "text": "Considering the hardware resources and the power constraints of edge biomedical devices, using fewer bits for neural networks is desirable when the accuracy requirement permits. As an extreme case, a binarized CNN (bCNN) is expected to have the most concise format [38–44]. Due to the reduced bit width, a bCNN requires significantly lower memory",
+            "vi": "**SO SÁNH CÁC HƯỚNG TRIỂN KHAI PHẦN CỨNG:**\n\n* Các bộ phân loại dùng LSTM, SNN hay ANN dấu phẩy động / cố định `n-bit` đòi hỏi quá nhiều phép nhân phức tạp.\n* `bCNN` nén trọng số và kích hoạt xuống **1-bit**, giảm mạnh băng thông và bộ nhớ, nhưng đa số công trình `bCNN` trước đây chỉ dừng ở phân loại **2 lớp**.\n* Để nâng lên **5 lớp** mà không phình to phần cứng, nhóm tác giả đưa **Tích chập tách biệt theo chiều sâu (`DSC`: `DW` + `1×1 PW`)** vào mạng `bCNN`.",
+            "insight": "DSC tách phép tích chập 3D tốn kém thành tích chập theo kênh (DW) và trộn kênh 1×1 (PW) — nền tảng của MobileNet.",
+            "tag": "MỤC 1 (TIẾP): HẠN CHẾ CỦA CNN ĐA BIT & bCNN CỔ ĐIỂN"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 27.95,
+            "y": 18.11,
+            "w": 8.21,
+            "h": 1.18,
+            "text": "flutter [26]."
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 27.95,
+            "y": 38.98,
+            "w": 22.3,
+            "h": 1.18,
+            "text": "for better power performance."
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 27.95,
+            "y": 80.73,
+            "w": 12.48,
+            "h": 1.18,
+            "text": "discussed above."
+          },
+          {
+            "idx": 7,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "2 of 20"
+          },
+          {
+            "idx": 8,
+            "zone": 3,
+            "x": 27.89,
+            "y": 46.43,
+            "w": 66.36,
+            "h": 34.0,
+            "text": "bandwidth and less memory storage compared with its multi-bit CNN counterpart [45]. Several works have shown that bCNNs can achieve reasonable classification accuracy and high energy efficiency for binary classification of ECG signals [46–48]. For instance, a bCNN implementation utilized function-merging and block-reuse techniques to distinguish between ventricular and non-ventricular ectopic beats with a dynamic power of 26 µW [46]. A quantized MLP combined with bCNN was introduced for binary classification and demonstrated an accuracy of 98.5% [47]. Nevertheless, owing to the extremely low bit quantization, most previous bCNN works have only focused on the binary classification of ECG signals and it is still a challenge to realize multi-classification using bCNNs. To compensate for the accuracy loss of adopting bCNNs for multi-classification, a higher input data resolution and more nodes per layer, as well as more layers, are re-quired. However, in order to achieve reasonable accuracy, augmented networks are often noticeably more complex than the original bCNN. As a speedup strategy, depthwise separable convolution (DSC), which breaks a conventional convolution layer into a depthwise (DW) convolution plus a 1 × 1 pointwise (PW) convolution, has been extensively used in lightweight CNNs and has been proven to be able to reduce computational resources significantly [49–53]. A DSC layer was first employed in MobileNet [49] to cut down both the model size and the number of operations. Then, DSC combined with a CNN was utilized in ECG classification [52,53] and achieved a noticeable reduction in the number of convolutional parameters. In addition, DSC was also applied in bCNNs [54,55] to decrease the computational complexity of bCNNs for keyword spotting multi-classification tasks. Thus, for the multi-classification of ECG signals using bCNN, DSC provides a viable approach to reduce the complexity induced by the accuracy compensation network",
+            "vi": "**SO SÁNH CÁC HƯỚNG TRIỂN KHAI PHẦN CỨNG:**\n\n* Các bộ phân loại dùng LSTM, SNN hay ANN dấu phẩy động / cố định `n-bit` đòi hỏi quá nhiều phép nhân phức tạp.\n* `bCNN` nén trọng số và kích hoạt xuống **1-bit**, giảm mạnh băng thông và bộ nhớ, nhưng đa số công trình `bCNN` trước đây chỉ dừng ở phân loại **2 lớp**.\n* Để nâng lên **5 lớp** mà không phình to phần cứng, nhóm tác giả đưa **Tích chập tách biệt theo chiều sâu (`DSC`: `DW` + `1×1 PW`)** vào mạng `bCNN`.",
+            "insight": "DSC tách phép tích chập 3D tốn kém thành tích chập theo kênh (DW) và trộn kênh 1×1 (PW) — nền tảng của MobileNet.",
+            "tag": "MỤC 1 (TIẾP): HẠN CHẾ CỦA CNN ĐA BIT & bCNN CỔ ĐIỂN"
+          },
+          {
+            "idx": 9,
+            "zone": 3,
+            "x": 27.9,
+            "y": 82.23,
+            "w": 66.33,
+            "h": 8.65,
+            "text": "Adopting a general system-on-a-chip (SoC) architecture [56–58], as shown in Figure 1, this work proposes a five-type ECG signal classifier utilizing a binarized depthwise separable convolutional neural network (bDSCNN). While traditional CNNs operate convolution and pooling sequentially, the proposed method adopts a merged convolution–pooling (MCP) layer that combines the convolution and pooling layers to reduce the number of operations. Moreover, since the {0, 1} binarization method is utilized, the binarized weights"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.65,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "an adaptive 1D convolutional neural network (CNN) was deployed to realize feature ex-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.15,
+            "w": 66.05,
+            "h": 1.18,
+            "text": "traction and classification for five-class ECG signals [23]. Moreover, a fuzzy neural network"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.88,
+            "y": 13.64,
+            "w": 66.07,
+            "h": 1.18,
+            "text": "with wavelet transform [24] and a two-stage neural network [25] were proposed to detect"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.9,
+            "y": 15.14,
+            "w": 66.05,
+            "h": 1.17,
+            "text": "premature ventricular beats. Also, a classifier with support vector machine (SVM), random"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.61,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "forest (RF), and k-nearest neighbors (KNN) was presented to identify inter-patient atrial"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 19.61,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "Despite the above achievements, characteristics associated with traditional AI, such as"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 21.09,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "multiple parameters and complex operations, still require noticeable hardware resources"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 22.58,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "and power consumption, making its application a challenge in medical edge computing"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.07,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "scenarios. Several recent works have focused on hardware implementation [31–37] to"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 25.57,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "improve the efficiency of ECG classifiers. For example, a hybrid architecture consisting of"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 27.07,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "long short-term memory (LSTM) cells and multilayer perceptrons (MLPs) was realized in an"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 28.55,
+            "w": 66.05,
+            "h": 1.18,
+            "text": "embedded device for ECG binary classification [31]. A lightweight spiking neural network"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.9,
+            "y": 30.03,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "(SNN) model was implemented on a field-programmable gate array (FPGA) platform to"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.52,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "realize a five-classifier for ECG signals [35]. Another five-classifier was designed as an"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 27.95,
+            "y": 33.02,
+            "w": 66.17,
+            "h": 1.19,
+            "text": "application-specific integrated circuit (ASIC) by using an artificial neural network (ANN)"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 27.95,
+            "y": 34.5,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "structure [36]. Although these systems can classify two or more types of ECG rhythms"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 27.88,
+            "y": 35.99,
+            "w": 66.07,
+            "h": 1.2,
+            "text": "with relatively high accuracy, they often involve complex operations, such as numerous"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 12,
+            "zone": 0,
+            "x": 27.95,
+            "y": 37.5,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "multiplication with floating-point or n-bit fixed-point operations, which could be simplified"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 40.47,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "Considering the hardware resources and the power constraints of edge biomedical"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 41.97,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "devices, using fewer bits for neural networks is desirable when the accuracy requirement"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.9,
+            "y": 43.47,
+            "w": 66.05,
+            "h": 1.17,
+            "text": "permits. As an extreme case, a binarized CNN (bCNN) is expected to have the most concise"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 44.95,
+            "w": 66.07,
+            "h": 1.18,
+            "text": "format [38–44]. Due to the reduced bit width, a bCNN requires significantly lower memory"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 18.11,
+            "w": 8.21,
+            "h": 1.18,
+            "text": "flutter [26]."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 38.98,
+            "w": 22.3,
+            "h": 1.18,
+            "text": "for better power performance."
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 80.73,
+            "w": 12.48,
+            "h": 1.18,
+            "text": "discussed above."
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "2 of 20"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 46.43,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "bandwidth and less memory storage compared with its multi-bit CNN counterpart [45]."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 47.92,
+            "w": 66.07,
+            "h": 1.2,
+            "text": "Several works have shown that bCNNs can achieve reasonable classification accuracy"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 49.42,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "and high energy efficiency for binary classification of ECG signals [46–48]. For instance, a"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 50.92,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "bCNN implementation utilized function-merging and block-reuse techniques to distinguish"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.32,
+            "w": 66.29,
+            "h": 1.26,
+            "text": "between ventricular and non-ventricular ectopic beats with a dynamic power of 26 µW [46]."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.89,
+            "y": 53.89,
+            "w": 66.07,
+            "h": 1.2,
+            "text": "A quantized MLP combined with bCNN was introduced for binary classification and"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 55.38,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "demonstrated an accuracy of 98.5% [47]. Nevertheless, owing to the extremely low bit"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.91,
+            "y": 56.88,
+            "w": 66.05,
+            "h": 1.17,
+            "text": "quantization, most previous bCNN works have only focused on the binary classification of"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.37,
+            "w": 59.82,
+            "h": 1.18,
+            "text": "ECG signals and it is still a challenge to realize multi-classification using bCNNs."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 31.52,
+            "y": 59.85,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "To compensate for the accuracy loss of adopting bCNNs for multi-classification, a"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.34,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "higher input data resolution and more nodes per layer, as well as more layers, are re-"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.91,
+            "y": 62.84,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "quired. However, in order to achieve reasonable accuracy, augmented networks are often"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 64.33,
+            "w": 66.28,
+            "h": 1.18,
+            "text": "noticeably more complex than the original bCNN. As a speedup strategy, depthwise sepa-"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.82,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "rable convolution (DSC), which breaks a conventional convolution layer into a depthwise"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.9,
+            "y": 67.18,
+            "w": 66.06,
+            "h": 1.32,
+            "text": "(DW) convolution plus a 1 × 1 pointwise (PW) convolution, has been extensively used"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 15,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.8,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "in lightweight CNNs and has been proven to be able to reduce computational resources"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 16,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.3,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "significantly [49–53]. A DSC layer was first employed in MobileNet [49] to cut down both"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 17,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.78,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "the model size and the number of operations. Then, DSC combined with a CNN was"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 18,
+            "zone": 3,
+            "x": 27.95,
+            "y": 73.27,
+            "w": 66.03,
+            "h": 1.2,
+            "text": "utilized in ECG classification [52,53] and achieved a noticeable reduction in the number"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 19,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.76,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "of convolutional parameters. In addition, DSC was also applied in bCNNs [54,55] to de-"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 20,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.26,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "crease the computational complexity of bCNNs for keyword spotting multi-classification"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 21,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.74,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "tasks. Thus, for the multi-classification of ECG signals using bCNN, DSC provides a vi-"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 22,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.24,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "able approach to reduce the complexity induced by the accuracy compensation network"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 82.23,
+            "w": 62.64,
+            "h": 1.18,
+            "text": "Adopting a general system-on-a-chip (SoC) architecture [56–58], as shown in Figure 1,"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 83.72,
+            "w": 66.28,
+            "h": 1.17,
+            "text": "this work proposes a five-type ECG signal classifier utilizing a binarized depthwise separa-"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 85.22,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "ble convolutional neural network (bDSCNN). While traditional CNNs operate convolution"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.69,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and pooling sequentially, the proposed method adopts a merged convolution–pooling"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.9,
+            "y": 88.2,
+            "w": 66.33,
+            "h": 1.18,
+            "text": "(MCP) layer that combines the convolution and pooling layers to reduce the number of op-"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.55,
+            "w": 66.0,
+            "h": 1.33,
+            "text": "erations. Moreover, since the {0, 1} binarization method is utilized, the binarized weights"
+          }
+        ]
+      },
+      {
+        "pageNumber": 3,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 66.0,
+            "h": 2.67,
+            "text": "and activation coefficients allow the multiplication to be simplified as AND logic, reducing the hardware resources required for multi-classification."
+          },
+          {
+            "idx": 1,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 28.87,
+            "y": 14.55,
+            "w": 6.19,
+            "h": 2.22,
+            "text": "ECG Electrode"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 30.66,
+            "y": 20.3,
+            "w": 3.02,
+            "h": 1.19,
+            "text": "AFE"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 30.56,
+            "y": 22.75,
+            "w": 3.27,
+            "h": 1.19,
+            "text": "ADC"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 32.08,
+            "y": 26.65,
+            "w": 6.36,
+            "h": 1.31,
+            "text": "Memory"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 43.27,
+            "y": 24.23,
+            "w": 1.85,
+            "h": 13.26,
+            "text": "AHB/DMA BUS Network"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 48.91,
+            "y": 30.34,
+            "w": 1.2,
+            "h": 1.31,
+            "text": "N"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 30.5,
+            "y": 31.16,
+            "w": 9.91,
+            "h": 0.87,
+            "text": "AES-I DMA-C"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 30.84,
+            "y": 33.82,
+            "w": 2.28,
+            "h": 0.87,
+            "text": "AES"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 37.3,
+            "y": 33.82,
+            "w": 2.52,
+            "h": 0.87,
+            "text": "DMA"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 31.22,
+            "y": 37.44,
+            "w": 8.12,
+            "h": 1.31,
+            "text": "Processor"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 29.43,
+            "y": 40.62,
+            "w": 7.26,
+            "h": 0.87,
+            "text": "Co-Processor"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 27.87,
+            "y": 58.69,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "1."
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 27.95,
+            "y": 64.66,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "2."
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.13,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "3."
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 27.95,
+            "y": 72.11,
+            "w": 23.25,
+            "h": 2.67,
+            "text": "4. the classification accuracy."
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 27.95,
+            "y": 82.81,
+            "w": 12.56,
+            "h": 2.77,
+            "text": "2. Methods 2.1. Model Design"
+          },
+          {
+            "idx": 18,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "3 of 20"
+          },
+          {
+            "idx": 19,
+            "zone": 2,
+            "x": 48.26,
+            "y": 21.61,
+            "w": 16.15,
+            "h": 5.96,
+            "text": "R-Peak Detection FIR Filter Binary Quantization"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 49.18,
+            "y": 30.32,
+            "w": 15.7,
+            "h": 6.73,
+            "text": "S V F Q Binarized-DSCNN ECG Processor Weight"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 49.92,
+            "y": 38.59,
+            "w": 14.57,
+            "h": 2.45,
+            "text": "MIT-BIH Training Database Offline Learning"
+          },
+          {
+            "idx": 22,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.08,
+            "w": 37.87,
+            "h": 1.08,
+            "text": "Figure 1. The SoC architecture with the bDSCNN model.",
+            "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+            "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1}).",
+            "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN"
+          },
+          {
+            "idx": 23,
+            "zone": 3,
+            "x": 27.91,
+            "y": 47.67,
+            "w": 66.32,
+            "h": 25.62,
+            "text": "Although this paper is only focused on bDSCNN, a complete ECG monitoring system also requires an analog front-end (AFE) for tasks such as signal amplification, DC blocking, anti-aliasing filtering, dynamic range alignment, and signal digitization using an analogto-digital converter (ADC) [36,46]. Noise control techniques are also needed to remove various artifacts such as loose lead artifacts, muscle tremor artifacts, etc. In summary, this paper proposes a bDSCNN model for multi-class ECG signal classification implemented in an FPGA platform, with the following features: A bDSCNN model based on the {0, 1} binarization approach and a binarized DSC (bDSC) layer with optimized hardware resource consumption are adopted. Therefore, the number of required parameters and computations are decreased compared with a bCNN model based on {−1, 1} binarization. An MCP method is proposed to eliminate the repetitive computations and achieves an efficient hardware implementation. It does not introduce any accuracy loss compared with the traditional processing method. A blockwise incremental calculation is designed to reduce computations and redundant repetitive storage compared with the traditional computation strategy. R peak interval data and P-QRS-T features are fed into the bDSCNN model to improve",
+            "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+            "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1}).",
+            "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN"
+          },
+          {
+            "idx": 24,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.69,
+            "w": 66.29,
+            "h": 5.66,
+            "text": "The rest of this paper is organized as follows. Section 2 gives the methods, including model design and hardware design of the bDSCNN model for multi-class ECG signal classification. The results are listed in Section 3. The discussions are listed in Section 4. Finally, Section 5 concludes this paper.",
+            "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+            "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1}).",
+            "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN"
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.28,
+            "w": 66.0,
+            "h": 4.16,
+            "text": "The proposed bDSCNN model for multi-class ECG signal classification is first designed and trained in a software environment and then implemented on an FPGA platform. This section focuses on the software-based model design process.",
+            "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+            "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1}).",
+            "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "and activation coefficients allow the multiplication to be simplified as AND logic, reducing"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.15,
+            "w": 41.42,
+            "h": 1.18,
+            "text": "the hardware resources required for multi-classification."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.49,
+            "y": 14.55,
+            "w": 3.32,
+            "h": 1.07,
+            "text": "ECG"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 28.87,
+            "y": 15.71,
+            "w": 6.19,
+            "h": 1.07,
+            "text": "Electrode"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.66,
+            "y": 20.3,
+            "w": 3.02,
+            "h": 1.19,
+            "text": "AFE"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.56,
+            "y": 22.75,
+            "w": 3.27,
+            "h": 1.19,
+            "text": "ADC"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 32.08,
+            "y": 26.65,
+            "w": 6.36,
+            "h": 1.31,
+            "text": "Memory"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.27,
+            "y": 24.23,
+            "w": 1.85,
+            "h": 13.26,
+            "text": "AHB/DMA BUS Network"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 48.91,
+            "y": 30.34,
+            "w": 1.2,
+            "h": 1.31,
+            "text": "N"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.5,
+            "y": 31.16,
+            "w": 9.91,
+            "h": 0.87,
+            "text": "AES-I DMA-C"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.84,
+            "y": 33.82,
+            "w": 2.28,
+            "h": 0.87,
+            "text": "AES"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.3,
+            "y": 33.82,
+            "w": 2.52,
+            "h": 0.87,
+            "text": "DMA"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.22,
+            "y": 37.44,
+            "w": 8.12,
+            "h": 1.31,
+            "text": "Processor"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.43,
+            "y": 40.62,
+            "w": 7.26,
+            "h": 0.87,
+            "text": "Co-Processor"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.87,
+            "y": 58.69,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "1."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 64.66,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "2."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.13,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "3."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 72.11,
+            "w": 1.26,
+            "h": 1.18,
+            "text": "4."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.83,
+            "y": 73.6,
+            "w": 19.38,
+            "h": 1.18,
+            "text": "the classification accuracy."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 82.81,
+            "w": 8.56,
+            "h": 1.18,
+            "text": "2. Methods"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 27.95,
+            "y": 84.4,
+            "w": 12.56,
+            "h": 1.18,
+            "text": "2.1. Model Design"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "3 of 20"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.26,
+            "y": 21.61,
+            "w": 13.66,
+            "h": 1.31,
+            "text": "R-Peak Detection"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 52.5,
+            "y": 23.93,
+            "w": 7.19,
+            "h": 1.31,
+            "text": "FIR Filter"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 48.26,
+            "y": 26.26,
+            "w": 16.15,
+            "h": 1.31,
+            "text": "Binary Quantization"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 52.28,
+            "y": 30.32,
+            "w": 11.04,
+            "h": 1.34,
+            "text": "S V F Q"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 49.18,
+            "y": 32.62,
+            "w": 13.93,
+            "h": 1.31,
+            "text": "Binarized-DSCNN"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 50.05,
+            "y": 34.03,
+            "w": 12.18,
+            "h": 1.31,
+            "text": "ECG Processor"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 61.21,
+            "y": 36.17,
+            "w": 3.67,
+            "h": 0.87,
+            "text": "Weight"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.32,
+            "y": 38.59,
+            "w": 4.43,
+            "h": 0.87,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 58.63,
+            "y": 38.69,
+            "w": 4.31,
+            "h": 0.87,
+            "text": "Training"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 49.92,
+            "y": 39.53,
+            "w": 4.93,
+            "h": 0.87,
+            "text": "Database"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 56.01,
+            "y": 40.17,
+            "w": 8.49,
+            "h": 0.87,
+            "text": "Offline Learning"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.08,
+            "w": 37.87,
+            "h": 1.08,
+            "text": "Figure 1. The SoC architecture with the bDSCNN model."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 47.67,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "Although this paper is only focused on bDSCNN, a complete ECG monitoring system"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 49.16,
+            "w": 66.21,
+            "h": 1.17,
+            "text": "also requires an analog front-end (AFE) for tasks such as signal amplification, DC blocking,"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 50.64,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "anti-aliasing filtering, dynamic range alignment, and signal digitization using an analog-"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.13,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "to-digital converter (ADC) [36,46]. Noise control techniques are also needed to remove"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.91,
+            "y": 53.63,
+            "w": 53.08,
+            "h": 1.18,
+            "text": "various artifacts such as loose lead artifacts, muscle tremor artifacts, etc."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 31.52,
+            "y": 55.13,
+            "w": 62.71,
+            "h": 1.17,
+            "text": "In summary, this paper proposes a bDSCNN model for multi-class ECG signal classifi-"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 56.61,
+            "w": 52.03,
+            "h": 1.18,
+            "text": "cation implemented in an FPGA platform, with the following features:"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 31.76,
+            "y": 58.56,
+            "w": 62.19,
+            "h": 1.33,
+            "text": "A bDSCNN model based on the {0, 1} binarization approach and a binarized DSC"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 31.77,
+            "y": 60.19,
+            "w": 62.39,
+            "h": 1.17,
+            "text": "(bDSC) layer with optimized hardware resource consumption are adopted. Therefore,"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 31.83,
+            "y": 61.68,
+            "w": 62.13,
+            "h": 1.17,
+            "text": "the number of required parameters and computations are decreased compared with a"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 31.83,
+            "y": 63.04,
+            "w": 32.85,
+            "h": 1.33,
+            "text": "bCNN model based on {−1, 1} binarization."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 31.76,
+            "y": 64.67,
+            "w": 62.19,
+            "h": 1.17,
+            "text": "An MCP method is proposed to eliminate the repetitive computations and achieves an"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 31.83,
+            "y": 66.16,
+            "w": 62.13,
+            "h": 1.17,
+            "text": "efficient hardware implementation. It does not introduce any accuracy loss compared"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 31.76,
+            "y": 67.64,
+            "w": 29.25,
+            "h": 1.18,
+            "text": "with the traditional processing method."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 31.76,
+            "y": 69.13,
+            "w": 62.47,
+            "h": 1.19,
+            "text": "A blockwise incremental calculation is designed to reduce computations and redun-"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 15,
+            "zone": 3,
+            "x": 31.83,
+            "y": 70.62,
+            "w": 55.78,
+            "h": 1.18,
+            "text": "dant repetitive storage compared with the traditional computation strategy."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 16,
+            "zone": 3,
+            "x": 31.83,
+            "y": 72.12,
+            "w": 62.13,
+            "h": 1.17,
+            "text": "R peak interval data and P-QRS-T features are fed into the bDSCNN model to improve"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 75.69,
+            "w": 62.43,
+            "h": 1.18,
+            "text": "The rest of this paper is organized as follows. Section 2 gives the methods, including"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.17,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "model design and hardware design of the bDSCNN model for multi-class ECG signal"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.66,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "classification. The results are listed in Section 3. The discussions are listed in Section 4."
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 80.16,
+            "w": 28.36,
+            "h": 1.18,
+            "text": "Finally, Section 5 concludes this paper."
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 86.28,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "The proposed bDSCNN model for multi-class ECG signal classification is first designed"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.76,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "and trained in a software environment and then implemented on an FPGA platform. This"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.25,
+            "w": 44.56,
+            "h": 1.18,
+            "text": "section focuses on the software-based model design process."
+          }
+        ]
+      },
+      {
+        "pageNumber": 4,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 12.49,
+            "w": 66.33,
+            "h": 11.65,
+            "text": "The structure of the bDSCNN model is shown in Figure 2. The inputs of the model include 2D ECG images and extracted R peak interval data, which are combined together to improve the classification accuracy. The P-QRS-T features are extracted from 2D ECG images by using convolution and max-pooling layers, as well as a DSC layer. The R peak interval data represent the interval of the ECG signal between two adjacent R peaks (RR) [36]. Finally, these features are fed into the fully connected (FC) layers, followed by a five-category softmax output layer. Taking the convenience of hardware implementation into account, the proposed bDSCNN model uses the {0, 1} binarization method,",
+            "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+            "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định.",
+            "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.88,
+            "y": 31.32,
+            "w": 46.98,
+            "h": 1.2,
+            "text": "where x represents the weights and output values of each layer."
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 20.54,
+            "h": 1.18,
+            "text": "2.1.1. Basic Model Structure",
+            "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+            "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định.",
+            "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 27.95,
+            "y": 24.43,
+            "w": 10.28,
+            "h": 1.18,
+            "text": "formulated as"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 13.41,
+            "y": 34.32,
+            "w": 28.44,
+            "h": 1.51,
+            "text": "R R-Peak Interval R R-Peak Interval R"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 28.18,
+            "y": 42.21,
+            "w": 6.6,
+            "h": 0.95,
+            "text": "ECG Signal"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 12.61,
+            "y": 53.31,
+            "w": 22.78,
+            "h": 2.52,
+            "text": "ECG Image Convolution + Maxpool"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 27.95,
+            "y": 78.92,
+            "w": 9.18,
+            "h": 1.18,
+            "text": "be achieved."
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 27.95,
+            "y": 86.37,
+            "w": 5.68,
+            "h": 1.18,
+            "text": "layer as"
+          },
+          {
+            "idx": 10,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "4 of 20"
+          },
+          {
+            "idx": 11,
+            "zone": 2,
+            "x": 48.28,
+            "y": 26.87,
+            "w": 24.79,
+            "h": 2.41,
+            "text": "( 1, i f x > 0 Binarized(x) ="
+          },
+          {
+            "idx": 12,
+            "zone": 2,
+            "x": 73.26,
+            "y": 28.12,
+            "w": 0.42,
+            "h": 1.18,
+            "text": ","
+          },
+          {
+            "idx": 13,
+            "zone": 2,
+            "x": 92.17,
+            "y": 28.12,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(1)"
+          },
+          {
+            "idx": 14,
+            "zone": 2,
+            "x": 61.24,
+            "y": 29.06,
+            "w": 11.4,
+            "h": 1.2,
+            "text": "0, otherwise"
+          },
+          {
+            "idx": 15,
+            "zone": 2,
+            "x": 50.16,
+            "y": 35.68,
+            "w": 6.53,
+            "h": 1.67,
+            "text": "R1 R2 R3"
+          },
+          {
+            "idx": 16,
+            "zone": 2,
+            "x": 63.56,
+            "y": 36.47,
+            "w": 7.55,
+            "h": 3.57,
+            "text": "RR Interval 0 1 0 0 1 1 0 0"
+          },
+          {
+            "idx": 17,
+            "zone": 2,
+            "x": 48.93,
+            "y": 41.28,
+            "w": 37.07,
+            "h": 1.35,
+            "text": "R-Peak Detection Binarized R-Peaks Interval FC1"
+          },
+          {
+            "idx": 18,
+            "zone": 2,
+            "x": 84.13,
+            "y": 48.34,
+            "w": 1.99,
+            "h": 0.95,
+            "text": "FC2"
+          },
+          {
+            "idx": 19,
+            "zone": 2,
+            "x": 82.64,
+            "y": 50.92,
+            "w": 4.78,
+            "h": 0.96,
+            "text": "Softmax"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 70.09,
+            "y": 53.34,
+            "w": 17.69,
+            "h": 2.62,
+            "text": "N S V F Q Flatten"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 54.2,
+            "y": 88.86,
+            "w": 13.55,
+            "h": 2.21,
+            "text": "ˆx = γ(x − µ)√ + β,"
+          },
+          {
+            "idx": 22,
+            "zone": 2,
+            "x": 92.17,
+            "y": 89.8,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(2)"
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 59.33,
+            "y": 90.35,
+            "w": 4.54,
+            "h": 1.74,
+            "text": "σ2 + ϵ"
+          },
+          {
+            "idx": 24,
+            "zone": 3,
+            "x": 39.95,
+            "y": 54.89,
+            "w": 19.56,
+            "h": 0.95,
+            "text": "Depthwise Separable Convolution"
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.66,
+            "w": 32.09,
+            "h": 1.08,
+            "text": "Figure 2. Overall design of the bDSCNN model.",
+            "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+            "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định.",
+            "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN"
+          },
+          {
+            "idx": 26,
+            "zone": 3,
+            "x": 27.9,
+            "y": 61.03,
+            "w": 66.33,
+            "h": 17.59,
+            "text": "Features of the binarized ECG image are extracted by conventional convolution with multiple convolution kernels whose kernel size is 3 × 3 and then suppressed by the maxpooling operation. As a result, a single-channel input image is transformed into multiplechannel feature maps. As described in Section 1, to maintain the accuracy of multiple classifications for ECG signals in the bCNN approach, an image with a higher resolution is required. The additional number of parameters introduced by high-resolution images must be handled using a more complex model. To decrease the model complexity, a bDSC layer is used to deconstruct the conventional 3D convolution into a 2D DW convolution plus a PW convolution. Using N convolution kernels with a kernel size of 3 × 3 for each channel, a traditional convolution operation is used to yield the number of parameters of (9 × N) (i.e., (3 × 3) × N), while the parameter number of DSC drops to (9 + N) (i.e., (3 × 3) + (1 × 1) × N). If N = 18, a parameter number reduction of six times can",
+            "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+            "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định.",
+            "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN"
+          },
+          {
+            "idx": 27,
+            "zone": 3,
+            "x": 27.95,
+            "y": 80.41,
+            "w": 66.03,
+            "h": 5.66,
+            "text": "In addition, the batch normalization (BN) layer has been proven to be crucial for the successful training of bCNN networks, and it can guarantee stable training with a higher learning rate and model accuracy as well as faster training speed [59–61]. Therefore, BN layers are inserted after the DSC and the FC layers. The value x is normalized with the BN",
+            "vi": "**CHUẨN HÓA LÔ `BN` — CÔNG THỨC (2):**\n\n$$\\hat{x} = \\gamma \\frac{x - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}} + \\beta$$\n\nTrong đó $\\mu, \\sigma$ là trung bình và độ lệch chuẩn theo lô; $\\gamma, \\beta$ là tham số tỷ lệ và dịch chuyển học được; $\\epsilon$ tránh chia cho 0.",
+            "insight": "Ở pha suy luận phần cứng (Mục 2.2.3), toàn bộ phép tính dấu phẩy động này được gộp gọn thành 1 ngưỡng nguyên cho bộ so sánh COMP.",
+            "tag": "CÔNG THỨC (2): CHUẨN HÓA LÔ (BATCH NORMALIZATION)"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 12.49,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The structure of the bDSCNN model is shown in Figure 2. The inputs of the model"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 13.99,
+            "w": 66.03,
+            "h": 1.18,
+            "text": "include 2D ECG images and extracted R peak interval data, which are combined together"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 15.47,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "to improve the classification accuracy. The P-QRS-T features are extracted from 2D ECG"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.97,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "images by using convolution and max-pooling layers, as well as a DSC layer. The R"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.9,
+            "y": 18.46,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "peak interval data represent the interval of the ECG signal between two adjacent R peaks"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.9,
+            "y": 19.95,
+            "w": 66.06,
+            "h": 1.2,
+            "text": "(RR) [36]. Finally, these features are fed into the fully connected (FC) layers, followed"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 21.44,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "by a five-category softmax output layer. Taking the convenience of hardware implemen-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.95,
+            "y": 22.81,
+            "w": 66.21,
+            "h": 1.33,
+            "text": "tation into account, the proposed bDSCNN model uses the {0, 1} binarization method,"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 31.32,
+            "w": 46.98,
+            "h": 1.2,
+            "text": "where x represents the weights and output values of each layer."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 20.54,
+            "h": 1.18,
+            "text": "2.1.1. Basic Model Structure"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 24.43,
+            "w": 10.28,
+            "h": 1.18,
+            "text": "formulated as"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 13.41,
+            "y": 34.32,
+            "w": 28.44,
+            "h": 1.51,
+            "text": "R R-Peak Interval R R-Peak Interval R"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 28.18,
+            "y": 42.21,
+            "w": 6.6,
+            "h": 0.95,
+            "text": "ECG Signal"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 12.61,
+            "y": 53.31,
+            "w": 6.47,
+            "h": 0.95,
+            "text": "ECG Image"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 22.04,
+            "y": 54.88,
+            "w": 13.35,
+            "h": 0.95,
+            "text": "Convolution + Maxpool"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 78.92,
+            "w": 9.18,
+            "h": 1.18,
+            "text": "be achieved."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 86.37,
+            "w": 5.68,
+            "h": 1.18,
+            "text": "layer as"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "4 of 20"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 59.87,
+            "y": 26.87,
+            "w": 13.19,
+            "h": 1.6,
+            "text": "( 1, i f x > 0"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 48.28,
+            "y": 28.01,
+            "w": 11.09,
+            "h": 1.28,
+            "text": "Binarized(x) ="
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 73.26,
+            "y": 28.12,
+            "w": 0.42,
+            "h": 1.18,
+            "text": ","
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 28.12,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(1)"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 61.24,
+            "y": 29.06,
+            "w": 11.4,
+            "h": 1.2,
+            "text": "0, otherwise"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.16,
+            "y": 35.68,
+            "w": 6.53,
+            "h": 1.67,
+            "text": "R1 R2 R3"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 64.47,
+            "y": 36.47,
+            "w": 5.94,
+            "h": 0.85,
+            "text": "RR Interval"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 63.58,
+            "y": 37.62,
+            "w": 7.53,
+            "h": 0.76,
+            "text": "0 1 0 0"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 63.56,
+            "y": 39.28,
+            "w": 7.53,
+            "h": 0.76,
+            "text": "1 1 0 0"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 48.93,
+            "y": 41.28,
+            "w": 25.48,
+            "h": 0.86,
+            "text": "R-Peak Detection Binarized R-Peaks Interval"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.01,
+            "y": 41.68,
+            "w": 1.99,
+            "h": 0.95,
+            "text": "FC1"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.13,
+            "y": 48.34,
+            "w": 1.99,
+            "h": 0.95,
+            "text": "FC2"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 82.64,
+            "y": 50.92,
+            "w": 4.78,
+            "h": 0.96,
+            "text": "Softmax"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 82.26,
+            "y": 53.34,
+            "w": 5.52,
+            "h": 0.95,
+            "text": "N S V F Q"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 70.09,
+            "y": 55.0,
+            "w": 3.97,
+            "h": 0.95,
+            "text": "Flatten"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 54.2,
+            "y": 88.86,
+            "w": 13.55,
+            "h": 2.21,
+            "text": "ˆx = γ(x − µ)√ + β,"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 89.8,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(2)"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 59.33,
+            "y": 90.35,
+            "w": 4.54,
+            "h": 1.74,
+            "text": "σ2 + ϵ"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 39.95,
+            "y": 54.89,
+            "w": 19.56,
+            "h": 0.95,
+            "text": "Depthwise Separable Convolution"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.66,
+            "w": 32.09,
+            "h": 1.08,
+            "text": "Figure 2. Overall design of the bDSCNN model."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 61.03,
+            "w": 62.43,
+            "h": 1.18,
+            "text": "Features of the binarized ECG image are extracted by conventional convolution with"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 62.39,
+            "w": 66.28,
+            "h": 1.32,
+            "text": "multiple convolution kernels whose kernel size is 3 × 3 and then suppressed by the max-"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.9,
+            "y": 64.01,
+            "w": 66.33,
+            "h": 1.19,
+            "text": "pooling operation. As a result, a single-channel input image is transformed into multiple-"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.49,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "channel feature maps. As described in Section 1, to maintain the accuracy of multiple"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 66.99,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "classifications for ECG signals in the bCNN approach, an image with a higher resolution"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.47,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "is required. The additional number of parameters introduced by high-resolution images"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 69.98,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "must be handled using a more complex model. To decrease the model complexity, a bDSC"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.46,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "layer is used to deconstruct the conventional 3D convolution into a 2D DW convolution"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.9,
+            "y": 72.82,
+            "w": 66.05,
+            "h": 1.32,
+            "text": "plus a PW convolution. Using N convolution kernels with a kernel size of 3 × 3 for each"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.44,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "channel, a traditional convolution operation is used to yield the number of parameters"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.81,
+            "w": 66.21,
+            "h": 1.32,
+            "text": "of (9 × N) (i.e., (3 × 3) × N), while the parameter number of DSC drops to (9 + N) (i.e.,"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.9,
+            "y": 77.3,
+            "w": 66.05,
+            "h": 1.32,
+            "text": "(3 × 3) + (1 × 1) × N). If N = 18, a parameter number reduction of six times can"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 80.41,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "In addition, the batch normalization (BN) layer has been proven to be crucial for the"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.9,
+            "w": 66.03,
+            "h": 1.19,
+            "text": "successful training of bCNN networks, and it can guarantee stable training with a higher"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 83.38,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "learning rate and model accuracy as well as faster training speed [59–61]. Therefore, BN"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.86,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "layers are inserted after the DSC and the FC layers. The value x is normalized with the BN"
+          }
+        ]
+      },
+      {
+        "pageNumber": 5,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 10.63,
+            "w": 66.36,
+            "h": 4.28,
+            "text": "where ˆx represents the normalized value of x after the BN layer. γ and β represent the scaling and translation parameters that need to be learned in the BN layer, respectively. µ and σ represent the mean and standard deviation, and ϵ is a parameter to prevent the"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.87,
+            "y": 17.79,
+            "w": 66.36,
+            "h": 9.0,
+            "text": "2.1.2. Database and Software Configuration The MIT-BIH Arrhythmia Database, developed by the Massachusetts Institute of Technology and Beth Israel Hospital, is a widely utilized repository containing 48 digitized electrocardiogram signals of two-channel ambulatory ECG recordings obtained from 47 subjects [62]. These recordings were acquired at a 360 Hz sampling frequency with 11-bit amplitude resolution. This database is used to assess the performances of the pro-",
+            "vi": "**TẬP DỮ LIỆU `MIT-BIH` & TĂNG CƯỜNG DỮ LIỆU Z-SCORE:**\n\n* Sử dụng 48 bản ghi ECG (tần số lấy mẫu `360 Hz`, độ phân giải `11-bit`) phân chia theo chuẩn **AAMI** thành 5 lớp: `N` (bình thường), `S` (trên thất), `V` (thất), `F` (hỗn hợp), `Q` (không xác định).\n* Áp dụng tăng cường dữ liệu **Z-score** cho các lớp thiểu số trong tập huấn luyện (tổng mẫu train tăng từ `56.273` lên `217.730`, cân bằng ~`18,85% – 20,63%`/lớp).\n* Lấy `300` mẫu quanh đỉnh R (`100` mẫu trái + `200` mẫu phải), chuyển thành ảnh nhị phân **`32 × 32 px`** để cân bằng giữa chi tiết sóng `P-QRS-T` và tài nguyên phần cứng.",
+            "insight": "Tập test giữ nguyên phân bố thực tế (không augment) để đánh giá khách quan độ chính xác và Macro-F1.",
+            "tag": "MỤC 2.1.2: TẬP DỮ LIỆU MIT-BIH & CHUẨN AAMI 5 LỚP"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 27.9,
+            "y": 28.57,
+            "w": 66.06,
+            "h": 17.6,
+            "text": "According to the protocols established by the Association for the Advancement of Medical Instrumentation (AAMI) [63], non-life-threatening arrhythmias can be divided into five main categories: non-ectopic (N), supraventricular ectopic (S), ventricular ectopic (V), fusion (F), and unknown (Q). In this work, a conditional data grouping scheme [36] is employed to guarantee sufficient samples in training. For each patient record, 70% of the data are randomly selected as training data, and the remaining 30% are further divided into 30% validation data and 70% testing data to continuously monitor the loss of the bDSCNN model during the training process. Considering the imbalance of the ECG signal classes for training, various data augmentation schemes have been proposed to balance the dataset [64–68]. In this work, the Z-score data augmentation method is used to generate the non-N-type heartbeat data by varying the mean and standard deviation of the Z-score calculated from the original ECG signals. After dataset expansion, the total number of"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 27.95,
+            "y": 15.13,
+            "w": 19.82,
+            "h": 1.18,
+            "text": "denominator from being 0."
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 27.9,
+            "y": 27.09,
+            "w": 9.99,
+            "h": 1.18,
+            "text": "posed model."
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 27.95,
+            "y": 79.28,
+            "w": 17.14,
+            "h": 1.18,
+            "text": "model does not overfit."
+          },
+          {
+            "idx": 7,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "5 of 20"
+          },
+          {
+            "idx": 8,
+            "zone": 3,
+            "x": 27.88,
+            "y": 46.48,
+            "w": 66.36,
+            "h": 32.5,
+            "text": "heartbeats for training, including N, S, V, F, and Q classes, increases from 56,273 to 217,730, as shown in Figure 3. The maximum proportion of the heartbeat number to the total heartbeats decreases from 77.18% to 19.95%, while the minimum proportion increases from 0.91% to 18.85%. Consequently, the number of samples for each class becomes more balanced and is more suitable for model training. For validation and testing data, data augmentation is not performed, and the testing data numbers of N, S, V, F, and Q are 13,001, 583, 1478, 157, and 1696, respectively. BCNNs require the transformation of 1D ECG signals into 2D images for capturing spatial structural features. Given the MIT-BIH dataset has R peaks annotated for each ECG beat, 300 ECG samples are taken around the R peaks (100 and 200 samples on the left and right of the R peaks), and the R peak interval data are calculated by measuring the time between consecutive R peaks. The Python 3 programming language and open-source OpenCV2 library are then employed to transform the samples into an image. The original and resized ECG images are shown in Figure 4. Larger sizes of ECG images offer more detail, but require more complex model structures and additional hardware resources. Smaller-size images lead to simpler model structures and less hardware resources, but suffer from less distinct P-QRS-T features. Taking both the classification accuracy and the model complexity into consideration, a binarized ECG image size of 32 × 32 px is chosen. The proposed bDSCNN model is trained using Python 3.8 with the Keras library on a 3.20 GHz AMD Ryzen 7 with Nvidia RTX 2050 GPU. The Adam optimizer is chosen, with starting and ending learning rates of 10−3 and 10−4, respectively. To automatically determine the epoch size, early stopping techniques are implemented to ensure that the"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 10.63,
+            "w": 66.07,
+            "h": 1.3,
+            "text": "where ˆx represents the normalized value of x after the BN layer. γ and β represent the"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.14,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "scaling and translation parameters that need to be learned in the BN layer, respectively."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.97,
+            "y": 13.63,
+            "w": 65.98,
+            "h": 1.29,
+            "text": "µ and σ represent the mean and standard deviation, and ϵ is a parameter to prevent the"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 17.79,
+            "w": 32.17,
+            "h": 1.18,
+            "text": "2.1.2. Database and Software Configuration"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 31.52,
+            "y": 19.65,
+            "w": 62.71,
+            "h": 1.17,
+            "text": "The MIT-BIH Arrhythmia Database, developed by the Massachusetts Institute of Tech-"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 21.12,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "nology and Beth Israel Hospital, is a widely utilized repository containing 48 digitized"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 22.61,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "electrocardiogram signals of two-channel ambulatory ECG recordings obtained from"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.1,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "47 subjects [62]. These recordings were acquired at a 360 Hz sampling frequency with"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.87,
+            "y": 25.59,
+            "w": 66.36,
+            "h": 1.2,
+            "text": "11-bit amplitude resolution. This database is used to assess the performances of the pro-"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 28.57,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "According to the protocols established by the Association for the Advancement of"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 30.07,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "Medical Instrumentation (AAMI) [63], non-life-threatening arrhythmias can be divided"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.57,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "into five main categories: non-ectopic (N), supraventricular ectopic (S), ventricular ectopic"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.9,
+            "y": 33.06,
+            "w": 66.06,
+            "h": 1.18,
+            "text": "(V), fusion (F), and unknown (Q). In this work, a conditional data grouping scheme [36] is"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 34.54,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "employed to guarantee sufficient samples in training. For each patient record, 70% of the"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 36.03,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "data are randomly selected as training data, and the remaining 30% are further divided"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 37.52,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "into 30% validation data and 70% testing data to continuously monitor the loss of the"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.95,
+            "y": 39.03,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "bDSCNN model during the training process. Considering the imbalance of the ECG signal"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 27.95,
+            "y": 40.52,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "classes for training, various data augmentation schemes have been proposed to balance the"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 27.95,
+            "y": 41.99,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "dataset [64–68]. In this work, the Z-score data augmentation method is used to generate"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 27.95,
+            "y": 43.5,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "the non-N-type heartbeat data by varying the mean and standard deviation of the Z-score"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 27.95,
+            "y": 44.98,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "calculated from the original ECG signals. After dataset expansion, the total number of"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 15.13,
+            "w": 19.82,
+            "h": 1.18,
+            "text": "denominator from being 0."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.9,
+            "y": 27.09,
+            "w": 9.99,
+            "h": 1.18,
+            "text": "posed model."
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 79.28,
+            "w": 17.14,
+            "h": 1.18,
+            "text": "model does not overfit."
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "5 of 20"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 46.48,
+            "w": 66.21,
+            "h": 1.18,
+            "text": "heartbeats for training, including N, S, V, F, and Q classes, increases from 56,273 to 217,730,"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 47.96,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "as shown in Figure 3. The maximum proportion of the heartbeat number to the total"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 49.45,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "heartbeats decreases from 77.18% to 19.95%, while the minimum proportion increases"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 50.95,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "from 0.91% to 18.85%. Consequently, the number of samples for each class becomes more"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.43,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "balanced and is more suitable for model training. For validation and testing data, data"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 53.94,
+            "w": 66.21,
+            "h": 1.17,
+            "text": "augmentation is not performed, and the testing data numbers of N, S, V, F, and Q are 13,001,"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 55.42,
+            "w": 27.44,
+            "h": 1.18,
+            "text": "583, 1478, 157, and 1696, respectively."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 31.52,
+            "y": 56.9,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "BCNNs require the transformation of 1D ECG signals into 2D images for capturing"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.4,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "spatial structural features. Given the MIT-BIH dataset has R peaks annotated for each"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 59.9,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "ECG beat, 300 ECG samples are taken around the R peaks (100 and 200 samples on the left"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.38,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and right of the R peaks), and the R peak interval data are calculated by measuring the"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.95,
+            "y": 62.88,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "time between consecutive R peaks. The Python 3 programming language and open-source"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 64.37,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "OpenCV2 library are then employed to transform the samples into an image. The original"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.85,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and resized ECG images are shown in Figure 4. Larger sizes of ECG images offer more"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.95,
+            "y": 67.34,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "detail, but require more complex model structures and additional hardware resources."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 15,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.83,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "Smaller-size images lead to simpler model structures and less hardware resources, but"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 16,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.33,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "suffer from less distinct P-QRS-T features. Taking both the classification accuracy and the"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 17,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.69,
+            "w": 66.18,
+            "h": 1.31,
+            "text": "model complexity into consideration, a binarized ECG image size of 32 × 32 px is chosen."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 18,
+            "zone": 3,
+            "x": 31.52,
+            "y": 73.31,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "The proposed bDSCNN model is trained using Python 3.8 with the Keras library on"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 19,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.8,
+            "w": 66.21,
+            "h": 1.2,
+            "text": "a 3.20 GHz AMD Ryzen 7 with Nvidia RTX 2050 GPU. The Adam optimizer is chosen,"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 20,
+            "zone": 3,
+            "x": 27.88,
+            "y": 75.86,
+            "w": 66.14,
+            "h": 1.62,
+            "text": "with starting and ending learning rates of 10−3 and 10−4, respectively. To automatically"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 21,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.78,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "determine the epoch size, early stopping techniques are implemented to ensure that the"
+          }
+        ]
+      },
+      {
+        "pageNumber": 6,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.91,
+            "y": 37.95,
+            "w": 66.05,
+            "h": 2.59,
+            "text": "Figure 3. (a) The numbers of the five original classes and balanced beat subtype for training. (b) The proportions of the original and balanced data for the five types of beat data in training."
+          },
+          {
+            "idx": 1,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 32.73,
+            "y": 11.36,
+            "w": 18.41,
+            "h": 2.67,
+            "text": "Type Number of Beats N"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 33.71,
+            "y": 13.03,
+            "w": 14.37,
+            "h": 2.37,
+            "text": "43,433 S"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 33.71,
+            "y": 14.41,
+            "w": 13.86,
+            "h": 2.37,
+            "text": "1862 V"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 33.75,
+            "y": 15.78,
+            "w": 13.82,
+            "h": 2.37,
+            "text": "4849 F"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 33.65,
+            "y": 17.16,
+            "w": 13.58,
+            "h": 2.37,
+            "text": "513 Q"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 32.75,
+            "y": 18.54,
+            "w": 15.33,
+            "h": 2.37,
+            "text": "5616 Total 56,273"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 31.27,
+            "y": 23.25,
+            "w": 8.12,
+            "h": 4.04,
+            "text": "9.98% 8.62% 0.91% 3.31%"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 40.69,
+            "y": 30.52,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "77.18%"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 33.72,
+            "y": 34.24,
+            "w": 12.03,
+            "h": 1.1,
+            "text": "N S V F Q"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 29.09,
+            "y": 42.14,
+            "w": 13.48,
+            "h": 2.5,
+            "text": "Original ECG N-image R"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 31.72,
+            "y": 46.27,
+            "w": 8.44,
+            "h": 4.99,
+            "text": "T P Q S 256 × 256 Pixel"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 45.71,
+            "y": 50.32,
+            "w": 7.14,
+            "h": 0.94,
+            "text": "32 × 32 Pixel"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 27.95,
+            "y": 54.94,
+            "w": 15.04,
+            "h": 1.18,
+            "text": "2.2. Hardware Design"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 27.95,
+            "y": 68.41,
+            "w": 25.05,
+            "h": 1.18,
+            "text": "2.2.1. MCP Layer Implementation"
+          },
+          {
+            "idx": 16,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "6 of 20"
+          },
+          {
+            "idx": 17,
+            "zone": 2,
+            "x": 49.54,
+            "y": 11.36,
+            "w": 19.61,
+            "h": 10.68,
+            "text": "Balance Number of Beats 43,433 44,688 43,641 41,040 44,928 217,730 (a)"
+          },
+          {
+            "idx": 18,
+            "zone": 2,
+            "x": 55.33,
+            "y": 24.14,
+            "w": 10.73,
+            "h": 0.89,
+            "text": "20.63% 19.95%"
+          },
+          {
+            "idx": 19,
+            "zone": 2,
+            "x": 53.15,
+            "y": 28.5,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "18.85%"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 64.36,
+            "y": 28.51,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "20.52%"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 58.83,
+            "y": 31.41,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "20.04%"
+          },
+          {
+            "idx": 22,
+            "zone": 2,
+            "x": 49.54,
+            "y": 34.13,
+            "w": 18.02,
+            "h": 2.23,
+            "text": "N S V F Q (b)"
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 51.63,
+            "y": 42.18,
+            "w": 13.48,
+            "h": 1.02,
+            "text": "Resized ECG N-image"
+          },
+          {
+            "idx": 24,
+            "zone": 2,
+            "x": 56.18,
+            "y": 50.3,
+            "w": 17.33,
+            "h": 0.96,
+            "text": "16 × 16 Pixel 10 × 10 Pixel"
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.62,
+            "w": 44.86,
+            "h": 1.08,
+            "text": "Figure 4. The original ECG N-image and the resized ECG N-image."
+          },
+          {
+            "idx": 26,
+            "zone": 3,
+            "x": 27.9,
+            "y": 56.8,
+            "w": 66.33,
+            "h": 10.14,
+            "text": "Using the model structure described in Section 2.1.1, all the layers of the bDSCNN model are implemented in hardware. In addition to the bDSC method, two other mechanisms are adopted to reduce the usage of hardware resources. First, instead of conducting convolution and max-pooling operations sequentially, an MCP method that merges the pooling with the convolution layer is proposed to save the number of operations. Second, a blockwise incremental calculation is designed by reconstructing the computation process of feature extraction to reduce computation operations as well as memory access.",
+            "vi": "**MỤC 2.2: KIẾN TRÚC PHẦN CỨNG `bDSCNN` (HÌNH 3–4 & MỤC 2.2.1):**\n\n* **Hình 3–4:** Minh họa tỷ lệ cân bằng 5 lớp sau Z-score và ảnh ECG `32 × 32 px` giữ rõ các đỉnh sóng `P, Q, R, S, T`.\n* **Vấn đề của `Baseline` tuần tự:** Trượt 4 cửa sổ `3 × 3` (bước trượt `1`) trên vùng `4 × 4` để tạo `2 × 2` rồi mới `Max-Pooling 2 × 2` gây ra **rất nhiều phép tính trùng lặp** tại các điểm ảnh chồng lấn.\n* **Giải pháp:** Đề xuất **Gộp Tích chập & Gộp cực đại (`MCP`)** và **Tính toán cuốn chiếu theo khối gạch**.",
+            "insight": "Đây là điểm sáng kiến trúc phần cứng quan trọng nhất của bài báo: khai thác tính chất nhị phân {0, 1} để biến Max-Pooling thành cổng OR.",
+            "tag": "MỤC 2.2: HAI KỸ THUẬT TỐI ƯU PHẦN CỨNG CỐT LÕI"
+          },
+          {
+            "idx": 27,
+            "zone": 3,
+            "x": 27.7,
+            "y": 70.26,
+            "w": 66.54,
+            "h": 13.11,
+            "text": "The MCP method and a comparison of it with the traditional sequential convolution and pooling method are illustrated in Figure 5. As shown in Figure 5a, the traditional “baseline” bCNN convolves the image using four identical filters with a kernel size of 3 × 3 and a transposed stride of 1. The elements of the convolution kernel are labeled with letters A–I. As a result, an input 4 × 4 px matrix whose elements are labeled with numbers 1–16 is converted to a 2 × 2 output feature matrix after the convolution operation. The subsequent max-pooling down-samples the feature matrix to 1 px by a 2 × 2 pooling kernel. The traditional convolution contains many repetitive operations, as highlighted by three different colors. To achieve higher efficiency, those repetitive operations can be saved.",
+            "vi": "**MỤC 2.2: KIẾN TRÚC PHẦN CỨNG `bDSCNN` (HÌNH 3–4 & MỤC 2.2.1):**\n\n* **Hình 3–4:** Minh họa tỷ lệ cân bằng 5 lớp sau Z-score và ảnh ECG `32 × 32 px` giữ rõ các đỉnh sóng `P, Q, R, S, T`.\n* **Vấn đề của `Baseline` tuần tự:** Trượt 4 cửa sổ `3 × 3` (bước trượt `1`) trên vùng `4 × 4` để tạo `2 × 2` rồi mới `Max-Pooling 2 × 2` gây ra **rất nhiều phép tính trùng lặp** tại các điểm ảnh chồng lấn.\n* **Giải pháp:** Đề xuất **Gộp Tích chập & Gộp cực đại (`MCP`)** và **Tính toán cuốn chiếu theo khối gạch**.",
+            "insight": "Đây là điểm sáng kiến trúc phần cứng quan trọng nhất của bài báo: khai thác tính chất nhị phân {0, 1} để biến Max-Pooling thành cổng OR.",
+            "tag": "MỤC 2.2: HAI KỸ THUẬT TỐI ƯU PHẦN CỨNG CỐT LÕI"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 37.95,
+            "w": 66.0,
+            "h": 1.07,
+            "text": "Figure 3. (a) The numbers of the five original classes and balanced beat subtype for training. (b) The"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.91,
+            "y": 39.48,
+            "w": 57.7,
+            "h": 1.07,
+            "text": "proportions of the original and balanced data for the five types of beat data in training."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 32.73,
+            "y": 11.36,
+            "w": 18.41,
+            "h": 0.97,
+            "text": "Type Number of Beats"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.68,
+            "y": 13.03,
+            "w": 0.89,
+            "h": 1.0,
+            "text": "N"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 44.3,
+            "y": 13.03,
+            "w": 3.78,
+            "h": 1.0,
+            "text": "43,433"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.71,
+            "y": 14.41,
+            "w": 0.82,
+            "h": 0.99,
+            "text": "S"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 44.82,
+            "y": 14.41,
+            "w": 2.75,
+            "h": 0.99,
+            "text": "1862"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.71,
+            "y": 15.78,
+            "w": 0.82,
+            "h": 1.0,
+            "text": "V"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 44.82,
+            "y": 15.78,
+            "w": 2.75,
+            "h": 1.0,
+            "text": "4849"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.75,
+            "y": 17.16,
+            "w": 0.76,
+            "h": 0.99,
+            "text": "F"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.16,
+            "y": 17.16,
+            "w": 2.06,
+            "h": 0.99,
+            "text": "513"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.65,
+            "y": 18.54,
+            "w": 0.96,
+            "h": 0.99,
+            "text": "Q"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 44.82,
+            "y": 18.54,
+            "w": 2.75,
+            "h": 0.99,
+            "text": "5616"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 32.75,
+            "y": 19.91,
+            "w": 15.33,
+            "h": 0.99,
+            "text": "Total 56,273"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 35.38,
+            "y": 23.25,
+            "w": 3.11,
+            "h": 0.89,
+            "text": "9.98%"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 32.26,
+            "y": 25.06,
+            "w": 7.12,
+            "h": 1.29,
+            "text": "8.62% 0.91%"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 31.27,
+            "y": 26.41,
+            "w": 3.11,
+            "h": 0.89,
+            "text": "3.31%"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 40.69,
+            "y": 30.52,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "77.18%"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 33.72,
+            "y": 34.24,
+            "w": 12.03,
+            "h": 1.1,
+            "text": "N S V F Q"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.09,
+            "y": 42.14,
+            "w": 13.48,
+            "h": 1.02,
+            "text": "Original ECG N-image"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 34.83,
+            "y": 43.71,
+            "w": 0.85,
+            "h": 0.92,
+            "text": "R"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 38.82,
+            "y": 46.27,
+            "w": 0.72,
+            "h": 0.92,
+            "text": "T"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.25,
+            "y": 47.4,
+            "w": 0.78,
+            "h": 0.92,
+            "text": "P"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 34.17,
+            "y": 49.05,
+            "w": 2.26,
+            "h": 1.29,
+            "text": "Q S"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 31.72,
+            "y": 50.32,
+            "w": 8.44,
+            "h": 0.94,
+            "text": "256 × 256 Pixel"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.71,
+            "y": 50.32,
+            "w": 7.14,
+            "h": 0.94,
+            "text": "32 × 32 Pixel"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 54.94,
+            "w": 15.04,
+            "h": 1.18,
+            "text": "2.2. Hardware Design"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 68.41,
+            "w": 25.05,
+            "h": 1.18,
+            "text": "2.2.1. MCP Layer Implementation"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "6 of 20"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 54.18,
+            "y": 11.36,
+            "w": 14.97,
+            "h": 0.97,
+            "text": "Balance Number of Beats"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 59.78,
+            "y": 13.03,
+            "w": 3.78,
+            "h": 1.0,
+            "text": "43,433"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 59.78,
+            "y": 14.41,
+            "w": 3.78,
+            "h": 0.99,
+            "text": "44,688"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 59.78,
+            "y": 15.78,
+            "w": 3.78,
+            "h": 1.0,
+            "text": "43,641"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 4,
+            "zone": 2,
+            "x": 59.78,
+            "y": 17.16,
+            "w": 3.78,
+            "h": 0.99,
+            "text": "41,040"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 5,
+            "zone": 2,
+            "x": 59.78,
+            "y": 18.54,
+            "w": 3.78,
+            "h": 0.99,
+            "text": "44,928"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 6,
+            "zone": 2,
+            "x": 59.44,
+            "y": 19.91,
+            "w": 4.47,
+            "h": 0.99,
+            "text": "217,730"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 7,
+            "zone": 2,
+            "x": 49.54,
+            "y": 21.06,
+            "w": 1.51,
+            "h": 0.97,
+            "text": "(a)"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 55.33,
+            "y": 24.14,
+            "w": 10.73,
+            "h": 0.89,
+            "text": "20.63% 19.95%"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.15,
+            "y": 28.5,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "18.85%"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 64.36,
+            "y": 28.51,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "20.52%"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 58.83,
+            "y": 31.41,
+            "w": 3.72,
+            "h": 0.89,
+            "text": "20.04%"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 55.53,
+            "y": 34.13,
+            "w": 12.03,
+            "h": 1.1,
+            "text": "N S V F Q"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 49.54,
+            "y": 35.38,
+            "w": 1.58,
+            "h": 0.97,
+            "text": "(b)"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.63,
+            "y": 42.18,
+            "w": 13.48,
+            "h": 1.02,
+            "text": "Resized ECG N-image"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.18,
+            "y": 50.3,
+            "w": 17.33,
+            "h": 0.96,
+            "text": "16 × 16 Pixel 10 × 10 Pixel"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.62,
+            "w": 44.86,
+            "h": 1.08,
+            "text": "Figure 4. The original ECG N-image and the resized ECG N-image."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 56.8,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "Using the model structure described in Section 2.1.1, all the layers of the bDSCNN"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.29,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "model are implemented in hardware. In addition to the bDSC method, two other mecha-"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 59.79,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "nisms are adopted to reduce the usage of hardware resources. First, instead of conducting"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.27,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "convolution and max-pooling operations sequentially, an MCP method that merges the"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.9,
+            "y": 62.78,
+            "w": 66.05,
+            "h": 1.17,
+            "text": "pooling with the convolution layer is proposed to save the number of operations. Second, a"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 64.26,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "blockwise incremental calculation is designed by reconstructing the computation process"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.75,
+            "w": 59.89,
+            "h": 1.18,
+            "text": "of feature extraction to reduce computation operations as well as memory access."
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 70.26,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "The MCP method and a comparison of it with the traditional sequential convolution"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.74,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and pooling method are illustrated in Figure 5. As shown in Figure 5a, the traditional"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.7,
+            "y": 73.23,
+            "w": 66.25,
+            "h": 1.2,
+            "text": "“baseline” bCNN convolves the image using four identical filters with a kernel size of"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.6,
+            "w": 66.0,
+            "h": 1.31,
+            "text": "3 × 3 and a transposed stride of 1. The elements of the convolution kernel are labeled with"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.09,
+            "w": 66.0,
+            "h": 1.31,
+            "text": "letters A–I. As a result, an input 4 × 4 px matrix whose elements are labeled with numbers"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.87,
+            "y": 77.58,
+            "w": 66.08,
+            "h": 1.32,
+            "text": "1–16 is converted to a 2 × 2 output feature matrix after the convolution operation. The"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.07,
+            "w": 66.29,
+            "h": 1.31,
+            "text": "subsequent max-pooling down-samples the feature matrix to 1 px by a 2 × 2 pooling kernel."
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.9,
+            "y": 80.69,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "The traditional convolution contains many repetitive operations, as highlighted by three"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 82.19,
+            "w": 63.22,
+            "h": 1.18,
+            "text": "different colors. To achieve higher efficiency, those repetitive operations can be saved."
+          }
+        ]
+      },
+      {
+        "pageNumber": 7,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 44.04,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "Figure 5. The proposed MCP method with kernel size of 4 × 4 and transposed stride of 2: (a) the",
+            "vi": "**PHƯƠNG PHÁP GỘP TÍCH CHẬP – POOLING (`MCP`, HÌNH 5):**\n\n* **Ý tưởng cốt lõi:** Gộp 4 kernel `3 × 3` ban đầu thành **1 kernel tương đương `4 × 4` (`MCPK`)** với bước trượt `2`:\n  * Các vùng không chồng lấn giữ nguyên giá trị trọng số.\n  * Các vùng chồng lấn 2 lớp (`1×2` hoặc `2×1`) gộp bằng phép **`OR`** (vd: `J = B | A`).\n  * Các vùng chồng lấn 4 lớp (`2×2`) gộp bằng phép **`OR`** 4 ngõ (vd: `M = E | D | B | A`).\n* **Hiệu quả (Hình 5c):** Thay vì cần `4 × 9 = 36` phép `AND` ở cách truyền thống, `MCP` chỉ cần `1` khối PE `16` phép `AND`; sau khi **tỉa nhánh có trọng số `0` (*Pruning*)** chỉ còn **`10` phép `AND`** — **giảm `3,6×` số phép tính** mà đầu ra tương đương 100%!",
+            "insight": "Vì dữ liệu đầu vào và trọng số là nhị phân {0, 1}, phép Max-Pooling trên vùng chồng lấn chính là phép OR logic.",
+            "tag": "HÌNH 5: TÁI CẤU TRÚC KERNEL MCPK 4×4 (GIẢM 36 → 10 PHÉP AND)"
+          },
+          {
+            "idx": 1,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 29.65,
+            "y": 10.99,
+            "w": 10.3,
+            "h": 2.31,
+            "text": "Original Kernel A B C A B C"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 46.9,
+            "y": 11.99,
+            "w": 2.51,
+            "h": 1.85,
+            "text": "PE -1A1"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 12.22,
+            "y": 13.26,
+            "w": 37.18,
+            "h": 1.82,
+            "text": "Input Feature Images D E F D E F PE -2"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 10.85,
+            "y": 14.79,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "1 2 3 4"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 29.62,
+            "y": 15.02,
+            "w": 19.28,
+            "h": 1.14,
+            "text": "G H I G H I Baseline C4"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 10.85,
+            "y": 16.05,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "5 6 7 8"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 46.89,
+            "y": 16.58,
+            "w": 2.5,
+            "h": 0.79,
+            "text": "PE -3"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 10.85,
+            "y": 17.3,
+            "w": 6.15,
+            "h": 0.79,
+            "text": "9 10 11 12"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 29.65,
+            "y": 16.9,
+            "w": 10.3,
+            "h": 0.79,
+            "text": "A B C A B C"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 10.57,
+            "y": 18.55,
+            "w": 6.43,
+            "h": 0.79,
+            "text": "13 14 15 16"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 29.65,
+            "y": 18.15,
+            "w": 10.25,
+            "h": 0.79,
+            "text": "D E F D E F"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 47.31,
+            "y": 17.64,
+            "w": 1.89,
+            "h": 0.79,
+            "text": "G13"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 29.62,
+            "y": 19.41,
+            "w": 10.23,
+            "h": 0.79,
+            "text": "G H I G H I"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 46.89,
+            "y": 18.83,
+            "w": 2.51,
+            "h": 1.87,
+            "text": "PE -4I16"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 31.8,
+            "y": 22.02,
+            "w": 15.16,
+            "h": 3.3,
+            "text": "A J K C L M N O MCP PE -1 P Q R S"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 31.77,
+            "y": 24.08,
+            "w": 17.41,
+            "h": 3.84,
+            "text": "A1 C4 G T U I MCPK"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 49.09,
+            "y": 26.76,
+            "w": 1.68,
+            "h": 1.09,
+            "text": "(a)"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 11.76,
+            "y": 28.28,
+            "w": 22.86,
+            "h": 4.95,
+            "text": "Conversion OR 0 1 0 0 1 0 OR 1 1 0 1 1 0"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 26.98,
+            "y": 32.74,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "0 1 1 0"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 38.09,
+            "y": 31.64,
+            "w": 10.06,
+            "h": 2.91,
+            "text": "X 1 1 X Baseline"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 11.76,
+            "y": 33.53,
+            "w": 32.32,
+            "h": 2.83,
+            "text": "1 0 0 1 0 0 OR 1 1 1 0 Pruning 1 1 1 X 0 1 0 0 1 0"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 26.98,
+            "y": 35.24,
+            "w": 17.1,
+            "h": 0.8,
+            "text": "1 1 1 0 1 1 1 X"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 11.76,
+            "y": 36.83,
+            "w": 10.32,
+            "h": 0.79,
+            "text": "1 1 0 1 1 0"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 26.98,
+            "y": 36.5,
+            "w": 21.1,
+            "h": 1.69,
+            "text": "1 1 0 0 1 1 X X MCP"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 11.76,
+            "y": 38.08,
+            "w": 13.72,
+            "h": 2.45,
+            "text": "1 0 0 1 0 0 OR OR"
+          },
+          {
+            "idx": 27,
+            "zone": 1,
+            "x": 46.58,
+            "y": 38.68,
+            "w": 1.76,
+            "h": 2.33,
+            "text": "MCPPruning"
+          },
+          {
+            "idx": 28,
+            "zone": 1,
+            "x": 26.41,
+            "y": 40.82,
+            "w": 1.76,
+            "h": 1.09,
+            "text": "(b)"
+          },
+          {
+            "idx": 29,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "7 of 20"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 57.91,
+            "y": 10.99,
+            "w": 3.83,
+            "h": 0.79,
+            "text": "Cycle -1"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 50.46,
+            "y": 13.05,
+            "w": 21.16,
+            "h": 0.79,
+            "text": "B2 C3 D5 G9 E6 F7 H10 I11"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 83.2,
+            "y": 13.75,
+            "w": 5.84,
+            "h": 1.64,
+            "text": "No Layer Overlapping"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 50.46,
+            "y": 15.35,
+            "w": 25.26,
+            "h": 1.57,
+            "text": "A2 B3 F8 I12 D6 E7 G10 H11 O"
+          },
+          {
+            "idx": 34,
+            "zone": 2,
+            "x": 74.56,
+            "y": 15.96,
+            "w": 14.29,
+            "h": 2.23,
+            "text": "Two-Layer R"
+          },
+          {
+            "idx": 35,
+            "zone": 2,
+            "x": 83.18,
+            "y": 16.81,
+            "w": 5.85,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "idx": 36,
+            "zone": 2,
+            "x": 50.46,
+            "y": 17.64,
+            "w": 21.33,
+            "h": 0.79,
+            "text": "A5 D9 H14 I15 B6 C7 E10 F11"
+          },
+          {
+            "idx": 37,
+            "zone": 2,
+            "x": 83.25,
+            "y": 18.16,
+            "w": 5.84,
+            "h": 1.64,
+            "text": "Four-Layer Overlapping"
+          },
+          {
+            "idx": 38,
+            "zone": 2,
+            "x": 50.46,
+            "y": 19.91,
+            "w": 21.36,
+            "h": 0.79,
+            "text": "C8 F12 G14 H15 A6 B7 D10 E11"
+          },
+          {
+            "idx": 39,
+            "zone": 2,
+            "x": 63.63,
+            "y": 21.93,
+            "w": 3.83,
+            "h": 0.79,
+            "text": "Cycle -1"
+          },
+          {
+            "idx": 40,
+            "zone": 2,
+            "x": 50.34,
+            "y": 24.08,
+            "w": 37.56,
+            "h": 0.79,
+            "text": "G13 I16 J2 K3 L5 O8 P9 S12 T14 U15 M6 N7 Q10 R11"
+          },
+          {
+            "idx": 41,
+            "zone": 2,
+            "x": 55.39,
+            "y": 28.14,
+            "w": 5.84,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "idx": 42,
+            "zone": 2,
+            "x": 66.04,
+            "y": 32.38,
+            "w": 6.67,
+            "h": 0.79,
+            "text": "36 Operations"
+          },
+          {
+            "idx": 43,
+            "zone": 2,
+            "x": 76.96,
+            "y": 34.42,
+            "w": 13.52,
+            "h": 3.47,
+            "text": "Saved Operation 3.6× 16 Operations"
+          },
+          {
+            "idx": 44,
+            "zone": 2,
+            "x": 66.44,
+            "y": 39.47,
+            "w": 6.67,
+            "h": 2.19,
+            "text": "10 Operations (c)"
+          },
+          {
+            "idx": 45,
+            "zone": 3,
+            "x": 27.91,
+            "y": 45.67,
+            "w": 66.05,
+            "h": 4.12,
+            "text": "comparison of parallel computations between “baseline” and MCP methods; (b) the reconstruction process of the proposed merged convolution–pooling kernel; (c) the comparisons of operation numbers between the “baseline” and MCP methods.",
+            "vi": "**PHƯƠNG PHÁP GỘP TÍCH CHẬP – POOLING (`MCP`, HÌNH 5):**\n\n* **Ý tưởng cốt lõi:** Gộp 4 kernel `3 × 3` ban đầu thành **1 kernel tương đương `4 × 4` (`MCPK`)** với bước trượt `2`:\n  * Các vùng không chồng lấn giữ nguyên giá trị trọng số.\n  * Các vùng chồng lấn 2 lớp (`1×2` hoặc `2×1`) gộp bằng phép **`OR`** (vd: `J = B | A`).\n  * Các vùng chồng lấn 4 lớp (`2×2`) gộp bằng phép **`OR`** 4 ngõ (vd: `M = E | D | B | A`).\n* **Hiệu quả (Hình 5c):** Thay vì cần `4 × 9 = 36` phép `AND` ở cách truyền thống, `MCP` chỉ cần `1` khối PE `16` phép `AND`; sau khi **tỉa nhánh có trọng số `0` (*Pruning*)** chỉ còn **`10` phép `AND`** — **giảm `3,6×` số phép tính** mà đầu ra tương đương 100%!",
+            "insight": "Vì dữ liệu đầu vào và trọng số là nhị phân {0, 1}, phép Max-Pooling trên vùng chồng lấn chính là phép OR logic.",
+            "tag": "HÌNH 5: TÁI CẤU TRÚC KERNEL MCPK 4×4 (GIẢM 36 → 10 PHÉP AND)"
+          },
+          {
+            "idx": 46,
+            "zone": 3,
+            "x": 27.7,
+            "y": 51.31,
+            "w": 66.54,
+            "h": 38.45,
+            "text": "This work proposes an MCP method that combines convolution and pooling operations to solve the above problem. The key idea is to reconstruct an equivalent 4 × 4 convolution kernel by merging the original four 3 × 3 kernels. The kernel values of yellow regions that are not overlapping in traditional convolution are retained. The two neighboring 1 × 2 or 2 × 1 green overlapping regions are merged using OR operations; for example, J=B|A, K=C|B. The four 2 × 2 red overlapping regions in traditional kernels are merged using OR operations as well; for example, M=E|D|B|A. Consequently, the repetitive convolution operations in traditional convolution are combined, and the number of operations is reduced. With the reconstructed kernel, the max-pooling layer in the traditional CNN is integrated with the convolutional layer via OR operations, and a following pooling layer is no longer needed. Because the new convolution is equivalent to the traditional one from the output perspective, the MCP method achieves the same accuracy using noticeably fewer operations. The merged convolution–pooling kernel (MCPK) is constructed as the last step of the training process, and its calculation procedure is given in Algorithm 1. The algorithm checks the element position of the original convolution kernel, performs OR computations for the overlapping regions, and preserves the values for the nonoverlapping regions. If the weight after transformation is zero, its corresponding branch is pruned. Figure 5b gives an example to further illustrate the above procedure. Figure 5c compares the number of operations between the proposed MCP and the “baseline” methods. One PE in the traditional methods consists of nine AND operations to realize a convolution operation, and 36 AND operations in total are required to perform four convolution operations. In contrast, in the proposed MCP method, only one PE, which contains 16 AND operations, is required. With an MCP kernel as shown in Figure 5b, the AND operations with “0” as input can be reduced. Figure 6 further provides the detailed hardware implementation for the pruning process. As a result, 16 AND operations are reduced to 10 operations, which is 3.6 times less compared with the traditional method.",
+            "vi": "**PHƯƠNG PHÁP GỘP TÍCH CHẬP – POOLING (`MCP`, HÌNH 5):**\n\n* **Ý tưởng cốt lõi:** Gộp 4 kernel `3 × 3` ban đầu thành **1 kernel tương đương `4 × 4` (`MCPK`)** với bước trượt `2`:\n  * Các vùng không chồng lấn giữ nguyên giá trị trọng số.\n  * Các vùng chồng lấn 2 lớp (`1×2` hoặc `2×1`) gộp bằng phép **`OR`** (vd: `J = B | A`).\n  * Các vùng chồng lấn 4 lớp (`2×2`) gộp bằng phép **`OR`** 4 ngõ (vd: `M = E | D | B | A`).\n* **Hiệu quả (Hình 5c):** Thay vì cần `4 × 9 = 36` phép `AND` ở cách truyền thống, `MCP` chỉ cần `1` khối PE `16` phép `AND`; sau khi **tỉa nhánh có trọng số `0` (*Pruning*)** chỉ còn **`10` phép `AND`** — **giảm `3,6×` số phép tính** mà đầu ra tương đương 100%!",
+            "insight": "Vì dữ liệu đầu vào và trọng số là nhị phân {0, 1}, phép Max-Pooling trên vùng chồng lấn chính là phép OR logic.",
+            "tag": "HÌNH 5: TÁI CẤU TRÚC KERNEL MCPK 4×4 (GIẢM 36 → 10 PHÉP AND)"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 44.04,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "Figure 5. The proposed MCP method with kernel size of 4 × 4 and transposed stride of 2: (a) the"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.34,
+            "y": 10.99,
+            "w": 7.17,
+            "h": 0.79,
+            "text": "Original Kernel"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 29.65,
+            "y": 12.51,
+            "w": 10.3,
+            "h": 0.79,
+            "text": "A B C A B C"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.9,
+            "y": 11.99,
+            "w": 2.51,
+            "h": 1.85,
+            "text": "PE -1A1"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 12.22,
+            "y": 13.26,
+            "w": 27.68,
+            "h": 1.3,
+            "text": "Input Feature Images D E F D E F"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 46.9,
+            "y": 14.29,
+            "w": 2.51,
+            "h": 0.79,
+            "text": "PE -2"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 10.85,
+            "y": 14.79,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "1 2 3 4"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.62,
+            "y": 15.02,
+            "w": 19.28,
+            "h": 1.14,
+            "text": "G H I G H I Baseline C4"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 10.85,
+            "y": 16.05,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "5 6 7 8"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.89,
+            "y": 16.58,
+            "w": 2.5,
+            "h": 0.79,
+            "text": "PE -3"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 10.85,
+            "y": 17.3,
+            "w": 6.15,
+            "h": 0.79,
+            "text": "9 10 11 12"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.65,
+            "y": 16.9,
+            "w": 10.3,
+            "h": 0.79,
+            "text": "A B C A B C"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 10.57,
+            "y": 18.55,
+            "w": 6.43,
+            "h": 0.79,
+            "text": "13 14 15 16"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.65,
+            "y": 18.15,
+            "w": 10.25,
+            "h": 0.79,
+            "text": "D E F D E F"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 47.31,
+            "y": 17.64,
+            "w": 1.89,
+            "h": 0.79,
+            "text": "G13"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.62,
+            "y": 19.41,
+            "w": 10.23,
+            "h": 0.79,
+            "text": "G H I G H I"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.89,
+            "y": 18.83,
+            "w": 2.51,
+            "h": 1.87,
+            "text": "PE -4I16"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.8,
+            "y": 22.02,
+            "w": 6.04,
+            "h": 0.79,
+            "text": "A J K C"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.85,
+            "y": 22.97,
+            "w": 15.11,
+            "h": 1.1,
+            "text": "L M N O MCP PE -1"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 31.83,
+            "y": 24.53,
+            "w": 5.99,
+            "h": 0.79,
+            "text": "P Q R S"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.15,
+            "y": 24.08,
+            "w": 4.03,
+            "h": 0.79,
+            "text": "A1 C4"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.77,
+            "y": 25.79,
+            "w": 5.97,
+            "h": 0.79,
+            "text": "G T U I"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 33.47,
+            "y": 27.13,
+            "w": 2.95,
+            "h": 0.79,
+            "text": "MCPK"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 49.09,
+            "y": 26.76,
+            "w": 1.68,
+            "h": 1.09,
+            "text": "(a)"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.11,
+            "y": 28.28,
+            "w": 5.51,
+            "h": 0.79,
+            "text": "Conversion"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 23.98,
+            "y": 29.87,
+            "w": 1.5,
+            "h": 0.79,
+            "text": "OR"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 11.76,
+            "y": 31.18,
+            "w": 13.72,
+            "h": 0.92,
+            "text": "0 1 0 0 1 0 OR"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 11.76,
+            "y": 32.44,
+            "w": 10.32,
+            "h": 0.79,
+            "text": "1 1 0 1 1 0"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.98,
+            "y": 32.74,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "0 1 1 0"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 38.09,
+            "y": 31.64,
+            "w": 10.06,
+            "h": 2.91,
+            "text": "X 1 1 X Baseline"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 11.76,
+            "y": 33.53,
+            "w": 32.32,
+            "h": 2.68,
+            "text": "1 0 0 1 0 0 OR 1 1 1 0 Pruning 1 1 1 X"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 11.76,
+            "y": 35.57,
+            "w": 10.32,
+            "h": 0.79,
+            "text": "0 1 0 0 1 0"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.98,
+            "y": 35.25,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "1 1 1 0"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 38.15,
+            "y": 35.24,
+            "w": 5.93,
+            "h": 0.79,
+            "text": "1 1 1 X"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 11.76,
+            "y": 36.83,
+            "w": 10.32,
+            "h": 0.79,
+            "text": "1 1 0 1 1 0"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.98,
+            "y": 36.5,
+            "w": 5.88,
+            "h": 0.79,
+            "text": "1 1 0 0"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 38.15,
+            "y": 36.5,
+            "w": 9.93,
+            "h": 1.69,
+            "text": "1 1 X X MCP"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 11.76,
+            "y": 38.08,
+            "w": 13.72,
+            "h": 1.31,
+            "text": "1 0 0 1 0 0 OR"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 23.98,
+            "y": 39.74,
+            "w": 1.5,
+            "h": 0.79,
+            "text": "OR"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.58,
+            "y": 38.68,
+            "w": 1.76,
+            "h": 2.33,
+            "text": "MCPPruning"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.41,
+            "y": 40.82,
+            "w": 1.76,
+            "h": 1.09,
+            "text": "(b)"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "7 of 20"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.91,
+            "y": 10.99,
+            "w": 3.83,
+            "h": 0.79,
+            "text": "Cycle -1"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.46,
+            "y": 13.05,
+            "w": 21.16,
+            "h": 0.79,
+            "text": "B2 C3 D5 G9 E6 F7 H10 I11"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 83.98,
+            "y": 13.75,
+            "w": 4.56,
+            "h": 0.79,
+            "text": "No Layer"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 83.2,
+            "y": 14.6,
+            "w": 5.84,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.46,
+            "y": 15.35,
+            "w": 25.26,
+            "h": 1.57,
+            "text": "A2 B3 F8 I12 D6 E7 G10 H11 O"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 83.63,
+            "y": 15.96,
+            "w": 5.21,
+            "h": 0.79,
+            "text": "Two-Layer"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 74.56,
+            "y": 17.01,
+            "w": 1.08,
+            "h": 1.18,
+            "text": "R"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 83.18,
+            "y": 16.81,
+            "w": 5.85,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.46,
+            "y": 17.64,
+            "w": 21.33,
+            "h": 0.79,
+            "text": "A5 D9 H14 I15 B6 C7 E10 F11"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 83.56,
+            "y": 18.16,
+            "w": 5.51,
+            "h": 0.79,
+            "text": "Four-Layer"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 83.25,
+            "y": 19.01,
+            "w": 5.84,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.46,
+            "y": 19.91,
+            "w": 21.36,
+            "h": 0.79,
+            "text": "C8 F12 G14 H15 A6 B7 D10 E11"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 63.63,
+            "y": 21.93,
+            "w": 3.83,
+            "h": 0.79,
+            "text": "Cycle -1"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.34,
+            "y": 24.08,
+            "w": 37.56,
+            "h": 0.79,
+            "text": "G13 I16 J2 K3 L5 O8 P9 S12 T14 U15 M6 N7 Q10 R11"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 55.39,
+            "y": 28.14,
+            "w": 5.84,
+            "h": 0.79,
+            "text": "Overlapping"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.04,
+            "y": 32.38,
+            "w": 6.67,
+            "h": 0.79,
+            "text": "36 Operations"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 86.36,
+            "y": 34.42,
+            "w": 3.23,
+            "h": 0.79,
+            "text": "Saved"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 85.47,
+            "y": 35.27,
+            "w": 5.01,
+            "h": 0.79,
+            "text": "Operation"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 86.79,
+            "y": 36.1,
+            "w": 2.08,
+            "h": 0.81,
+            "text": "3.6×"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 76.96,
+            "y": 37.1,
+            "w": 6.67,
+            "h": 0.79,
+            "text": "16 Operations"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.44,
+            "y": 39.47,
+            "w": 6.67,
+            "h": 0.79,
+            "text": "10 Operations"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 67.62,
+            "y": 40.57,
+            "w": 1.68,
+            "h": 1.09,
+            "text": "(c)"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.67,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "comparison of parallel computations between “baseline” and MCP methods; (b) the reconstruction"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.91,
+            "y": 47.19,
+            "w": 66.05,
+            "h": 1.09,
+            "text": "process of the proposed merged convolution–pooling kernel; (c) the comparisons of operation"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 48.73,
+            "w": 34.93,
+            "h": 1.07,
+            "text": "numbers between the “baseline” and MCP methods."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.92,
+            "y": 51.31,
+            "w": 62.03,
+            "h": 1.17,
+            "text": "This work proposes an MCP method that combines convolution and pooling operations"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.66,
+            "w": 66.28,
+            "h": 1.31,
+            "text": "to solve the above problem. The key idea is to reconstruct an equivalent 4 × 4 convolution ker-"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 54.15,
+            "w": 66.0,
+            "h": 1.31,
+            "text": "nel by merging the original four 3 × 3 kernels. The kernel values of yellow regions that are not"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 55.65,
+            "w": 66.0,
+            "h": 1.31,
+            "text": "overlapping in traditional convolution are retained. The two neighboring 1 × 2 or 2 × 1 green"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 57.14,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "overlapping regions are merged using OR operations; for example, J=B|A, K=C|B. The"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.63,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "four 2 × 2 red overlapping regions in traditional kernels are merged using OR operations"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 60.12,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "as well; for example, M=E|D|B|A. Consequently, the repetitive convolution operations in"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.73,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "traditional convolution are combined, and the number of operations is reduced. With the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 63.22,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "reconstructed kernel, the max-pooling layer in the traditional CNN is integrated with the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 64.71,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "convolutional layer via OR operations, and a following pooling layer is no longer needed."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 66.22,
+            "w": 66.21,
+            "h": 1.18,
+            "text": "Because the new convolution is equivalent to the traditional one from the output perspective,"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.95,
+            "y": 67.7,
+            "w": 57.52,
+            "h": 1.18,
+            "text": "the MCP method achieves the same accuracy using noticeably fewer operations."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 31.52,
+            "y": 69.19,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The merged convolution–pooling kernel (MCPK) is constructed as the last step of"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.69,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "the training process, and its calculation procedure is given in Algorithm 1. The algorithm"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.95,
+            "y": 72.18,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "checks the element position of the original convolution kernel, performs OR computations"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 15,
+            "zone": 3,
+            "x": 27.95,
+            "y": 73.66,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "for the overlapping regions, and preserves the values for the nonoverlapping regions. If"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 16,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.17,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "the weight after transformation is zero, its corresponding branch is pruned. Figure 5b gives"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 17,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.65,
+            "w": 38.98,
+            "h": 1.18,
+            "text": "an example to further illustrate the above procedure."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 18,
+            "zone": 3,
+            "x": 31.52,
+            "y": 78.13,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "Figure 5c compares the number of operations between the proposed MCP and the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 19,
+            "zone": 3,
+            "x": 27.7,
+            "y": 79.64,
+            "w": 66.25,
+            "h": 1.18,
+            "text": "“baseline” methods. One PE in the traditional methods consists of nine AND operations to"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 20,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.12,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "realize a convolution operation, and 36 AND operations in total are required to perform"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 21,
+            "zone": 3,
+            "x": 27.95,
+            "y": 82.62,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "four convolution operations. In contrast, in the proposed MCP method, only one PE, which"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 22,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.1,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "contains 16 AND operations, is required. With an MCP kernel as shown in Figure 5b, the"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 23,
+            "zone": 3,
+            "x": 27.89,
+            "y": 85.59,
+            "w": 66.06,
+            "h": 1.19,
+            "text": "AND operations with “0” as input can be reduced. Figure 6 further provides the detailed"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 24,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.08,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "hardware implementation for the pruning process. As a result, 16 AND operations are"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 25,
+            "zone": 3,
+            "x": 27.95,
+            "y": 88.58,
+            "w": 64.57,
+            "h": 1.18,
+            "text": "reduced to 10 operations, which is 3.6 times less compared with the traditional method."
+          }
+        ]
+      },
+      {
+        "pageNumber": 8,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 29.67,
+            "y": 11.0,
+            "w": 29.69,
+            "h": 1.19,
+            "text": "Algorithm 1: MCPK Weight Calculation",
+            "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+            "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa.",
+            "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 31.5,
+            "y": 15.73,
+            "w": 25.08,
+            "h": 4.32,
+            "text": "KOC: Original convolution kernel KR: Size of reconstructed MCPK OI: Overlapping indicator of KCPR",
+            "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+            "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa.",
+            "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 36.68,
+            "y": 30.55,
+            "w": 49.78,
+            "h": 1.52,
+            "text": "Preserve the relevant value of KOC and assign the value to KCPR[Bit]"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 36.68,
+            "y": 33.63,
+            "w": 54.6,
+            "h": 2.83,
+            "text": "Combine the relevant two-overlapping bits of KOC with OR operation and assign the results to KCPR[Bit]"
+          },
+          {
+            "idx": 4,
+            "zone": 0,
+            "x": 36.68,
+            "y": 38.1,
+            "w": 54.76,
+            "h": 2.83,
+            "text": "Combine the relevant four-overlapping bits of KOC with OR operation and assign the results to KCPR[Bit]"
+          },
+          {
+            "idx": 5,
+            "zone": 0,
+            "x": 36.68,
+            "y": 42.49,
+            "w": 20.04,
+            "h": 1.43,
+            "text": "Keep the value of KCPR[Bit]"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 31.52,
+            "y": 12.76,
+            "w": 20.37,
+            "h": 2.82,
+            "text": "Symbol: KCPR: Reconstructed MCPK"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 31.58,
+            "y": 20.21,
+            "w": 17.01,
+            "h": 1.2,
+            "text": "Bit: Bit index of MCPK"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 30.1,
+            "y": 23.19,
+            "w": 23.64,
+            "h": 11.53,
+            "text": "Input: KOC Output: KCPR 1 Initialize KCPR 2 for (Bit = 0 to KR × KR − 1) do 3 if (OI[Bit] == 0) then 4 5 else if (OI[Bit] == 1) then 6"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 30.17,
+            "y": 36.52,
+            "w": 22.81,
+            "h": 2.68,
+            "text": "7 else if (OI[Bit] == 2) then 8"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 29.52,
+            "y": 41.1,
+            "w": 23.11,
+            "h": 7.41,
+            "text": "9 else 10 11 end 12 end 13 Prune the 0 elements of KCPR"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 31.78,
+            "y": 51.85,
+            "w": 2.92,
+            "h": 0.93,
+            "text": "Input"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 41.1,
+            "y": 51.01,
+            "w": 8.34,
+            "h": 2.06,
+            "text": "K[0] AND"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 30.35,
+            "y": 52.26,
+            "w": 12.47,
+            "h": 5.57,
+            "text": "Image (M) M[0] 1 0 1 1 0 0 1 0 M[1] K[1]"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 46.84,
+            "y": 55.64,
+            "w": 2.6,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 30.35,
+            "y": 56.68,
+            "w": 5.75,
+            "h": 3.57,
+            "text": "1 1 1 0 1 1 0 1 MCP"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 39.23,
+            "y": 58.06,
+            "w": 3.59,
+            "h": 3.3,
+            "text": "M[2] K[2]"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 46.84,
+            "y": 59.14,
+            "w": 2.6,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 30.38,
+            "y": 60.34,
+            "w": 5.72,
+            "h": 2.08,
+            "text": "Kernel (K) 0 1 1 0"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 30.41,
+            "y": 61.58,
+            "w": 12.42,
+            "h": 2.04,
+            "text": "K[3] 1 1 1 0"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 46.84,
+            "y": 62.64,
+            "w": 2.59,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 30.41,
+            "y": 62.83,
+            "w": 10.55,
+            "h": 3.2,
+            "text": "1 1 1 0 M[3] 1 1 0 0"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 31.31,
+            "y": 67.55,
+            "w": 6.22,
+            "h": 2.41,
+            "text": "Reserved Gates/Weights Pruned"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 41.1,
+            "y": 68.32,
+            "w": 1.72,
+            "h": 2.48,
+            "text": "K[15]"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 31.31,
+            "y": 69.57,
+            "w": 9.65,
+            "h": 2.65,
+            "text": "Gates/Weights M[15]"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 46.84,
+            "y": 69.84,
+            "w": 2.59,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "idx": 27,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "8 of 20"
+          },
+          {
+            "idx": 28,
+            "zone": 2,
+            "x": 55.84,
+            "y": 60.0,
+            "w": 3.88,
+            "h": 0.95,
+            "text": "OUT[0]"
+          },
+          {
+            "idx": 29,
+            "zone": 2,
+            "x": 53.68,
+            "y": 59.84,
+            "w": 1.72,
+            "h": 3.17,
+            "text": "COMP"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 50.93,
+            "y": 82.3,
+            "w": 20.07,
+            "h": 1.48,
+            "text": "KR = KO + (SO × (P − 1)),"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 92.17,
+            "y": 82.43,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(3)"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 55.65,
+            "y": 84.93,
+            "w": 10.62,
+            "h": 1.46,
+            "text": "SR = SO × SP,"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 92.17,
+            "y": 85.06,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(4)"
+          },
+          {
+            "idx": 34,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.13,
+            "w": 42.97,
+            "h": 1.08,
+            "text": "Figure 6. Illustration of the pruning process in the MCP method.",
+            "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+            "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa.",
+            "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0"
+          },
+          {
+            "idx": 35,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.71,
+            "w": 66.0,
+            "h": 4.39,
+            "text": "Note that the proposed MCP method is not limited to convolution kernels with 3 × 3 size; it can also be applied to kernels with other sizes. The size of the reconstructed MCPK KR and the stride size SR can be expressed as",
+            "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+            "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa.",
+            "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0"
+          },
+          {
+            "idx": 36,
+            "zone": 3,
+            "x": 27.88,
+            "y": 87.77,
+            "w": 66.07,
+            "h": 2.69,
+            "text": "where KO, SO, P, and SP represent the original convolution kernel size, original convolution stride, pooling size, and original pooling stride, respectively."
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 29.67,
+            "y": 11.0,
+            "w": 29.69,
+            "h": 1.19,
+            "text": "Algorithm 1: MCPK Weight Calculation"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.55,
+            "y": 15.73,
+            "w": 24.39,
+            "h": 1.33,
+            "text": "KOC: Original convolution kernel"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 31.55,
+            "y": 17.22,
+            "w": 23.87,
+            "h": 1.32,
+            "text": "KR: Size of reconstructed MCPK"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 31.5,
+            "y": 18.71,
+            "w": 25.08,
+            "h": 1.33,
+            "text": "OI: Overlapping indicator of KCPR"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 36.68,
+            "y": 30.55,
+            "w": 49.78,
+            "h": 1.52,
+            "text": "Preserve the relevant value of KOC and assign the value to KCPR[Bit]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 36.68,
+            "y": 33.63,
+            "w": 54.6,
+            "h": 1.43,
+            "text": "Combine the relevant two-overlapping bits of KOC with OR operation and"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 37.51,
+            "y": 35.02,
+            "w": 21.67,
+            "h": 1.43,
+            "text": "assign the results to KCPR[Bit]"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 36.68,
+            "y": 38.1,
+            "w": 54.76,
+            "h": 1.43,
+            "text": "Combine the relevant four-overlapping bits of KOC with OR operation and"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 37.51,
+            "y": 39.5,
+            "w": 21.67,
+            "h": 1.43,
+            "text": "assign the results to KCPR[Bit]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 36.68,
+            "y": 42.49,
+            "w": 20.04,
+            "h": 1.43,
+            "text": "Keep the value of KCPR[Bit]"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.52,
+            "y": 12.76,
+            "w": 6.37,
+            "h": 1.18,
+            "text": "Symbol:"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.55,
+            "y": 14.24,
+            "w": 20.34,
+            "h": 1.33,
+            "text": "KCPR: Reconstructed MCPK"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.58,
+            "y": 20.21,
+            "w": 17.01,
+            "h": 1.2,
+            "text": "Bit: Bit index of MCPK"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.52,
+            "y": 23.19,
+            "w": 8.0,
+            "h": 1.33,
+            "text": "Input: KOC"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.52,
+            "y": 24.68,
+            "w": 9.85,
+            "h": 1.33,
+            "text": "Output: KCPR"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 30.1,
+            "y": 26.17,
+            "w": 11.69,
+            "h": 1.33,
+            "text": "1 Initialize KCPR"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 30.1,
+            "y": 27.55,
+            "w": 23.64,
+            "h": 1.45,
+            "text": "2 for (Bit = 0 to KR × KR − 1) do"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 30.17,
+            "y": 29.06,
+            "w": 19.42,
+            "h": 1.42,
+            "text": "3 if (OI[Bit] == 0) then"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 30.24,
+            "y": 30.91,
+            "w": 0.59,
+            "h": 0.83,
+            "text": "4"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 30.17,
+            "y": 32.04,
+            "w": 22.81,
+            "h": 1.42,
+            "text": "5 else if (OI[Bit] == 1) then"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 7,
+            "zone": 1,
+            "x": 30.24,
+            "y": 33.89,
+            "w": 0.59,
+            "h": 0.83,
+            "text": "6"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.17,
+            "y": 36.52,
+            "w": 22.81,
+            "h": 1.42,
+            "text": "7 else if (OI[Bit] == 2) then"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.24,
+            "y": 38.37,
+            "w": 0.59,
+            "h": 0.83,
+            "text": "8"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.17,
+            "y": 41.1,
+            "w": 6.91,
+            "h": 1.18,
+            "text": "9 else"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 29.65,
+            "y": 42.85,
+            "w": 1.17,
+            "h": 0.83,
+            "text": "10"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 29.58,
+            "y": 44.08,
+            "w": 7.4,
+            "h": 1.18,
+            "text": "11 end"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 29.52,
+            "y": 45.69,
+            "w": 4.89,
+            "h": 1.18,
+            "text": "12 end"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 29.52,
+            "y": 47.17,
+            "w": 23.11,
+            "h": 1.33,
+            "text": "13 Prune the 0 elements of KCPR"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.78,
+            "y": 51.85,
+            "w": 2.92,
+            "h": 0.93,
+            "text": "Input"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 41.1,
+            "y": 51.01,
+            "w": 1.72,
+            "h": 1.88,
+            "text": "K[0]"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 46.84,
+            "y": 52.13,
+            "w": 2.6,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.45,
+            "y": 52.26,
+            "w": 10.51,
+            "h": 2.04,
+            "text": "Image (M) M[0]"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.35,
+            "y": 54.23,
+            "w": 5.75,
+            "h": 0.77,
+            "text": "1 0 1 1"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 30.35,
+            "y": 54.53,
+            "w": 12.47,
+            "h": 3.3,
+            "text": "0 0 1 0 M[1] K[1]"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.84,
+            "y": 55.64,
+            "w": 2.6,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.35,
+            "y": 56.68,
+            "w": 5.75,
+            "h": 0.77,
+            "text": "1 1 1 0"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.35,
+            "y": 57.91,
+            "w": 5.75,
+            "h": 0.77,
+            "text": "1 1 0 1"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 31.91,
+            "y": 59.32,
+            "w": 2.64,
+            "h": 0.93,
+            "text": "MCP"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 39.23,
+            "y": 58.06,
+            "w": 3.59,
+            "h": 3.3,
+            "text": "M[2] K[2]"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.84,
+            "y": 59.14,
+            "w": 2.6,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.38,
+            "y": 60.34,
+            "w": 5.72,
+            "h": 0.93,
+            "text": "Kernel (K)"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.41,
+            "y": 61.66,
+            "w": 5.64,
+            "h": 0.76,
+            "text": "0 1 1 0"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 41.1,
+            "y": 61.58,
+            "w": 1.72,
+            "h": 1.88,
+            "text": "K[3]"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.41,
+            "y": 62.87,
+            "w": 5.64,
+            "h": 0.76,
+            "text": "1 1 1 0"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.84,
+            "y": 62.64,
+            "w": 2.59,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.41,
+            "y": 62.83,
+            "w": 10.55,
+            "h": 2.05,
+            "text": "1 1 1 0 M[3]"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 30.41,
+            "y": 65.27,
+            "w": 5.64,
+            "h": 0.76,
+            "text": "1 1 0 0"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 32.41,
+            "y": 67.55,
+            "w": 4.28,
+            "h": 0.71,
+            "text": "Reserved"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.31,
+            "y": 68.31,
+            "w": 6.22,
+            "h": 0.71,
+            "text": "Gates/Weights"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 32.89,
+            "y": 69.26,
+            "w": 3.36,
+            "h": 0.71,
+            "text": "Pruned"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 41.1,
+            "y": 68.32,
+            "w": 1.72,
+            "h": 2.48,
+            "text": "K[15]"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.31,
+            "y": 69.57,
+            "w": 9.65,
+            "h": 2.65,
+            "text": "Gates/Weights M[15]"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.84,
+            "y": 69.84,
+            "w": 2.59,
+            "h": 0.93,
+            "text": "AND"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "8 of 20"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 55.84,
+            "y": 60.0,
+            "w": 3.88,
+            "h": 0.95,
+            "text": "OUT[0]"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.68,
+            "y": 59.84,
+            "w": 1.72,
+            "h": 3.17,
+            "text": "COMP"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.93,
+            "y": 82.3,
+            "w": 20.07,
+            "h": 1.48,
+            "text": "KR = KO + (SO × (P − 1)),"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 82.43,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(3)"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 55.65,
+            "y": 84.93,
+            "w": 10.62,
+            "h": 1.46,
+            "text": "SR = SO × SP,"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 85.06,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(4)"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.13,
+            "w": 42.97,
+            "h": 1.08,
+            "text": "Figure 6. Illustration of the pruning process in the MCP method."
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 76.71,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "Note that the proposed MCP method is not limited to convolution kernels with"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.08,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "3 × 3 size; it can also be applied to kernels with other sizes. The size of the reconstructed"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.68,
+            "w": 38.66,
+            "h": 1.42,
+            "text": "MCPK KR and the stride size SR can be expressed as"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.88,
+            "y": 87.77,
+            "w": 66.07,
+            "h": 1.42,
+            "text": "where KO, SO, P, and SP represent the original convolution kernel size, original convolution"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.28,
+            "w": 44.63,
+            "h": 1.18,
+            "text": "stride, pooling size, and original pooling stride, respectively."
+          }
+        ]
+      },
+      {
+        "pageNumber": 9,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.87,
+            "y": 10.66,
+            "w": 66.38,
+            "h": 34.34,
+            "text": "2.2.2. Blockwise Incremental Calculation To reduce computations and eliminate repetitive storage between the input image and the first FC (FC1) layer, a blockwise incremental calculation scheme is adopted in the hardware implementation. The blockwise incremental computation method optimizes the inference process of the model without changing the parameters and structure, thus maintaining the same classification accuracy. Different from the traditional layer-by-layer calculation, in the blockwise incremental calculation process, the input images are reorganized into multiple blocks, and the blocks are processed one at a time through MCP, DSC-DW, DSC-PW, and FC1 layers until all the blocks are traversed and FC1 results are derived. The data flow of the blockwise incremental calculation is shown in Figure 7. The input image is convolved by multiple 4 × 4 MCPKs to form multichannel output feature maps. Then, the DSC operation is performed with three 3 × 3 DW convolution kernels and eighteen 1 × 1 × 3 PW convolution kernels to derive a 1 × 1 × 18 DSC feature map. In the following FC1 layer, the feature map is converted to 32 FC1 intermediate results by an 18 × 32 FC1 conversion matrix. To cover the full input image, the above operations are repeated 169 (13 × 13) times, and the results from each iteration are combined and normalized to derive the final FC1 output result. The saving of memory by adopting the blockwise incremental calculation can also be seen from Figure 7, in which the dark gray regions represent optimized storage for the process of feature extraction, and the light gray regions represent the eliminated data storage. Instead of storing all of the intermediate features, whose sizes are 32 × 32, 15 × 15 × 3, 13 × 13 × 3, 13 × 13 × 18, and 3,042, for each operation in the traditional layer-by-layer method, the blockwise incremental calculation only requires 8 × 8, 3 × 3 × 3,",
+            "vi": "**TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH (*BLOCKWISE INCREMENTAL*, HÌNH 7):**\n\n* Thay vì tính xong toàn bộ bản đồ đặc trưng của 1 tầng rồi lưu hết vào RAM/FF (`32×32`, `15×15×3`, `13×13×3`, `13×13×18`, `3.042`), phần cứng chia ảnh thành từng **khối gạch nhỏ `8×8`** và xử lý cuốn chiếu qua `MCP → DSC-DW → DSC-PW → cộng dồn từng phần vào FC1` (lặp `13×13 = 169` lần).\n* **Bộ nhớ trung gian thu gọn chỉ còn:** `8×8`, `3×3×3`, `1×1×3`, `1×1×18` và `18` phần tử — **giảm 90% thanh ghi lưu trữ bản đồ đặc trưng** (từ `5.285` xuống **`542` thanh ghi**).",
+            "insight": "Kỹ thuật kinh điển trên FPGA (tương tự Line-Buffer / Tiling) để triệt tiêu BRAM/FF đệm giữa các tầng CNN.",
+            "tag": "MỤC 2.2.2 & HÌNH 7: TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH"
+          },
+          {
+            "idx": 1,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 17.88,
+            "y": 48.63,
+            "w": 10.15,
+            "h": 1.28,
+            "text": "4×4×3 MCP Kernel"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 38.06,
+            "y": 48.6,
+            "w": 5.3,
+            "h": 0.88,
+            "text": "DW Kernel"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 23.7,
+            "y": 49.54,
+            "w": 2.74,
+            "h": 0.9,
+            "text": "4×4×"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 22.3,
+            "y": 49.51,
+            "w": 19.78,
+            "h": 1.86,
+            "text": "3×3×3 3×3× 3 Channels"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 37.93,
+            "y": 50.46,
+            "w": 11.48,
+            "h": 1.17,
+            "text": "3 Channels 1×1×3"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 22.91,
+            "y": 51.42,
+            "w": 4.33,
+            "h": 0.88,
+            "text": "2 Strides"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 38.82,
+            "y": 51.39,
+            "w": 3.78,
+            "h": 0.88,
+            "text": "1 Stride"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 7.18,
+            "y": 53.51,
+            "w": 7.38,
+            "h": 0.94,
+            "text": "Input Images"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 14.69,
+            "y": 54.87,
+            "w": 11.63,
+            "h": 2.93,
+            "text": "MCP 8"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 40.33,
+            "y": 57.12,
+            "w": 5.98,
+            "h": 0.94,
+            "text": "Depthwise"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 10.4,
+            "y": 60.06,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "8"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 28.53,
+            "y": 59.49,
+            "w": 3.09,
+            "h": 2.89,
+            "text": "3 3"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 43.95,
+            "y": 61.21,
+            "w": 1.89,
+            "h": 1.99,
+            "text": "1 1"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 12.75,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "32×32×1"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 29.76,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "15×15×3"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 44.66,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "13×13×3"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 26.54,
+            "y": 68.17,
+            "w": 23.84,
+            "h": 0.89,
+            "text": "Optimized storage Eliminated storage"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 27.95,
+            "y": 72.63,
+            "w": 9.2,
+            "h": 1.07,
+            "text": "the bDSCNN."
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "9 of 20"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 50.56,
+            "y": 48.6,
+            "w": 5.24,
+            "h": 0.88,
+            "text": "PW Kernel"
+          },
+          {
+            "idx": 22,
+            "zone": 2,
+            "x": 71.17,
+            "y": 48.12,
+            "w": 2.21,
+            "h": 0.79,
+            "text": "3042"
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 51.12,
+            "y": 49.51,
+            "w": 20.11,
+            "h": 1.36,
+            "text": "1×1×3× DSC-BN FC1 Matrix"
+          },
+          {
+            "idx": 24,
+            "zone": 2,
+            "x": 80.97,
+            "y": 49.56,
+            "w": 3.85,
+            "h": 0.88,
+            "text": "FC1-BN"
+          },
+          {
+            "idx": 25,
+            "zone": 2,
+            "x": 50.1,
+            "y": 50.46,
+            "w": 20.75,
+            "h": 1.34,
+            "text": "18 Channels 3 3×18 3042×32"
+          },
+          {
+            "idx": 26,
+            "zone": 2,
+            "x": 77.83,
+            "y": 50.47,
+            "w": 6.67,
+            "h": 0.9,
+            "text": "10 10×32"
+          },
+          {
+            "idx": 27,
+            "zone": 2,
+            "x": 70.9,
+            "y": 53.47,
+            "w": 22.02,
+            "h": 3.19,
+            "text": "FC1 Output FC1 ×32 18 18"
+          },
+          {
+            "idx": 28,
+            "zone": 2,
+            "x": 53.12,
+            "y": 57.11,
+            "w": 5.58,
+            "h": 0.94,
+            "text": "Pointwise"
+          },
+          {
+            "idx": 29,
+            "zone": 2,
+            "x": 68.97,
+            "y": 59.91,
+            "w": 5.64,
+            "h": 1.89,
+            "text": "Flatten 3042"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 57.11,
+            "y": 61.22,
+            "w": 1.87,
+            "h": 1.98,
+            "text": "1 1"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 80.63,
+            "y": 61.72,
+            "w": 6.02,
+            "h": 0.98,
+            "text": "169× 169× 169×"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 80.66,
+            "y": 65.12,
+            "w": 6.0,
+            "h": 1.17,
+            "text": "BN1 BN2 BN32"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 57.45,
+            "y": 66.31,
+            "w": 5.65,
+            "h": 0.98,
+            "text": "13×13×18"
+          },
+          {
+            "idx": 34,
+            "zone": 2,
+            "x": 71.18,
+            "y": 66.33,
+            "w": 6.23,
+            "h": 0.96,
+            "text": "3042 32"
+          },
+          {
+            "idx": 35,
+            "zone": 2,
+            "x": 89.28,
+            "y": 66.33,
+            "w": 1.33,
+            "h": 0.96,
+            "text": "32"
+          },
+          {
+            "idx": 36,
+            "zone": 2,
+            "x": 57.02,
+            "y": 68.17,
+            "w": 12.61,
+            "h": 0.87,
+            "text": "Computational direction"
+          },
+          {
+            "idx": 37,
+            "zone": 2,
+            "x": 74.15,
+            "y": 68.17,
+            "w": 3.64,
+            "h": 0.87,
+            "text": "Weight"
+          },
+          {
+            "idx": 38,
+            "zone": 2,
+            "x": 51.47,
+            "y": 88.16,
+            "w": 19.06,
+            "h": 2.8,
+            "text": "MC = 12 × (M − KR + P),"
+          },
+          {
+            "idx": 39,
+            "zone": 2,
+            "x": 92.17,
+            "y": 88.97,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(5)"
+          },
+          {
+            "idx": 40,
+            "zone": 3,
+            "x": 27.87,
+            "y": 45.17,
+            "w": 55.41,
+            "h": 1.31,
+            "text": "1 × 1 × 3, 1 × 1 × 18, and 18 data blocks to store the intermediate features."
+          },
+          {
+            "idx": 41,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.09,
+            "w": 66.0,
+            "h": 1.09,
+            "text": "Figure 7. Blockwise incremental calculation to eliminate repetitive storage and computations in",
+            "vi": "**TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH (*BLOCKWISE INCREMENTAL*, HÌNH 7):**\n\n* Thay vì tính xong toàn bộ bản đồ đặc trưng của 1 tầng rồi lưu hết vào RAM/FF (`32×32`, `15×15×3`, `13×13×3`, `13×13×18`, `3.042`), phần cứng chia ảnh thành từng **khối gạch nhỏ `8×8`** và xử lý cuốn chiếu qua `MCP → DSC-DW → DSC-PW → cộng dồn từng phần vào FC1` (lặp `13×13 = 169` lần).\n* **Bộ nhớ trung gian thu gọn chỉ còn:** `8×8`, `3×3×3`, `1×1×3`, `1×1×18` và `18` phần tử — **giảm 90% thanh ghi lưu trữ bản đồ đặc trưng** (từ `5.285` xuống **`542` thanh ghi**).",
+            "insight": "Kỹ thuật kinh điển trên FPGA (tương tự Line-Buffer / Tiling) để triệt tiêu BRAM/FF đệm giữa các tầng CNN.",
+            "tag": "MỤC 2.2.2 & HÌNH 7: TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH"
+          },
+          {
+            "idx": 42,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.2,
+            "w": 66.33,
+            "h": 11.63,
+            "text": "Figure 8a,b show the latency of the traditional layer-by-layer calculation and the blockwise incremental calculation. In the traditional calculation, each layer of the model is computed independently, and the latency is the sum of the computation time for each layer. For example, the ‘MCP’ layer performs calculations MC × MC times using the KR × KR × K MCP kernels. The ‘DSC-DW’ and ‘DSC-PW’ layers perform calculations MD × MD times using KD × KD × K DW kernels and K × KP PW kernels. In the ‘FC1’ layer, the ‘DSC-PW’ results are calculated MD × MD × KP times by using an MF × 1 matrix. In this work, the size of the feature map can be calculated by",
+            "vi": "**TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH (*BLOCKWISE INCREMENTAL*, HÌNH 7):**\n\n* Thay vì tính xong toàn bộ bản đồ đặc trưng của 1 tầng rồi lưu hết vào RAM/FF (`32×32`, `15×15×3`, `13×13×3`, `13×13×18`, `3.042`), phần cứng chia ảnh thành từng **khối gạch nhỏ `8×8`** và xử lý cuốn chiếu qua `MCP → DSC-DW → DSC-PW → cộng dồn từng phần vào FC1` (lặp `13×13 = 169` lần).\n* **Bộ nhớ trung gian thu gọn chỉ còn:** `8×8`, `3×3×3`, `1×1×3`, `1×1×18` và `18` phần tử — **giảm 90% thanh ghi lưu trữ bản đồ đặc trưng** (từ `5.285` xuống **`542` thanh ghi**).",
+            "insight": "Kỹ thuật kinh điển trên FPGA (tương tự Line-Buffer / Tiling) để triệt tiêu BRAM/FF đệm giữa các tầng CNN.",
+            "tag": "MỤC 2.2.2 & HÌNH 7: TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 29.96,
+            "h": 1.18,
+            "text": "2.2.2. Blockwise Incremental Calculation"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 31.52,
+            "y": 12.49,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "To reduce computations and eliminate repetitive storage between the input image"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 13.99,
+            "w": 66.0,
+            "h": 1.33,
+            "text": "and the first FC (FC1) layer, a blockwise incremental calculation scheme is adopted in the"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 15.47,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "hardware implementation. The blockwise incremental computation method optimizes"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.97,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "the inference process of the model without changing the parameters and structure, thus"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 18.46,
+            "w": 66.03,
+            "h": 1.18,
+            "text": "maintaining the same classification accuracy. Different from the traditional layer-by-layer"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 19.95,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "calculation, in the blockwise incremental calculation process, the input images are reor-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.95,
+            "y": 21.44,
+            "w": 66.21,
+            "h": 1.2,
+            "text": "ganized into multiple blocks, and the blocks are processed one at a time through MCP,"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 27.95,
+            "y": 22.93,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "DSC-DW, DSC-PW, and FC1 layers until all the blocks are traversed and FC1 results are"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.43,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "derived. The data flow of the blockwise incremental calculation is shown in Figure 7. The"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 27.95,
+            "y": 25.79,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "input image is convolved by multiple 4 × 4 MCPKs to form multichannel output feature"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 27.95,
+            "y": 27.28,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "maps. Then, the DSC operation is performed with three 3 × 3 DW convolution kernels"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 12,
+            "zone": 0,
+            "x": 27.95,
+            "y": 28.77,
+            "w": 66.29,
+            "h": 1.32,
+            "text": "and eighteen 1 × 1 × 3 PW convolution kernels to derive a 1 × 1 × 18 DSC feature map."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 13,
+            "zone": 0,
+            "x": 27.95,
+            "y": 30.39,
+            "w": 66.07,
+            "h": 1.41,
+            "text": "In the following FC1 layer, the feature map is converted to 32 FC1 intermediate results by"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 14,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.75,
+            "w": 66.0,
+            "h": 1.54,
+            "text": "an 18 × 32 FC1 conversion matrix. To cover the full input image, the above operations"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 15,
+            "zone": 0,
+            "x": 27.95,
+            "y": 33.25,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "are repeated 169 (13 × 13) times, and the results from each iteration are combined and"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 16,
+            "zone": 0,
+            "x": 27.95,
+            "y": 34.87,
+            "w": 35.71,
+            "h": 1.4,
+            "text": "normalized to derive the final FC1 output result."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 17,
+            "zone": 0,
+            "x": 31.52,
+            "y": 36.35,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The saving of memory by adopting the blockwise incremental calculation can also"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 18,
+            "zone": 0,
+            "x": 27.95,
+            "y": 37.84,
+            "w": 66.03,
+            "h": 1.2,
+            "text": "be seen from Figure 7, in which the dark gray regions represent optimized storage for"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 19,
+            "zone": 0,
+            "x": 27.95,
+            "y": 39.33,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "the process of feature extraction, and the light gray regions represent the eliminated"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 20,
+            "zone": 0,
+            "x": 27.95,
+            "y": 40.7,
+            "w": 66.21,
+            "h": 1.32,
+            "text": "data storage. Instead of storing all of the intermediate features, whose sizes are 32 × 32,"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 21,
+            "zone": 0,
+            "x": 27.87,
+            "y": 42.19,
+            "w": 66.08,
+            "h": 1.32,
+            "text": "15 × 15 × 3, 13 × 13 × 3, 13 × 13 × 18, and 3,042, for each operation in the traditional"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 22,
+            "zone": 0,
+            "x": 27.95,
+            "y": 43.68,
+            "w": 66.21,
+            "h": 1.31,
+            "text": "layer-by-layer method, the blockwise incremental calculation only requires 8 × 8, 3 × 3 × 3,"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.88,
+            "y": 48.63,
+            "w": 10.15,
+            "h": 1.28,
+            "text": "4×4×3 MCP Kernel"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 38.06,
+            "y": 48.6,
+            "w": 5.3,
+            "h": 0.88,
+            "text": "DW Kernel"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 23.7,
+            "y": 49.54,
+            "w": 2.74,
+            "h": 0.9,
+            "text": "4×4×"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 33.84,
+            "y": 49.51,
+            "w": 8.24,
+            "h": 0.9,
+            "text": "3×3×3 3×3×"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 22.3,
+            "y": 50.49,
+            "w": 5.55,
+            "h": 0.88,
+            "text": "3 Channels"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 50.46,
+            "w": 11.48,
+            "h": 1.17,
+            "text": "3 Channels 1×1×3"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.91,
+            "y": 51.42,
+            "w": 4.33,
+            "h": 0.88,
+            "text": "2 Strides"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 38.82,
+            "y": 51.39,
+            "w": 3.78,
+            "h": 0.88,
+            "text": "1 Stride"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.18,
+            "y": 53.51,
+            "w": 7.38,
+            "h": 0.94,
+            "text": "Input Images"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 23.66,
+            "y": 54.87,
+            "w": 2.66,
+            "h": 0.94,
+            "text": "MCP"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 14.69,
+            "y": 56.72,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "8"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 40.33,
+            "y": 57.12,
+            "w": 5.98,
+            "h": 0.94,
+            "text": "Depthwise"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 10.4,
+            "y": 60.06,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "8"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.87,
+            "y": 59.49,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "3"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 28.53,
+            "y": 61.3,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "3"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.08,
+            "y": 61.21,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "1"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 43.95,
+            "y": 62.12,
+            "w": 0.75,
+            "h": 1.08,
+            "text": "1"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 12.75,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "32×32×1"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.76,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "15×15×3"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 44.66,
+            "y": 66.31,
+            "w": 4.98,
+            "h": 0.98,
+            "text": "13×13×3"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.54,
+            "y": 68.17,
+            "w": 23.84,
+            "h": 0.89,
+            "text": "Optimized storage Eliminated storage"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 72.63,
+            "w": 9.2,
+            "h": 1.07,
+            "text": "the bDSCNN."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 90.1,
+            "y": 6.27,
+            "w": 3.85,
+            "h": 0.95,
+            "text": "9 of 20"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.56,
+            "y": 48.6,
+            "w": 5.24,
+            "h": 0.88,
+            "text": "PW Kernel"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 71.17,
+            "y": 48.12,
+            "w": 2.21,
+            "h": 0.79,
+            "text": "3042"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.12,
+            "y": 49.51,
+            "w": 4.12,
+            "h": 0.9,
+            "text": "1×1×3×"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 59.76,
+            "y": 49.93,
+            "w": 11.47,
+            "h": 0.94,
+            "text": "DSC-BN FC1 Matrix"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.97,
+            "y": 49.56,
+            "w": 3.85,
+            "h": 0.88,
+            "text": "FC1-BN"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.1,
+            "y": 50.46,
+            "w": 20.75,
+            "h": 1.34,
+            "text": "18 Channels 3 3×18 3042×32"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 77.83,
+            "y": 50.47,
+            "w": 6.67,
+            "h": 0.9,
+            "text": "10 10×32"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 86.52,
+            "y": 53.47,
+            "w": 6.4,
+            "h": 0.94,
+            "text": "FC1 Output"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 77.58,
+            "y": 54.41,
+            "w": 7.09,
+            "h": 1.42,
+            "text": "FC1 ×32"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 70.9,
+            "y": 55.58,
+            "w": 1.11,
+            "h": 0.8,
+            "text": "18"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 76.94,
+            "y": 55.86,
+            "w": 1.08,
+            "h": 0.8,
+            "text": "18"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.12,
+            "y": 57.11,
+            "w": 5.58,
+            "h": 0.94,
+            "text": "Pointwise"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.97,
+            "y": 59.91,
+            "w": 2.94,
+            "h": 0.71,
+            "text": "Flatten"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 73.48,
+            "y": 60.24,
+            "w": 1.13,
+            "h": 1.56,
+            "text": "3042"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.11,
+            "y": 61.22,
+            "w": 1.87,
+            "h": 1.98,
+            "text": "1 1"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.63,
+            "y": 61.72,
+            "w": 6.02,
+            "h": 0.98,
+            "text": "169× 169× 169×"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.66,
+            "y": 65.12,
+            "w": 6.0,
+            "h": 1.17,
+            "text": "BN1 BN2 BN32"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.45,
+            "y": 66.31,
+            "w": 5.65,
+            "h": 0.98,
+            "text": "13×13×18"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 71.18,
+            "y": 66.33,
+            "w": 6.23,
+            "h": 0.96,
+            "text": "3042 32"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.28,
+            "y": 66.33,
+            "w": 1.33,
+            "h": 0.96,
+            "text": "32"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.02,
+            "y": 68.17,
+            "w": 12.61,
+            "h": 0.87,
+            "text": "Computational direction"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 74.15,
+            "y": 68.17,
+            "w": 3.64,
+            "h": 0.87,
+            "text": "Weight"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.47,
+            "y": 88.16,
+            "w": 19.06,
+            "h": 2.8,
+            "text": "MC = 12 × (M − KR + P),"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 88.97,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(5)"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.87,
+            "y": 45.17,
+            "w": 55.41,
+            "h": 1.31,
+            "text": "1 × 1 × 3, 1 × 1 × 18, and 18 data blocks to store the intermediate features."
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 71.09,
+            "w": 66.0,
+            "h": 1.09,
+            "text": "Figure 7. Blockwise incremental calculation to eliminate repetitive storage and computations in"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 75.2,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "Figure 8a,b show the latency of the traditional layer-by-layer calculation and the"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.7,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "blockwise incremental calculation. In the traditional calculation, each layer of the model is"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.2,
+            "w": 66.29,
+            "h": 1.17,
+            "text": "computed independently, and the latency is the sum of the computation time for each layer."
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.55,
+            "w": 65.95,
+            "h": 1.54,
+            "text": "For example, the ‘MCP’ layer performs calculations MC × MC times using the KR × KR × K"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.04,
+            "w": 66.0,
+            "h": 1.53,
+            "text": "MCP kernels. The ‘DSC-DW’ and ‘DSC-PW’ layers perform calculations MD × MD times"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 82.53,
+            "w": 66.33,
+            "h": 1.53,
+            "text": "using KD × KD × K DW kernels and K × KP PW kernels. In the ‘FC1’ layer, the ‘DSC-PW’"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.02,
+            "w": 66.0,
+            "h": 1.53,
+            "text": "results are calculated MD × MD × KP times by using an MF × 1 matrix. In this work, the"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 85.64,
+            "w": 32.13,
+            "h": 1.18,
+            "text": "size of the feature map can be calculated by"
+          }
+        ]
+      },
+      {
+        "pageNumber": 10,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 13.37,
+            "w": 66.07,
+            "h": 4.19,
+            "text": "where M, MC, MD, and KD represent the ECG image size, the MCP feature map size, the DSC feature map size, and the DSC kernel size, respectively. For the traditional calculation method, the latency (L) can be calculated by",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.88,
+            "y": 21.82,
+            "w": 66.4,
+            "h": 7.3,
+            "text": "where KP represents the number of DSC-PW kernel channels. In the blockwise incremental calculation, the ‘MCP’, ‘DSC-DW’,‘DSC-PW’, and ‘FC1’ blocks are executed sequentially, and the latency is the multiplication results of the computation time for each block and the number of repetitions of each cycle. For each computation of the blockwise incremental calculation, the ‘MCP’ block performs calculations for KD × KD",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 27.95,
+            "y": 29.29,
+            "w": 22.08,
+            "h": 1.18,
+            "text": "times using the same MCPKs."
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 29.48,
+            "y": 31.83,
+            "w": 7.69,
+            "h": 0.85,
+            "text": "Layer-by-Layer"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 34.15,
+            "y": 33.78,
+            "w": 3.21,
+            "h": 0.85,
+            "text": "KR×KR"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 35.05,
+            "y": 33.78,
+            "w": 10.31,
+            "h": 1.75,
+            "text": "KD×KD ×K"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 31.03,
+            "y": 34.69,
+            "w": 13.42,
+            "h": 3.7,
+            "text": "×K INPUT"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 39.08,
+            "y": 36.3,
+            "w": 1.26,
+            "h": 1.77,
+            "text": "MCPMCP"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 46.44,
+            "y": 36.34,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSCDSC -DW-DW"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 30.23,
+            "y": 39.63,
+            "w": 11.85,
+            "h": 0.92,
+            "text": "M × M MC × MC"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 38.91,
+            "y": 39.63,
+            "w": 11.2,
+            "h": 1.76,
+            "text": "MD × MD × K"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 46.76,
+            "y": 40.54,
+            "w": 1.89,
+            "h": 1.71,
+            "text": "× K (a)"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 29.23,
+            "y": 42.2,
+            "w": 11.85,
+            "h": 0.85,
+            "text": "Blockwise Incremental",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 34.15,
+            "y": 44.22,
+            "w": 13.7,
+            "h": 1.65,
+            "text": "LELE KR×KR"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 35.05,
+            "y": 45.02,
+            "w": 10.6,
+            "h": 1.76,
+            "text": "KD×KD ×K"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 31.05,
+            "y": 45.94,
+            "w": 13.4,
+            "h": 3.82,
+            "text": "×K INPUT"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 39.08,
+            "y": 47.67,
+            "w": 1.26,
+            "h": 1.77,
+            "text": "MCPMCP"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 46.44,
+            "y": 47.71,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSC -DW"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 29.72,
+            "y": 51.06,
+            "w": 4.04,
+            "h": 0.85,
+            "text": "MB × MB"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 37.86,
+            "y": 50.99,
+            "w": 4.1,
+            "h": 0.85,
+            "text": "KD × KD"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 38.91,
+            "y": 50.99,
+            "w": 10.39,
+            "h": 1.75,
+            "text": "1 × 1 × K"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 46.82,
+            "y": 51.9,
+            "w": 1.82,
+            "h": 2.01,
+            "text": "× K (b)"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 28.55,
+            "y": 54.89,
+            "w": 9.49,
+            "h": 1.3,
+            "text": "MCP1 DSC-DSC-"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 32.24,
+            "y": 55.35,
+            "w": 12.11,
+            "h": 1.3,
+            "text": "FC1 DW1 PW1"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 29.65,
+            "y": 60.5,
+            "w": 18.7,
+            "h": 1.76,
+            "text": "MCP2 DSC-MCP2 DSC-DSC-DSC-MCP3 DSC-MCP3 DSC- DW2DW2 PW2PW2"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 34.74,
+            "y": 61.41,
+            "w": 13.39,
+            "h": 2.52,
+            "text": "DW3DW3 FC1FC1"
+          },
+          {
+            "idx": 27,
+            "zone": 1,
+            "x": 47.34,
+            "y": 63.08,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC2FC2"
+          },
+          {
+            "idx": 28,
+            "zone": 1,
+            "x": 46.87,
+            "y": 65.59,
+            "w": 1.31,
+            "h": 0.85,
+            "text": "(c)(c)"
+          },
+          {
+            "idx": 29,
+            "zone": 1,
+            "x": 27.95,
+            "y": 76.53,
+            "w": 14.91,
+            "h": 1.18,
+            "text": "can be calculated by"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "10 of 20"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 53.33,
+            "y": 10.52,
+            "w": 15.34,
+            "h": 1.46,
+            "text": "MD = MC − KD + 1,"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 92.17,
+            "y": 10.66,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(6)"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 49.45,
+            "y": 18.82,
+            "w": 23.07,
+            "h": 1.74,
+            "text": "L = M2C + 2 × M2D + KP × M2D,"
+          },
+          {
+            "idx": 34,
+            "zone": 2,
+            "x": 92.17,
+            "y": 19.1,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(7)"
+          },
+          {
+            "idx": 35,
+            "zone": 2,
+            "x": 50.24,
+            "y": 33.78,
+            "w": 3.23,
+            "h": 0.85,
+            "text": "1×1×K"
+          },
+          {
+            "idx": 36,
+            "zone": 2,
+            "x": 50.92,
+            "y": 33.78,
+            "w": 11.1,
+            "h": 1.75,
+            "text": "MD×MD× ×KP"
+          },
+          {
+            "idx": 37,
+            "zone": 2,
+            "x": 54.37,
+            "y": 34.69,
+            "w": 7.1,
+            "h": 3.34,
+            "text": "KP×MF DSCDSC -PW-PW"
+          },
+          {
+            "idx": 38,
+            "zone": 2,
+            "x": 62.99,
+            "y": 36.49,
+            "w": 1.26,
+            "h": 1.4,
+            "text": "FC1"
+          },
+          {
+            "idx": 39,
+            "zone": 2,
+            "x": 53.7,
+            "y": 39.63,
+            "w": 4.34,
+            "h": 0.85,
+            "text": "MD × MD"
+          },
+          {
+            "idx": 40,
+            "zone": 2,
+            "x": 54.63,
+            "y": 39.63,
+            "w": 10.56,
+            "h": 1.76,
+            "text": "MF × 1 × KP"
+          },
+          {
+            "idx": 41,
+            "zone": 2,
+            "x": 49.05,
+            "y": 43.65,
+            "w": 4.11,
+            "h": 2.23,
+            "text": "Pipeline 1×1×K1×1×K"
+          },
+          {
+            "idx": 42,
+            "zone": 2,
+            "x": 50.52,
+            "y": 45.02,
+            "w": 11.01,
+            "h": 1.76,
+            "text": "1×1×KP ×KP×KP"
+          },
+          {
+            "idx": 43,
+            "zone": 2,
+            "x": 54.37,
+            "y": 45.94,
+            "w": 6.48,
+            "h": 3.46,
+            "text": "×MF DSC -PW"
+          },
+          {
+            "idx": 44,
+            "zone": 2,
+            "x": 62.99,
+            "y": 47.86,
+            "w": 1.26,
+            "h": 1.4,
+            "text": "FC1FC1"
+          },
+          {
+            "idx": 45,
+            "zone": 2,
+            "x": 54.53,
+            "y": 50.99,
+            "w": 2.61,
+            "h": 0.85,
+            "text": "1 × 1"
+          },
+          {
+            "idx": 46,
+            "zone": 2,
+            "x": 54.65,
+            "y": 50.98,
+            "w": 10.55,
+            "h": 1.76,
+            "text": "MF × 1 × KP"
+          },
+          {
+            "idx": 47,
+            "zone": 2,
+            "x": 48.78,
+            "y": 54.89,
+            "w": 9.49,
+            "h": 1.3,
+            "text": "MCP2 DSC-DSC-"
+          },
+          {
+            "idx": 48,
+            "zone": 2,
+            "x": 52.47,
+            "y": 55.35,
+            "w": 16.34,
+            "h": 3.19,
+            "text": "FC2 DW2 PW2 Time"
+          },
+          {
+            "idx": 49,
+            "zone": 2,
+            "x": 47.91,
+            "y": 58.57,
+            "w": 10.06,
+            "h": 0.85,
+            "text": "Pipeline scheduling"
+          },
+          {
+            "idx": 50,
+            "zone": 2,
+            "x": 49.13,
+            "y": 60.5,
+            "w": 15.29,
+            "h": 1.76,
+            "text": "DSC-DSC-MCP4 DSC-MCP4 DSC-DSC-DSC- PW3PW3"
+          },
+          {
+            "idx": 51,
+            "zone": 2,
+            "x": 58.61,
+            "y": 61.41,
+            "w": 5.55,
+            "h": 2.52,
+            "text": "DW4DW4 PW4PW4 FC3FC3"
+          },
+          {
+            "idx": 52,
+            "zone": 2,
+            "x": 65.33,
+            "y": 65.48,
+            "w": 2.5,
+            "h": 0.85,
+            "text": "TimeTime"
+          },
+          {
+            "idx": 53,
+            "zone": 2,
+            "x": 49.44,
+            "y": 80.47,
+            "w": 23.1,
+            "h": 1.73,
+            "text": "LB = (K2D + 1 + 1 + KP) × M2D."
+          },
+          {
+            "idx": 54,
+            "zone": 2,
+            "x": 92.17,
+            "y": 80.76,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(8)"
+          },
+          {
+            "idx": 55,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.18,
+            "w": 66.0,
+            "h": 2.61,
+            "text": "Figure 8. (a) The latency of traditional layer-by-layer calculation. (b) The latency of blockwise incremental calculation. (c) Pipeline scheduling for blockwise incremental calculation.",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          },
+          {
+            "idx": 56,
+            "zone": 3,
+            "x": 27.95,
+            "y": 72.05,
+            "w": 66.17,
+            "h": 4.29,
+            "text": "The ‘DSC-DW’ and ‘DSC-PW’ blocks perform calculations once using the same DW/PW kernels. As for the ‘FC1’ block, the DSC-PW results are calculated KP times by using the same matrix. Thus, the latency of the blockwise incremental calculation (LB)",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          },
+          {
+            "idx": 57,
+            "zone": 3,
+            "x": 27.88,
+            "y": 83.47,
+            "w": 66.4,
+            "h": 8.66,
+            "text": "For the model used in this work, the number of latencies L and LB are calculated to be 3605 and 4901, respectively. To reduce the extra latency introduced by blockwise incremental calculation, a pipeline scheduling scheme is proposed as shown in Figure 8c, where the ‘MCP,’ ‘DSC-DW,’ and ‘DSC-PW’ processes for the next block of an input image are scheduled in parallel with the current ‘FC1’ process. Before adopting the pipeline scheduling, the time consumption of one single pipeline stage is the sum of the ‘MCP,’",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer.",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 13.37,
+            "w": 66.07,
+            "h": 1.42,
+            "text": "where M, MC, MD, and KD represent the ECG image size, the MCP feature map size, the"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 14.89,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "DSC feature map size, and the DSC kernel size, respectively. For the traditional calculation"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.35,
+            "w": 32.51,
+            "h": 1.2,
+            "text": "method, the latency (L) can be calculated by"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 21.82,
+            "w": 45.45,
+            "h": 1.42,
+            "text": "where KP represents the number of DSC-PW kernel channels."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 31.52,
+            "y": 23.33,
+            "w": 62.76,
+            "h": 1.33,
+            "text": "In the blockwise incremental calculation, the ‘MCP’, ‘DSC-DW’,‘DSC-PW’, and ‘FC1’"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.83,
+            "w": 66.28,
+            "h": 1.17,
+            "text": "blocks are executed sequentially, and the latency is the multiplication results of the computa-"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 26.32,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "tion time for each block and the number of repetitions of each cycle. For each computation of"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 27.67,
+            "w": 65.89,
+            "h": 1.45,
+            "text": "the blockwise incremental calculation, the ‘MCP’ block performs calculations for KD × KD"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 29.29,
+            "w": 22.08,
+            "h": 1.18,
+            "text": "times using the same MCPKs."
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.48,
+            "y": 31.83,
+            "w": 7.69,
+            "h": 0.85,
+            "text": "Layer-by-Layer"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 34.15,
+            "y": 33.78,
+            "w": 3.21,
+            "h": 0.85,
+            "text": "KR×KR"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.15,
+            "y": 33.78,
+            "w": 3.21,
+            "h": 0.85,
+            "text": "KD×KD"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 35.05,
+            "y": 34.69,
+            "w": 1.4,
+            "h": 0.85,
+            "text": "×K"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.05,
+            "y": 34.69,
+            "w": 1.4,
+            "h": 0.85,
+            "text": "×K"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.03,
+            "y": 35.99,
+            "w": 1.26,
+            "h": 2.4,
+            "text": "INPUT"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 39.08,
+            "y": 36.3,
+            "w": 1.26,
+            "h": 1.77,
+            "text": "MCPMCP"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.44,
+            "y": 36.34,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSCDSC -DW-DW"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 30.23,
+            "y": 39.63,
+            "w": 11.85,
+            "h": 0.92,
+            "text": "M × M MC × MC"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.78,
+            "y": 39.63,
+            "w": 4.34,
+            "h": 0.85,
+            "text": "MD × MD"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 38.91,
+            "y": 40.54,
+            "w": 1.7,
+            "h": 0.85,
+            "text": "× K"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.95,
+            "y": 40.54,
+            "w": 1.7,
+            "h": 0.85,
+            "text": "× K"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 46.76,
+            "y": 41.41,
+            "w": 1.31,
+            "h": 0.85,
+            "text": "(a)"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.23,
+            "y": 42.2,
+            "w": 11.85,
+            "h": 0.85,
+            "text": "Blockwise Incremental"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.71,
+            "y": 44.22,
+            "w": 1.13,
+            "h": 0.85,
+            "text": "LELE"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 34.15,
+            "y": 45.02,
+            "w": 3.51,
+            "h": 0.85,
+            "text": "KR×KR"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.15,
+            "y": 45.02,
+            "w": 3.51,
+            "h": 0.85,
+            "text": "KD×KD"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 35.05,
+            "y": 45.94,
+            "w": 1.4,
+            "h": 0.85,
+            "text": "×K"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.05,
+            "y": 45.94,
+            "w": 1.4,
+            "h": 0.85,
+            "text": "×K"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 31.05,
+            "y": 47.36,
+            "w": 1.26,
+            "h": 2.4,
+            "text": "INPUT"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 39.08,
+            "y": 47.67,
+            "w": 1.26,
+            "h": 1.77,
+            "text": "MCPMCP"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.44,
+            "y": 47.71,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSC -DW"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.72,
+            "y": 51.06,
+            "w": 4.04,
+            "h": 0.85,
+            "text": "MB × MB"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.86,
+            "y": 50.99,
+            "w": 4.1,
+            "h": 0.85,
+            "text": "KD × KD"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.59,
+            "y": 50.99,
+            "w": 2.71,
+            "h": 0.85,
+            "text": "1 × 1"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 38.91,
+            "y": 51.9,
+            "w": 1.7,
+            "h": 0.85,
+            "text": "× K"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.95,
+            "y": 51.9,
+            "w": 1.7,
+            "h": 0.85,
+            "text": "× K"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 46.82,
+            "y": 53.06,
+            "w": 1.37,
+            "h": 0.85,
+            "text": "(b)"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 28.55,
+            "y": 54.89,
+            "w": 9.49,
+            "h": 1.3,
+            "text": "MCP1 DSC-DSC-"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.52,
+            "y": 55.35,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC1"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 32.24,
+            "y": 55.8,
+            "w": 5.55,
+            "h": 0.85,
+            "text": "DW1 PW1"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.65,
+            "y": 60.5,
+            "w": 18.7,
+            "h": 1.3,
+            "text": "MCP2 DSC-MCP2 DSC-DSC-DSC-MCP3 DSC-MCP3 DSC-"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 33.34,
+            "y": 61.41,
+            "w": 5.56,
+            "h": 0.85,
+            "text": "DW2DW2 PW2PW2"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.94,
+            "y": 61.41,
+            "w": 2.18,
+            "h": 0.85,
+            "text": "DW3DW3"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 34.74,
+            "y": 63.08,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC1FC1"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 47.34,
+            "y": 63.08,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC2FC2"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.87,
+            "y": 65.59,
+            "w": 1.31,
+            "h": 0.85,
+            "text": "(c)(c)"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 76.53,
+            "w": 14.91,
+            "h": 1.18,
+            "text": "can be calculated by"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "10 of 20"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.33,
+            "y": 10.52,
+            "w": 15.34,
+            "h": 1.46,
+            "text": "MD = MC − KD + 1,"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 10.66,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(6)"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.45,
+            "y": 18.82,
+            "w": 23.07,
+            "h": 1.74,
+            "text": "L = M2C + 2 × M2D + KP × M2D,"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 19.1,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(7)"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.24,
+            "y": 33.78,
+            "w": 3.23,
+            "h": 0.85,
+            "text": "1×1×K"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.64,
+            "y": 33.78,
+            "w": 4.37,
+            "h": 0.85,
+            "text": "MD×MD×"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 50.92,
+            "y": 34.69,
+            "w": 1.88,
+            "h": 0.85,
+            "text": "×KP"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 58.07,
+            "y": 34.69,
+            "w": 3.41,
+            "h": 0.85,
+            "text": "KP×MF"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.37,
+            "y": 36.34,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSCDSC -PW-PW"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.99,
+            "y": 36.49,
+            "w": 1.26,
+            "h": 1.4,
+            "text": "FC1"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.7,
+            "y": 39.63,
+            "w": 4.34,
+            "h": 0.85,
+            "text": "MD × MD"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.15,
+            "y": 39.63,
+            "w": 3.05,
+            "h": 0.85,
+            "text": "MF × 1"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.63,
+            "y": 40.54,
+            "w": 2.17,
+            "h": 0.85,
+            "text": "× KP"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.05,
+            "y": 43.65,
+            "w": 4.11,
+            "h": 0.85,
+            "text": "Pipeline"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 49.85,
+            "y": 45.02,
+            "w": 3.22,
+            "h": 0.85,
+            "text": "1×1×K1×1×K"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 57.83,
+            "y": 45.02,
+            "w": 3.7,
+            "h": 0.85,
+            "text": "1×1×KP"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 50.52,
+            "y": 45.94,
+            "w": 1.88,
+            "h": 0.85,
+            "text": "×KP×KP"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 58.7,
+            "y": 45.94,
+            "w": 2.15,
+            "h": 0.85,
+            "text": "×MF"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.37,
+            "y": 47.71,
+            "w": 2.62,
+            "h": 1.69,
+            "text": "DSC -PW"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.99,
+            "y": 47.86,
+            "w": 1.26,
+            "h": 1.4,
+            "text": "FC1FC1"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 54.53,
+            "y": 50.99,
+            "w": 2.61,
+            "h": 0.85,
+            "text": "1 × 1"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.15,
+            "y": 50.98,
+            "w": 3.05,
+            "h": 0.85,
+            "text": "MF × 1"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.65,
+            "y": 51.9,
+            "w": 2.18,
+            "h": 0.85,
+            "text": "× KP"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 48.78,
+            "y": 54.89,
+            "w": 9.49,
+            "h": 1.3,
+            "text": "MCP2 DSC-DSC-"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.75,
+            "y": 55.35,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC2"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 52.47,
+            "y": 55.8,
+            "w": 5.55,
+            "h": 0.85,
+            "text": "DW2 PW2"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 66.3,
+            "y": 57.69,
+            "w": 2.5,
+            "h": 0.85,
+            "text": "Time"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 47.91,
+            "y": 58.57,
+            "w": 10.06,
+            "h": 0.85,
+            "text": "Pipeline scheduling"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.13,
+            "y": 60.5,
+            "w": 15.29,
+            "h": 1.3,
+            "text": "DSC-DSC-MCP4 DSC-MCP4 DSC-DSC-DSC-"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 49.37,
+            "y": 61.41,
+            "w": 2.13,
+            "h": 0.85,
+            "text": "PW3PW3"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 58.61,
+            "y": 61.41,
+            "w": 5.55,
+            "h": 0.85,
+            "text": "DW4DW4 PW4PW4"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 60.01,
+            "y": 63.08,
+            "w": 1.83,
+            "h": 0.85,
+            "text": "FC3FC3"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.33,
+            "y": 65.48,
+            "w": 2.5,
+            "h": 0.85,
+            "text": "TimeTime"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.44,
+            "y": 80.47,
+            "w": 23.1,
+            "h": 1.73,
+            "text": "LB = (K2D + 1 + 1 + KP) × M2D."
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 80.76,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(8)"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.18,
+            "w": 66.0,
+            "h": 1.09,
+            "text": "Figure 8. (a) The latency of traditional layer-by-layer calculation. (b) The latency of blockwise"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 69.71,
+            "w": 57.16,
+            "h": 1.08,
+            "text": "incremental calculation. (c) Pipeline scheduling for blockwise incremental calculation."
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 72.05,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The ‘DSC-DW’ and ‘DSC-PW’ blocks perform calculations once using the same"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 73.53,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "DW/PW kernels. As for the ‘FC1’ block, the DSC-PW results are calculated KP times"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.02,
+            "w": 66.17,
+            "h": 1.32,
+            "text": "by using the same matrix. Thus, the latency of the blockwise incremental calculation (LB)"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 83.47,
+            "w": 62.43,
+            "h": 1.42,
+            "text": "For the model used in this work, the number of latencies L and LB are calculated"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.97,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "to be 3605 and 4901, respectively. To reduce the extra latency introduced by blockwise"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.47,
+            "w": 66.21,
+            "h": 1.19,
+            "text": "incremental calculation, a pipeline scheduling scheme is proposed as shown in Figure 8c,"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.88,
+            "y": 87.97,
+            "w": 66.07,
+            "h": 1.18,
+            "text": "where the ‘MCP,’ ‘DSC-DW,’ and ‘DSC-PW’ processes for the next block of an input image"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.45,
+            "w": 66.0,
+            "h": 1.33,
+            "text": "are scheduled in parallel with the current ‘FC1’ process. Before adopting the pipeline"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 90.94,
+            "w": 66.33,
+            "h": 1.2,
+            "text": "scheduling, the time consumption of one single pipeline stage is the sum of the ‘MCP,’"
+          }
+        ]
+      },
+      {
+        "pageNumber": 11,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.72,
+            "y": 10.65,
+            "w": 66.23,
+            "h": 2.9,
+            "text": "‘DSC-DW,’ ‘DSC-PW,’ and ‘FC1’ process times. After re-scheduling, the latency becomes only the sum of the ‘FC1’ process time and the latency LB can be written as"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 17.6,
+            "w": 66.33,
+            "h": 7.16,
+            "text": "Therefore, the latency of the blockwise incremental calculation is reduced to 3042 by using the pipeline scheduling, which is even less than the layer-by-layer latency. Note that the same three MCPK configurations for both layer-by-layer and blockwise implementations are assumed when deriving the above data; latency performances could be further improved by employing more MCPKs for both implementations."
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 28.08,
+            "w": 66.21,
+            "h": 8.64,
+            "text": "As described in Section 2.1.1, BN allows stable training at larger learning rates to improve training speed and training accuracy. BN layers are inserted after the DSC, FC1, and second FC (FC2) layers to achieve better performance in model training. After the DSC and FC1 layers, the BN layer is followed by a binarized activation layer. The BN transformation in the hardware can be simplified by combining the BN layer and the activation layer. Referring to (1) and (2), the combined activation function can be written as",
+            "vi": "**BIẾN ĐỔI `BN` + HÀM KÍCH HOẠT THÀNH BỘ SO SÁNH NGƯỠNG (`COMP`) — CÔNG THỨC (10):**\n\n$$\\text{Binarized-BN}(x) = \\begin{cases} 1, & \\text{nếu } x > \\left\\lfloor \\mu - \\frac{\\beta\\sqrt{\\sigma^2+\\epsilon}}{\\gamma} \\right\\rfloor \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n\nToàn bộ phép trừ, nhân, chia căn bậc hai của `BN` được tính trước trên phần mềm thành **1 hằng số nguyên ngưỡng** lưu trong BRAM; phần cứng chỉ cần **1 bộ so sánh `COMP`** (với `FC2-BN` dùng bảng tra `LUT`).",
+            "insight": "Đây là kỹ thuật tối ưu PPA cực mạnh cho BNN: loại bỏ 100% phép chia/nhân dấu phẩy động ở tầng BN.",
+            "tag": "MỤC 2.2.3 & CÔNG THỨC (10): BINARIZED-BN THÀNH BỘ SO SÁNH"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 42.13,
+            "y": 39.37,
+            "w": 14.2,
+            "h": 1.3,
+            "text": "Binarized-BN(x) ="
+          },
+          {
+            "idx": 4,
+            "zone": 0,
+            "x": 31.52,
+            "y": 43.65,
+            "w": 26.92,
+            "h": 1.62,
+            "text": "Since the direct calculation of µ − β"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 27.95,
+            "y": 26.24,
+            "w": 19.67,
+            "h": 1.18,
+            "text": "2.2.3. Batch Normalization"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 27.95,
+            "y": 58.74,
+            "w": 21.47,
+            "h": 1.18,
+            "text": "2.2.4. Hardware Architecture"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 27.95,
+            "y": 82.95,
+            "w": 14.36,
+            "h": 1.18,
+            "text": "activation function.",
+            "vi": "**BIẾN ĐỔI `BN` + HÀM KÍCH HOẠT THÀNH BỘ SO SÁNH NGƯỠNG (`COMP`) — CÔNG THỨC (10):**\n\n$$\\text{Binarized-BN}(x) = \\begin{cases} 1, & \\text{nếu } x > \\left\\lfloor \\mu - \\frac{\\beta\\sqrt{\\sigma^2+\\epsilon}}{\\gamma} \\right\\rfloor \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n\nToàn bộ phép trừ, nhân, chia căn bậc hai của `BN` được tính trước trên phần mềm thành **1 hằng số nguyên ngưỡng** lưu trong BRAM; phần cứng chỉ cần **1 bộ so sánh `COMP`** (với `FC2-BN` dùng bảng tra `LUT`).",
+            "insight": "Đây là kỹ thuật tối ưu PPA cực mạnh cho BNN: loại bỏ 100% phép chia/nhân dấu phẩy động ở tầng BN.",
+            "tag": "MỤC 2.2.3 & CÔNG THỨC (10): BINARIZED-BN THÀNH BỘ SO SÁNH"
+          },
+          {
+            "idx": 9,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "11 of 20"
+          },
+          {
+            "idx": 10,
+            "zone": 2,
+            "x": 54.5,
+            "y": 14.59,
+            "w": 12.98,
+            "h": 1.7,
+            "text": "LB = (KP) × M2D."
+          },
+          {
+            "idx": 11,
+            "zone": 2,
+            "x": 92.17,
+            "y": 14.88,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(9)"
+          },
+          {
+            "idx": 12,
+            "zone": 2,
+            "x": 74.04,
+            "y": 37.41,
+            "w": 1.1,
+            "h": 0.94,
+            "text": "√"
+          },
+          {
+            "idx": 13,
+            "zone": 2,
+            "x": 56.84,
+            "y": 38.2,
+            "w": 22.99,
+            "h": 2.47,
+            "text": "( 1, i f x > ⌊µ − β σ2+ϵ ⌋ γ ."
+          },
+          {
+            "idx": 14,
+            "zone": 2,
+            "x": 91.33,
+            "y": 39.48,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(10)"
+          },
+          {
+            "idx": 15,
+            "zone": 2,
+            "x": 58.21,
+            "y": 40.57,
+            "w": 35.95,
+            "h": 5.0,
+            "text": "0, otherwise √ σ2+ϵ demands high hardware resource usage, γ"
+          },
+          {
+            "idx": 16,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.53,
+            "w": 66.21,
+            "h": 11.74,
+            "text": "the threshold of the function Binarized-BN(x) is calculated in software according to (10) and then stored in the BRAM block. For example, assuming that µ = 0.8035, β = −2.0248, σ = 0.9242, γ = 0.7093, and ϵ = 0.0001, the BN layer threshold is calculated to be 3.4418 and rounded down to 3. The binarized-BN operation is then performed through a comparator in the hardware using the transformed threshold. As for the FC2-BN layer, the output of the FC2 is 5 × 5-bits, resulting in 32 possible values for each result. For the purposes of efficient hardware implementation, the FC2-BN layer is realized as a lookup table whose entries are calculated by referring to (2) in the software.",
+            "vi": "**BIẾN ĐỔI `BN` + HÀM KÍCH HOẠT THÀNH BỘ SO SÁNH NGƯỠNG (`COMP`) — CÔNG THỨC (10):**\n\n$$\\text{Binarized-BN}(x) = \\begin{cases} 1, & \\text{nếu } x > \\left\\lfloor \\mu - \\frac{\\beta\\sqrt{\\sigma^2+\\epsilon}}{\\gamma} \\right\\rfloor \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n\nToàn bộ phép trừ, nhân, chia căn bậc hai của `BN` được tính trước trên phần mềm thành **1 hằng số nguyên ngưỡng** lưu trong BRAM; phần cứng chỉ cần **1 bộ so sánh `COMP`** (với `FC2-BN` dùng bảng tra `LUT`).",
+            "insight": "Đây là kỹ thuật tối ưu PPA cực mạnh cho BNN: loại bỏ 100% phép chia/nhân dấu phẩy động ở tầng BN.",
+            "tag": "MỤC 2.2.3 & CÔNG THỨC (10): BINARIZED-BN THÀNH BỘ SO SÁNH"
+          },
+          {
+            "idx": 17,
+            "zone": 3,
+            "x": 27.9,
+            "y": 60.58,
+            "w": 66.31,
+            "h": 22.07,
+            "text": "The overall hardware architecture of the proposed bDSCNN inference accelerator is shown in Figure 9. The weights of the proposed model are stored in the external memory and can be loaded for classification computation via a weight buffer. In addition to the MCP, DSC, and two FC modules, the system also employs an input buffer to store the input image and the RR interval data, storage buffers for the MCP, DSC, and FC1 layers, and an output buffer to store the classification result. The MCP module contains three kernels and each kernel is calculated with the input block image. The computation of each kernel is performed using AND gates and a comparator. To derive a 3 × 3 MCP feature map as shown in Figure 7, the above computation needs to be repeated nine times for one MCPK. The DSC module consists of three DW convolutions and 18 PW convolutions. Each DW convolution individually convolves with the corresponding channel of the feature maps. Each DW convolution also has its own 3 × 3 DW kernel and is implemented with nine two-input AND gates and a population count (popcount) unit. The PW convolution is performed by three 4-bit AND gates, one accumulator, and one comparator for each output channel. The threshold of the comparator is a normalized value transformed by the BN"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.72,
+            "y": 10.65,
+            "w": 66.23,
+            "h": 1.33,
+            "text": "‘DSC-DW,’ ‘DSC-PW,’ and ‘FC1’ process times. After re-scheduling, the latency becomes"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.13,
+            "w": 55.14,
+            "h": 1.42,
+            "text": "only the sum of the ‘FC1’ process time and the latency LB can be written as"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 17.6,
+            "w": 66.33,
+            "h": 1.2,
+            "text": "Therefore, the latency of the blockwise incremental calculation is reduced to 3042 by us-"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 19.1,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "ing the pipeline scheduling, which is even less than the layer-by-layer latency. Note that"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 20.59,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "the same three MCPK configurations for both layer-by-layer and blockwise implementa-"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 22.08,
+            "w": 66.03,
+            "h": 1.19,
+            "text": "tions are assumed when deriving the above data; latency performances could be further"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 23.58,
+            "w": 48.04,
+            "h": 1.18,
+            "text": "improved by employing more MCPKs for both implementations."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 28.08,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "As described in Section 2.1.1, BN allows stable training at larger learning rates to"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 29.57,
+            "w": 66.21,
+            "h": 1.33,
+            "text": "improve training speed and training accuracy. BN layers are inserted after the DSC, FC1,"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.06,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "and second FC (FC2) layers to achieve better performance in model training. After the"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 32.55,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "DSC and FC1 layers, the BN layer is followed by a binarized activation layer. The BN"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 34.04,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "transformation in the hardware can be simplified by combining the BN layer and the"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 35.55,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "activation layer. Referring to (1) and (2), the combined activation function can be written as"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 42.13,
+            "y": 39.37,
+            "w": 14.2,
+            "h": 1.3,
+            "text": "Binarized-BN(x) ="
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 43.65,
+            "w": 26.92,
+            "h": 1.62,
+            "text": "Since the direct calculation of µ − β"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 26.24,
+            "w": 19.67,
+            "h": 1.18,
+            "text": "2.2.3. Batch Normalization"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 58.74,
+            "w": 21.47,
+            "h": 1.18,
+            "text": "2.2.4. Hardware Architecture"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 82.95,
+            "w": 14.36,
+            "h": 1.18,
+            "text": "activation function."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "11 of 20"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 54.5,
+            "y": 14.59,
+            "w": 12.98,
+            "h": 1.7,
+            "text": "LB = (KP) × M2D."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.17,
+            "y": 14.88,
+            "w": 1.95,
+            "h": 1.18,
+            "text": "(9)"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 74.04,
+            "y": 37.41,
+            "w": 1.1,
+            "h": 0.94,
+            "text": "√"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.84,
+            "y": 38.2,
+            "w": 22.35,
+            "h": 1.82,
+            "text": "( 1, i f x > ⌊µ − β σ2+ϵ ⌋"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 75.34,
+            "y": 39.42,
+            "w": 4.48,
+            "h": 1.25,
+            "text": "γ ."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 39.48,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(10)"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 58.21,
+            "y": 40.57,
+            "w": 11.4,
+            "h": 1.2,
+            "text": "0, otherwise"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 58.47,
+            "y": 42.67,
+            "w": 1.1,
+            "h": 0.94,
+            "text": "√"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 59.61,
+            "y": 43.45,
+            "w": 34.55,
+            "h": 1.72,
+            "text": "σ2+ϵ demands high hardware resource usage,"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 59.77,
+            "y": 44.67,
+            "w": 0.78,
+            "h": 0.9,
+            "text": "γ"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.53,
+            "w": 66.17,
+            "h": 1.3,
+            "text": "the threshold of the function Binarized-BN(x) is calculated in software according to (10)"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 47.0,
+            "w": 66.21,
+            "h": 1.41,
+            "text": "and then stored in the BRAM block. For example, assuming that µ = 0.8035, β = −2.0248,"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.97,
+            "y": 48.51,
+            "w": 65.98,
+            "h": 1.39,
+            "text": "σ = 0.9242, γ = 0.7093, and ϵ = 0.0001, the BN layer threshold is calculated to be 3.4418 and"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 50.12,
+            "w": 66.03,
+            "h": 1.18,
+            "text": "rounded down to 3. The binarized-BN operation is then performed through a comparator"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 51.6,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "in the hardware using the transformed threshold. As for the FC2-BN layer, the output of"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.97,
+            "w": 66.0,
+            "h": 1.52,
+            "text": "the FC2 is 5 × 5-bits, resulting in 32 possible values for each result. For the purposes of"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 54.58,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "efficient hardware implementation, the FC2-BN layer is realized as a lookup table whose"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 56.08,
+            "w": 40.89,
+            "h": 1.18,
+            "text": "entries are calculated by referring to (2) in the software."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 60.58,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "The overall hardware architecture of the proposed bDSCNN inference accelerator is"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 62.08,
+            "w": 66.07,
+            "h": 1.19,
+            "text": "shown in Figure 9. The weights of the proposed model are stored in the external memory"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 63.56,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and can be loaded for classification computation via a weight buffer. In addition to the"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.07,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "MCP, DSC, and two FC modules, the system also employs an input buffer to store the input"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 66.54,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "image and the RR interval data, storage buffers for the MCP, DSC, and FC1 layers, and"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.04,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "an output buffer to store the classification result. The MCP module contains three kernels"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 69.53,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "and each kernel is calculated with the input block image. The computation of each kernel"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.9,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "is performed using AND gates and a comparator. To derive a 3 × 3 MCP feature map as"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 72.52,
+            "w": 66.26,
+            "h": 1.18,
+            "text": "shown in Figure 7, the above computation needs to be repeated nine times for one MCPK."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 31.52,
+            "y": 74.0,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "The DSC module consists of three DW convolutions and 18 PW convolutions. Each"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.49,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "DW convolution individually convolves with the corresponding channel of the feature"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.86,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "maps. Each DW convolution also has its own 3 × 3 DW kernel and is implemented with"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.49,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "nine two-input AND gates and a population count (popcount) unit. The PW convolution is"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.9,
+            "y": 79.98,
+            "w": 66.05,
+            "h": 1.17,
+            "text": "performed by three 4-bit AND gates, one accumulator, and one comparator for each output"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.46,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "channel. The threshold of the comparator is a normalized value transformed by the BN"
+          }
+        ]
+      },
+      {
+        "pageNumber": 12,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 1,
+            "zone": 1,
+            "x": 28.68,
+            "y": 11.77,
+            "w": 18.06,
+            "h": 4.0,
+            "text": "8b 9b 0 1 17 0 1 10b 3b 32b 13b KernelMCP DSC-DWKernel DSC-PWKernel"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 40.54,
+            "y": 17.64,
+            "w": 7.69,
+            "h": 4.02,
+            "text": "16b 8 10 31b"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 49.25,
+            "y": 20.55,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "13"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 33.55,
+            "y": 18.7,
+            "w": 1.88,
+            "h": 6.75,
+            "text": "Input Buffer"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 39.12,
+            "y": 23.26,
+            "w": 9.16,
+            "h": 1.21,
+            "text": "MCP Module"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 46.48,
+            "y": 25.84,
+            "w": 2.73,
+            "h": 0.74,
+            "text": "3 × 9b"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 41.74,
+            "y": 27.86,
+            "w": 8.16,
+            "h": 3.48,
+            "text": "9 DW & Pop 9"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 47.31,
+            "y": 30.5,
+            "w": 3.06,
+            "h": 0.89,
+            "text": "count"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 39.03,
+            "y": 33.0,
+            "w": 9.02,
+            "h": 1.21,
+            "text": "DSC Module"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 28.78,
+            "y": 28.64,
+            "w": 2.5,
+            "h": 12.8,
+            "text": "External Memory"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 37.24,
+            "y": 37.14,
+            "w": 13.19,
+            "h": 3.23,
+            "text": "×32 2 × 11b 18 22"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 33.55,
+            "y": 36.88,
+            "w": 6.31,
+            "h": 7.79,
+            "text": "Weight Buffer 32 × 18b"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 38.2,
+            "y": 40.76,
+            "w": 11.71,
+            "h": 3.4,
+            "text": "18 & 22 32 × 22b (RR)"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 38.73,
+            "y": 47.34,
+            "w": 8.05,
+            "h": 3.24,
+            "text": "1 × 32b ×5 32"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 31.48,
+            "y": 51.73,
+            "w": 13.18,
+            "h": 4.69,
+            "text": "& 5 × 32b 32 DATA WEIGHT RR DATA"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 27.95,
+            "y": 74.86,
+            "w": 7.44,
+            "h": 1.18,
+            "text": "3. Results"
+          },
+          {
+            "idx": 17,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "12 of 20"
+          },
+          {
+            "idx": 18,
+            "zone": 2,
+            "x": 49.54,
+            "y": 11.05,
+            "w": 5.08,
+            "h": 1.21,
+            "text": "Weight"
+          },
+          {
+            "idx": 19,
+            "zone": 2,
+            "x": 55.63,
+            "y": 11.1,
+            "w": 18.84,
+            "h": 2.95,
+            "text": "0 1 31 3063 0 1 31 10b FC1-BN 5b 0 1 17"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 50.16,
+            "y": 14.67,
+            "w": 2.01,
+            "h": 0.89,
+            "text": "FC1"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 61.87,
+            "y": 14.32,
+            "w": 11.64,
+            "h": 1.24,
+            "text": "FC2 3b DSC-BN"
+          },
+          {
+            "idx": 22,
+            "zone": 2,
+            "x": 52.84,
+            "y": 17.02,
+            "w": 11.59,
+            "h": 2.29,
+            "text": "×9 16 MCP"
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 51.62,
+            "y": 20.45,
+            "w": 9.61,
+            "h": 5.48,
+            "text": "& COMP 0 3 × 9b MCP Buffer"
+          },
+          {
+            "idx": 24,
+            "zone": 2,
+            "x": 54.38,
+            "y": 27.49,
+            "w": 12.44,
+            "h": 4.91,
+            "text": "×18 PW+BN 12 3 &"
+          },
+          {
+            "idx": 25,
+            "zone": 2,
+            "x": 66.07,
+            "y": 27.91,
+            "w": 8.7,
+            "h": 7.74,
+            "text": "COMP Output Buffer"
+          },
+          {
+            "idx": 26,
+            "zone": 2,
+            "x": 50.02,
+            "y": 32.94,
+            "w": 9.42,
+            "h": 1.19,
+            "text": "18 × 3b 1 × 18b"
+          },
+          {
+            "idx": 27,
+            "zone": 2,
+            "x": 66.16,
+            "y": 33.42,
+            "w": 3.96,
+            "h": 0.8,
+            "text": "DSC-BN"
+          },
+          {
+            "idx": 28,
+            "zone": 2,
+            "x": 50.35,
+            "y": 34.72,
+            "w": 7.31,
+            "h": 2.15,
+            "text": "DSC Buffer 1 × 18b"
+          },
+          {
+            "idx": 29,
+            "zone": 2,
+            "x": 56.43,
+            "y": 41.23,
+            "w": 8.28,
+            "h": 0.89,
+            "text": "REG COMP"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 52.51,
+            "y": 43.51,
+            "w": 12.67,
+            "h": 1.78,
+            "text": "FC1-BN 1 × 32b"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 51.88,
+            "y": 44.31,
+            "w": 19.28,
+            "h": 4.77,
+            "text": "FC1 Module FC1 Buffer 5 × 13b D1"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 51.19,
+            "y": 48.27,
+            "w": 22.54,
+            "h": 4.52,
+            "text": "1 × 5b D2 FC2-BN D3 COMP REG"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 59.69,
+            "y": 51.8,
+            "w": 15.06,
+            "h": 4.57,
+            "text": "LUT D4 D5 FC2 Module"
+          },
+          {
+            "idx": 34,
+            "zone": 3,
+            "x": 27.95,
+            "y": 57.7,
+            "w": 46.93,
+            "h": 1.08,
+            "text": "Figure 9. The overall hardware architecture of the proposed bDSCNN.",
+            "vi": "**HÌNH 9: SƠ ĐỒ PHẦN CỨNG TỔNG THỂ `bDSCNN`:**\n\n* **`MCP Module`:** 3 kernel dùng cổng `AND` + `COMP` tính từng khối gạch `8×8`.\n* **`DSC Module`:** Gồm `3` khối `DW` (mỗi khối 9 cổng `AND` 2 ngõ + `Popcount`) và `18` khối `PW+BN` (cổng `AND` 4-bit + bộ tích lũy + `COMP`).\n* **`FC1 Module` (32 khối song song):** Mỗi khối chỉ gồm **1 cổng `AND` 2 ngõ + 1 bộ cộng tích lũy + 1 thanh ghi `REG` + 1 bộ so sánh `COMP`**.\n* **`FC2 Module` + `FC2-BN LUT`:** Tính 5 lớp rồi đưa qua bộ so sánh tìm nhãn `one-hot` (`N, S, V, F, Q`).",
+            "insight": "Quan sát Hình 9: toàn bộ hệ thống không dùng bất kỳ bộ nhân phần cứng (DSP) nào — mọi phép nhân 1-bit đều là cổng AND.",
+            "tag": "HÌNH 9: VI KIẾN TRÚC BỘ TĂNG TỐC PHẦN CỨNG bDSCNN"
+          },
+          {
+            "idx": 35,
+            "zone": 3,
+            "x": 27.88,
+            "y": 60.28,
+            "w": 66.36,
+            "h": 13.12,
+            "text": "The FC1 module consists of 32 blocks, with each block containing a two-input AND gate, an accumulator, a register, and a comparator. For each block in the FC1 module, to save the hardware resources, the multiplication of the FC1 input vector and the weight vector is calculated in multiple cycles, and the result of each cycle is accumulated. Then, the 32 12-bit results are compared with FC1-BN thresholds to obtain 32 1-bit FC1 outputs. For the FC2 module, the multiplication of the 32-bit FC1 output and the five 32-bit FC2 weight vectors yields five 5-bit output results. Then, the five results are fed into the FC2-BN lookup table to obtain five 13-bit FC2-BN layer output results. Finally, the BN results are compared to obtain the classification result in one-hot format.",
+            "vi": "**HÌNH 9: SƠ ĐỒ PHẦN CỨNG TỔNG THỂ `bDSCNN`:**\n\n* **`MCP Module`:** 3 kernel dùng cổng `AND` + `COMP` tính từng khối gạch `8×8`.\n* **`DSC Module`:** Gồm `3` khối `DW` (mỗi khối 9 cổng `AND` 2 ngõ + `Popcount`) và `18` khối `PW+BN` (cổng `AND` 4-bit + bộ tích lũy + `COMP`).\n* **`FC1 Module` (32 khối song song):** Mỗi khối chỉ gồm **1 cổng `AND` 2 ngõ + 1 bộ cộng tích lũy + 1 thanh ghi `REG` + 1 bộ so sánh `COMP`**.\n* **`FC2 Module` + `FC2-BN LUT`:** Tính 5 lớp rồi đưa qua bộ so sánh tìm nhãn `one-hot` (`N, S, V, F, Q`).",
+            "insight": "Quan sát Hình 9: toàn bộ hệ thống không dùng bất kỳ bộ nhân phần cứng (DSP) nào — mọi phép nhân 1-bit đều là cổng AND.",
+            "tag": "HÌNH 9: VI KIẾN TRÚC BỘ TĂNG TỐC PHẦN CỨNG bDSCNN"
+          },
+          {
+            "idx": 36,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.72,
+            "w": 66.0,
+            "h": 4.17,
+            "text": "Based on the structure of the proposed bDSCNN, the model configurations for both the software and hardware implementations are listed in Table 1. This section provides the experimental results and comparisons with state-of-the-art works.",
+            "vi": "**HÌNH 9: SƠ ĐỒ PHẦN CỨNG TỔNG THỂ `bDSCNN`:**\n\n* **`MCP Module`:** 3 kernel dùng cổng `AND` + `COMP` tính từng khối gạch `8×8`.\n* **`DSC Module`:** Gồm `3` khối `DW` (mỗi khối 9 cổng `AND` 2 ngõ + `Popcount`) và `18` khối `PW+BN` (cổng `AND` 4-bit + bộ tích lũy + `COMP`).\n* **`FC1 Module` (32 khối song song):** Mỗi khối chỉ gồm **1 cổng `AND` 2 ngõ + 1 bộ cộng tích lũy + 1 thanh ghi `REG` + 1 bộ so sánh `COMP`**.\n* **`FC2 Module` + `FC2-BN LUT`:** Tính 5 lớp rồi đưa qua bộ so sánh tìm nhãn `one-hot` (`N, S, V, F, Q`).",
+            "insight": "Quan sát Hình 9: toàn bộ hệ thống không dùng bất kỳ bộ nhân phần cứng (DSP) nào — mọi phép nhân 1-bit đều là cổng AND.",
+            "tag": "HÌNH 9: VI KIẾN TRÚC BỘ TĂNG TỐC PHẦN CỨNG bDSCNN"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.53,
+            "y": 11.77,
+            "w": 8.45,
+            "h": 1.02,
+            "text": "8b 9b 0 1"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 41.67,
+            "y": 12.07,
+            "w": 5.07,
+            "h": 0.72,
+            "text": "17 0 1"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 29.27,
+            "y": 12.83,
+            "w": 1.58,
+            "h": 0.72,
+            "text": "10b"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 34.78,
+            "y": 13.3,
+            "w": 1.07,
+            "h": 0.72,
+            "text": "3b"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 43.07,
+            "y": 13.31,
+            "w": 1.58,
+            "h": 0.72,
+            "text": "32b"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 29.27,
+            "y": 13.83,
+            "w": 1.58,
+            "h": 0.72,
+            "text": "13b"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 28.68,
+            "y": 14.5,
+            "w": 12.67,
+            "h": 1.27,
+            "text": "KernelMCP DSC-DWKernel DSC-PWKernel"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.82,
+            "y": 17.64,
+            "w": 1.58,
+            "h": 0.72,
+            "text": "16b"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 45.48,
+            "y": 19.03,
+            "w": 0.51,
+            "h": 0.72,
+            "text": "8"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 47.21,
+            "y": 19.8,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "10"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 40.54,
+            "y": 20.93,
+            "w": 1.58,
+            "h": 0.72,
+            "text": "31b"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 49.25,
+            "y": 20.55,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "13"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 33.55,
+            "y": 18.7,
+            "w": 1.88,
+            "h": 6.75,
+            "text": "Input Buffer"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 39.12,
+            "y": 23.26,
+            "w": 9.16,
+            "h": 1.21,
+            "text": "MCP Module"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 46.48,
+            "y": 25.84,
+            "w": 2.73,
+            "h": 0.74,
+            "text": "3 × 9b"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.89,
+            "y": 27.86,
+            "w": 5.0,
+            "h": 1.09,
+            "text": "9 DW"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 43.85,
+            "y": 29.54,
+            "w": 6.06,
+            "h": 1.59,
+            "text": "& Pop"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 41.74,
+            "y": 30.61,
+            "w": 0.51,
+            "h": 0.72,
+            "text": "9"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 47.31,
+            "y": 30.5,
+            "w": 3.06,
+            "h": 0.89,
+            "text": "count"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 39.03,
+            "y": 33.0,
+            "w": 9.02,
+            "h": 1.21,
+            "text": "DSC Module"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 28.78,
+            "y": 28.64,
+            "w": 2.5,
+            "h": 12.8,
+            "text": "External Memory"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.36,
+            "y": 37.14,
+            "w": 1.84,
+            "h": 0.82,
+            "text": "×32"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 37.24,
+            "y": 38.78,
+            "w": 3.19,
+            "h": 0.74,
+            "text": "2 × 11b"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 49.4,
+            "y": 38.92,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "18"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 45.78,
+            "y": 39.65,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "22"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 33.55,
+            "y": 36.88,
+            "w": 6.31,
+            "h": 7.79,
+            "text": "Weight Buffer 32 × 18b"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 45.74,
+            "y": 40.76,
+            "w": 4.18,
+            "h": 1.56,
+            "text": "18 &"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 45.79,
+            "y": 42.01,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "22"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 38.2,
+            "y": 42.63,
+            "w": 3.75,
+            "h": 0.74,
+            "text": "32 × 22b"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 38.2,
+            "y": 43.43,
+            "w": 1.94,
+            "h": 0.72,
+            "text": "(RR)"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.53,
+            "y": 47.34,
+            "w": 3.24,
+            "h": 0.74,
+            "text": "1 × 32b"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 38.73,
+            "y": 48.31,
+            "w": 1.27,
+            "h": 0.82,
+            "text": "×5"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 42.55,
+            "y": 49.85,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "32"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 43.45,
+            "y": 51.73,
+            "w": 1.22,
+            "h": 1.33,
+            "text": "&"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 35.83,
+            "y": 52.74,
+            "w": 6.18,
+            "h": 0.79,
+            "text": "5 × 32b 32"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 31.49,
+            "y": 53.68,
+            "w": 3.22,
+            "h": 0.97,
+            "text": "DATA"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 31.48,
+            "y": 54.58,
+            "w": 4.9,
+            "h": 0.97,
+            "text": "WEIGHT"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 31.57,
+            "y": 55.46,
+            "w": 5.33,
+            "h": 0.97,
+            "text": "RR DATA"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 74.86,
+            "w": 7.44,
+            "h": 1.18,
+            "text": "3. Results"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "12 of 20"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 49.54,
+            "y": 11.05,
+            "w": 5.08,
+            "h": 1.21,
+            "text": "Weight"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.35,
+            "y": 11.1,
+            "w": 6.12,
+            "h": 0.72,
+            "text": "0 1 31"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 55.63,
+            "y": 12.07,
+            "w": 17.76,
+            "h": 1.0,
+            "text": "3063 0 1 31 10b FC1-BN"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 57.75,
+            "y": 13.32,
+            "w": 1.07,
+            "h": 0.72,
+            "text": "5b"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 68.35,
+            "y": 13.29,
+            "w": 6.12,
+            "h": 0.72,
+            "text": "0 1 17"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.16,
+            "y": 14.67,
+            "w": 2.01,
+            "h": 0.89,
+            "text": "FC1"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 61.87,
+            "y": 14.32,
+            "w": 11.64,
+            "h": 1.24,
+            "text": "FC2 3b DSC-BN"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 63.16,
+            "y": 17.02,
+            "w": 1.27,
+            "h": 0.82,
+            "text": "×9"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 52.84,
+            "y": 18.23,
+            "w": 6.11,
+            "h": 1.09,
+            "text": "16 MCP"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.83,
+            "y": 20.45,
+            "w": 7.4,
+            "h": 1.33,
+            "text": "& COMP"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 60.36,
+            "y": 22.26,
+            "w": 0.52,
+            "h": 0.72,
+            "text": "0"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 56.45,
+            "y": 23.5,
+            "w": 2.73,
+            "h": 0.74,
+            "text": "3 × 9b"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 51.62,
+            "y": 25.04,
+            "w": 6.1,
+            "h": 0.89,
+            "text": "MCP Buffer"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 54.38,
+            "y": 27.49,
+            "w": 1.84,
+            "h": 0.82,
+            "text": "×18"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 61.81,
+            "y": 28.03,
+            "w": 5.02,
+            "h": 1.09,
+            "text": "PW+BN"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 56.86,
+            "y": 29.61,
+            "w": 1.02,
+            "h": 0.72,
+            "text": "12"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 57.2,
+            "y": 30.78,
+            "w": 3.27,
+            "h": 1.63,
+            "text": "3 &"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.07,
+            "y": 27.91,
+            "w": 8.7,
+            "h": 7.74,
+            "text": "COMP Output Buffer"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.02,
+            "y": 32.94,
+            "w": 9.42,
+            "h": 1.19,
+            "text": "18 × 3b 1 × 18b"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.16,
+            "y": 33.42,
+            "w": 3.96,
+            "h": 0.8,
+            "text": "DSC-BN"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.67,
+            "y": 34.72,
+            "w": 5.99,
+            "h": 0.89,
+            "text": "DSC Buffer"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 50.35,
+            "y": 36.14,
+            "w": 3.24,
+            "h": 0.74,
+            "text": "1 × 18b"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.43,
+            "y": 41.23,
+            "w": 8.28,
+            "h": 0.89,
+            "text": "REG COMP"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 61.56,
+            "y": 43.51,
+            "w": 3.62,
+            "h": 0.8,
+            "text": "FC1-BN"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 52.51,
+            "y": 44.55,
+            "w": 3.24,
+            "h": 0.74,
+            "text": "1 × 32b"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.65,
+            "y": 44.31,
+            "w": 8.51,
+            "h": 1.21,
+            "text": "FC1 Module"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 51.88,
+            "y": 45.99,
+            "w": 5.57,
+            "h": 0.89,
+            "text": "FC1 Buffer"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 64.95,
+            "y": 47.34,
+            "w": 3.24,
+            "h": 0.74,
+            "text": "5 × 13b"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 65.97,
+            "y": 48.28,
+            "w": 1.19,
+            "h": 0.8,
+            "text": "D1"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 70.99,
+            "y": 48.27,
+            "w": 2.73,
+            "h": 0.74,
+            "text": "1 × 5b"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 65.95,
+            "y": 49.71,
+            "w": 1.19,
+            "h": 0.8,
+            "text": "D2"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 58.57,
+            "y": 50.63,
+            "w": 14.35,
+            "h": 1.4,
+            "text": "FC2-BN D3 COMP"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 51.19,
+            "y": 51.98,
+            "w": 2.21,
+            "h": 0.8,
+            "text": "REG"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 59.69,
+            "y": 51.8,
+            "w": 2.68,
+            "h": 1.09,
+            "text": "LUT"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 65.94,
+            "y": 52.63,
+            "w": 1.19,
+            "h": 0.8,
+            "text": "D4"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 65.97,
+            "y": 54.07,
+            "w": 1.19,
+            "h": 0.8,
+            "text": "D5"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 3,
+            "zone": 2,
+            "x": 66.24,
+            "y": 55.16,
+            "w": 8.51,
+            "h": 1.21,
+            "text": "FC2 Module"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 57.7,
+            "w": 46.93,
+            "h": 1.08,
+            "text": "Figure 9. The overall hardware architecture of the proposed bDSCNN."
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 60.28,
+            "w": 62.43,
+            "h": 1.41,
+            "text": "The FC1 module consists of 32 blocks, with each block containing a two-input AND"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.77,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "gate, an accumulator, a register, and a comparator. For each block in the FC1 module, to"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 63.26,
+            "w": 66.0,
+            "h": 1.42,
+            "text": "save the hardware resources, the multiplication of the FC1 input vector and the weight"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.91,
+            "y": 64.75,
+            "w": 66.26,
+            "h": 1.2,
+            "text": "vector is calculated in multiple cycles, and the result of each cycle is accumulated. Then,"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 66.24,
+            "w": 66.29,
+            "h": 1.41,
+            "text": "the 32 12-bit results are compared with FC1-BN thresholds to obtain 32 1-bit FC1 outputs."
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 67.73,
+            "w": 65.92,
+            "h": 1.42,
+            "text": "For the FC2 module, the multiplication of the 32-bit FC1 output and the five 32-bit FC2"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.88,
+            "y": 69.24,
+            "w": 66.07,
+            "h": 1.3,
+            "text": "weight vectors yields five 5-bit output results. Then, the five results are fed into the FC2-BN"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.71,
+            "w": 66.0,
+            "h": 1.32,
+            "text": "lookup table to obtain five 13-bit FC2-BN layer output results. Finally, the BN results are"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 72.21,
+            "w": 45.47,
+            "h": 1.18,
+            "text": "compared to obtain the classification result in one-hot format."
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 76.72,
+            "w": 62.43,
+            "h": 1.19,
+            "text": "Based on the structure of the proposed bDSCNN, the model configurations for both"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.22,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "the software and hardware implementations are listed in Table 1. This section provides the"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.7,
+            "w": 48.79,
+            "h": 1.18,
+            "text": "experimental results and comparisons with state-of-the-art works."
+          }
+        ]
+      },
+      {
+        "pageNumber": 13,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 10.61,
+            "w": 38.0,
+            "h": 1.08,
+            "text": "Table 1. Model configurations in software and hardware.",
+            "vi": "**BẢNG 1: CẤU HÌNH PHẦN MỀM vs. PHẦN CỨNG `bDSCNN`:**\n\n* **Độ phân giải thanh ghi kết quả giảm mạnh nhờ Blockwise:** `MCP` chỉ cần `27` bit (thay vì `15×15×3`), `DSC-DW` chỉ `12` bit, `DSC-PW` chỉ `18` bit, `FC1` là `416` bit (`32×12-bit + 32-bit`), `FC2` là `5` bit.\n* **Kết quả tối ưu kênh:** Chọn `3` kênh cho tầng tích chập đầu (`MCP`) và `18` kênh cho tầng `DSC` giúp `bDSCNN` đạt `Acc = 96,61%`, `Macro-F1 = 89,08%`, `Loss = 0,1099` với chỉ `13.689` phép tích chập.",
+            "insight": "Bảng 1 cho thấy rõ kích thước thanh ghi trung gian cực nhỏ khi chuyển từ kiến trúc SW sang HW Blockwise.",
+            "tag": "BẢNG 1 & MỤC 3.1: ĐỐI CHIẾU CẤU HÌNH SW vs. HW"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.85,
+            "y": 41.32,
+            "w": 30.63,
+            "h": 0.95,
+            "text": "* Omitted due to blockwise incremental calculation."
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 31.24,
+            "y": 13.35,
+            "w": 6.19,
+            "h": 1.07,
+            "text": "Software"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 7.0,
+            "y": 15.07,
+            "w": 2.93,
+            "h": 1.07,
+            "text": "Size"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 42.86,
+            "y": 15.23,
+            "w": 5.02,
+            "h": 1.07,
+            "text": "Output"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 17.41,
+            "y": 15.88,
+            "w": 16.44,
+            "h": 1.07,
+            "text": "Layer Weight"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 42.86,
+            "y": 16.53,
+            "w": 4.85,
+            "h": 1.07,
+            "text": "Format"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 17.41,
+            "y": 18.43,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Input -"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 42.86,
+            "y": 18.43,
+            "w": 6.28,
+            "h": 1.07,
+            "text": "(32, 32, 1)"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 17.41,
+            "y": 20.19,
+            "w": 31.72,
+            "h": 2.48,
+            "text": "Conv-Valid 3 × 3 × 3 (30, 30, 3) Binarized -"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 42.86,
+            "y": 21.61,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 17.41,
+            "y": 22.91,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Max-Pooling -"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 42.86,
+            "y": 22.91,
+            "w": 6.28,
+            "h": 1.07,
+            "text": "(15, 15, 3)"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 17.41,
+            "y": 25.52,
+            "w": 31.72,
+            "h": 1.18,
+            "text": "DSC-DW 3 × 3 × 3 (13, 13, 3)"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.49,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 17.41,
+            "y": 27.84,
+            "w": 32.47,
+            "h": 2.48,
+            "text": "DSC-PW 1 × 1 × 3 × 18 (13, 13, 18) BN-DSC 18 × 4"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 42.86,
+            "y": 29.26,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 17.41,
+            "y": 30.56,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Binarized -"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 42.86,
+            "y": 30.56,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 17.41,
+            "y": 32.31,
+            "w": 26.95,
+            "h": 2.63,
+            "text": "FC1 13 × 13 × 18 × 32 32 BN1 32 × 4"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 42.86,
+            "y": 33.73,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 17.41,
+            "y": 35.03,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Binarized -"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 42.86,
+            "y": 35.03,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 17.41,
+            "y": 36.79,
+            "w": 15.8,
+            "h": 1.32,
+            "text": "FC2 32 × 5"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 42.86,
+            "y": 36.9,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 17.41,
+            "y": 38.09,
+            "w": 15.05,
+            "h": 1.32,
+            "text": "BN2 5 × 4"
+          },
+          {
+            "idx": 27,
+            "zone": 1,
+            "x": 42.86,
+            "y": 38.21,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "idx": 28,
+            "zone": 1,
+            "x": 17.41,
+            "y": 39.51,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Softmax -"
+          },
+          {
+            "idx": 29,
+            "zone": 1,
+            "x": 42.86,
+            "y": 39.51,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 30,
+            "zone": 1,
+            "x": 27.95,
+            "y": 43.72,
+            "w": 16.22,
+            "h": 1.18,
+            "text": "3.1. Model Performance"
+          },
+          {
+            "idx": 31,
+            "zone": 1,
+            "x": 27.95,
+            "y": 53.05,
+            "w": 7.6,
+            "h": 1.18,
+            "text": "defined as"
+          },
+          {
+            "idx": 32,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.69,
+            "w": 9.14,
+            "h": 1.18,
+            "text": "described as"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "13 of 20"
+          },
+          {
+            "idx": 34,
+            "zone": 2,
+            "x": 69.65,
+            "y": 13.35,
+            "w": 9.45,
+            "h": 2.94,
+            "text": "Hardware Output"
+          },
+          {
+            "idx": 35,
+            "zone": 2,
+            "x": 84.5,
+            "y": 15.23,
+            "w": 7.61,
+            "h": 1.07,
+            "text": "Result-Reg"
+          },
+          {
+            "idx": 36,
+            "zone": 2,
+            "x": 53.27,
+            "y": 15.88,
+            "w": 15.32,
+            "h": 1.07,
+            "text": "Layer Weight"
+          },
+          {
+            "idx": 37,
+            "zone": 2,
+            "x": 74.09,
+            "y": 16.53,
+            "w": 4.85,
+            "h": 1.07,
+            "text": "Format"
+          },
+          {
+            "idx": 38,
+            "zone": 2,
+            "x": 84.45,
+            "y": 16.53,
+            "w": 3.68,
+            "h": 1.07,
+            "text": "(Bits)"
+          },
+          {
+            "idx": 39,
+            "zone": 2,
+            "x": 53.27,
+            "y": 18.43,
+            "w": 10.91,
+            "h": 1.07,
+            "text": "Input -"
+          },
+          {
+            "idx": 40,
+            "zone": 2,
+            "x": 74.09,
+            "y": 18.43,
+            "w": 11.92,
+            "h": 1.07,
+            "text": "(8, 8, 1) 64"
+          },
+          {
+            "idx": 41,
+            "zone": 2,
+            "x": 53.27,
+            "y": 22.67,
+            "w": 33.7,
+            "h": 3.17,
+            "text": "MCP 8 + 10 + 13 (3, 3, 3) 27 * 12 *"
+          },
+          {
+            "idx": 42,
+            "zone": 2,
+            "x": 53.27,
+            "y": 25.52,
+            "w": 38.01,
+            "h": 1.62,
+            "text": "DSC-DW 3 × 3 × 3 (1, 1, 3) (3 × 4-bit)"
+          },
+          {
+            "idx": 43,
+            "zone": 2,
+            "x": 53.27,
+            "y": 30.32,
+            "w": 33.7,
+            "h": 1.07,
+            "text": "DSC-PW 126 (1, 1, 18) 18 *"
+          },
+          {
+            "idx": 44,
+            "zone": 2,
+            "x": 84.5,
+            "y": 32.71,
+            "w": 7.79,
+            "h": 2.37,
+            "text": "416 (32 × 12-bit"
+          },
+          {
+            "idx": 45,
+            "zone": 2,
+            "x": 53.27,
+            "y": 34.8,
+            "w": 36.56,
+            "h": 1.59,
+            "text": "FC1 97,472 32 + 32-bit)"
+          },
+          {
+            "idx": 46,
+            "zone": 2,
+            "x": 53.27,
+            "y": 39.27,
+            "w": 21.57,
+            "h": 1.2,
+            "text": "FC2 180 5"
+          },
+          {
+            "idx": 47,
+            "zone": 2,
+            "x": 84.5,
+            "y": 39.27,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 48,
+            "zone": 2,
+            "x": 50.31,
+            "y": 55.14,
+            "w": 21.39,
+            "h": 2.91,
+            "text": "TP + TN Acc = TP + TN + FP + FN ,"
+          },
+          {
+            "idx": 49,
+            "zone": 2,
+            "x": 91.33,
+            "y": 56.05,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(11)"
+          },
+          {
+            "idx": 50,
+            "zone": 2,
+            "x": 50.63,
+            "y": 60.5,
+            "w": 20.73,
+            "h": 2.52,
+            "text": "N Macro-F1 = 1 ∑ F1-scorei,"
+          },
+          {
+            "idx": 51,
+            "zone": 2,
+            "x": 91.33,
+            "y": 61.59,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(12)"
+          },
+          {
+            "idx": 52,
+            "zone": 2,
+            "x": 60.27,
+            "y": 62.38,
+            "w": 3.94,
+            "h": 1.6,
+            "text": "N i=1"
+          },
+          {
+            "idx": 53,
+            "zone": 2,
+            "x": 48.81,
+            "y": 71.77,
+            "w": 24.34,
+            "h": 2.93,
+            "text": "2 × TP F1-score = 2 × TP + (FP + FN)."
+          },
+          {
+            "idx": 54,
+            "zone": 2,
+            "x": 91.33,
+            "y": 72.7,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(13)"
+          },
+          {
+            "idx": 55,
+            "zone": 3,
+            "x": 27.95,
+            "y": 45.58,
+            "w": 66.28,
+            "h": 7.16,
+            "text": "To verify the effectiveness of the proposed bDSCNN, several models with different structures are trained, tested, and evaluated by standard metrics including loss, Coperation, accuracy (Acc), and macro-F1, where loss represents the value calculated by the loss function. In this work, the loss function is selected as the cross-entropy function. Coperation represents the number of the convolutional operations of the model. Acc and macro-F1 are",
+            "vi": "**BẢNG 1: CẤU HÌNH PHẦN MỀM vs. PHẦN CỨNG `bDSCNN`:**\n\n* **Độ phân giải thanh ghi kết quả giảm mạnh nhờ Blockwise:** `MCP` chỉ cần `27` bit (thay vì `15×15×3`), `DSC-DW` chỉ `12` bit, `DSC-PW` chỉ `18` bit, `FC1` là `416` bit (`32×12-bit + 32-bit`), `FC2` là `5` bit.\n* **Kết quả tối ưu kênh:** Chọn `3` kênh cho tầng tích chập đầu (`MCP`) và `18` kênh cho tầng `DSC` giúp `bDSCNN` đạt `Acc = 96,61%`, `Macro-F1 = 89,08%`, `Loss = 0,1099` với chỉ `13.689` phép tích chập.",
+            "insight": "Bảng 1 cho thấy rõ kích thước thanh ghi trung gian cực nhỏ khi chuyển từ kiến trúc SW sang HW Blockwise.",
+            "tag": "BẢNG 1 & MỤC 3.1: ĐỐI CHIẾU CẤU HÌNH SW vs. HW"
+          },
+          {
+            "idx": 56,
+            "zone": 3,
+            "x": 27.88,
+            "y": 65.2,
+            "w": 66.35,
+            "h": 4.19,
+            "text": "where TP, TN, FP, and FN denote true positive, true negative, false positive, and false negative, respectively. N represents the number of ECG signal classes. For the fiveclassifier in this work, N is 5. The F1-score is a standard metric for two classifiers, which is"
+          },
+          {
+            "idx": 57,
+            "zone": 3,
+            "x": 27.87,
+            "y": 76.04,
+            "w": 66.38,
+            "h": 16.09,
+            "text": "In the experiments, the number of channels is selected through an incremental search based on the classification accuracy and the macro-F1 score. As the number of channels increases, the accuracy also increases, until it reaches the maximum value, then it declines. The number of channels at the maximum point is considered to be the optimal choice. As a result, 3 and 18 are selected as the numbers of channels for the first convolution layer and the DSC layer, respectively. Table 2 lists the performance comparisons of various bCNN structures. In Table 2, “NoBN” refers to being without the BN layer. “SC” denotes that the second convolution layer uses traditional convolution. As Table 2 shows, the proposed bDSCNN model with the concat RR interval, the BN layer, and the second DSC convolution layer demonstrates improved performance, achieving a testing loss of 0.1099, 13,689 convolutional operations, an accuracy of 96.61%, and a macro-F1 score of 89.08%.",
+            "vi": "**BẢNG 1: CẤU HÌNH PHẦN MỀM vs. PHẦN CỨNG `bDSCNN`:**\n\n* **Độ phân giải thanh ghi kết quả giảm mạnh nhờ Blockwise:** `MCP` chỉ cần `27` bit (thay vì `15×15×3`), `DSC-DW` chỉ `12` bit, `DSC-PW` chỉ `18` bit, `FC1` là `416` bit (`32×12-bit + 32-bit`), `FC2` là `5` bit.\n* **Kết quả tối ưu kênh:** Chọn `3` kênh cho tầng tích chập đầu (`MCP`) và `18` kênh cho tầng `DSC` giúp `bDSCNN` đạt `Acc = 96,61%`, `Macro-F1 = 89,08%`, `Loss = 0,1099` với chỉ `13.689` phép tích chập.",
+            "insight": "Bảng 1 cho thấy rõ kích thước thanh ghi trung gian cực nhỏ khi chuyển từ kiến trúc SW sang HW Blockwise.",
+            "tag": "BẢNG 1 & MỤC 3.1: ĐỐI CHIẾU CẤU HÌNH SW vs. HW"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 10.61,
+            "w": 38.0,
+            "h": 1.08,
+            "text": "Table 1. Model configurations in software and hardware."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.85,
+            "y": 41.32,
+            "w": 30.63,
+            "h": 0.95,
+            "text": "* Omitted due to blockwise incremental calculation."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 31.24,
+            "y": 13.35,
+            "w": 6.19,
+            "h": 1.07,
+            "text": "Software"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 15.07,
+            "w": 2.93,
+            "h": 1.07,
+            "text": "Size"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 15.23,
+            "w": 5.02,
+            "h": 1.07,
+            "text": "Output"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 15.88,
+            "w": 16.44,
+            "h": 1.07,
+            "text": "Layer Weight"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 16.53,
+            "w": 4.85,
+            "h": 1.07,
+            "text": "Format"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 18.43,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Input -"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 18.43,
+            "w": 6.28,
+            "h": 1.07,
+            "text": "(32, 32, 1)"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 20.19,
+            "w": 31.72,
+            "h": 1.18,
+            "text": "Conv-Valid 3 × 3 × 3 (30, 30, 3)"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 17.41,
+            "y": 21.61,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Binarized -"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 21.61,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 22.91,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Max-Pooling -"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 22.91,
+            "w": 6.28,
+            "h": 1.07,
+            "text": "(15, 15, 3)"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 25.52,
+            "w": 31.72,
+            "h": 1.18,
+            "text": "DSC-DW 3 × 3 × 3 (13, 13, 3)"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.49,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 27.84,
+            "w": 32.47,
+            "h": 1.18,
+            "text": "DSC-PW 1 × 1 × 3 × 18 (13, 13, 18)"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 17.41,
+            "y": 29.14,
+            "w": 15.8,
+            "h": 1.18,
+            "text": "BN-DSC 18 × 4"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 29.26,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 30.56,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Binarized -"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 30.56,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 32.31,
+            "w": 26.95,
+            "h": 1.33,
+            "text": "FC1 13 × 13 × 18 × 32 32"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 17.41,
+            "y": 33.61,
+            "w": 15.8,
+            "h": 1.33,
+            "text": "BN1 32 × 4"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 33.73,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 35.03,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Binarized -"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 35.03,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 36.79,
+            "w": 15.8,
+            "h": 1.32,
+            "text": "FC2 32 × 5"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 36.9,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 38.09,
+            "w": 15.05,
+            "h": 1.32,
+            "text": "BN2 5 × 4"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 38.21,
+            "w": 0.5,
+            "h": 1.07,
+            "text": "-"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.41,
+            "y": 39.51,
+            "w": 12.03,
+            "h": 1.07,
+            "text": "Softmax -"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 42.86,
+            "y": 39.51,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 43.72,
+            "w": 16.22,
+            "h": 1.18,
+            "text": "3.1. Model Performance"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 53.05,
+            "w": 7.6,
+            "h": 1.18,
+            "text": "defined as"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.69,
+            "w": 9.14,
+            "h": 1.18,
+            "text": "described as"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "13 of 20"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 69.65,
+            "y": 13.35,
+            "w": 6.86,
+            "h": 1.07,
+            "text": "Hardware"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 74.09,
+            "y": 15.23,
+            "w": 5.02,
+            "h": 1.07,
+            "text": "Output"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.5,
+            "y": 15.23,
+            "w": 7.61,
+            "h": 1.07,
+            "text": "Result-Reg"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 15.88,
+            "w": 15.32,
+            "h": 1.07,
+            "text": "Layer Weight"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 74.09,
+            "y": 16.53,
+            "w": 4.85,
+            "h": 1.07,
+            "text": "Format"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.45,
+            "y": 16.53,
+            "w": 3.68,
+            "h": 1.07,
+            "text": "(Bits)"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 18.43,
+            "w": 10.91,
+            "h": 1.07,
+            "text": "Input -"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 74.09,
+            "y": 18.43,
+            "w": 11.92,
+            "h": 1.07,
+            "text": "(8, 8, 1) 64"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 22.67,
+            "w": 33.7,
+            "h": 1.07,
+            "text": "MCP 8 + 10 + 13 (3, 3, 3) 27 *"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.5,
+            "y": 24.78,
+            "w": 2.47,
+            "h": 1.07,
+            "text": "12 *"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 25.52,
+            "w": 25.59,
+            "h": 1.18,
+            "text": "DSC-DW 3 × 3 × 3 (1, 1, 3)"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.5,
+            "y": 25.96,
+            "w": 6.78,
+            "h": 1.18,
+            "text": "(3 × 4-bit)"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 30.32,
+            "w": 33.7,
+            "h": 1.07,
+            "text": "DSC-PW 126 (1, 1, 18) 18 *"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.5,
+            "y": 32.71,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "416"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.5,
+            "y": 33.9,
+            "w": 7.79,
+            "h": 1.18,
+            "text": "(32 × 12-bit"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 34.8,
+            "w": 22.33,
+            "h": 1.21,
+            "text": "FC1 97,472 32"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.27,
+            "y": 35.32,
+            "w": 5.56,
+            "h": 1.07,
+            "text": "+ 32-bit)"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.27,
+            "y": 39.27,
+            "w": 21.57,
+            "h": 1.2,
+            "text": "FC2 180 5"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.5,
+            "y": 39.27,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 59.91,
+            "y": 55.14,
+            "w": 6.74,
+            "h": 1.28,
+            "text": "TP + TN"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 50.31,
+            "y": 55.94,
+            "w": 21.39,
+            "h": 2.11,
+            "text": "Acc = TP + TN + FP + FN ,"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 56.05,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(11)"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.68,
+            "y": 60.5,
+            "w": 0.99,
+            "h": 0.9,
+            "text": "N"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 50.63,
+            "y": 60.79,
+            "w": 20.73,
+            "h": 2.23,
+            "text": "Macro-F1 = 1 ∑ F1-scorei,"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 61.59,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(12)"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 60.27,
+            "y": 62.38,
+            "w": 3.94,
+            "h": 1.6,
+            "text": "N i=1"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.35,
+            "y": 71.77,
+            "w": 5.09,
+            "h": 1.31,
+            "text": "2 × TP"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 48.81,
+            "y": 72.58,
+            "w": 24.34,
+            "h": 2.11,
+            "text": "F1-score = 2 × TP + (FP + FN)."
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 72.7,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(13)"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 45.58,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "To verify the effectiveness of the proposed bDSCNN, several models with different"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 47.08,
+            "w": 66.21,
+            "h": 1.32,
+            "text": "structures are trained, tested, and evaluated by standard metrics including loss, Coperation,"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 48.55,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "accuracy (Acc), and macro-F1, where loss represents the value calculated by the loss func-"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 50.06,
+            "w": 65.9,
+            "h": 1.33,
+            "text": "tion. In this work, the loss function is selected as the cross-entropy function. Coperation"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 51.53,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "represents the number of the convolutional operations of the model. Acc and macro-F1 are"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.88,
+            "y": 65.2,
+            "w": 66.07,
+            "h": 1.21,
+            "text": "where TP, TN, FP, and FN denote true positive, true negative, false positive, and false"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 66.69,
+            "w": 66.28,
+            "h": 1.21,
+            "text": "negative, respectively. N represents the number of ECG signal classes. For the five-"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 68.18,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "classifier in this work, N is 5. The F1-score is a standard metric for two classifiers, which is"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 76.04,
+            "w": 62.43,
+            "h": 1.18,
+            "text": "In the experiments, the number of channels is selected through an incremental search"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.51,
+            "w": 66.0,
+            "h": 1.21,
+            "text": "based on the classification accuracy and the macro-F1 score. As the number of channels"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 79.02,
+            "w": 66.29,
+            "h": 1.18,
+            "text": "increases, the accuracy also increases, until it reaches the maximum value, then it declines."
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.9,
+            "y": 80.51,
+            "w": 66.05,
+            "h": 1.18,
+            "text": "The number of channels at the maximum point is considered to be the optimal choice. As"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.99,
+            "w": 66.03,
+            "h": 1.2,
+            "text": "a result, 3 and 18 are selected as the numbers of channels for the first convolution layer"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 83.48,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "and the DSC layer, respectively. Table 2 lists the performance comparisons of various"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.98,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "bCNN structures. In Table 2, “NoBN” refers to being without the BN layer. “SC” denotes"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.46,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "that the second convolution layer uses traditional convolution. As Table 2 shows, the"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.9,
+            "y": 87.96,
+            "w": 66.05,
+            "h": 1.18,
+            "text": "proposed bDSCNN model with the concat RR interval, the BN layer, and the second DSC"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.46,
+            "w": 66.21,
+            "h": 1.18,
+            "text": "convolution layer demonstrates improved performance, achieving a testing loss of 0.1099,"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.87,
+            "y": 90.93,
+            "w": 64.79,
+            "h": 1.2,
+            "text": "13,689 convolutional operations, an accuracy of 96.61%, and a macro-F1 score of 89.08%."
+          }
+        ]
+      },
+      {
+        "pageNumber": 14,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.66,
+            "w": 66.0,
+            "h": 4.16,
+            "text": "The model with the overall best performance is stored and executed on an SoC device for inference. Intel’s Cyclone V-based DE1-SoC is chosen as the target FPGA platform, and the weights of the well-trained bDSCNN are stored in its internal BRAM for deployment."
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 16.62,
+            "w": 59.66,
+            "h": 1.08,
+            "text": "Table 2. The performance enhancements of different model structures for offline learning.",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán.",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 27.9,
+            "y": 33.7,
+            "w": 66.26,
+            "h": 5.67,
+            "text": "The testing results of the proposed bDSCNN network are shown in Table 3. The statistics listed in the confusion matrix are the predicted numbers of corresponding ECG signals. In addition, two-class accuracy, five-class accuracy, macro-F1, sensitivity (Sen), positive predictive value (Ppv), and specificity (Spec) are also employed to evaluate the",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán.",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 27.9,
+            "y": 42.66,
+            "w": 46.51,
+            "h": 1.08,
+            "text": "Table 3. Confusion matrix and evaluation metrics for ECG heartbeats.",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán.",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 17.93,
+            "y": 19.36,
+            "w": 5.44,
+            "h": 1.07,
+            "text": "Method"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 36.31,
+            "y": 19.36,
+            "w": 5.23,
+            "h": 1.07,
+            "text": "Acc (%)"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 7.0,
+            "y": 21.29,
+            "w": 4.46,
+            "h": 1.07,
+            "text": "No RR"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 21.65,
+            "y": 21.29,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN-NoBN 77.28"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 7.0,
+            "y": 22.59,
+            "w": 5.16,
+            "h": 1.07,
+            "text": "interval"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 21.65,
+            "y": 22.59,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bCNN-SC 96.05"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 7.0,
+            "y": 23.9,
+            "w": 4.28,
+            "h": 1.07,
+            "text": "concat"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 21.65,
+            "y": 23.9,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN 95.87"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 7.0,
+            "y": 25.79,
+            "w": 2.01,
+            "h": 1.07,
+            "text": "RR"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 21.65,
+            "y": 25.79,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN-NoBN 79.97"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 7.0,
+            "y": 27.09,
+            "w": 5.16,
+            "h": 1.07,
+            "text": "interval"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 21.65,
+            "y": 27.09,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bCNN-SC 96.66"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.4,
+            "w": 4.28,
+            "h": 1.07,
+            "text": "concat"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 21.65,
+            "y": 28.4,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN 96.61"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 27.95,
+            "y": 31.85,
+            "w": 16.93,
+            "h": 1.18,
+            "text": "3.2. Algorithm Accuracy"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 27.9,
+            "y": 39.68,
+            "w": 19.6,
+            "h": 1.18,
+            "text": "performance of the model."
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 7.0,
+            "y": 45.4,
+            "w": 44.68,
+            "h": 7.8,
+            "text": "Original N S V F Q N 12,718 98 57 20 57 97.82 S 134 469 3 0 2 80.45 Predicted V 102"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 14.77,
+            "y": 51.78,
+            "w": 36.91,
+            "h": 3.67,
+            "text": "15 1410 12 18 95.40 F 29 1 6 125 0 79.62 Q 18 0 2 0 1619 95.46"
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "14 of 20"
+          },
+          {
+            "idx": 24,
+            "zone": 2,
+            "x": 50.96,
+            "y": 19.36,
+            "w": 17.75,
+            "h": 1.07,
+            "text": "Macro-F1 (%) Loss"
+          },
+          {
+            "idx": 25,
+            "zone": 2,
+            "x": 80.26,
+            "y": 19.36,
+            "w": 6.44,
+            "h": 1.18,
+            "text": "Coperation"
+          },
+          {
+            "idx": 26,
+            "zone": 2,
+            "x": 50.96,
+            "y": 21.29,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "57.40"
+          },
+          {
+            "idx": 27,
+            "zone": 2,
+            "x": 65.61,
+            "y": 21.29,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "1.1677"
+          },
+          {
+            "idx": 28,
+            "zone": 2,
+            "x": 80.26,
+            "y": 21.29,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "idx": 29,
+            "zone": 2,
+            "x": 50.96,
+            "y": 22.59,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "86.07"
+          },
+          {
+            "idx": 30,
+            "zone": 2,
+            "x": 65.61,
+            "y": 22.59,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1425"
+          },
+          {
+            "idx": 31,
+            "zone": 2,
+            "x": 80.26,
+            "y": 22.59,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "82,134"
+          },
+          {
+            "idx": 32,
+            "zone": 2,
+            "x": 50.96,
+            "y": 23.9,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "85.96"
+          },
+          {
+            "idx": 33,
+            "zone": 2,
+            "x": 65.61,
+            "y": 23.9,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1474"
+          },
+          {
+            "idx": 34,
+            "zone": 2,
+            "x": 80.26,
+            "y": 23.9,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "idx": 35,
+            "zone": 2,
+            "x": 50.96,
+            "y": 25.79,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "60.34"
+          },
+          {
+            "idx": 36,
+            "zone": 2,
+            "x": 65.61,
+            "y": 25.79,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "1.0521"
+          },
+          {
+            "idx": 37,
+            "zone": 2,
+            "x": 80.26,
+            "y": 25.79,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "idx": 38,
+            "zone": 2,
+            "x": 50.96,
+            "y": 27.09,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "89.15"
+          },
+          {
+            "idx": 39,
+            "zone": 2,
+            "x": 65.61,
+            "y": 27.09,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1096"
+          },
+          {
+            "idx": 40,
+            "zone": 2,
+            "x": 80.26,
+            "y": 27.09,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "82,134"
+          },
+          {
+            "idx": 41,
+            "zone": 2,
+            "x": 50.96,
+            "y": 28.4,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "89.08"
+          },
+          {
+            "idx": 42,
+            "zone": 2,
+            "x": 65.61,
+            "y": 28.4,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1099"
+          },
+          {
+            "idx": 43,
+            "zone": 2,
+            "x": 80.26,
+            "y": 28.4,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "idx": 44,
+            "zone": 2,
+            "x": 71.6,
+            "y": 45.75,
+            "w": 20.12,
+            "h": 1.07,
+            "text": "Two-Class Five-Class Macro"
+          },
+          {
+            "idx": 45,
+            "zone": 2,
+            "x": 48.3,
+            "y": 46.4,
+            "w": 21.52,
+            "h": 1.07,
+            "text": "Sen (%) Ppv (%) Spec (%)"
+          },
+          {
+            "idx": 46,
+            "zone": 2,
+            "x": 72.56,
+            "y": 47.05,
+            "w": 19.39,
+            "h": 1.07,
+            "text": "Acc (%) Acc (%) -F1 (%)"
+          },
+          {
+            "idx": 47,
+            "zone": 2,
+            "x": 56.07,
+            "y": 49.17,
+            "w": 18.93,
+            "h": 3.67,
+            "text": "98.21 94.07 96.96 77.14 99.15 98.50 90.56 99.05 98.73"
+          },
+          {
+            "idx": 48,
+            "zone": 2,
+            "x": 79.37,
+            "y": 52.13,
+            "w": 11.16,
+            "h": 1.07,
+            "text": "96.61 89.08"
+          },
+          {
+            "idx": 49,
+            "zone": 2,
+            "x": 56.07,
+            "y": 53.08,
+            "w": 18.93,
+            "h": 2.37,
+            "text": "77.64 99.79 99.60 98.78 99.87 99.43"
+          },
+          {
+            "idx": 50,
+            "zone": 2,
+            "x": 54.7,
+            "y": 60.28,
+            "w": 12.52,
+            "h": 2.82,
+            "text": "TP Sen = TP + FN ,"
+          },
+          {
+            "idx": 51,
+            "zone": 2,
+            "x": 91.33,
+            "y": 61.11,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(14)"
+          },
+          {
+            "idx": 52,
+            "zone": 2,
+            "x": 54.76,
+            "y": 65.42,
+            "w": 12.44,
+            "h": 2.8,
+            "text": "TP Ppv = TP + FP,"
+          },
+          {
+            "idx": 53,
+            "zone": 2,
+            "x": 91.33,
+            "y": 66.24,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(15)"
+          },
+          {
+            "idx": 54,
+            "zone": 2,
+            "x": 54.34,
+            "y": 70.56,
+            "w": 13.24,
+            "h": 2.8,
+            "text": "TN Spec = TN + FP."
+          },
+          {
+            "idx": 55,
+            "zone": 2,
+            "x": 91.33,
+            "y": 71.38,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(16)"
+          },
+          {
+            "idx": 56,
+            "zone": 3,
+            "x": 31.52,
+            "y": 58.1,
+            "w": 26.96,
+            "h": 1.18,
+            "text": "These criteria are defined as follows:"
+          },
+          {
+            "idx": 57,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.5,
+            "w": 66.21,
+            "h": 5.66,
+            "text": "As shown in Table 3, the proposed model has a five-class accuracy of 96.61% and a macro-F1 score of 89.08%. Meanwhile, a maximum F1-score of 98.02% with corresponding two-class accuracy of 96.96%, a sensitivity of 97.82%, a positive predictive value of 98.21%, and a specification of 94.07% are achieved.",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán.",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN"
+          },
+          {
+            "idx": 58,
+            "zone": 3,
+            "x": 27.9,
+            "y": 81.62,
+            "w": 66.34,
+            "h": 10.5,
+            "text": "3.3. Model Complexity and Hardware Resource Usage The complexity and performance of the bDSCNN model are compared with those of other reported ECG classification works employing CNN methods in Table 4. As the table shows, for ECG classifiers that adopt a 1D-CNN with multi-bit input data, more convolution layers and kernels are necessary to achieve high accuracy. In terms of model complexity, the bDSCNN model uses only 2 convolution layers and 24 convolution kernels. The numbers of total kernel parameters and multiply–accumulates (MACs) are reduced to",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán.",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 10.66,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "The model with the overall best performance is stored and executed on an SoC device"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.15,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "for inference. Intel’s Cyclone V-based DE1-SoC is chosen as the target FPGA platform, and"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 13.64,
+            "w": 65.92,
+            "h": 1.18,
+            "text": "the weights of the well-trained bDSCNN are stored in its internal BRAM for deployment."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 16.62,
+            "w": 59.66,
+            "h": 1.08,
+            "text": "Table 2. The performance enhancements of different model structures for offline learning."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 33.7,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The testing results of the proposed bDSCNN network are shown in Table 3. The"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 35.2,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "statistics listed in the confusion matrix are the predicted numbers of corresponding ECG"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 36.67,
+            "w": 66.21,
+            "h": 1.21,
+            "text": "signals. In addition, two-class accuracy, five-class accuracy, macro-F1, sensitivity (Sen),"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.9,
+            "y": 38.16,
+            "w": 66.05,
+            "h": 1.21,
+            "text": "positive predictive value (Ppv), and specificity (Spec) are also employed to evaluate the"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 42.66,
+            "w": 46.51,
+            "h": 1.08,
+            "text": "Table 3. Confusion matrix and evaluation metrics for ECG heartbeats."
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 17.93,
+            "y": 19.36,
+            "w": 5.44,
+            "h": 1.07,
+            "text": "Method"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.31,
+            "y": 19.36,
+            "w": 5.23,
+            "h": 1.07,
+            "text": "Acc (%)"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 21.29,
+            "w": 4.46,
+            "h": 1.07,
+            "text": "No RR"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 21.29,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN-NoBN 77.28"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 22.59,
+            "w": 5.16,
+            "h": 1.07,
+            "text": "interval"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 22.59,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bCNN-SC 96.05"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 23.9,
+            "w": 4.28,
+            "h": 1.07,
+            "text": "concat"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 23.9,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN 95.87"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 25.79,
+            "w": 2.01,
+            "h": 1.07,
+            "text": "RR"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 25.79,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN-NoBN 79.97"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 27.09,
+            "w": 5.16,
+            "h": 1.07,
+            "text": "interval"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 27.09,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bCNN-SC 96.66"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.4,
+            "w": 4.28,
+            "h": 1.07,
+            "text": "concat"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.65,
+            "y": 28.4,
+            "w": 18.04,
+            "h": 1.07,
+            "text": "bDSCNN 96.61"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 31.85,
+            "w": 16.93,
+            "h": 1.18,
+            "text": "3.2. Algorithm Accuracy"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.9,
+            "y": 39.68,
+            "w": 19.6,
+            "h": 1.18,
+            "text": "performance of the model."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 29.8,
+            "y": 45.4,
+            "w": 5.86,
+            "h": 1.07,
+            "text": "Original"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 19.16,
+            "y": 47.27,
+            "w": 24.57,
+            "h": 1.07,
+            "text": "N S V F Q"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 14.77,
+            "y": 49.17,
+            "w": 36.91,
+            "h": 1.07,
+            "text": "N 12,718 98 57 20 57 97.82"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 14.77,
+            "y": 50.48,
+            "w": 36.91,
+            "h": 1.07,
+            "text": "S 134 469 3 0 2 80.45"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 7.0,
+            "y": 51.78,
+            "w": 14.42,
+            "h": 1.42,
+            "text": "Predicted V 102"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 26.93,
+            "y": 51.78,
+            "w": 24.76,
+            "h": 1.07,
+            "text": "15 1410 12 18 95.40"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 14.77,
+            "y": 53.08,
+            "w": 36.91,
+            "h": 1.07,
+            "text": "F 29 1 6 125 0 79.62"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 14.77,
+            "y": 54.38,
+            "w": 36.91,
+            "h": 1.07,
+            "text": "Q 18 0 2 0 1619 95.46"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "14 of 20"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 19.36,
+            "w": 17.75,
+            "h": 1.07,
+            "text": "Macro-F1 (%) Loss"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 19.36,
+            "w": 6.44,
+            "h": 1.18,
+            "text": "Coperation"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 21.29,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "57.40"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 21.29,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "1.1677"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 21.29,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 22.59,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "86.07"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 22.59,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1425"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 22.59,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "82,134"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 23.9,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "85.96"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 23.9,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1474"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 23.9,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 25.79,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "60.34"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 25.79,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "1.0521"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 25.79,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 27.09,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "89.15"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 27.09,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1096"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 27.09,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "82,134"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 50.96,
+            "y": 28.4,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "89.08"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 65.61,
+            "y": 28.4,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "0.1099"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.26,
+            "y": 28.4,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "13,689"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 71.6,
+            "y": 45.75,
+            "w": 20.12,
+            "h": 1.07,
+            "text": "Two-Class Five-Class Macro"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 48.3,
+            "y": 46.4,
+            "w": 21.52,
+            "h": 1.07,
+            "text": "Sen (%) Ppv (%) Spec (%)"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 72.56,
+            "y": 47.05,
+            "w": 19.39,
+            "h": 1.07,
+            "text": "Acc (%) Acc (%) -F1 (%)"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.07,
+            "y": 49.17,
+            "w": 18.93,
+            "h": 1.07,
+            "text": "98.21 94.07 96.96"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 56.07,
+            "y": 50.48,
+            "w": 18.93,
+            "h": 1.07,
+            "text": "77.14 99.15 98.50"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 2,
+            "zone": 2,
+            "x": 56.07,
+            "y": 51.78,
+            "w": 18.93,
+            "h": 1.07,
+            "text": "90.56 99.05 98.73"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 79.37,
+            "y": 52.13,
+            "w": 11.16,
+            "h": 1.07,
+            "text": "96.61 89.08"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.07,
+            "y": 53.08,
+            "w": 18.93,
+            "h": 1.07,
+            "text": "77.64 99.79 99.60"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 56.07,
+            "y": 54.38,
+            "w": 18.93,
+            "h": 1.07,
+            "text": "98.78 99.87 99.43"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.16,
+            "y": 60.28,
+            "w": 2.16,
+            "h": 1.18,
+            "text": "TP"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.7,
+            "y": 60.99,
+            "w": 12.52,
+            "h": 2.11,
+            "text": "Sen = TP + FN ,"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 61.11,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(14)"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.31,
+            "y": 65.42,
+            "w": 2.16,
+            "h": 1.18,
+            "text": "TP"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.76,
+            "y": 66.13,
+            "w": 12.44,
+            "h": 2.09,
+            "text": "Ppv = TP + FP,"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 66.24,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(15)"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 62.34,
+            "y": 70.56,
+            "w": 2.47,
+            "h": 1.18,
+            "text": "TN"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 54.34,
+            "y": 71.26,
+            "w": 13.24,
+            "h": 2.09,
+            "text": "Spec = TN + FP."
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 91.33,
+            "y": 71.38,
+            "w": 2.79,
+            "h": 1.18,
+            "text": "(16)"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 58.1,
+            "w": 26.96,
+            "h": 1.18,
+            "text": "These criteria are defined as follows:"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 74.5,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "As shown in Table 3, the proposed model has a five-class accuracy of 96.61% and a"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.97,
+            "y": 75.98,
+            "w": 65.98,
+            "h": 1.2,
+            "text": "macro-F1 score of 89.08%. Meanwhile, a maximum F1-score of 98.02% with corresponding"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.49,
+            "w": 66.21,
+            "h": 1.18,
+            "text": "two-class accuracy of 96.96%, a sensitivity of 97.82%, a positive predictive value of 98.21%,"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.98,
+            "w": 31.38,
+            "h": 1.18,
+            "text": "and a specification of 94.07% are achieved."
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.62,
+            "w": 36.7,
+            "h": 1.18,
+            "text": "3.3. Model Complexity and Hardware Resource Usage"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 31.52,
+            "y": 83.48,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "The complexity and performance of the bDSCNN model are compared with those"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.97,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "of other reported ECG classification works employing CNN methods in Table 4. As the"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.46,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "table shows, for ECG classifiers that adopt a 1D-CNN with multi-bit input data, more"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.96,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "convolution layers and kernels are necessary to achieve high accuracy. In terms of model"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.46,
+            "w": 66.29,
+            "h": 1.17,
+            "text": "complexity, the bDSCNN model uses only 2 convolution layers and 24 convolution kernels."
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.9,
+            "y": 90.95,
+            "w": 66.05,
+            "h": 1.18,
+            "text": "The numbers of total kernel parameters and multiply–accumulates (MACs) are reduced to"
+          }
+        ]
+      },
+      {
+        "pageNumber": 15,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.87,
+            "y": 10.65,
+            "w": 66.33,
+            "h": 10.13,
+            "text": "108 and 137,547, respectively. By adopting the MCP method, the number of convolution– pooling operations is reduced from 25,650 to 10,800 in the bDSCNN model, resulting in a total operation number of 122,697, which is the minimum among similar works. As for bCNN, this work achieves an increased number of classifications at the cost of higher input data resolution and more layers. Although the weights and activation values of the proposed model are compressed to 1 bit for less complexity, the classification accuracy is comparable to that of other multi-classifiers using multi-bit CNN models.",
+            "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+            "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit.",
+            "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 22.61,
+            "w": 37.47,
+            "h": 1.08,
+            "text": "Table 4. Model complexity and performance evaluation.",
+            "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+            "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit.",
+            "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 21.8,
+            "y": 25.36,
+            "w": 5.27,
+            "h": 1.07,
+            "text": "TCAS-I"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 36.6,
+            "y": 25.36,
+            "w": 6.53,
+            "h": 1.07,
+            "text": "TBioCAS"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 21.8,
+            "y": 26.66,
+            "w": 20.7,
+            "h": 1.07,
+            "text": "2022 [65] 2019 [25]"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.68,
+            "w": 16.72,
+            "h": 1.07,
+            "text": "Convolution Type 1D"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 36.6,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "1D"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 7.0,
+            "y": 30.71,
+            "w": 6.98,
+            "h": 1.07,
+            "text": "Input data"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 21.8,
+            "y": 31.36,
+            "w": 3.77,
+            "h": 1.07,
+            "text": "16-bit"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 36.6,
+            "y": 31.36,
+            "w": 3.77,
+            "h": 1.07,
+            "text": "11-bit"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 7.0,
+            "y": 32.01,
+            "w": 8.31,
+            "h": 3.09,
+            "text": "Resolution No. of Input"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 21.8,
+            "y": 34.69,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "320"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 36.6,
+            "y": 34.69,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "400"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 7.0,
+            "y": 35.34,
+            "w": 17.06,
+            "h": 3.09,
+            "text": "Samples No. of Kernels 120"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 36.6,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "48"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 7.0,
+            "y": 39.39,
+            "w": 9.06,
+            "h": 1.07,
+            "text": "No. of Kernel"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 21.8,
+            "y": 40.04,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "10,180"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 36.6,
+            "y": 40.04,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4848"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.69,
+            "w": 18.32,
+            "h": 3.09,
+            "text": "Parameters Largest Kernel Size 1 × 5"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 36.6,
+            "y": 42.6,
+            "w": 4.27,
+            "h": 1.18,
+            "text": "1 × 15"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 7.0,
+            "y": 44.75,
+            "w": 5.26,
+            "h": 1.07,
+            "text": "Method"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 21.8,
+            "y": 44.75,
+            "w": 3.57,
+            "h": 1.07,
+            "text": "CNN"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 36.6,
+            "y": 44.75,
+            "w": 8.91,
+            "h": 1.07,
+            "text": "ANN + CNN"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 7.0,
+            "y": 46.77,
+            "w": 5.01,
+            "h": 1.07,
+            "text": "Dataset"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 21.8,
+            "y": 46.77,
+            "w": 20.75,
+            "h": 1.07,
+            "text": "MIT-BIH MIT-BIH"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 7.0,
+            "y": 48.8,
+            "w": 16.87,
+            "h": 1.07,
+            "text": "AAMI Standard No"
+          },
+          {
+            "idx": 27,
+            "zone": 1,
+            "x": 36.6,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "idx": 28,
+            "zone": 1,
+            "x": 7.0,
+            "y": 50.61,
+            "w": 34.49,
+            "h": 3.31,
+            "text": "No. of MACs 470,820 2 749,620 Multiplication"
+          },
+          {
+            "idx": 29,
+            "zone": 1,
+            "x": 21.8,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "idx": 30,
+            "zone": 1,
+            "x": 36.6,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "idx": 31,
+            "zone": 1,
+            "x": 7.0,
+            "y": 54.15,
+            "w": 18.62,
+            "h": 3.09,
+            "text": "Precision Activation ReLU"
+          },
+          {
+            "idx": 32,
+            "zone": 1,
+            "x": 36.6,
+            "y": 56.18,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 33,
+            "zone": 1,
+            "x": 7.0,
+            "y": 57.99,
+            "w": 19.15,
+            "h": 1.49,
+            "text": "AccN (%) 99.31 3"
+          },
+          {
+            "idx": 34,
+            "zone": 1,
+            "x": 36.6,
+            "y": 58.2,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.59"
+          },
+          {
+            "idx": 35,
+            "zone": 1,
+            "x": 7.0,
+            "y": 59.63,
+            "w": 18.13,
+            "h": 1.28,
+            "text": "AccS (%) N/A"
+          },
+          {
+            "idx": 36,
+            "zone": 1,
+            "x": 36.6,
+            "y": 59.63,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.10"
+          },
+          {
+            "idx": 37,
+            "zone": 1,
+            "x": 7.0,
+            "y": 60.85,
+            "w": 19.15,
+            "h": 1.49,
+            "text": "AccV (%) 97.66 3"
+          },
+          {
+            "idx": 38,
+            "zone": 1,
+            "x": 36.6,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.40"
+          },
+          {
+            "idx": 39,
+            "zone": 1,
+            "x": 7.0,
+            "y": 62.5,
+            "w": 18.13,
+            "h": 1.27,
+            "text": "AccF (%) N/A"
+          },
+          {
+            "idx": 40,
+            "zone": 1,
+            "x": 36.6,
+            "y": 62.5,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.70"
+          },
+          {
+            "idx": 41,
+            "zone": 1,
+            "x": 7.0,
+            "y": 63.93,
+            "w": 18.14,
+            "h": 1.28,
+            "text": "AccQ (%) N/A"
+          },
+          {
+            "idx": 42,
+            "zone": 1,
+            "x": 36.6,
+            "y": 63.93,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.85"
+          },
+          {
+            "idx": 43,
+            "zone": 1,
+            "x": 7.0,
+            "y": 65.96,
+            "w": 15.55,
+            "h": 1.07,
+            "text": "Output Classes 5"
+          },
+          {
+            "idx": 44,
+            "zone": 1,
+            "x": 36.6,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 45,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.04,
+            "w": 17.47,
+            "h": 1.29,
+            "text": "4 Adopting the MCP method."
+          },
+          {
+            "idx": 46,
+            "zone": 1,
+            "x": 27.95,
+            "y": 79.85,
+            "w": 12.94,
+            "h": 1.18,
+            "text": "activation values."
+          },
+          {
+            "idx": 47,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "15 of 20"
+          },
+          {
+            "idx": 48,
+            "zone": 2,
+            "x": 51.4,
+            "y": 25.36,
+            "w": 4.18,
+            "h": 1.07,
+            "text": "IRBM"
+          },
+          {
+            "idx": 49,
+            "zone": 2,
+            "x": 66.2,
+            "y": 25.17,
+            "w": 9.92,
+            "h": 1.28,
+            "text": "TBioCAS-BP 1"
+          },
+          {
+            "idx": 50,
+            "zone": 2,
+            "x": 81.0,
+            "y": 26.03,
+            "w": 7.21,
+            "h": 1.07,
+            "text": "This Work"
+          },
+          {
+            "idx": 51,
+            "zone": 2,
+            "x": 51.4,
+            "y": 26.66,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2022 [69]"
+          },
+          {
+            "idx": 52,
+            "zone": 2,
+            "x": 66.2,
+            "y": 26.69,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2021 [46]"
+          },
+          {
+            "idx": 53,
+            "zone": 2,
+            "x": 51.4,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "idx": 54,
+            "zone": 2,
+            "x": 66.2,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "idx": 55,
+            "zone": 2,
+            "x": 81.0,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "idx": 56,
+            "zone": 2,
+            "x": 51.4,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "8-bit"
+          },
+          {
+            "idx": 57,
+            "zone": 2,
+            "x": 66.2,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 58,
+            "zone": 2,
+            "x": 81.0,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 59,
+            "zone": 2,
+            "x": 51.4,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "64 × 64"
+          },
+          {
+            "idx": 60,
+            "zone": 2,
+            "x": 66.2,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "16 × 20"
+          },
+          {
+            "idx": 61,
+            "zone": 2,
+            "x": 81.0,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "idx": 62,
+            "zone": 2,
+            "x": 51.4,
+            "y": 37.37,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "170"
+          },
+          {
+            "idx": 63,
+            "zone": 2,
+            "x": 66.2,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "16"
+          },
+          {
+            "idx": 64,
+            "zone": 2,
+            "x": 81.0,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "24"
+          },
+          {
+            "idx": 65,
+            "zone": 2,
+            "x": 51.4,
+            "y": 40.04,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "24,080"
+          },
+          {
+            "idx": 66,
+            "zone": 2,
+            "x": 66.2,
+            "y": 40.04,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "144"
+          },
+          {
+            "idx": 67,
+            "zone": 2,
+            "x": 81.0,
+            "y": 40.04,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "108"
+          },
+          {
+            "idx": 68,
+            "zone": 2,
+            "x": 51.4,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "2 × 2"
+          },
+          {
+            "idx": 69,
+            "zone": 2,
+            "x": 66.2,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "3 × 3"
+          },
+          {
+            "idx": 70,
+            "zone": 2,
+            "x": 81.0,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "3 × 3"
+          },
+          {
+            "idx": 71,
+            "zone": 2,
+            "x": 51.4,
+            "y": 44.75,
+            "w": 3.57,
+            "h": 1.07,
+            "text": "CNN"
+          },
+          {
+            "idx": 72,
+            "zone": 2,
+            "x": 66.2,
+            "y": 44.75,
+            "w": 4.4,
+            "h": 1.07,
+            "text": "bCNN"
+          },
+          {
+            "idx": 73,
+            "zone": 2,
+            "x": 81.0,
+            "y": 44.75,
+            "w": 6.36,
+            "h": 1.07,
+            "text": "bDSCNN"
+          },
+          {
+            "idx": 74,
+            "zone": 2,
+            "x": 51.4,
+            "y": 46.77,
+            "w": 35.55,
+            "h": 3.09,
+            "text": "MIT-BIH MIT-BIH MIT-BIH No"
+          },
+          {
+            "idx": 75,
+            "zone": 2,
+            "x": 66.2,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "idx": 76,
+            "zone": 2,
+            "x": 81.0,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "idx": 77,
+            "zone": 2,
+            "x": 51.4,
+            "y": 50.61,
+            "w": 19.69,
+            "h": 1.28,
+            "text": "12,823,040 2 129,969"
+          },
+          {
+            "idx": 78,
+            "zone": 2,
+            "x": 81.0,
+            "y": 50.61,
+            "w": 11.82,
+            "h": 1.28,
+            "text": "137,547 (122,697) 4"
+          },
+          {
+            "idx": 79,
+            "zone": 2,
+            "x": 51.4,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "idx": 80,
+            "zone": 2,
+            "x": 66.2,
+            "y": 53.5,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 81,
+            "zone": 2,
+            "x": 81.0,
+            "y": 53.5,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 82,
+            "zone": 2,
+            "x": 51.4,
+            "y": 56.18,
+            "w": 3.82,
+            "h": 1.07,
+            "text": "ReLU"
+          },
+          {
+            "idx": 83,
+            "zone": 2,
+            "x": 66.2,
+            "y": 56.18,
+            "w": 4.5,
+            "h": 1.07,
+            "text": "bTanH"
+          },
+          {
+            "idx": 84,
+            "zone": 2,
+            "x": 81.0,
+            "y": 56.18,
+            "w": 6.42,
+            "h": 1.07,
+            "text": "Binarized"
+          },
+          {
+            "idx": 85,
+            "zone": 2,
+            "x": 51.4,
+            "y": 57.99,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.58 3"
+          },
+          {
+            "idx": 86,
+            "zone": 2,
+            "x": 66.2,
+            "y": 58.2,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 87,
+            "zone": 2,
+            "x": 81.0,
+            "y": 58.2,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "96.96"
+          },
+          {
+            "idx": 88,
+            "zone": 2,
+            "x": 51.4,
+            "y": 59.42,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.51 3"
+          },
+          {
+            "idx": 89,
+            "zone": 2,
+            "x": 66.2,
+            "y": 59.63,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 90,
+            "zone": 2,
+            "x": 81.0,
+            "y": 59.63,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.50"
+          },
+          {
+            "idx": 91,
+            "zone": 2,
+            "x": 51.4,
+            "y": 60.85,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.81 3"
+          },
+          {
+            "idx": 92,
+            "zone": 2,
+            "x": 66.2,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "97.30"
+          },
+          {
+            "idx": 93,
+            "zone": 2,
+            "x": 81.0,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.73"
+          },
+          {
+            "idx": 94,
+            "zone": 2,
+            "x": 51.4,
+            "y": 62.5,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 95,
+            "zone": 2,
+            "x": 66.2,
+            "y": 62.5,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 96,
+            "zone": 2,
+            "x": 81.0,
+            "y": 62.5,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.60"
+          },
+          {
+            "idx": 97,
+            "zone": 2,
+            "x": 51.4,
+            "y": 63.93,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 98,
+            "zone": 2,
+            "x": 66.2,
+            "y": 63.93,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 99,
+            "zone": 2,
+            "x": 81.0,
+            "y": 63.93,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.43"
+          },
+          {
+            "idx": 100,
+            "zone": 2,
+            "x": 51.4,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 101,
+            "zone": 2,
+            "x": 66.2,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "idx": 102,
+            "zone": 2,
+            "x": 81.0,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 103,
+            "zone": 3,
+            "x": 27.9,
+            "y": 67.61,
+            "w": 66.28,
+            "h": 1.3,
+            "text": "1 BP = better performance. 2 Estimated based on model parameters. 3 Classification accuracy in AAMI criteria."
+          },
+          {
+            "idx": 104,
+            "zone": 3,
+            "x": 27.89,
+            "y": 72.38,
+            "w": 66.36,
+            "h": 7.15,
+            "text": "The performances of several hardware implementations are summarized in Table 5. As shown in the table, although the MLP approaches show relatively low hardware usage, they require additional extractors to extract features that are necessary for successful classification metrics. At the same time, it can be seen that the bCNN classifiers demand the least hardware resources owing to the binarization of their internal weights and",
+            "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+            "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit.",
+            "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ"
+          },
+          {
+            "idx": 105,
+            "zone": 3,
+            "x": 27.88,
+            "y": 81.35,
+            "w": 66.28,
+            "h": 10.12,
+            "text": "To reduce the extra storage caused by higher image resolution for five-type ECG signal classification, the blockwise incremental calculation method is employed. This results in a 90% reduction in the storage of feature maps, from 5285 registers to 542 registers, compared with the traditional layer-by-layer calculation. Thus, the number of LUTs and REGs (hardware resources) used in this work is 3799, less than those used in previous works. The number of DSP blocks used is 0 in this work because the multiplication and addition operations inside the bCNN are simplified to AND operations.",
+            "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+            "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit.",
+            "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.87,
+            "y": 10.65,
+            "w": 66.33,
+            "h": 1.19,
+            "text": "108 and 137,547, respectively. By adopting the MCP method, the number of convolution–"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 12.14,
+            "w": 66.05,
+            "h": 1.2,
+            "text": "pooling operations is reduced from 25,650 to 10,800 in the bDSCNN model, resulting in"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 13.63,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "a total operation number of 122,697, which is the minimum among similar works. As"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 15.12,
+            "w": 66.03,
+            "h": 1.19,
+            "text": "for bCNN, this work achieves an increased number of classifications at the cost of higher"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.62,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "input data resolution and more layers. Although the weights and activation values of the"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.9,
+            "y": 18.11,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "proposed model are compressed to 1 bit for less complexity, the classification accuracy is"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 19.6,
+            "w": 54.34,
+            "h": 1.18,
+            "text": "comparable to that of other multi-classifiers using multi-bit CNN models."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 22.61,
+            "w": 37.47,
+            "h": 1.08,
+            "text": "Table 4. Model complexity and performance evaluation."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 25.36,
+            "w": 5.27,
+            "h": 1.07,
+            "text": "TCAS-I"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 25.36,
+            "w": 6.53,
+            "h": 1.07,
+            "text": "TBioCAS"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 26.66,
+            "w": 20.7,
+            "h": 1.07,
+            "text": "2022 [65] 2019 [25]"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.68,
+            "w": 16.72,
+            "h": 1.07,
+            "text": "Convolution Type 1D"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "1D"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 30.71,
+            "w": 6.98,
+            "h": 1.07,
+            "text": "Input data"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 31.36,
+            "w": 3.77,
+            "h": 1.07,
+            "text": "16-bit"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 31.36,
+            "w": 3.77,
+            "h": 1.07,
+            "text": "11-bit"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 32.01,
+            "w": 7.16,
+            "h": 1.07,
+            "text": "Resolution"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 34.04,
+            "w": 8.31,
+            "h": 1.07,
+            "text": "No. of Input"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 34.69,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "320"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 34.69,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "400"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 35.34,
+            "w": 5.58,
+            "h": 1.07,
+            "text": "Samples"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 37.37,
+            "w": 17.06,
+            "h": 1.07,
+            "text": "No. of Kernels 120"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "48"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 39.39,
+            "w": 9.06,
+            "h": 1.07,
+            "text": "No. of Kernel"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 40.04,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "10,180"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 40.04,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4848"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.69,
+            "w": 7.51,
+            "h": 1.07,
+            "text": "Parameters"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 42.6,
+            "w": 18.32,
+            "h": 1.18,
+            "text": "Largest Kernel Size 1 × 5"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 42.6,
+            "w": 4.27,
+            "h": 1.18,
+            "text": "1 × 15"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 44.75,
+            "w": 5.26,
+            "h": 1.07,
+            "text": "Method"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 44.75,
+            "w": 3.57,
+            "h": 1.07,
+            "text": "CNN"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 44.75,
+            "w": 8.91,
+            "h": 1.07,
+            "text": "ANN + CNN"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 46.77,
+            "w": 5.01,
+            "h": 1.07,
+            "text": "Dataset"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 46.77,
+            "w": 20.75,
+            "h": 1.07,
+            "text": "MIT-BIH MIT-BIH"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 48.8,
+            "w": 16.87,
+            "h": 1.07,
+            "text": "AAMI Standard No"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 50.61,
+            "w": 34.49,
+            "h": 1.28,
+            "text": "No. of MACs 470,820 2 749,620"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 52.85,
+            "w": 9.53,
+            "h": 1.07,
+            "text": "Multiplication"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 21.8,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 54.15,
+            "w": 6.08,
+            "h": 1.07,
+            "text": "Precision"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 56.18,
+            "w": 18.62,
+            "h": 1.07,
+            "text": "Activation ReLU"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 56.18,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 57.99,
+            "w": 19.15,
+            "h": 1.49,
+            "text": "AccN (%) 99.31 3"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 58.2,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.59"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 59.63,
+            "w": 18.13,
+            "h": 1.28,
+            "text": "AccS (%) N/A"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 59.63,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.10"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 60.85,
+            "w": 19.15,
+            "h": 1.49,
+            "text": "AccV (%) 97.66 3"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.40"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 62.5,
+            "w": 18.13,
+            "h": 1.27,
+            "text": "AccF (%) N/A"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 62.5,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.70"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 63.93,
+            "w": 18.14,
+            "h": 1.28,
+            "text": "AccQ (%) N/A"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 63.93,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.85"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 65.96,
+            "w": 15.55,
+            "h": 1.07,
+            "text": "Output Classes 5"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 36.6,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.04,
+            "w": 17.47,
+            "h": 1.29,
+            "text": "4 Adopting the MCP method."
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 79.85,
+            "w": 12.94,
+            "h": 1.18,
+            "text": "activation values."
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "15 of 20"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 25.36,
+            "w": 4.18,
+            "h": 1.07,
+            "text": "IRBM"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 25.17,
+            "w": 9.92,
+            "h": 1.28,
+            "text": "TBioCAS-BP 1"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 26.03,
+            "w": 7.21,
+            "h": 1.07,
+            "text": "This Work"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 26.66,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2022 [69]"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 26.69,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2021 [46]"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 28.68,
+            "w": 1.92,
+            "h": 1.07,
+            "text": "2D"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "8-bit"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 31.36,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "64 × 64"
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "16 × 20"
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 34.57,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 37.37,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "170"
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "16"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 37.37,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "24"
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 40.04,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "24,080"
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 40.04,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "144"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 40.04,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "108"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "2 × 2"
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "3 × 3"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 42.6,
+            "w": 3.52,
+            "h": 1.18,
+            "text": "3 × 3"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 44.75,
+            "w": 3.57,
+            "h": 1.07,
+            "text": "CNN"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 44.75,
+            "w": 4.4,
+            "h": 1.07,
+            "text": "bCNN"
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 44.75,
+            "w": 6.36,
+            "h": 1.07,
+            "text": "bDSCNN"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 46.77,
+            "w": 35.55,
+            "h": 1.07,
+            "text": "MIT-BIH MIT-BIH MIT-BIH"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 51.4,
+            "y": 48.8,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 48.8,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 50.61,
+            "w": 19.69,
+            "h": 1.28,
+            "text": "12,823,040 2 129,969"
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 50.61,
+            "w": 11.82,
+            "h": 1.28,
+            "text": "137,547 (122,697) 4"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 53.5,
+            "w": 4.99,
+            "h": 1.07,
+            "text": "float-32"
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 53.5,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 53.5,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 82,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 56.18,
+            "w": 3.82,
+            "h": 1.07,
+            "text": "ReLU"
+          },
+          {
+            "blockIdx": 83,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 56.18,
+            "w": 4.5,
+            "h": 1.07,
+            "text": "bTanH"
+          },
+          {
+            "blockIdx": 84,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 56.18,
+            "w": 6.42,
+            "h": 1.07,
+            "text": "Binarized"
+          },
+          {
+            "blockIdx": 85,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 57.99,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.58 3"
+          },
+          {
+            "blockIdx": 86,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 58.2,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 58.2,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "96.96"
+          },
+          {
+            "blockIdx": 88,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 59.42,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.51 3"
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 59.63,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 90,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 59.63,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.50"
+          },
+          {
+            "blockIdx": 91,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 60.85,
+            "w": 4.35,
+            "h": 1.28,
+            "text": "99.81 3"
+          },
+          {
+            "blockIdx": 92,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "97.30"
+          },
+          {
+            "blockIdx": 93,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 61.07,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "98.73"
+          },
+          {
+            "blockIdx": 94,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 62.5,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 62.5,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 96,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 62.5,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.60"
+          },
+          {
+            "blockIdx": 97,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 63.93,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 63.93,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 99,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 63.93,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "99.43"
+          },
+          {
+            "blockIdx": 100,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 51.4,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 101,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "blockIdx": 102,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.0,
+            "y": 65.96,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 103,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.9,
+            "y": 67.61,
+            "w": 66.28,
+            "h": 1.3,
+            "text": "1 BP = better performance. 2 Estimated based on model parameters. 3 Classification accuracy in AAMI criteria."
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 72.38,
+            "w": 62.72,
+            "h": 1.19,
+            "text": "The performances of several hardware implementations are summarized in Table 5."
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.89,
+            "y": 73.87,
+            "w": 66.34,
+            "h": 1.2,
+            "text": "As shown in the table, although the MLP approaches show relatively low hardware us-"
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.37,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "age, they require additional extractors to extract features that are necessary for successful"
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.86,
+            "w": 66.28,
+            "h": 1.2,
+            "text": "classification metrics. At the same time, it can be seen that the bCNN classifiers de-"
+          },
+          {
+            "blockIdx": 104,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.36,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "mand the least hardware resources owing to the binarization of their internal weights and"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 81.35,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "To reduce the extra storage caused by higher image resolution for five-type ECG signal"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 82.82,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "classification, the blockwise incremental calculation method is employed. This results"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.31,
+            "w": 66.21,
+            "h": 1.2,
+            "text": "in a 90% reduction in the storage of feature maps, from 5285 registers to 542 registers,"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 85.8,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "compared with the traditional layer-by-layer calculation. Thus, the number of LUTs and"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.29,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "REGs (hardware resources) used in this work is 3799, less than those used in previous"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.88,
+            "y": 88.78,
+            "w": 66.07,
+            "h": 1.2,
+            "text": "works. The number of DSP blocks used is 0 in this work because the multiplication and"
+          },
+          {
+            "blockIdx": 105,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 90.28,
+            "w": 53.08,
+            "h": 1.18,
+            "text": "addition operations inside the bCNN are simplified to AND operations."
+          }
+        ]
+      },
+      {
+        "pageNumber": 16,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.95,
+            "y": 10.65,
+            "w": 66.29,
+            "h": 8.64,
+            "text": "In addition, since most binary ECG classifiers mainly distinguish between V and non-V signals, the comparison metrics for binary classifications are also listed in Table 5. In this work, the classification accuracy and F1-score are approximately 98.7% and 92.9%, respectively. The number of clock cycles per classification is 3087. Powerplay Power Analysis tool, the dynamic power and energy per classification are evaluated as 20 µW and 617.4 nJ, respectively, when operating at a 100 KHz clock frequency.",
+            "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+            "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW).",
+            "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 21.12,
+            "w": 62.07,
+            "h": 1.08,
+            "text": "Table 5. FPGA performance evaluation of binarized-DSCNN-based heartbeat multi-classifier.",
+            "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+            "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW).",
+            "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 22.47,
+            "y": 23.86,
+            "w": 18.98,
+            "h": 1.07,
+            "text": "TBioCAS NCA"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 7.0,
+            "y": 24.51,
+            "w": 3.38,
+            "h": 1.07,
+            "text": "Type"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 22.47,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2020 [36]"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 37.93,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2020 [70]"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 7.0,
+            "y": 27.07,
+            "w": 4.07,
+            "h": 1.07,
+            "text": "FPGA"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 22.47,
+            "y": 27.07,
+            "w": 19.69,
+            "h": 1.07,
+            "text": "Zynq XC7Z020 Artix7"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.97,
+            "w": 9.53,
+            "h": 1.07,
+            "text": "Multiplication"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 7.0,
+            "y": 29.62,
+            "w": 42.69,
+            "h": 3.61,
+            "text": "24-bit Fixed Point 24-bit Fixed Point Precision Dataset"
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 22.47,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 37.93,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 7.0,
+            "y": 34.06,
+            "w": 18.72,
+            "h": 1.07,
+            "text": "Network Type MLP"
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 37.93,
+            "y": 34.06,
+            "w": 3.26,
+            "h": 1.07,
+            "text": "MLP"
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 7.0,
+            "y": 35.96,
+            "w": 13.49,
+            "h": 1.05,
+            "text": "Additional Extractor"
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 22.47,
+            "y": 36.61,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 37.93,
+            "y": 36.61,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 7.0,
+            "y": 37.26,
+            "w": 8.31,
+            "h": 2.96,
+            "text": "Needed No. of Input"
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 22.47,
+            "y": 39.8,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "96"
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 37.93,
+            "y": 39.8,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.45,
+            "w": 18.8,
+            "h": 2.96,
+            "text": "Samples DSP Blocks N/A"
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 37.93,
+            "y": 42.35,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "214"
+          },
+          {
+            "idx": 23,
+            "zone": 1,
+            "x": 7.0,
+            "y": 44.25,
+            "w": 18.48,
+            "h": 1.07,
+            "text": "Hardware Resource 6600"
+          },
+          {
+            "idx": 24,
+            "zone": 1,
+            "x": 37.93,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "9772"
+          },
+          {
+            "idx": 25,
+            "zone": 1,
+            "x": 7.0,
+            "y": 46.14,
+            "w": 11.01,
+            "h": 1.07,
+            "text": "Operating Clock"
+          },
+          {
+            "idx": 26,
+            "zone": 1,
+            "x": 22.47,
+            "y": 46.79,
+            "w": 3.68,
+            "h": 1.07,
+            "text": "2.5 M"
+          },
+          {
+            "idx": 27,
+            "zone": 1,
+            "x": 37.93,
+            "y": 46.79,
+            "w": 4.44,
+            "h": 1.07,
+            "text": "98.2 M"
+          },
+          {
+            "idx": 28,
+            "zone": 1,
+            "x": 6.95,
+            "y": 47.44,
+            "w": 11.24,
+            "h": 2.96,
+            "text": "(Hz) Clock Cycles Per"
+          },
+          {
+            "idx": 29,
+            "zone": 1,
+            "x": 22.47,
+            "y": 49.99,
+            "w": 3.98,
+            "h": 1.07,
+            "text": "6298 *"
+          },
+          {
+            "idx": 30,
+            "zone": 1,
+            "x": 37.93,
+            "y": 49.99,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 31,
+            "zone": 1,
+            "x": 6.95,
+            "y": 50.64,
+            "w": 10.8,
+            "h": 4.26,
+            "text": "Classification Dynamic Power (µW)",
+            "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+            "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW).",
+            "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC"
+          },
+          {
+            "idx": 32,
+            "zone": 1,
+            "x": 22.47,
+            "y": 53.19,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 33,
+            "zone": 1,
+            "x": 37.93,
+            "y": 53.19,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 34,
+            "zone": 1,
+            "x": 7.0,
+            "y": 55.73,
+            "w": 7.36,
+            "h": 1.07,
+            "text": "Energy Per"
+          },
+          {
+            "idx": 35,
+            "zone": 1,
+            "x": 22.47,
+            "y": 56.39,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 36,
+            "zone": 1,
+            "x": 37.93,
+            "y": 56.39,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 37,
+            "zone": 1,
+            "x": 7.0,
+            "y": 57.04,
+            "w": 16.22,
+            "h": 2.96,
+            "text": "Classification (nJ) Output Classes 5"
+          },
+          {
+            "idx": 38,
+            "zone": 1,
+            "x": 37.93,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "idx": 39,
+            "zone": 1,
+            "x": 7.0,
+            "y": 60.83,
+            "w": 19.65,
+            "h": 1.27,
+            "text": "AccV (%) 99.6 **"
+          },
+          {
+            "idx": 40,
+            "zone": 1,
+            "x": 37.93,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "95.0"
+          },
+          {
+            "idx": 41,
+            "zone": 1,
+            "x": 7.0,
+            "y": 62.72,
+            "w": 18.8,
+            "h": 1.27,
+            "text": "F1-scoreV (%) N/A"
+          },
+          {
+            "idx": 42,
+            "zone": 1,
+            "x": 37.93,
+            "y": 62.72,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 43,
+            "zone": 1,
+            "x": 7.0,
+            "y": 64.62,
+            "w": 5.15,
+            "h": 1.07,
+            "text": "Acc (%)"
+          },
+          {
+            "idx": 44,
+            "zone": 1,
+            "x": 22.47,
+            "y": 64.62,
+            "w": 4.18,
+            "h": 1.07,
+            "text": "99.7 **"
+          },
+          {
+            "idx": 45,
+            "zone": 1,
+            "x": 37.93,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 46,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.18,
+            "w": 10.23,
+            "h": 1.18,
+            "text": "4. Discussion"
+          },
+          {
+            "idx": 47,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "16 of 20"
+          },
+          {
+            "idx": 48,
+            "zone": 2,
+            "x": 81.17,
+            "y": 15.12,
+            "w": 12.78,
+            "h": 1.2,
+            "text": "Using the Altera"
+          },
+          {
+            "idx": 49,
+            "zone": 2,
+            "x": 53.4,
+            "y": 23.86,
+            "w": 38.14,
+            "h": 1.71,
+            "text": "TBioCAS-BP TBioCAS-BP This Work"
+          },
+          {
+            "idx": 50,
+            "zone": 2,
+            "x": 53.4,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2021 [46]"
+          },
+          {
+            "idx": 51,
+            "zone": 2,
+            "x": 68.86,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2022 [47]"
+          },
+          {
+            "idx": 52,
+            "zone": 2,
+            "x": 53.4,
+            "y": 27.07,
+            "w": 36.95,
+            "h": 1.07,
+            "text": "iCE40UP5k iCE40UP5k DE1-SoC"
+          },
+          {
+            "idx": 53,
+            "zone": 2,
+            "x": 53.4,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 54,
+            "zone": 2,
+            "x": 68.86,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 55,
+            "zone": 2,
+            "x": 84.33,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "idx": 56,
+            "zone": 2,
+            "x": 53.4,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "idx": 57,
+            "zone": 2,
+            "x": 68.86,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "idx": 58,
+            "zone": 2,
+            "x": 84.33,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "idx": 59,
+            "zone": 2,
+            "x": 53.4,
+            "y": 34.06,
+            "w": 4.4,
+            "h": 1.07,
+            "text": "bCNN"
+          },
+          {
+            "idx": 60,
+            "zone": 2,
+            "x": 68.86,
+            "y": 34.06,
+            "w": 21.83,
+            "h": 1.07,
+            "text": "MLP + bCNN bDSCNN"
+          },
+          {
+            "idx": 61,
+            "zone": 2,
+            "x": 53.4,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "idx": 62,
+            "zone": 2,
+            "x": 68.86,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "idx": 63,
+            "zone": 2,
+            "x": 84.33,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "idx": 64,
+            "zone": 2,
+            "x": 53.4,
+            "y": 39.69,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "16 × 20"
+          },
+          {
+            "idx": 65,
+            "zone": 2,
+            "x": 68.86,
+            "y": 39.8,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "55"
+          },
+          {
+            "idx": 66,
+            "zone": 2,
+            "x": 84.33,
+            "y": 39.69,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "idx": 67,
+            "zone": 2,
+            "x": 53.4,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "0"
+          },
+          {
+            "idx": 68,
+            "zone": 2,
+            "x": 68.86,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "8"
+          },
+          {
+            "idx": 69,
+            "zone": 2,
+            "x": 84.33,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "0"
+          },
+          {
+            "idx": 70,
+            "zone": 2,
+            "x": 53.4,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4977"
+          },
+          {
+            "idx": 71,
+            "zone": 2,
+            "x": 68.86,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "6620"
+          },
+          {
+            "idx": 72,
+            "zone": 2,
+            "x": 84.33,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "3799"
+          },
+          {
+            "idx": 73,
+            "zone": 2,
+            "x": 53.4,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "idx": 74,
+            "zone": 2,
+            "x": 68.86,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "idx": 75,
+            "zone": 2,
+            "x": 84.33,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "idx": 76,
+            "zone": 2,
+            "x": 53.4,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "1141"
+          },
+          {
+            "idx": 77,
+            "zone": 2,
+            "x": 68.86,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4794"
+          },
+          {
+            "idx": 78,
+            "zone": 2,
+            "x": 84.33,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "3087"
+          },
+          {
+            "idx": 79,
+            "zone": 2,
+            "x": 53.4,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "26"
+          },
+          {
+            "idx": 80,
+            "zone": 2,
+            "x": 68.86,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "55"
+          },
+          {
+            "idx": 81,
+            "zone": 2,
+            "x": 84.33,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "20"
+          },
+          {
+            "idx": 82,
+            "zone": 2,
+            "x": 53.4,
+            "y": 56.39,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "320.6"
+          },
+          {
+            "idx": 83,
+            "zone": 2,
+            "x": 68.86,
+            "y": 56.39,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "2839.1"
+          },
+          {
+            "idx": 84,
+            "zone": 2,
+            "x": 84.33,
+            "y": 56.39,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "617.4"
+          },
+          {
+            "idx": 85,
+            "zone": 2,
+            "x": 53.4,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "idx": 86,
+            "zone": 2,
+            "x": 68.86,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "idx": 87,
+            "zone": 2,
+            "x": 84.33,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "idx": 88,
+            "zone": 2,
+            "x": 53.4,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "97.3"
+          },
+          {
+            "idx": 89,
+            "zone": 2,
+            "x": 68.86,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "98.5"
+          },
+          {
+            "idx": 90,
+            "zone": 2,
+            "x": 84.33,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "98.7"
+          },
+          {
+            "idx": 91,
+            "zone": 2,
+            "x": 53.4,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "88.9"
+          },
+          {
+            "idx": 92,
+            "zone": 2,
+            "x": 68.86,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "89.2"
+          },
+          {
+            "idx": 93,
+            "zone": 2,
+            "x": 84.33,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "92.9"
+          },
+          {
+            "idx": 94,
+            "zone": 2,
+            "x": 53.4,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 95,
+            "zone": 2,
+            "x": 68.86,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "idx": 96,
+            "zone": 2,
+            "x": 84.33,
+            "y": 64.62,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "96.6"
+          },
+          {
+            "idx": 97,
+            "zone": 3,
+            "x": 27.85,
+            "y": 66.43,
+            "w": 51.96,
+            "h": 0.95,
+            "text": "* Calculated from the given data. ** The training data & the testing data are overlapped."
+          },
+          {
+            "idx": 98,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.77,
+            "w": 66.21,
+            "h": 20.94,
+            "text": "4.1. Conversion of 1D Signals to 2D Images In this work, the proposed 2D bDSCNN model is used to classify the ECG signal, which requires the conversion of 1D ECG signals to 2D images. The reason for the conversion is that the 2D images can provide additional spatial dimension information compared with the 1D ECG signal. Meanwhile, processing the 2D images allows for extreme quantization to 1-bit data width compared with the multi-bit data widths required for processing 1D ECG signals. This enables the complex multiplication calculations of 1D signals to be simplified to AND gate operations of 2D images, reducing overall hardware resource consumption. Although full-bit map image conversion preserves all spatial information, it demands substantial hardware resources for processing. To reduce hardware resource consumption, image compression can be employed at the cost of an acceptable classification accuracy loss. In this work, with both hardware resource consumption and classification accuracy in consideration, a 32 × 32 px image size is selected to achieve a balanced performance between model accuracy and hardware complexity.",
+            "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+            "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW).",
+            "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 10.65,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "In addition, since most binary ECG classifiers mainly distinguish between V and"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.14,
+            "w": 66.29,
+            "h": 1.19,
+            "text": "non-V signals, the comparison metrics for binary classifications are also listed in Table 5."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 13.62,
+            "w": 66.21,
+            "h": 1.21,
+            "text": "In this work, the classification accuracy and F1-score are approximately 98.7% and 92.9%,"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 15.12,
+            "w": 51.11,
+            "h": 1.2,
+            "text": "respectively. The number of clock cycles per classification is 3087."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.61,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "Powerplay Power Analysis tool, the dynamic power and energy per classification are"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 27.95,
+            "y": 18.03,
+            "w": 66.29,
+            "h": 1.26,
+            "text": "evaluated as 20 µW and 617.4 nJ, respectively, when operating at a 100 KHz clock frequency."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 21.12,
+            "w": 62.07,
+            "h": 1.08,
+            "text": "Table 5. FPGA performance evaluation of binarized-DSCNN-based heartbeat multi-classifier."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 23.86,
+            "w": 18.98,
+            "h": 1.07,
+            "text": "TBioCAS NCA"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 24.51,
+            "w": 3.38,
+            "h": 1.07,
+            "text": "Type"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2020 [36]"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2020 [70]"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 27.07,
+            "w": 4.07,
+            "h": 1.07,
+            "text": "FPGA"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 27.07,
+            "w": 19.69,
+            "h": 1.07,
+            "text": "Zynq XC7Z020 Artix7"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 28.97,
+            "w": 9.53,
+            "h": 1.07,
+            "text": "Multiplication"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 29.62,
+            "w": 27.22,
+            "h": 1.07,
+            "text": "24-bit Fixed Point 24-bit Fixed Point"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 30.27,
+            "w": 6.08,
+            "h": 1.07,
+            "text": "Precision"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 7.0,
+            "y": 32.16,
+            "w": 5.01,
+            "h": 1.07,
+            "text": "Dataset"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 34.06,
+            "w": 18.72,
+            "h": 1.07,
+            "text": "Network Type MLP"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 34.06,
+            "w": 3.26,
+            "h": 1.07,
+            "text": "MLP"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 35.96,
+            "w": 13.49,
+            "h": 1.05,
+            "text": "Additional Extractor"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 36.61,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 36.61,
+            "w": 2.23,
+            "h": 1.07,
+            "text": "Yes"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 37.26,
+            "w": 5.26,
+            "h": 1.07,
+            "text": "Needed"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 39.15,
+            "w": 8.31,
+            "h": 1.07,
+            "text": "No. of Input"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 39.8,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "96"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 39.8,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.45,
+            "w": 5.58,
+            "h": 1.07,
+            "text": "Samples"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 42.35,
+            "w": 18.8,
+            "h": 1.07,
+            "text": "DSP Blocks N/A"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 42.35,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "214"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 44.25,
+            "w": 18.48,
+            "h": 1.07,
+            "text": "Hardware Resource 6600"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "9772"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 46.14,
+            "w": 11.01,
+            "h": 1.07,
+            "text": "Operating Clock"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 46.79,
+            "w": 3.68,
+            "h": 1.07,
+            "text": "2.5 M"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 46.79,
+            "w": 4.44,
+            "h": 1.07,
+            "text": "98.2 M"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.95,
+            "y": 47.44,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "(Hz)"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 49.34,
+            "w": 11.19,
+            "h": 1.07,
+            "text": "Clock Cycles Per"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 49.99,
+            "w": 3.98,
+            "h": 1.07,
+            "text": "6298 *"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 49.99,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 50.64,
+            "w": 8.94,
+            "h": 1.07,
+            "text": "Classification"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 52.54,
+            "w": 10.75,
+            "h": 1.07,
+            "text": "Dynamic Power"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.95,
+            "y": 53.77,
+            "w": 3.44,
+            "h": 1.14,
+            "text": "(µW)"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 53.19,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 53.19,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 55.73,
+            "w": 7.36,
+            "h": 1.07,
+            "text": "Energy Per"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 56.39,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 36,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 56.39,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 57.04,
+            "w": 11.69,
+            "h": 1.07,
+            "text": "Classification (nJ)"
+          },
+          {
+            "blockIdx": 37,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 58.93,
+            "w": 16.22,
+            "h": 1.07,
+            "text": "Output Classes 5"
+          },
+          {
+            "blockIdx": 38,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "blockIdx": 39,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 60.83,
+            "w": 19.65,
+            "h": 1.27,
+            "text": "AccV (%) 99.6 **"
+          },
+          {
+            "blockIdx": 40,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "95.0"
+          },
+          {
+            "blockIdx": 41,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 62.72,
+            "w": 18.8,
+            "h": 1.27,
+            "text": "F1-scoreV (%) N/A"
+          },
+          {
+            "blockIdx": 42,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 62.72,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 43,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 64.62,
+            "w": 5.15,
+            "h": 1.07,
+            "text": "Acc (%)"
+          },
+          {
+            "blockIdx": 44,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 22.47,
+            "y": 64.62,
+            "w": 4.18,
+            "h": 1.07,
+            "text": "99.7 **"
+          },
+          {
+            "blockIdx": 45,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 37.93,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 46,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 69.18,
+            "w": 10.23,
+            "h": 1.18,
+            "text": "4. Discussion"
+          },
+          {
+            "blockIdx": 47,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "16 of 20"
+          },
+          {
+            "blockIdx": 48,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 81.17,
+            "y": 15.12,
+            "w": 12.78,
+            "h": 1.2,
+            "text": "Using the Altera"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 23.86,
+            "w": 24.42,
+            "h": 1.07,
+            "text": "TBioCAS-BP TBioCAS-BP"
+          },
+          {
+            "blockIdx": 49,
+            "lineIdx": 1,
+            "zone": 2,
+            "x": 84.33,
+            "y": 24.51,
+            "w": 7.21,
+            "h": 1.07,
+            "text": "This Work"
+          },
+          {
+            "blockIdx": 50,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2021 [46]"
+          },
+          {
+            "blockIdx": 51,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 25.17,
+            "w": 5.9,
+            "h": 1.07,
+            "text": "2022 [47]"
+          },
+          {
+            "blockIdx": 52,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 27.07,
+            "w": 36.95,
+            "h": 1.07,
+            "text": "iCE40UP5k iCE40UP5k DE1-SoC"
+          },
+          {
+            "blockIdx": 53,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 54,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 55,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 29.62,
+            "w": 3.02,
+            "h": 1.07,
+            "text": "1-bit"
+          },
+          {
+            "blockIdx": 56,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 57,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 58,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 32.16,
+            "w": 5.96,
+            "h": 1.07,
+            "text": "MIT-BIH"
+          },
+          {
+            "blockIdx": 59,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 34.06,
+            "w": 4.4,
+            "h": 1.07,
+            "text": "bCNN"
+          },
+          {
+            "blockIdx": 60,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 34.06,
+            "w": 21.83,
+            "h": 1.07,
+            "text": "MLP + bCNN bDSCNN"
+          },
+          {
+            "blockIdx": 61,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "blockIdx": 62,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "blockIdx": 63,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 36.61,
+            "w": 2.07,
+            "h": 1.07,
+            "text": "No"
+          },
+          {
+            "blockIdx": 64,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 39.69,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "16 × 20"
+          },
+          {
+            "blockIdx": 65,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 39.8,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "55"
+          },
+          {
+            "blockIdx": 66,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 39.69,
+            "w": 5.02,
+            "h": 1.18,
+            "text": "32 × 32"
+          },
+          {
+            "blockIdx": 67,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "0"
+          },
+          {
+            "blockIdx": 68,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "8"
+          },
+          {
+            "blockIdx": 69,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 42.35,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "0"
+          },
+          {
+            "blockIdx": 70,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4977"
+          },
+          {
+            "blockIdx": 71,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "6620"
+          },
+          {
+            "blockIdx": 72,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 44.25,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "3799"
+          },
+          {
+            "blockIdx": 73,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "blockIdx": 74,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "blockIdx": 75,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 46.79,
+            "w": 3.73,
+            "h": 1.07,
+            "text": "100 K"
+          },
+          {
+            "blockIdx": 76,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "1141"
+          },
+          {
+            "blockIdx": 77,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "4794"
+          },
+          {
+            "blockIdx": 78,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 49.99,
+            "w": 3.01,
+            "h": 1.07,
+            "text": "3087"
+          },
+          {
+            "blockIdx": 79,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "26"
+          },
+          {
+            "blockIdx": 80,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "55"
+          },
+          {
+            "blockIdx": 81,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 53.19,
+            "w": 1.51,
+            "h": 1.07,
+            "text": "20"
+          },
+          {
+            "blockIdx": 82,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 56.39,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "320.6"
+          },
+          {
+            "blockIdx": 83,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 56.39,
+            "w": 4.14,
+            "h": 1.07,
+            "text": "2839.1"
+          },
+          {
+            "blockIdx": 84,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 56.39,
+            "w": 3.39,
+            "h": 1.07,
+            "text": "617.4"
+          },
+          {
+            "blockIdx": 85,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "blockIdx": 86,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "2"
+          },
+          {
+            "blockIdx": 87,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 58.93,
+            "w": 0.75,
+            "h": 1.07,
+            "text": "5"
+          },
+          {
+            "blockIdx": 88,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "97.3"
+          },
+          {
+            "blockIdx": 89,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "98.5"
+          },
+          {
+            "blockIdx": 90,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 60.83,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "98.7"
+          },
+          {
+            "blockIdx": 91,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "88.9"
+          },
+          {
+            "blockIdx": 92,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "89.2"
+          },
+          {
+            "blockIdx": 93,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 62.72,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "92.9"
+          },
+          {
+            "blockIdx": 94,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 53.4,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 95,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 68.86,
+            "y": 64.62,
+            "w": 3.34,
+            "h": 1.07,
+            "text": "N/A"
+          },
+          {
+            "blockIdx": 96,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 84.33,
+            "y": 64.62,
+            "w": 2.64,
+            "h": 1.07,
+            "text": "96.6"
+          },
+          {
+            "blockIdx": 97,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.85,
+            "y": 66.43,
+            "w": 51.96,
+            "h": 0.95,
+            "text": "* Calculated from the given data. ** The training data & the testing data are overlapped."
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.77,
+            "w": 29.81,
+            "h": 1.18,
+            "text": "4.1. Conversion of 1D Signals to 2D Images"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 31.52,
+            "y": 72.64,
+            "w": 62.43,
+            "h": 1.17,
+            "text": "In this work, the proposed 2D bDSCNN model is used to classify the ECG signal, which"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 74.13,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "requires the conversion of 1D ECG signals to 2D images. The reason for the conversion is"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 75.62,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "that the 2D images can provide additional spatial dimension information compared with"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 77.11,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "the 1D ECG signal. Meanwhile, processing the 2D images allows for extreme quantization"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.61,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "to 1-bit data width compared with the multi-bit data widths required for processing 1D ECG"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.95,
+            "y": 80.1,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "signals. This enables the complex multiplication calculations of 1D signals to be simplified"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.58,
+            "w": 65.55,
+            "h": 1.18,
+            "text": "to AND gate operations of 2D images, reducing overall hardware resource consumption."
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 31.52,
+            "y": 83.08,
+            "w": 62.43,
+            "h": 1.18,
+            "text": "Although full-bit map image conversion preserves all spatial information, it demands"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 84.57,
+            "w": 66.21,
+            "h": 1.18,
+            "text": "substantial hardware resources for processing. To reduce hardware resource consumption,"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 86.05,
+            "w": 66.07,
+            "h": 1.2,
+            "text": "image compression can be employed at the cost of an acceptable classification accuracy"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.54,
+            "w": 66.07,
+            "h": 1.19,
+            "text": "loss. In this work, with both hardware resource consumption and classification accuracy"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.03,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "in consideration, a 32 × 32 px image size is selected to achieve a balanced performance"
+          },
+          {
+            "blockIdx": 98,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 90.53,
+            "w": 38.0,
+            "h": 1.18,
+            "text": "between model accuracy and hardware complexity."
+          }
+        ]
+      },
+      {
+        "pageNumber": 17,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.88,
+            "y": 12.49,
+            "w": 66.36,
+            "h": 22.07,
+            "text": "This work splits the MIT-BIH dataset using the patient-specific method, as most previous hardware-related works did [25,36,46,47,65,70], for fair comparison purposes. However, in real applications involving new patients, the patient-wise dataset-splitting method is also frequently used. To further validate the proposed method, a separate model using the patient-wise splitting scheme [67,68,71] is trained and compared. As shown in Table 6, the bDSCNN model trained using the patient-specific datasetsplitting method has a higher accuracy compared with the model trained using the patientwise method. At the same time, the model based on the patient-wise dataset needs additional convolution kernels to extract features, leading to more complex topologies and parameters, and thus, more hardware resources and higher classification latency than the model based on the patient-specific dataset. This performance change might be caused by the fact that the ECG morphologies are often different among patients, which in turn leads to a bigger difference between the testing and the training data for the model trained by the patient-wise dataset. This problem could potentially be solved by the on-chip learning method, which can fine-tune the model on the fly to adapt to each of the testing",
+            "vi": "**MỤC 4 & 5: THẢO LUẬN & KẾT LUẬN (BẢNG 6):**\n\n* **Chuyển 1D → 2D (`32×32`):** Ảnh 2D cung cấp thêm thông tin không gian, cho phép lượng tử hóa cực đoan xuống `1-bit` mà vẫn giữ hình thái sóng P-QRS-T.\n* **Chia tập theo bệnh nhân (`Patient-wise` vs. `Patient-specific`, Bảng 6):** Khi đánh giá trên bệnh nhân hoàn toàn mới (`Patient-wise`), `Acc` đạt `92,1%` (`3.815` LUT+REG, `3.785` chu kỳ, `757 nJ`) — nhóm đề xuất hướng học thích ứng tại chip (*on-chip learning*) để bù sai khác cá nhân.\n* **Kết luận:** `bDSCNN` trên `DE1-SoC` đạt `96,61%` (5 lớp), `Macro-F1 = 89,08%`, `~3,8k` LUT+REG, `0` DSP và công suất động `20 µW`.",
+            "insight": "Nhận xét về sụt giảm độ chính xác khi chuyển sang bệnh nhân mới (Patient-wise) và đề xuất On-chip Learning liên kết trực tiếp với hướng Continual Learning/OnlineHD của nhóm!",
+            "tag": "MỤC 4 & MỤC 5: BẢNG 6 SO SÁNH CHIA TẬP & KẾT LUẬN"
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 37.89,
+            "w": 66.05,
+            "h": 1.06,
+            "text": "Table 6. Performance comparison between patient-specific and patient-wise dataset splitting methods.",
+            "vi": "**MỤC 4 & 5: THẢO LUẬN & KẾT LUẬN (BẢNG 6):**\n\n* **Chuyển 1D → 2D (`32×32`):** Ảnh 2D cung cấp thêm thông tin không gian, cho phép lượng tử hóa cực đoan xuống `1-bit` mà vẫn giữ hình thái sóng P-QRS-T.\n* **Chia tập theo bệnh nhân (`Patient-wise` vs. `Patient-specific`, Bảng 6):** Khi đánh giá trên bệnh nhân hoàn toàn mới (`Patient-wise`), `Acc` đạt `92,1%` (`3.815` LUT+REG, `3.785` chu kỳ, `757 nJ`) — nhóm đề xuất hướng học thích ứng tại chip (*on-chip learning*) để bù sai khác cá nhân.\n* **Kết luận:** `bDSCNN` trên `DE1-SoC` đạt `96,61%` (5 lớp), `Macro-F1 = 89,08%`, `~3,8k` LUT+REG, `0` DSP và công suất động `20 µW`.",
+            "insight": "Nhận xét về sụt giảm độ chính xác khi chuyển sang bệnh nhân mới (Patient-wise) và đề xuất On-chip Learning liên kết trực tiếp với hướng Continual Learning/OnlineHD của nhóm!",
+            "tag": "MỤC 4 & MỤC 5: BẢNG 6 SO SÁNH CHIA TẬP & KẾT LUẬN"
+          },
+          {
+            "idx": 2,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 3,
+            "zone": 1,
+            "x": 27.95,
+            "y": 10.63,
+            "w": 20.97,
+            "h": 1.18,
+            "text": "4.2. Dataset Splitting Methods"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 27.9,
+            "y": 34.87,
+            "w": 9.53,
+            "h": 1.18,
+            "text": "patients [71]."
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.62,
+            "w": 11.67,
+            "h": 1.07,
+            "text": "Dataset Splitting"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.62,
+            "w": 38.78,
+            "h": 2.37,
+            "text": "No. of No. of Kernel Acc (%) Method"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 28.64,
+            "y": 41.92,
+            "w": 15.34,
+            "h": 1.07,
+            "text": "Kernels Parameters"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 7.0,
+            "y": 43.83,
+            "w": 31.62,
+            "h": 2.96,
+            "text": "Patient-specific 96.6 24 108 Patient-wise 92.1 28 120"
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 27.95,
+            "y": 49.22,
+            "w": 11.26,
+            "h": 1.18,
+            "text": "5. Conclusions"
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 27.95,
+            "y": 90.5,
+            "w": 13.66,
+            "h": 1.07,
+            "text": "using the same data."
+          },
+          {
+            "idx": 11,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "17 of 20"
+          },
+          {
+            "idx": 12,
+            "zone": 2,
+            "x": 47.89,
+            "y": 40.62,
+            "w": 14.58,
+            "h": 1.07,
+            "text": "No. of Hardware"
+          },
+          {
+            "idx": 13,
+            "zone": 2,
+            "x": 66.2,
+            "y": 40.62,
+            "w": 21.4,
+            "h": 1.07,
+            "text": "Clock Cycles per Energy per"
+          },
+          {
+            "idx": 14,
+            "zone": 2,
+            "x": 47.89,
+            "y": 41.92,
+            "w": 14.67,
+            "h": 1.07,
+            "text": "MACs Resources"
+          },
+          {
+            "idx": 15,
+            "zone": 2,
+            "x": 66.2,
+            "y": 41.92,
+            "w": 9.28,
+            "h": 1.07,
+            "text": "Classification"
+          },
+          {
+            "idx": 16,
+            "zone": 2,
+            "x": 80.11,
+            "y": 41.93,
+            "w": 11.91,
+            "h": 1.05,
+            "text": "Classification (nJ)"
+          },
+          {
+            "idx": 17,
+            "zone": 2,
+            "x": 47.89,
+            "y": 43.83,
+            "w": 21.32,
+            "h": 1.07,
+            "text": "122,697 3799 3087"
+          },
+          {
+            "idx": 18,
+            "zone": 2,
+            "x": 80.11,
+            "y": 43.83,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "617"
+          },
+          {
+            "idx": 19,
+            "zone": 2,
+            "x": 47.89,
+            "y": 45.72,
+            "w": 21.32,
+            "h": 1.07,
+            "text": "146,357 3815 3785"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 80.11,
+            "y": 45.72,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "757"
+          },
+          {
+            "idx": 21,
+            "zone": 3,
+            "x": 27.89,
+            "y": 51.07,
+            "w": 66.35,
+            "h": 39.1,
+            "text": "In this paper, an efficient bDSCNN model was proposed and implemented for the classification of multi-class ECG signals. The proposed model adopted {0, 1} binarization method for the convenience of hardware implementation. The MCP method was designed to achieve the fusion of convolution and pooling operations by reconstructing the MCPK to reduce the repetitive computations in traditional CNN methods. Meanwhile, a blockwise incremental calculation was adopted to eliminate redundant storage and computations. The proposed bDSCNN model was evaluated on an Intel DE1-SoC FPGA and achieved comparable classification accuracy with less model complexity compared to other multi-class ECG signal classifiers based on FPGA. The proposed bDSCNN model achieves a five-class classification of 96.61% and a macro-F1 score of 89.08%, with 3.8k LUTs plus REGs and dynamic power dissipation of 20 µW. Author Contributions: Conceptualization, R.Z. (Rui Zhang) and R.Z. (Ranran Zhou); methodology, R.Z. (Rui Zhang); software, R.Z. (Rui Zhang); validation, R.Z. (Rui Zhang), Z.Z. and H.Q.; formal analysis, R.Z. (Rui Zhang)and R.Z. (Ranran Zhou); investigation, R.Z. (Rui Zhang); resources, R.Z. (Ranran Zhou) and Y.W.; data curation, R.Z. (Rui Zhang) and Z.Z.; writing—original draft preparation, R.Z. (Rui Zhang); writing—review and editing, R.Z. (Rui Zhang), R.Z. (Ranran Zhou), H.Q. and Y.W.; visualization, Y.W.; supervision, Y.W.; project administration, R.Z. (Ranran Zhou) and Y.W.; funding acquisition, Y.W. All authors have read and agreed to the published version of the manuscript. Funding: This work was supported in part by the National Key Research and Development Program of China under Grant 2021YFA1003600, and in part by the Natural Science Foundation of Shandong Province under Grant ZR2023ZD07 and ZR2022MF316. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The data presented in this study are available on request from the corresponding author. The data are not publicly available due to other research works in progress",
+            "vi": "**MỤC 4 & 5: THẢO LUẬN & KẾT LUẬN (BẢNG 6):**\n\n* **Chuyển 1D → 2D (`32×32`):** Ảnh 2D cung cấp thêm thông tin không gian, cho phép lượng tử hóa cực đoan xuống `1-bit` mà vẫn giữ hình thái sóng P-QRS-T.\n* **Chia tập theo bệnh nhân (`Patient-wise` vs. `Patient-specific`, Bảng 6):** Khi đánh giá trên bệnh nhân hoàn toàn mới (`Patient-wise`), `Acc` đạt `92,1%` (`3.815` LUT+REG, `3.785` chu kỳ, `757 nJ`) — nhóm đề xuất hướng học thích ứng tại chip (*on-chip learning*) để bù sai khác cá nhân.\n* **Kết luận:** `bDSCNN` trên `DE1-SoC` đạt `96,61%` (5 lớp), `Macro-F1 = 89,08%`, `~3,8k` LUT+REG, `0` DSP và công suất động `20 µW`.",
+            "insight": "Nhận xét về sụt giảm độ chính xác khi chuyển sang bệnh nhân mới (Patient-wise) và đề xuất On-chip Learning liên kết trực tiếp với hướng Continual Learning/OnlineHD của nhóm!",
+            "tag": "MỤC 4 & MỤC 5: BẢNG 6 SO SÁNH CHIA TẬP & KẾT LUẬN"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 31.52,
+            "y": 12.49,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "This work splits the MIT-BIH dataset using the patient-specific method, as most"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.9,
+            "y": 13.98,
+            "w": 66.34,
+            "h": 1.2,
+            "text": "previous hardware-related works did [25,36,46,47,65,70], for fair comparison purposes."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 15.47,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "However, in real applications involving new patients, the patient-wise dataset-splitting"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 27.95,
+            "y": 16.98,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "method is also frequently used. To further validate the proposed method, a separate model"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 27.95,
+            "y": 18.47,
+            "w": 55.21,
+            "h": 1.18,
+            "text": "using the patient-wise splitting scheme [67,68,71] is trained and compared."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 31.52,
+            "y": 19.95,
+            "w": 62.71,
+            "h": 1.2,
+            "text": "As shown in Table 6, the bDSCNN model trained using the patient-specific dataset-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 27.95,
+            "y": 21.46,
+            "w": 66.28,
+            "h": 1.17,
+            "text": "splitting method has a higher accuracy compared with the model trained using the patient-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 27.88,
+            "y": 22.93,
+            "w": 66.35,
+            "h": 1.2,
+            "text": "wise method. At the same time, the model based on the patient-wise dataset needs ad-"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 27.95,
+            "y": 24.42,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "ditional convolution kernels to extract features, leading to more complex topologies and"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 27.9,
+            "y": 25.92,
+            "w": 66.05,
+            "h": 1.19,
+            "text": "parameters, and thus, more hardware resources and higher classification latency than the"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 27.95,
+            "y": 27.4,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "model based on the patient-specific dataset. This performance change might be caused"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 27.95,
+            "y": 28.89,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "by the fact that the ECG morphologies are often different among patients, which in turn"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 12,
+            "zone": 0,
+            "x": 27.95,
+            "y": 30.4,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "leads to a bigger difference between the testing and the training data for the model trained"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 13,
+            "zone": 0,
+            "x": 27.95,
+            "y": 31.88,
+            "w": 66.05,
+            "h": 1.2,
+            "text": "by the patient-wise dataset. This problem could potentially be solved by the on-chip"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 14,
+            "zone": 0,
+            "x": 27.95,
+            "y": 33.37,
+            "w": 66.0,
+            "h": 1.19,
+            "text": "learning method, which can fine-tune the model on the fly to adapt to each of the testing"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.9,
+            "y": 37.89,
+            "w": 66.05,
+            "h": 1.06,
+            "text": "Table 6. Performance comparison between patient-specific and patient-wise dataset splitting methods."
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 10.63,
+            "w": 20.97,
+            "h": 1.18,
+            "text": "4.2. Dataset Splitting Methods"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.9,
+            "y": 34.87,
+            "w": 9.53,
+            "h": 1.18,
+            "text": "patients [71]."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 40.62,
+            "w": 11.67,
+            "h": 1.07,
+            "text": "Dataset Splitting"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 28.64,
+            "y": 40.62,
+            "w": 17.14,
+            "h": 1.07,
+            "text": "No. of No. of Kernel"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 20.92,
+            "y": 41.27,
+            "w": 5.23,
+            "h": 1.07,
+            "text": "Acc (%)"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 7.0,
+            "y": 41.92,
+            "w": 5.44,
+            "h": 1.07,
+            "text": "Method"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 28.64,
+            "y": 41.92,
+            "w": 15.34,
+            "h": 1.07,
+            "text": "Kernels Parameters"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 7.0,
+            "y": 43.83,
+            "w": 31.62,
+            "h": 1.07,
+            "text": "Patient-specific 96.6 24 108"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 7.0,
+            "y": 45.72,
+            "w": 31.62,
+            "h": 1.07,
+            "text": "Patient-wise 92.1 28 120"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 49.22,
+            "w": 11.26,
+            "h": 1.18,
+            "text": "5. Conclusions"
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 27.95,
+            "y": 90.5,
+            "w": 13.66,
+            "h": 1.07,
+            "text": "using the same data."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "17 of 20"
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 47.89,
+            "y": 40.62,
+            "w": 14.58,
+            "h": 1.07,
+            "text": "No. of Hardware"
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 40.62,
+            "w": 21.4,
+            "h": 1.07,
+            "text": "Clock Cycles per Energy per"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 47.89,
+            "y": 41.92,
+            "w": 14.67,
+            "h": 1.07,
+            "text": "MACs Resources"
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 66.2,
+            "y": 41.92,
+            "w": 9.28,
+            "h": 1.07,
+            "text": "Classification"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.11,
+            "y": 41.93,
+            "w": 11.91,
+            "h": 1.05,
+            "text": "Classification (nJ)"
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 47.89,
+            "y": 43.83,
+            "w": 21.32,
+            "h": 1.07,
+            "text": "122,697 3799 3087"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.11,
+            "y": 43.83,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "617"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 47.89,
+            "y": 45.72,
+            "w": 21.32,
+            "h": 1.07,
+            "text": "146,357 3815 3785"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 80.11,
+            "y": 45.72,
+            "w": 2.26,
+            "h": 1.07,
+            "text": "757"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 31.52,
+            "y": 51.07,
+            "w": 62.43,
+            "h": 1.2,
+            "text": "In this paper, an efficient bDSCNN model was proposed and implemented for the"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 27.95,
+            "y": 52.44,
+            "w": 66.0,
+            "h": 1.33,
+            "text": "classification of multi-class ECG signals. The proposed model adopted {0, 1} binarization"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 27.95,
+            "y": 54.07,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "method for the convenience of hardware implementation. The MCP method was designed"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 27.95,
+            "y": 55.56,
+            "w": 66.0,
+            "h": 1.17,
+            "text": "to achieve the fusion of convolution and pooling operations by reconstructing the MCPK to"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 27.95,
+            "y": 57.04,
+            "w": 66.0,
+            "h": 1.18,
+            "text": "reduce the repetitive computations in traditional CNN methods. Meanwhile, a blockwise"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 27.95,
+            "y": 58.53,
+            "w": 66.29,
+            "h": 1.2,
+            "text": "incremental calculation was adopted to eliminate redundant storage and computations."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 6,
+            "zone": 3,
+            "x": 27.9,
+            "y": 60.02,
+            "w": 66.05,
+            "h": 1.2,
+            "text": "The proposed bDSCNN model was evaluated on an Intel DE1-SoC FPGA and achieved"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 7,
+            "zone": 3,
+            "x": 27.95,
+            "y": 61.51,
+            "w": 66.28,
+            "h": 1.19,
+            "text": "comparable classification accuracy with less model complexity compared to other multi-"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 8,
+            "zone": 3,
+            "x": 27.95,
+            "y": 63.0,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "class ECG signal classifiers based on FPGA. The proposed bDSCNN model achieves a"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 9,
+            "zone": 3,
+            "x": 27.95,
+            "y": 64.49,
+            "w": 66.0,
+            "h": 1.2,
+            "text": "five-class classification of 96.61% and a macro-F1 score of 89.08%, with 3.8k LUTs plus"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 10,
+            "zone": 3,
+            "x": 27.95,
+            "y": 65.91,
+            "w": 35.43,
+            "h": 1.26,
+            "text": "REGs and dynamic power dissipation of 20 µW."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 11,
+            "zone": 3,
+            "x": 27.89,
+            "y": 68.17,
+            "w": 66.25,
+            "h": 1.08,
+            "text": "Author Contributions: Conceptualization, R.Z. (Rui Zhang) and R.Z. (Ranran Zhou); methodology,"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 12,
+            "zone": 3,
+            "x": 27.95,
+            "y": 69.56,
+            "w": 66.0,
+            "h": 1.08,
+            "text": "R.Z. (Rui Zhang); software, R.Z. (Rui Zhang); validation, R.Z. (Rui Zhang), Z.Z. and H.Q.; formal"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 13,
+            "zone": 3,
+            "x": 27.95,
+            "y": 70.95,
+            "w": 66.26,
+            "h": 1.07,
+            "text": "analysis, R.Z. (Rui Zhang)and R.Z. (Ranran Zhou); investigation, R.Z. (Rui Zhang); resources, R.Z."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 14,
+            "zone": 3,
+            "x": 27.9,
+            "y": 72.36,
+            "w": 66.24,
+            "h": 1.05,
+            "text": "(Ranran Zhou) and Y.W.; data curation, R.Z. (Rui Zhang) and Z.Z.; writing—original draft preparation,"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 15,
+            "zone": 3,
+            "x": 27.95,
+            "y": 73.75,
+            "w": 66.19,
+            "h": 1.06,
+            "text": "R.Z. (Rui Zhang); writing—review and editing, R.Z. (Rui Zhang), R.Z. (Ranran Zhou), H.Q. and Y.W.;"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 16,
+            "zone": 3,
+            "x": 27.91,
+            "y": 75.14,
+            "w": 66.04,
+            "h": 1.06,
+            "text": "visualization, Y.W.; supervision, Y.W.; project administration, R.Z. (Ranran Zhou) and Y.W.; funding"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 17,
+            "zone": 3,
+            "x": 27.95,
+            "y": 76.53,
+            "w": 62.71,
+            "h": 1.07,
+            "text": "acquisition, Y.W. All authors have read and agreed to the published version of the manuscript."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 18,
+            "zone": 3,
+            "x": 27.95,
+            "y": 78.62,
+            "w": 66.0,
+            "h": 1.06,
+            "text": "Funding: This work was supported in part by the National Key Research and Development Program"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 19,
+            "zone": 3,
+            "x": 27.95,
+            "y": 80.02,
+            "w": 66.0,
+            "h": 1.06,
+            "text": "of China under Grant 2021YFA1003600, and in part by the Natural Science Foundation of Shandong"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 20,
+            "zone": 3,
+            "x": 27.95,
+            "y": 81.41,
+            "w": 36.8,
+            "h": 1.07,
+            "text": "Province under Grant ZR2023ZD07 and ZR2022MF316."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 21,
+            "zone": 3,
+            "x": 27.95,
+            "y": 83.5,
+            "w": 36.99,
+            "h": 1.08,
+            "text": "Institutional Review Board Statement: Not applicable."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 22,
+            "zone": 3,
+            "x": 27.95,
+            "y": 85.6,
+            "w": 30.93,
+            "h": 1.08,
+            "text": "Informed Consent Statement: Not applicable."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 23,
+            "zone": 3,
+            "x": 27.95,
+            "y": 87.7,
+            "w": 66.0,
+            "h": 1.09,
+            "text": "Data Availability Statement: The data presented in this study are available on request from the"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 24,
+            "zone": 3,
+            "x": 27.95,
+            "y": 89.1,
+            "w": 66.0,
+            "h": 1.07,
+            "text": "corresponding author. The data are not publicly available due to other research works in progress"
+          }
+        ]
+      },
+      {
+        "pageNumber": 18,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 27.89,
+            "y": 10.72,
+            "w": 66.06,
+            "h": 4.58,
+            "text": "Acknowledgments: The authors wish to extend their sincere thanks to editors and anonymous reviewers for their careful reading and valuable comments for improving the quality of this paper. Conflicts of Interest: The authors declare no conflicts of interest."
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 43.57,
+            "y": 19.32,
+            "w": 11.8,
+            "h": 1.08,
+            "text": "Available online:"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 43.99,
+            "y": 22.05,
+            "w": 50.23,
+            "h": 1.08,
+            "text": "Available online: https://www.who.int/news-room/fact-sheets/detail/"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 9.59,
+            "y": 24.79,
+            "w": 84.63,
+            "h": 18.84,
+            "text": "Meng, L.; Ge, K.; Song, Y.; Yang, D.; Lin, Z. Long-term wearable electrocardiogram signal monitoring and analysis based on convolutional neural network. IEEE Trans. Instrum. Meas. 2021, 70, 2507711. [CrossRef] Saadatnejad, S.; Oveisi, M.; Hashemi, M. LSTM-based ECG classification for continuous monitoring on personal wearable devices. IEEE J. Biomed. Health Inform. 2019, 24, 515–523. [CrossRef] [PubMed] Amirshahi, A.; Hashemi, M. ECG classification algorithm based on STDP and R-STDP neural networks for real-time monitoring on ultra low-power personal wearable devices. IEEE Trans. Biomed. Circuits Syst. 2019, 13, 1483–1493. [CrossRef] [PubMed] Luepker, R.V.; Raczynski, J.M.; Osganian, S.; Goldberg, R.J.; Finnegan, J.R., Jr.; Hedges, J.R.; Goff, D.C., Jr.; Eisenberg, M.S.; Zapka, J.G.; Feldman, H.A.; et al. Effect of a community intervention on patient delay and emergency medical service use in acute coronary heart disease: The Rapid Early Action for Coronary Treatment (REACT) Trial. JAMA 2000, 284, 60–67. [CrossRef] Sadasivuni, S.; Damodaran, V.; Banerjee, I.; Sanyal, A. Real-time prediction of cardiovascular diseases using reservoir-computing and fusion with electronic medical record. In Proceedings of the 2022 IEEE 4th International Conference on Artificial Intelligence Circuits and Systems (AICAS), Incheon, Republic of Korea, 13–15 June 2022; pp. 58–61. Djelouat, H.; Al Disi, M.; Boukhenoufa, I.; Amira, A.; Bensaali, F.; Kotronis, C.; Politi, E.; Nikolaidou, M.; Dimitrakopoulos, G. Real-time ECG monitoring using compressive sensing on a heterogeneous multicore edge-device. Microprocess. Microsyst. 2020,"
+          },
+          {
+            "idx": 4,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 5,
+            "zone": 1,
+            "x": 6.0,
+            "y": 17.51,
+            "w": 46.43,
+            "h": 8.35,
+            "text": "References 1. WHO. Noncommunicable Diseases. 2023. noncommunicable-diseases (accessed on 11 November 2023). 2. WHO. Cardiovascular Diseases (cvds). 2021. cardiovascular-diseases-(cvds) (accessed on 11 November 2023). 3.",
+            "vi": "**DANH MỤC TÀI LIỆU THAM KHẢO (TRANG 18/20):**\n\nLiệt kê các công trình nền tảng về xử lý tín hiệu ECG, mạng nơ-ron nhị phân (`BNN/bCNN`), tích chập tách biệt theo chiều sâu (`MobileNet/DSC`) và các bộ tăng tốc phần cứng FPGA/ASIC y sinh.\n\n*Sếp có thể bôi đen bất kỳ mục trích dẫn nào bên cột trái để xem chi tiết.*",
+            "insight": "Các trích dẫn [36], [46], [47], [49], [62], [63] là các mốc đối chuẩn trực tiếp trong Bảng 4 và Bảng 5.",
+            "tag": "TÀI LIỆU THAM KHẢO (TRANG 18)"
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 6.0,
+            "y": 27.53,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "4."
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 6.0,
+            "y": 30.26,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "5."
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 6.0,
+            "y": 33.0,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "6."
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 6.0,
+            "y": 37.1,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "7."
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 6.0,
+            "y": 41.2,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "8."
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 6.0,
+            "y": 43.91,
+            "w": 44.93,
+            "h": 12.02,
+            "text": "72, 102839. [CrossRef] 9. IEEE Open J. Circuits Syst. 2020, 1, 88–99. [CrossRef] 10. wearable ECG monitoring device. Computers, Atlanta, GA, USA, 16–17 October 2000; pp. 43–49. 11. Biomed. Circuits Syst. 2014, 8, 834–843. [CrossRef] 12."
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.6,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "13."
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 6.0,
+            "y": 60.33,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "14."
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 6.0,
+            "y": 61.68,
+            "w": 28.0,
+            "h": 2.45,
+            "text": "J. Med. Syst. 2016, 40, 286. [CrossRef] 15."
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.8,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "16."
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 6.0,
+            "y": 68.53,
+            "w": 30.67,
+            "h": 3.8,
+            "text": "17. Syst. II Express Briefs 2018, 65, 1385–1389. 18."
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 6.0,
+            "y": 74.0,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "19."
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 6.0,
+            "y": 76.73,
+            "w": 47.26,
+            "h": 6.53,
+            "text": "20. services. Future Gener. Comput. Syst. 2012, 28, 147–154. [CrossRef] 21. Neurocomputing 2020, 417, 187–201. [CrossRef] 22."
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 6.0,
+            "y": 84.93,
+            "w": 37.13,
+            "h": 5.17,
+            "text": "23. Trans. Biomed. Eng. 2015, 63, 664–675. [CrossRef] 24. Trans. Biomed. Eng. 2004, 51, 1269–1273. [CrossRef]"
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "18 of 20"
+          },
+          {
+            "idx": 21,
+            "zone": 2,
+            "x": 56.62,
+            "y": 19.32,
+            "w": 37.61,
+            "h": 1.08,
+            "text": "https://www.who.int/news-room/fact-sheets/detail/"
+          },
+          {
+            "idx": 22,
+            "zone": 2,
+            "x": 71.61,
+            "y": 57.59,
+            "w": 22.34,
+            "h": 1.08,
+            "text": "In Proceedings of the 2020 IEEE"
+          },
+          {
+            "idx": 23,
+            "zone": 3,
+            "x": 9.61,
+            "y": 45.3,
+            "w": 84.6,
+            "h": 1.06,
+            "text": "John, A.; Panicker, R.C.; Cardiff, B.; Lian, Y.; John, D. Binary classifiers for data integrity detection in wearable IoT edge devices."
+          },
+          {
+            "idx": 24,
+            "zone": 3,
+            "x": 9.61,
+            "y": 48.02,
+            "w": 84.34,
+            "h": 2.44,
+            "text": "Martin, T.; Jovanov, E.; Raskovic, D. Issues in wearable computing for medical monitoring applications: A case study of a In Proceedings of the Digest of Papers. Fourth International Symposium on Wearable"
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 9.61,
+            "y": 52.11,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "Zhang, X.; Lian, Y. A 300-mV 220-nW event-driven ADC with real-time QRS detection for wearable ECG sensors. IEEE Trans."
+          },
+          {
+            "idx": 26,
+            "zone": 3,
+            "x": 9.61,
+            "y": 54.86,
+            "w": 84.6,
+            "h": 6.54,
+            "text": "Cheng, Y.; Lin, M.; Wu, J.; Zhu, H.; Shao, X. Intelligent fault diagnosis of rotating machinery based on continuous wavelet transform-local binary convolutional neural network. Knowl.-Based Syst. 2021, 216, 106796. [CrossRef] Xian, Z.; Li, H.; Li, Y. Weight Isolation-Based Binarized Neural Networks Accelerator. International Symposium on Circuits and Systems (ISCAS), Virtual, 10–21 October 2020; pp. 1–4. Yang, Z.; Zhou, Q.; Lei, L.; Zheng, K.; Xiang, W. An IoT-cloud based wearable ECG monitoring system for smart healthcare."
+          },
+          {
+            "idx": 27,
+            "zone": 3,
+            "x": 9.55,
+            "y": 63.06,
+            "w": 84.4,
+            "h": 6.54,
+            "text": "Wong, D.L.T.; Yu, J.; Li, Y.; Deepu, C.J.; Ngo, D.H.; Zhou, C.; Singh, S.R.; Koh, A.; Hong, R.; Veeravalli, B.; et al. An integrated wearable wireless vital signs biosensor for continuous inpatient monitoring. IEEE Sens. J. 2019, 20, 448–462. [CrossRef] Deepu, C.J.; Zhang, X.; Liew, W.S.; Wong, D.L.T.; Lian, Y. An ECG-on-chip with 535 nW channel integrated lossless data compressor for wireless sensors. IEEE J. Solid-State Circuits 2014, 49, 2435–2448. [CrossRef] Deepu, C.J.; Xu, X.; Wong, D.; Heng, C.H.; Lian, Y. A 2.3 µW ECG-On-Chip for Wireless Wearable Sensors. IEEE Trans. Circuits"
+          },
+          {
+            "idx": 28,
+            "zone": 3,
+            "x": 9.61,
+            "y": 71.26,
+            "w": 84.34,
+            "h": 6.54,
+            "text": "Deepu, C.J.; Zhang, X.; Heng, C.H.; Lian, Y. A 3-lead ECG-on-chip with QRS detection and lossless compression for wireless sensors. IEEE Trans. Circuits Syst. II Express Briefs 2016, 63, 1151–1155. [CrossRef] Diware, S.; Dash, S.; Gebregiorgis, A.; Joshi, R.V.; Strydis, C.; Hamdioui, S.; Bishnoi, R. Severity-based hierarchical ECG classification using neural networks. IEEE Trans. Biomed. Circuits Syst. 2023, 17, 77–91. [CrossRef] [PubMed] Pandey, S.; Voorsluys, W.; Niu, S.; Khandoker, A.; Buyya, R. An autonomic cloud environment for hosting ECG data analysis"
+          },
+          {
+            "idx": 29,
+            "zone": 3,
+            "x": 9.61,
+            "y": 79.47,
+            "w": 84.6,
+            "h": 1.06,
+            "text": "El bouny, L.; Khalil, M.; Adib, A. An end-to-end multi-level wavelet convolutional neural networks for heart diseases diagnosis."
+          },
+          {
+            "idx": 30,
+            "zone": 3,
+            "x": 9.61,
+            "y": 82.19,
+            "w": 84.34,
+            "h": 3.81,
+            "text": "Fuster-Barceló, C.; Peris-Lopez, P.; Camara, C. ELEKTRA: ELEKTRokardiomatrix application to biometric identification with convolutional neural networks. Neurocomputing 2022, 506, 37–49. [CrossRef] Kiranyaz, S.; Ince, T.; Gabbouj, M. Real-time patient-specific ECG classification by 1-D convolutional neural networks. IEEE"
+          },
+          {
+            "idx": 31,
+            "zone": 3,
+            "x": 9.61,
+            "y": 87.65,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Shyu, L.Y.; Wu, Y.H.; Hu, W. Using wavelet transform and fuzzy neural network for VPC detection from the Holter ECG. IEEE"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 27.89,
+            "y": 10.72,
+            "w": 66.06,
+            "h": 1.09,
+            "text": "Acknowledgments: The authors wish to extend their sincere thanks to editors and anonymous"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 27.95,
+            "y": 12.13,
+            "w": 65.32,
+            "h": 1.07,
+            "text": "reviewers for their careful reading and valuable comments for improving the quality of this paper."
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 27.95,
+            "y": 14.22,
+            "w": 42.92,
+            "h": 1.08,
+            "text": "Conflicts of Interest: The authors declare no conflicts of interest."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 43.57,
+            "y": 19.32,
+            "w": 11.8,
+            "h": 1.08,
+            "text": "Available online:"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 43.99,
+            "y": 22.05,
+            "w": 50.23,
+            "h": 1.08,
+            "text": "Available online: https://www.who.int/news-room/fact-sheets/detail/"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 24.79,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Meng, L.; Ge, K.; Song, Y.; Yang, D.; Lin, Z. Long-term wearable electrocardiogram signal monitoring and analysis based on"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 26.14,
+            "w": 57.86,
+            "h": 1.08,
+            "text": "convolutional neural network. IEEE Trans. Instrum. Meas. 2021, 70, 2507711. [CrossRef]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 27.54,
+            "w": 84.6,
+            "h": 1.05,
+            "text": "Saadatnejad, S.; Oveisi, M.; Hashemi, M. LSTM-based ECG classification for continuous monitoring on personal wearable devices."
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 28.88,
+            "w": 45.97,
+            "h": 1.08,
+            "text": "IEEE J. Biomed. Health Inform. 2019, 24, 515–523. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 9.61,
+            "y": 30.27,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Amirshahi, A.; Hashemi, M. ECG classification algorithm based on STDP and R-STDP neural networks for real-time monitoring"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 9.61,
+            "y": 31.61,
+            "w": 81.7,
+            "h": 1.08,
+            "text": "on ultra low-power personal wearable devices. IEEE Trans. Biomed. Circuits Syst. 2019, 13, 1483–1493. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 9.61,
+            "y": 33.0,
+            "w": 84.53,
+            "h": 1.06,
+            "text": "Luepker, R.V.; Raczynski, J.M.; Osganian, S.; Goldberg, R.J.; Finnegan, J.R., Jr.; Hedges, J.R.; Goff, D.C., Jr.; Eisenberg, M.S.; Zapka,"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 7,
+            "zone": 0,
+            "x": 9.59,
+            "y": 34.35,
+            "w": 84.36,
+            "h": 1.08,
+            "text": "J.G.; Feldman, H.A.; et al. Effect of a community intervention on patient delay and emergency medical service use in acute"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 8,
+            "zone": 0,
+            "x": 9.61,
+            "y": 35.71,
+            "w": 81.33,
+            "h": 1.08,
+            "text": "coronary heart disease: The Rapid Early Action for Coronary Treatment (REACT) Trial. JAMA 2000, 284, 60–67. [CrossRef]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 9,
+            "zone": 0,
+            "x": 9.61,
+            "y": 37.1,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Sadasivuni, S.; Damodaran, V.; Banerjee, I.; Sanyal, A. Real-time prediction of cardiovascular diseases using reservoir-computing"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 10,
+            "zone": 0,
+            "x": 9.61,
+            "y": 38.47,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "and fusion with electronic medical record. In Proceedings of the 2022 IEEE 4th International Conference on Artificial Intelligence"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 11,
+            "zone": 0,
+            "x": 9.61,
+            "y": 39.83,
+            "w": 57.71,
+            "h": 1.07,
+            "text": "Circuits and Systems (AICAS), Incheon, Republic of Korea, 13–15 June 2022; pp. 58–61."
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 12,
+            "zone": 0,
+            "x": 9.61,
+            "y": 41.19,
+            "w": 84.6,
+            "h": 1.07,
+            "text": "Djelouat, H.; Al Disi, M.; Boukhenoufa, I.; Amira, A.; Bensaali, F.; Kotronis, C.; Politi, E.; Nikolaidou, M.; Dimitrakopoulos, G."
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 13,
+            "zone": 0,
+            "x": 9.61,
+            "y": 42.55,
+            "w": 84.53,
+            "h": 1.08,
+            "text": "Real-time ECG monitoring using compressive sensing on a heterogeneous multicore edge-device. Microprocess. Microsyst. 2020,"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 17.51,
+            "w": 8.37,
+            "h": 1.18,
+            "text": "References"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 19.32,
+            "w": 34.9,
+            "h": 1.08,
+            "text": "1. WHO. Noncommunicable Diseases. 2023."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.61,
+            "y": 20.69,
+            "w": 40.76,
+            "h": 1.07,
+            "text": "noncommunicable-diseases (accessed on 11 November 2023)."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 22.05,
+            "w": 36.06,
+            "h": 1.08,
+            "text": "2. WHO. Cardiovascular Diseases (cvds). 2021."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 9.61,
+            "y": 23.43,
+            "w": 42.81,
+            "h": 1.07,
+            "text": "cardiovascular-diseases-(cvds) (accessed on 11 November 2023)."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 6.0,
+            "y": 24.79,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "3."
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 27.53,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "4."
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 30.26,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "5."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 33.0,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "6."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 37.1,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "7."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 41.2,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "8."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.58,
+            "y": 43.91,
+            "w": 14.59,
+            "h": 1.08,
+            "text": "72, 102839. [CrossRef]"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 45.3,
+            "w": 1.13,
+            "h": 1.07,
+            "text": "9."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.61,
+            "y": 46.65,
+            "w": 34.3,
+            "h": 1.08,
+            "text": "IEEE Open J. Circuits Syst. 2020, 1, 88–99. [CrossRef]"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 48.03,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "10."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 9.55,
+            "y": 49.39,
+            "w": 23.42,
+            "h": 1.08,
+            "text": "wearable ECG monitoring device."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 9.61,
+            "y": 50.76,
+            "w": 41.32,
+            "h": 1.07,
+            "text": "Computers, Atlanta, GA, USA, 16–17 October 2000; pp. 43–49."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 6.0,
+            "y": 52.13,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "11."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 7,
+            "zone": 1,
+            "x": 9.57,
+            "y": 53.48,
+            "w": 32.55,
+            "h": 1.08,
+            "text": "Biomed. Circuits Syst. 2014, 8, 834–843. [CrossRef]"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 8,
+            "zone": 1,
+            "x": 6.0,
+            "y": 54.86,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "12."
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.6,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "13."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 60.33,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "14."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 61.68,
+            "w": 24.39,
+            "h": 1.08,
+            "text": "J. Med. Syst. 2016, 40, 286. [CrossRef]"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 63.07,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "15."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.8,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "16."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 68.53,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "17."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.57,
+            "y": 69.88,
+            "w": 27.09,
+            "h": 1.08,
+            "text": "Syst. II Express Briefs 2018, 65, 1385–1389."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 71.27,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "18."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 74.0,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "19."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 76.73,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "20."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.61,
+            "y": 78.08,
+            "w": 43.64,
+            "h": 1.08,
+            "text": "services. Future Gener. Comput. Syst. 2012, 28, 147–154. [CrossRef]"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 79.47,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "21."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 9.61,
+            "y": 80.81,
+            "w": 30.62,
+            "h": 1.08,
+            "text": "Neurocomputing 2020, 417, 187–201. [CrossRef]"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 82.2,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "22."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 84.93,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "23."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.52,
+            "y": 86.28,
+            "w": 32.1,
+            "h": 1.08,
+            "text": "Trans. Biomed. Eng. 2015, 63, 664–675. [CrossRef]"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 87.67,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "24."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 9.52,
+            "y": 89.02,
+            "w": 33.61,
+            "h": 1.08,
+            "text": "Trans. Biomed. Eng. 2004, 51, 1269–1273. [CrossRef]"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "18 of 20"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 56.62,
+            "y": 19.32,
+            "w": 37.61,
+            "h": 1.08,
+            "text": "https://www.who.int/news-room/fact-sheets/detail/"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 71.61,
+            "y": 57.59,
+            "w": 22.34,
+            "h": 1.08,
+            "text": "In Proceedings of the 2020 IEEE"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 45.3,
+            "w": 84.6,
+            "h": 1.06,
+            "text": "John, A.; Panicker, R.C.; Cardiff, B.; Lian, Y.; John, D. Binary classifiers for data integrity detection in wearable IoT edge devices."
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 48.02,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Martin, T.; Jovanov, E.; Raskovic, D. Issues in wearable computing for medical monitoring applications: A case study of a"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 34.34,
+            "y": 49.39,
+            "w": 59.62,
+            "h": 1.08,
+            "text": "In Proceedings of the Digest of Papers. Fourth International Symposium on Wearable"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 52.11,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "Zhang, X.; Lian, Y. A 300-mV 220-nW event-driven ADC with real-time QRS detection for wearable ECG sensors. IEEE Trans."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 54.86,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Cheng, Y.; Lin, M.; Wu, J.; Zhu, H.; Shao, X. Intelligent fault diagnosis of rotating machinery based on continuous wavelet"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 56.21,
+            "w": 67.59,
+            "h": 1.08,
+            "text": "transform-local binary convolutional neural network. Knowl.-Based Syst. 2021, 216, 106796. [CrossRef]"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 57.59,
+            "w": 60.46,
+            "h": 1.08,
+            "text": "Xian, Z.; Li, H.; Li, Y. Weight Isolation-Based Binarized Neural Networks Accelerator."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.61,
+            "y": 58.96,
+            "w": 64.18,
+            "h": 1.07,
+            "text": "International Symposium on Circuits and Systems (ISCAS), Virtual, 10–21 October 2020; pp. 1–4."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 9.61,
+            "y": 60.32,
+            "w": 84.6,
+            "h": 1.08,
+            "text": "Yang, Z.; Zhou, Q.; Lei, L.; Zheng, K.; Xiang, W. An IoT-cloud based wearable ECG monitoring system for smart healthcare."
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 63.06,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "Wong, D.L.T.; Yu, J.; Li, Y.; Deepu, C.J.; Ngo, D.H.; Zhou, C.; Singh, S.R.; Koh, A.; Hong, R.; Veeravalli, B.; et al. An integrated"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.55,
+            "y": 64.41,
+            "w": 78.88,
+            "h": 1.08,
+            "text": "wearable wireless vital signs biosensor for continuous inpatient monitoring. IEEE Sens. J. 2019, 20, 448–462. [CrossRef]"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 65.79,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Deepu, C.J.; Zhang, X.; Liew, W.S.; Wong, D.L.T.; Lian, Y. An ECG-on-chip with 535 nW channel integrated lossless data"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.61,
+            "y": 67.15,
+            "w": 60.01,
+            "h": 1.08,
+            "text": "compressor for wireless sensors. IEEE J. Solid-State Circuits 2014, 49, 2435–2448. [CrossRef]"
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 9.61,
+            "y": 68.46,
+            "w": 84.34,
+            "h": 1.14,
+            "text": "Deepu, C.J.; Xu, X.; Wong, D.; Heng, C.H.; Lian, Y. A 2.3 µW ECG-On-Chip for Wireless Wearable Sensors. IEEE Trans. Circuits"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 71.26,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Deepu, C.J.; Zhang, X.; Heng, C.H.; Lian, Y. A 3-lead ECG-on-chip with QRS detection and lossless compression for wireless"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 72.61,
+            "w": 53.7,
+            "h": 1.08,
+            "text": "sensors. IEEE Trans. Circuits Syst. II Express Briefs 2016, 63, 1151–1155. [CrossRef]"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 73.99,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Diware, S.; Dash, S.; Gebregiorgis, A.; Joshi, R.V.; Strydis, C.; Hamdioui, S.; Bishnoi, R. Severity-based hierarchical ECG"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.61,
+            "y": 75.35,
+            "w": 71.72,
+            "h": 1.08,
+            "text": "classification using neural networks. IEEE Trans. Biomed. Circuits Syst. 2023, 17, 77–91. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 9.61,
+            "y": 76.73,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Pandey, S.; Voorsluys, W.; Niu, S.; Khandoker, A.; Buyya, R. An autonomic cloud environment for hosting ECG data analysis"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 79.47,
+            "w": 84.6,
+            "h": 1.06,
+            "text": "El bouny, L.; Khalil, M.; Adib, A. An end-to-end multi-level wavelet convolutional neural networks for heart diseases diagnosis."
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 82.19,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "Fuster-Barceló, C.; Peris-Lopez, P.; Camara, C. ELEKTRA: ELEKTRokardiomatrix application to biometric identification with"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 83.55,
+            "w": 50.61,
+            "h": 1.08,
+            "text": "convolutional neural networks. Neurocomputing 2022, 506, 37–49. [CrossRef]"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 84.91,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Kiranyaz, S.; Ince, T.; Gabbouj, M. Real-time patient-specific ECG classification by 1-D convolutional neural networks. IEEE"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 87.65,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Shyu, L.Y.; Wu, Y.H.; Hu, W. Using wavelet transform and fuzzy neural network for VPC detection from the Holter ECG. IEEE"
+          }
+        ]
+      },
+      {
+        "pageNumber": 19,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 10.71,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "Wang, N.; Zhou, J.; Dai, G.; Huang, J.; Xie, Y. Energy-efficient intelligent ECG monitoring for wearable devices. IEEE Trans."
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 13.48,
+            "w": 84.53,
+            "h": 5.16,
+            "text": "Besler, E.; Mathur, P.K.; Gay, H.C.; Passman, R.S.; Sahakian, A.V. Inter-patient atrial flutter classification using FFT-based features and a low-variance stacking classifier. IEEE Trans. Biomed. Eng. 2021, 69, 156–164. [CrossRef] [PubMed] Salem, M.; Taheri, S.; Yuan, J.S. ECG arrhythmia classification using transfer learning from 2-dimensional deep CNN features. In Proceedings of the 2018 IEEE Biomedical Circuits and Systems Conference (BioCAS), Cleveland, OH, USA, 17–19 October 2018;"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 20.3,
+            "w": 84.53,
+            "h": 2.44,
+            "text": "Mao, R.; Li, S.; Zhang, Z.; Xia, Z.; Xiao, J.; Zhu, Z.; Liu, J.; Shan, W.; Chang, L.; Zhou, J. An ultra-energy-efficient and high accuracy ECG classification processor with SNN inference assisted by on-chip ANN learning. IEEE Trans. Biomed. Circuits Syst."
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 24.38,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Li, Y.; Pang, Y.; Wang, J.; Li, X. Patient-specific ECG classification by deeper CNN from generic to dedicated. Neurocomputing"
+          },
+          {
+            "idx": 4,
+            "zone": 0,
+            "x": 9.61,
+            "y": 27.13,
+            "w": 84.6,
+            "h": 9.27,
+            "text": "Wang, G.; Chen, M.; Ding, Z.; Li, J.; Yang, H.; Zhang, P. Inter-patient ECG arrhythmia heartbeat classification based on unsupervised domain adaptation. Neurocomputing 2021, 454, 339–349. [CrossRef] Sivapalan, G.; Nundy, K.K.; Dev, S.; Cardiff, B.; John, D. ANNet: A lightweight neural network for ECG anomaly detection in IoT edge sensors. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 24–35. [CrossRef] Ullah, A.; Rehman, S.U.; Tu, S.; Mehmood, R.M.; Fawad; Ehatisham-ul Haq, M. A hybrid deep CNN model for abnormal arrhythmia detection based on cardiac ECG signal. Sensors 2021, 21, 951. [CrossRef] [PubMed] Pandey, S.K.; Janghel, R.R. Automatic detection of arrhythmia from imbalanced ECG database using CNN model with SMOTE."
+          },
+          {
+            "idx": 5,
+            "zone": 0,
+            "x": 9.61,
+            "y": 38.07,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Zhu, F.; Ye, F.; Fu, Y.; Liu, Q.; Shen, B. Electrocardiogram generation with a bidirectional LSTM-CNN generative adversarial"
+          },
+          {
+            "idx": 6,
+            "zone": 0,
+            "x": 9.61,
+            "y": 40.8,
+            "w": 84.34,
+            "h": 5.17,
+            "text": "Chu, H.; Yan, Y.; Gan, L.; Jia, H.; Qian, L.; Huan, Y.; Zheng, L.; Zou, Z. A neuromorphic processing system with spike-driven SNN processor for wearable ECG classification. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 511–523. [CrossRef] Zhao, Y.; Shang, Z.; Lian, Y. A 13.34 µW event-driven patient-specific ANN cardiac arrhythmia classifier for wearable ECG sensors. IEEE Trans. Biomed. Circuits Syst. 2019, 14, 186–197. [CrossRef]"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 6.0,
+            "y": 10.74,
+            "w": 38.38,
+            "h": 3.8,
+            "text": "25. Biomed. Circuits Syst. 2019, 13, 1112–1121. [CrossRef] 26."
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 6.0,
+            "y": 16.21,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "27."
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 6.0,
+            "y": 18.94,
+            "w": 8.86,
+            "h": 2.43,
+            "text": "pp. 1–4. 28."
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 6.0,
+            "y": 23.02,
+            "w": 29.82,
+            "h": 5.18,
+            "text": "2022, 16, 832–841. [CrossRef] [PubMed] 29. 2018, 314, 336–346. [CrossRef] 30."
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 6.0,
+            "y": 29.88,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "31."
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 6.0,
+            "y": 32.61,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "32."
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 6.0,
+            "y": 35.34,
+            "w": 44.49,
+            "h": 6.53,
+            "text": "33. Australas. Phys. Eng. Sci. Med. 2019, 42, 1129–1139. [CrossRef] 34. network. Sci. Rep. 2019, 9, 6734. [CrossRef] 35."
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 6.0,
+            "y": 43.54,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "36."
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 6.0,
+            "y": 46.28,
+            "w": 43.97,
+            "h": 14.73,
+            "text": "37. Biomed. Circuits Syst. 2022, 16, 703–713. [CrossRef] [PubMed] 38. [CrossRef] 39. ing 2024, 570, 127131. [CrossRef] 40. Express Briefs 2020, 68, 451–455. [CrossRef] 41. Syst. II Express Briefs 2021, 69, 1637–1641. [CrossRef] 42."
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 6.0,
+            "y": 62.68,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "43."
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.41,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "44."
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 6.0,
+            "y": 68.15,
+            "w": 47.35,
+            "h": 3.8,
+            "text": "Chongqing, China, 6–8 November 2020; Volume 1, pp. 1204–1207. 45. 46."
+          },
+          {
+            "idx": 20,
+            "zone": 1,
+            "x": 6.0,
+            "y": 73.61,
+            "w": 44.84,
+            "h": 3.8,
+            "text": "47. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 822–831. [CrossRef] 48."
+          },
+          {
+            "idx": 21,
+            "zone": 1,
+            "x": 6.0,
+            "y": 79.08,
+            "w": 38.05,
+            "h": 2.43,
+            "text": "Daegu, Republic of Korea, 22–28 May 2021; pp. 1–5. 49."
+          },
+          {
+            "idx": 22,
+            "zone": 1,
+            "x": 6.0,
+            "y": 83.18,
+            "w": 33.19,
+            "h": 5.17,
+            "text": "pp. 4510–4520. 50. Express Briefs 2018, 65, 1415–1419. [CrossRef] 51."
+          },
+          {
+            "idx": 23,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "19 of 20"
+          },
+          {
+            "idx": 24,
+            "zone": 2,
+            "x": 92.54,
+            "y": 65.4,
+            "w": 1.41,
+            "h": 1.08,
+            "text": "In"
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 9.61,
+            "y": 46.26,
+            "w": 84.53,
+            "h": 1.08,
+            "text": "Abubakar, S.M.; Yin, Y.; Tan, S.; Jiang, H.; Wang, Z. A 746 nW ECG processor ASIC based on ternary neural network. IEEE Trans."
+          },
+          {
+            "idx": 26,
+            "zone": 3,
+            "x": 9.61,
+            "y": 48.98,
+            "w": 84.6,
+            "h": 1.09,
+            "text": "Liang, S.; Yin, S.; Liu, L.; Luk, W.; Wei, S. FP-BNN: Binarized neural network on FPGA. Neurocomputing 2018, 275, 1072–1086."
+          },
+          {
+            "idx": 27,
+            "zone": 3,
+            "x": 9.61,
+            "y": 51.73,
+            "w": 84.59,
+            "h": 1.07,
+            "text": "Saito, T.; Nonaka, H.; Okano, T. Theoretical analysis of co-existing periodic orbits in sparse binary neural networks. Neurocomput-"
+          },
+          {
+            "idx": 28,
+            "zone": 3,
+            "x": 9.61,
+            "y": 54.47,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "Kim, T.H.; Shin, J. A resource-efficient inference accelerator for binary convolutional neural networks. IEEE Trans. Circuits Syst. II"
+          },
+          {
+            "idx": 29,
+            "zone": 3,
+            "x": 9.61,
+            "y": 57.19,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Liu, Q.; Lai, J.; Gao, J. An efficient channel-aware sparse binarized neural networks inference accelerator. IEEE Trans. Circuits"
+          },
+          {
+            "idx": 30,
+            "zone": 3,
+            "x": 9.61,
+            "y": 59.94,
+            "w": 84.53,
+            "h": 7.91,
+            "text": "Kim, H.; Oh, H.; Kim, J.J. Energy-efficient XNOR-free in-memory BNN accelerator with input distribution regularization. In Proceedings of the 39th International Conference on Computer-Aided Design, Virtual, 2–5 November 2020; pp. 1–9. Shreya, S.; Verma, G.; Piramanayagam, S.; Kaushik, B.K. Energy-efficient all-spin BNN using voltage-controlled spin-orbit torque device for digit recognition. IEEE Trans. Electron Devices 2020, 68, 385–392. [CrossRef] Wang, P.; Song, J.; Peng, Y.; Liu, G. Binarized neural network based on fpga to realize handwritten digit recognition. Proceedings of the 2020 IEEE International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA),"
+          },
+          {
+            "idx": 31,
+            "zone": 3,
+            "x": 9.61,
+            "y": 69.49,
+            "w": 84.6,
+            "h": 5.18,
+            "text": "Simons, T.; Lee, D.J. A review of binarized neural networks. Electronics 2019, 8, 661. [CrossRef] Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. An energy efficient ECG ventricular ectopic beat classifier using binarized CNN for edge AI devices. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 222–232. [CrossRef] Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. Low complexity binarized 2D-CNN classifier for wearable edge ai devices."
+          },
+          {
+            "idx": 32,
+            "zone": 3,
+            "x": 9.61,
+            "y": 76.34,
+            "w": 84.53,
+            "h": 2.44,
+            "text": "Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. Resource and energy efficient implementation of ECG classifier using binarized CNN for edge AI devices. In Proceedings of the 2021 IEEE International Symposium on Circuits and Systems (ISCAS),"
+          },
+          {
+            "idx": 33,
+            "zone": 3,
+            "x": 9.61,
+            "y": 80.44,
+            "w": 84.53,
+            "h": 2.44,
+            "text": "Sandler, M.; Howard, A.; Zhu, M.; Zhmoginov, A.; Chen, L.C. Mobilenetv2: Inverted residuals and linear bottlenecks. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, Salt Lake City, UT, USA, 18–23 June 2018;"
+          },
+          {
+            "idx": 34,
+            "zone": 3,
+            "x": 9.61,
+            "y": 84.52,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Bai, L.; Zhao, Y.; Huang, X. A CNN accelerator on FPGA using depthwise separable convolution. IEEE Trans. Circuits Syst. II"
+          },
+          {
+            "idx": 35,
+            "zone": 3,
+            "x": 9.61,
+            "y": 87.27,
+            "w": 84.34,
+            "h": 2.44,
+            "text": "Xuan, L.; Un, K.F.; Lam, C.S.; Martins, R.P. An FPGA-based energy-efficient reconfigurable depthwise separable convolution accelerator for image recognition. IEEE Trans. Circuits Syst. II Express Briefs 2022, 69, 4003–4007. [CrossRef]"
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 10.71,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "Wang, N.; Zhou, J.; Dai, G.; Huang, J.; Xie, Y. Energy-efficient intelligent ECG monitoring for wearable devices. IEEE Trans."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 13.48,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Besler, E.; Mathur, P.K.; Gay, H.C.; Passman, R.S.; Sahakian, A.V. Inter-patient atrial flutter classification using FFT-based features"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 14.82,
+            "w": 68.56,
+            "h": 1.08,
+            "text": "and a low-variance stacking classifier. IEEE Trans. Biomed. Eng. 2021, 69, 156–164. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 16.21,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Salem, M.; Taheri, S.; Yuan, J.S. ECG arrhythmia classification using transfer learning from 2-dimensional deep CNN features. In"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 17.57,
+            "w": 84.53,
+            "h": 1.06,
+            "text": "Proceedings of the 2018 IEEE Biomedical Circuits and Systems Conference (BioCAS), Cleveland, OH, USA, 17–19 October 2018;"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 20.3,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Mao, R.; Li, S.; Zhang, Z.; Xia, Z.; Xiao, J.; Zhu, Z.; Liu, J.; Shan, W.; Chang, L.; Zhou, J. An ultra-energy-efficient and high"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 21.66,
+            "w": 84.53,
+            "h": 1.08,
+            "text": "accuracy ECG classification processor with SNN inference assisted by on-chip ANN learning. IEEE Trans. Biomed. Circuits Syst."
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 24.38,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Li, Y.; Pang, Y.; Wang, J.; Li, X. Patient-specific ECG classification by deeper CNN from generic to dedicated. Neurocomputing"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 27.13,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Wang, G.; Chen, M.; Ding, Z.; Li, J.; Yang, H.; Zhang, P. Inter-patient ECG arrhythmia heartbeat classification based on"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 28.49,
+            "w": 53.85,
+            "h": 1.08,
+            "text": "unsupervised domain adaptation. Neurocomputing 2021, 454, 339–349. [CrossRef]"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 29.88,
+            "w": 84.39,
+            "h": 1.06,
+            "text": "Sivapalan, G.; Nundy, K.K.; Dev, S.; Cardiff, B.; John, D. ANNet: A lightweight neural network for ECG anomaly detection in IoT"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 31.22,
+            "w": 49.23,
+            "h": 1.08,
+            "text": "edge sensors. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 24–35. [CrossRef]"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 9.61,
+            "y": 32.6,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Ullah, A.; Rehman, S.U.; Tu, S.; Mehmood, R.M.; Fawad; Ehatisham-ul Haq, M. A hybrid deep CNN model for abnormal"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 9.61,
+            "y": 33.96,
+            "w": 62.65,
+            "h": 1.08,
+            "text": "arrhythmia detection based on cardiac ECG signal. Sensors 2021, 21, 951. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 9.61,
+            "y": 35.34,
+            "w": 84.6,
+            "h": 1.06,
+            "text": "Pandey, S.K.; Janghel, R.R. Automatic detection of arrhythmia from imbalanced ECG database using CNN model with SMOTE."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 38.07,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Zhu, F.; Ye, F.; Fu, Y.; Liu, Q.; Shen, B. Electrocardiogram generation with a bidirectional LSTM-CNN generative adversarial"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 40.8,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Chu, H.; Yan, Y.; Gan, L.; Jia, H.; Qian, L.; Huan, Y.; Zheng, L.; Zou, Z. A neuromorphic processing system with spike-driven"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 42.16,
+            "w": 73.45,
+            "h": 1.08,
+            "text": "SNN processor for wearable ECG classification. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 511–523. [CrossRef]"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 43.47,
+            "w": 84.34,
+            "h": 1.14,
+            "text": "Zhao, Y.; Shang, Z.; Lian, Y. A 13.34 µW event-driven patient-specific ANN cardiac arrhythmia classifier for wearable ECG"
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 44.89,
+            "w": 47.16,
+            "h": 1.08,
+            "text": "sensors. IEEE Trans. Biomed. Circuits Syst. 2019, 14, 186–197. [CrossRef]"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 10.74,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "25."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.57,
+            "y": 12.09,
+            "w": 34.81,
+            "h": 1.08,
+            "text": "Biomed. Circuits Syst. 2019, 13, 1112–1121. [CrossRef]"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 13.47,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "26."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 16.21,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "27."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.57,
+            "y": 18.94,
+            "w": 5.29,
+            "h": 1.07,
+            "text": "pp. 1–4."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 20.31,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "28."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 23.02,
+            "w": 26.21,
+            "h": 1.08,
+            "text": "2022, 16, 832–841. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 24.41,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "29."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.61,
+            "y": 25.76,
+            "w": 19.86,
+            "h": 1.08,
+            "text": "2018, 314, 336–346. [CrossRef]"
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 27.14,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "30."
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 29.88,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "31."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 32.61,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "32."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 35.34,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "33."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.56,
+            "y": 36.69,
+            "w": 40.93,
+            "h": 1.08,
+            "text": "Australas. Phys. Eng. Sci. Med. 2019, 42, 1129–1139. [CrossRef]"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 38.08,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "34."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 9.61,
+            "y": 39.42,
+            "w": 28.61,
+            "h": 1.08,
+            "text": "network. Sci. Rep. 2019, 9, 6734. [CrossRef]"
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 40.81,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "35."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 43.54,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "36."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 46.28,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "37."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.57,
+            "y": 47.62,
+            "w": 40.41,
+            "h": 1.08,
+            "text": "Biomed. Circuits Syst. 2022, 16, 703–713. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 49.01,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "38."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 9.61,
+            "y": 50.38,
+            "w": 6.97,
+            "h": 1.07,
+            "text": "[CrossRef]"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 51.74,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "39."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 5,
+            "zone": 1,
+            "x": 9.61,
+            "y": 53.09,
+            "w": 21.49,
+            "h": 1.08,
+            "text": "ing 2024, 570, 127131. [CrossRef]"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 6,
+            "zone": 1,
+            "x": 6.0,
+            "y": 54.48,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "40."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 7,
+            "zone": 1,
+            "x": 9.57,
+            "y": 55.83,
+            "w": 28.12,
+            "h": 1.08,
+            "text": "Express Briefs 2020, 68, 451–455. [CrossRef]"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 8,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.21,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "41."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 9,
+            "zone": 1,
+            "x": 9.57,
+            "y": 58.56,
+            "w": 34.53,
+            "h": 1.08,
+            "text": "Syst. II Express Briefs 2021, 69, 1637–1641. [CrossRef]"
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 10,
+            "zone": 1,
+            "x": 6.0,
+            "y": 59.94,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "42."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 62.68,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "43."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.41,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "44."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 68.15,
+            "w": 43.73,
+            "h": 1.07,
+            "text": "Chongqing, China, 6–8 November 2020; Volume 1, pp. 1204–1207."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 69.51,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "45."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 70.88,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "46."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 73.61,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "47."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.61,
+            "y": 74.96,
+            "w": 41.22,
+            "h": 1.08,
+            "text": "IEEE Trans. Biomed. Circuits Syst. 2022, 16, 822–831. [CrossRef]"
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 76.35,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "48."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 79.08,
+            "w": 34.44,
+            "h": 1.07,
+            "text": "Daegu, Republic of Korea, 22–28 May 2021; pp. 1–5."
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 80.45,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "49."
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.57,
+            "y": 83.18,
+            "w": 9.72,
+            "h": 1.07,
+            "text": "pp. 4510–4520."
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 84.55,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "50."
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.57,
+            "y": 85.9,
+            "w": 29.63,
+            "h": 1.08,
+            "text": "Express Briefs 2018, 65, 1415–1419. [CrossRef]"
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 87.28,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "51."
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "19 of 20"
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 92.54,
+            "y": 65.4,
+            "w": 1.41,
+            "h": 1.08,
+            "text": "In"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 46.26,
+            "w": 84.53,
+            "h": 1.08,
+            "text": "Abubakar, S.M.; Yin, Y.; Tan, S.; Jiang, H.; Wang, Z. A 746 nW ECG processor ASIC based on ternary neural network. IEEE Trans."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 48.98,
+            "w": 84.6,
+            "h": 1.09,
+            "text": "Liang, S.; Yin, S.; Liu, L.; Luk, W.; Wei, S. FP-BNN: Binarized neural network on FPGA. Neurocomputing 2018, 275, 1072–1086."
+          },
+          {
+            "blockIdx": 27,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 51.73,
+            "w": 84.59,
+            "h": 1.07,
+            "text": "Saito, T.; Nonaka, H.; Okano, T. Theoretical analysis of co-existing periodic orbits in sparse binary neural networks. Neurocomput-"
+          },
+          {
+            "blockIdx": 28,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 54.47,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "Kim, T.H.; Shin, J. A resource-efficient inference accelerator for binary convolutional neural networks. IEEE Trans. Circuits Syst. II"
+          },
+          {
+            "blockIdx": 29,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 57.19,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Liu, Q.; Lai, J.; Gao, J. An efficient channel-aware sparse binarized neural networks inference accelerator. IEEE Trans. Circuits"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 59.94,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Kim, H.; Oh, H.; Kim, J.J. Energy-efficient XNOR-free in-memory BNN accelerator with input distribution regularization. In"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 61.31,
+            "w": 76.8,
+            "h": 1.07,
+            "text": "Proceedings of the 39th International Conference on Computer-Aided Design, Virtual, 2–5 November 2020; pp. 1–9."
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 62.69,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Shreya, S.; Verma, G.; Piramanayagam, S.; Kaushik, B.K. Energy-efficient all-spin BNN using voltage-controlled spin-orbit torque"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.61,
+            "y": 64.03,
+            "w": 56.66,
+            "h": 1.08,
+            "text": "device for digit recognition. IEEE Trans. Electron Devices 2020, 68, 385–392. [CrossRef]"
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 9.61,
+            "y": 65.4,
+            "w": 81.57,
+            "h": 1.08,
+            "text": "Wang, P.; Song, J.; Peng, Y.; Liu, G. Binarized neural network based on fpga to realize handwritten digit recognition."
+          },
+          {
+            "blockIdx": 30,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 9.61,
+            "y": 66.78,
+            "w": 84.53,
+            "h": 1.07,
+            "text": "Proceedings of the 2020 IEEE International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA),"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 69.49,
+            "w": 62.92,
+            "h": 1.08,
+            "text": "Simons, T.; Lee, D.J. A review of binarized neural networks. Electronics 2019, 8, 661. [CrossRef]"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 70.88,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. An energy efficient ECG ventricular ectopic beat classifier using binarized"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 72.23,
+            "w": 59.07,
+            "h": 1.08,
+            "text": "CNN for edge AI devices. IEEE Trans. Biomed. Circuits Syst. 2022, 16, 222–232. [CrossRef]"
+          },
+          {
+            "blockIdx": 31,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.61,
+            "y": 73.61,
+            "w": 84.6,
+            "h": 1.07,
+            "text": "Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. Low complexity binarized 2D-CNN classifier for wearable edge ai devices."
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 76.34,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Wong, D.L.T.; Li, Y.; John, D.; Ho, W.K.; Heng, C.H. Resource and energy efficient implementation of ECG classifier using"
+          },
+          {
+            "blockIdx": 32,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 77.72,
+            "w": 84.53,
+            "h": 1.06,
+            "text": "binarized CNN for edge AI devices. In Proceedings of the 2021 IEEE International Symposium on Circuits and Systems (ISCAS),"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 80.44,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Sandler, M.; Howard, A.; Zhu, M.; Zhmoginov, A.; Chen, L.C. Mobilenetv2: Inverted residuals and linear bottlenecks. In"
+          },
+          {
+            "blockIdx": 33,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 81.81,
+            "w": 84.53,
+            "h": 1.08,
+            "text": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, Salt Lake City, UT, USA, 18–23 June 2018;"
+          },
+          {
+            "blockIdx": 34,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 84.52,
+            "w": 84.34,
+            "h": 1.09,
+            "text": "Bai, L.; Zhao, Y.; Huang, X. A CNN accelerator on FPGA using depthwise separable convolution. IEEE Trans. Circuits Syst. II"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 87.27,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Xuan, L.; Un, K.F.; Lam, C.S.; Martins, R.P. An FPGA-based energy-efficient reconfigurable depthwise separable convolution"
+          },
+          {
+            "blockIdx": 35,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 88.63,
+            "w": 70.68,
+            "h": 1.08,
+            "text": "accelerator for image recognition. IEEE Trans. Circuits Syst. II Express Briefs 2022, 69, 4003–4007. [CrossRef]"
+          }
+        ]
+      },
+      {
+        "pageNumber": 20,
+        "width": 595.2760009765625,
+        "height": 841.8900146484375,
+        "aspectRatio": 1.4143,
+        "blocks": [
+          {
+            "idx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 10.73,
+            "w": 84.6,
+            "h": 3.81,
+            "text": "Lu, Y.; Jiang, M.; Wei, L.; Zhang, J.; Wang, Z.; Wei, B.; Xia, L. Automated arrhythmia classification using depthwise separable convolutional neural network with focal loss. Biomed. Signal Process. Control 2021, 69, 102843. [CrossRef] Cai, J.; Sun, W.; Guan, J.; You, I. Multi-ECGNet for ECG arrythmia multi-label classification. IEEE Access 2020, 8, 110848–110858."
+          },
+          {
+            "idx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 16.2,
+            "w": 84.53,
+            "h": 2.44,
+            "text": "Shan, W.; Yang, M.; Wang, T.; Lu, Y.; Cai, H.; Zhu, L.; Xu, J.; Wu, C.; Shi, L.; Yang, J. A 510-nW wake-up keyword-spotting chip using serial-FFT-based MFCC and binarized depthwise separable CNN in 28-nm CMOS. IEEE J. Solid-State Circuits 2020,"
+          },
+          {
+            "idx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 20.3,
+            "w": 84.59,
+            "h": 3.81,
+            "text": "Shan, W.; Yang, M.; Xu, J.; Lu, Y.; Zhang, S.; Wang, T.; Yang, J.; Shi, L.; Seok, M. 14.1 A 510 nW 0.41 V low-memory low-computation keyword-spotting chip using serial FFT-based MFCC and binarized depthwise separable convolutional neural network in 28 nm CMOS. In Proceedings of the 2020 IEEE International Solid-State Circuits Conference-(ISSCC), San Francisco,"
+          },
+          {
+            "idx": 3,
+            "zone": 0,
+            "x": 9.54,
+            "y": 25.7,
+            "w": 84.6,
+            "h": 9.34,
+            "text": "Luo, Y.; Teng, K.H.; Li, Y.; Mao, W.; Lian, Y.; Heng, C.H. A 74-µW 11-Mb/s wireless vital signs monitoring SoC for three-lead ECG, respiration rate, and body temperature. IEEE Trans. Biomed. Circuits Syst. 2019, 13, 907–917. [CrossRef] Zhang, X.; Zhang, Z.; Li, Y.; Liu, C.; Guo, Y.X.; Lian, Y. A 2.89 µW Dry-Electrode Enabled Clockless Wireless ECG SoC for Wearable Applications. IEEE J. Solid-State Circuits 2016, 51, 2287–2298. [CrossRef] Hsu, S.Y.; Ho, Y.; Chang, P.Y.; Su, C.; Lee, C.Y. A 48.6-to-105.2 µW machine learning assisted cardiac sensor SoC for mobile healthcare applications. IEEE J. Solid-State Circuits 2014, 49, 801–811. [CrossRef] Santurkar, S.; Tsipras, D.; Ilyas, A.; Madry, A. How does batch normalization help optimization? Adv. Neural Inf. Process. Syst."
+          },
+          {
+            "idx": 4,
+            "zone": 0,
+            "x": 9.61,
+            "y": 36.7,
+            "w": 84.53,
+            "h": 2.44,
+            "text": "Chen, T.; Zhang, Z.; Ouyang, X.; Liu, Z.; Shen, Z.; Wang, Z. “BNN-BN=?”: Training Binary Neural Networks Without Batch Normalization. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, Nashville, TN, USA,"
+          },
+          {
+            "idx": 5,
+            "zone": 0,
+            "x": 9.61,
+            "y": 40.82,
+            "w": 84.6,
+            "h": 5.16,
+            "text": "Ioffe, S.; Szegedy, C. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In Proceedings of the International Conference on Machine Learning, Lille, France, 6–11 July 2015; pp. 448–456. Moody, G.B.; Mark, R.G. The impact of the MIT-BIH arrhythmia database. IEEE Eng. Med. Biol. Mag. 2001, 20, 45–50. [CrossRef] ANSI-AAMI EC57; Testing and Reporting Performance Results of Cardiac Rhythm and ST Segment Measurement Algorithms."
+          },
+          {
+            "idx": 6,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "idx": 7,
+            "zone": 1,
+            "x": 6.0,
+            "y": 10.74,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "52."
+          },
+          {
+            "idx": 8,
+            "zone": 1,
+            "x": 6.0,
+            "y": 13.47,
+            "w": 10.58,
+            "h": 3.8,
+            "text": "53. [CrossRef] 54."
+          },
+          {
+            "idx": 9,
+            "zone": 1,
+            "x": 6.0,
+            "y": 18.92,
+            "w": 18.96,
+            "h": 2.45,
+            "text": "56, 151–164. [CrossRef] 55."
+          },
+          {
+            "idx": 10,
+            "zone": 1,
+            "x": 6.0,
+            "y": 24.41,
+            "w": 33.15,
+            "h": 2.43,
+            "text": "CA, USA, 16–20 February 2020; pp. 230–232. 56."
+          },
+          {
+            "idx": 11,
+            "zone": 1,
+            "x": 6.0,
+            "y": 28.51,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "57."
+          },
+          {
+            "idx": 12,
+            "zone": 1,
+            "x": 6.0,
+            "y": 31.24,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "58."
+          },
+          {
+            "idx": 13,
+            "zone": 1,
+            "x": 6.0,
+            "y": 33.98,
+            "w": 16.79,
+            "h": 3.8,
+            "text": "59. 2018, 31, 2488–2498. 60."
+          },
+          {
+            "idx": 14,
+            "zone": 1,
+            "x": 6.0,
+            "y": 39.44,
+            "w": 24.72,
+            "h": 2.43,
+            "text": "20–25 June 2021; pp. 4619–4629. 61."
+          },
+          {
+            "idx": 15,
+            "zone": 1,
+            "x": 6.0,
+            "y": 43.54,
+            "w": 40.86,
+            "h": 5.17,
+            "text": "62. 63. American National Standard: Arlington, TX, USA, 1998. 64."
+          },
+          {
+            "idx": 16,
+            "zone": 1,
+            "x": 6.0,
+            "y": 50.38,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "65."
+          },
+          {
+            "idx": 17,
+            "zone": 1,
+            "x": 6.0,
+            "y": 53.11,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "66."
+          },
+          {
+            "idx": 18,
+            "zone": 1,
+            "x": 6.0,
+            "y": 55.84,
+            "w": 44.53,
+            "h": 5.17,
+            "text": "[CrossRef] 67. labeling using neural networks. arXiv 2020, arXiv:2005.05236. 68."
+          },
+          {
+            "idx": 19,
+            "zone": 1,
+            "x": 6.0,
+            "y": 62.68,
+            "w": 38.51,
+            "h": 6.53,
+            "text": "69. IRBM 2022, 43, 422–433. [CrossRef] 70. Neural Comput. Appl. 2020, 32, 4105–4120. [CrossRef] 71."
+          },
+          {
+            "idx": 20,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "20 of 20"
+          },
+          {
+            "idx": 21,
+            "zone": 3,
+            "x": 9.55,
+            "y": 47.65,
+            "w": 84.67,
+            "h": 7.9,
+            "text": "Acharya, U.R.; Oh, S.L.; Hagiwara, Y.; Tan, J.H.; Adam, M.; Gertych, A.; San Tan, R. A deep convolutional neural network model to classify heartbeats. Comput. Biol. Med. 2017, 89, 389–396. [CrossRef] Lu, J.; Liu, D.; Cheng, X.; Wei, L.; Hu, A.; Zou, X. An efficient unstructured sparse convolutional neural network accelerator for wearable ECG classification device. IEEE Trans. Circuits Syst. I Regul. Pap. 2022, 69, 4572–4582. [CrossRef] Lu, J.; Liu, D.; Liu, Z.; Cheng, X.; Wei, L.; Zhang, C.; Zou, X.; Liu, B. Efficient hardware architecture of convolutional neural network for ECG classification in wearable healthcare device. IEEE Trans. Circuits Syst. I Regul. Pap. 2021, 68, 2976–2985."
+          },
+          {
+            "idx": 22,
+            "zone": 3,
+            "x": 9.61,
+            "y": 57.2,
+            "w": 84.4,
+            "h": 1.08,
+            "text": "Jimenez-Perez, G.; Alcaine, A.; Camara, O. ECG-DelNet: Delineation of ambulatory electrocardiograms with mixed quality"
+          },
+          {
+            "idx": 23,
+            "zone": 3,
+            "x": 9.61,
+            "y": 59.94,
+            "w": 84.6,
+            "h": 3.81,
+            "text": "Jimenez-Perez, G.; Acosta, J.; Alcaine, A.; Camara, O. Generalising electrocardiogram detection and delineation: Training convolutional neural networks with synthetic data augmentation. Front. Cardiovasc. Med. 2024, 11, 1341786. [CrossRef] [PubMed] Degirmenci, M.; Ozdemir, M.A.; Izci, E.; Akan, A. Arrhythmic heartbeat classification using 2D convolutional neural networks."
+          },
+          {
+            "idx": 24,
+            "zone": 3,
+            "x": 9.61,
+            "y": 65.42,
+            "w": 84.6,
+            "h": 1.05,
+            "text": "Zairi, H.; Kedir Talha, M.; Meddah, K.; Ould Slimane, S. FPGA-based system for artificial neural network arrhythmia classification."
+          },
+          {
+            "idx": 25,
+            "zone": 3,
+            "x": 9.61,
+            "y": 68.14,
+            "w": 84.34,
+            "h": 3.81,
+            "text": "Liu, J.; Zhu, Z.; Zhou, Y.; Wang, N.; Dai, G.; Liu, Q.; Xiao, J.; Xie, Y.; Zhong, Z.; Liu, H.; et al. 4.5 BioAIP: A reconfigurable biomedical AI processor with adaptive learning for versatile intelligent health monitoring. In Proceedings of the 2021 IEEE International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA, 13–22 February 2021; Volume 64, pp. 62–64."
+          },
+          {
+            "idx": 26,
+            "zone": 3,
+            "x": 5.95,
+            "y": 73.72,
+            "w": 88.0,
+            "h": 3.82,
+            "text": "Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to people or property resulting from any ideas, methods, instructions or products referred to in the content."
+          }
+        ],
+        "lines": [
+          {
+            "blockIdx": 0,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 10.73,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Lu, Y.; Jiang, M.; Wei, L.; Zhang, J.; Wang, Z.; Wei, B.; Xia, L. Automated arrhythmia classification using depthwise separable"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 12.09,
+            "w": 69.2,
+            "h": 1.08,
+            "text": "convolutional neural network with focal loss. Biomed. Signal Process. Control 2021, 69, 102843. [CrossRef]"
+          },
+          {
+            "blockIdx": 0,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 13.46,
+            "w": 84.6,
+            "h": 1.08,
+            "text": "Cai, J.; Sun, W.; Guan, J.; You, I. Multi-ECGNet for ECG arrythmia multi-label classification. IEEE Access 2020, 8, 110848–110858."
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 16.2,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Shan, W.; Yang, M.; Wang, T.; Lu, Y.; Cai, H.; Zhu, L.; Xu, J.; Wu, C.; Shi, L.; Yang, J. A 510-nW wake-up keyword-spotting"
+          },
+          {
+            "blockIdx": 1,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 17.55,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "chip using serial-FFT-based MFCC and binarized depthwise separable CNN in 28-nm CMOS. IEEE J. Solid-State Circuits 2020,"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 20.3,
+            "w": 84.59,
+            "h": 1.08,
+            "text": "Shan, W.; Yang, M.; Xu, J.; Lu, Y.; Zhang, S.; Wang, T.; Yang, J.; Shi, L.; Seok, M. 14.1 A 510 nW 0.41 V low-memory low-"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 21.67,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "computation keyword-spotting chip using serial FFT-based MFCC and binarized depthwise separable convolutional neural"
+          },
+          {
+            "blockIdx": 2,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 23.04,
+            "w": 84.53,
+            "h": 1.06,
+            "text": "network in 28 nm CMOS. In Proceedings of the 2020 IEEE International Solid-State Circuits Conference-(ISSCC), San Francisco,"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 25.7,
+            "w": 84.34,
+            "h": 1.14,
+            "text": "Luo, Y.; Teng, K.H.; Li, Y.; Mao, W.; Lian, Y.; Heng, C.H. A 74-µW 11-Mb/s wireless vital signs monitoring SoC for three-lead"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 27.12,
+            "w": 71.98,
+            "h": 1.08,
+            "text": "ECG, respiration rate, and body temperature. IEEE Trans. Biomed. Circuits Syst. 2019, 13, 907–917. [CrossRef]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 28.44,
+            "w": 84.37,
+            "h": 1.14,
+            "text": "Zhang, X.; Zhang, Z.; Li, Y.; Liu, C.; Guo, Y.X.; Lian, Y. A 2.89 µW Dry-Electrode Enabled Clockless Wireless ECG SoC for"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.54,
+            "y": 29.86,
+            "w": 54.01,
+            "h": 1.08,
+            "text": "Wearable Applications. IEEE J. Solid-State Circuits 2016, 51, 2287–2298. [CrossRef]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 4,
+            "zone": 0,
+            "x": 9.61,
+            "y": 31.17,
+            "w": 84.34,
+            "h": 1.14,
+            "text": "Hsu, S.Y.; Ho, Y.; Chang, P.Y.; Su, C.; Lee, C.Y. A 48.6-to-105.2 µW machine learning assisted cardiac sensor SoC for mobile"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 5,
+            "zone": 0,
+            "x": 9.61,
+            "y": 32.59,
+            "w": 52.77,
+            "h": 1.08,
+            "text": "healthcare applications. IEEE J. Solid-State Circuits 2014, 49, 801–811. [CrossRef]"
+          },
+          {
+            "blockIdx": 3,
+            "lineIdx": 6,
+            "zone": 0,
+            "x": 9.61,
+            "y": 33.95,
+            "w": 84.53,
+            "h": 1.09,
+            "text": "Santurkar, S.; Tsipras, D.; Ilyas, A.; Madry, A. How does batch normalization help optimization? Adv. Neural Inf. Process. Syst."
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 36.7,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Chen, T.; Zhang, Z.; Ouyang, X.; Liu, Z.; Shen, Z.; Wang, Z. “BNN-BN=?”: Training Binary Neural Networks Without Batch"
+          },
+          {
+            "blockIdx": 4,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 38.08,
+            "w": 84.53,
+            "h": 1.06,
+            "text": "Normalization. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, Nashville, TN, USA,"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 0,
+            "zone": 0,
+            "x": 9.61,
+            "y": 40.82,
+            "w": 84.34,
+            "h": 1.05,
+            "text": "Ioffe, S.; Szegedy, C. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In Proceedings"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 1,
+            "zone": 0,
+            "x": 9.61,
+            "y": 42.18,
+            "w": 63.53,
+            "h": 1.07,
+            "text": "of the International Conference on Machine Learning, Lille, France, 6–11 July 2015; pp. 448–456."
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 2,
+            "zone": 0,
+            "x": 9.61,
+            "y": 43.53,
+            "w": 84.31,
+            "h": 1.08,
+            "text": "Moody, G.B.; Mark, R.G. The impact of the MIT-BIH arrhythmia database. IEEE Eng. Med. Biol. Mag. 2001, 20, 45–50. [CrossRef]"
+          },
+          {
+            "blockIdx": 5,
+            "lineIdx": 3,
+            "zone": 0,
+            "x": 9.61,
+            "y": 44.89,
+            "w": 84.6,
+            "h": 1.09,
+            "text": "ANSI-AAMI EC57; Testing and Reporting Performance Results of Cardiac Rhythm and ST Segment Measurement Algorithms."
+          },
+          {
+            "blockIdx": 6,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 5.96,
+            "y": 6.02,
+            "w": 12.53,
+            "h": 0.96,
+            "text": "Sensors 2024, 24, 7207"
+          },
+          {
+            "blockIdx": 7,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 10.74,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "52."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 13.47,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "53."
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.61,
+            "y": 14.84,
+            "w": 6.97,
+            "h": 1.07,
+            "text": "[CrossRef]"
+          },
+          {
+            "blockIdx": 8,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 16.21,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "54."
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 18.92,
+            "w": 15.34,
+            "h": 1.08,
+            "text": "56, 151–164. [CrossRef]"
+          },
+          {
+            "blockIdx": 9,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 20.31,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "55."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 24.41,
+            "w": 29.54,
+            "h": 1.07,
+            "text": "CA, USA, 16–20 February 2020; pp. 230–232."
+          },
+          {
+            "blockIdx": 10,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 25.77,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "56."
+          },
+          {
+            "blockIdx": 11,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 28.51,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "57."
+          },
+          {
+            "blockIdx": 12,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 31.24,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "58."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 33.98,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "59."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.61,
+            "y": 35.32,
+            "w": 13.18,
+            "h": 1.08,
+            "text": "2018, 31, 2488–2498."
+          },
+          {
+            "blockIdx": 13,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 36.71,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "60."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 39.44,
+            "w": 21.1,
+            "h": 1.07,
+            "text": "20–25 June 2021; pp. 4619–4629."
+          },
+          {
+            "blockIdx": 14,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 40.81,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "61."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 43.54,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "62."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 44.91,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "63."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.56,
+            "y": 46.28,
+            "w": 37.31,
+            "h": 1.07,
+            "text": "American National Standard: Arlington, TX, USA, 1998."
+          },
+          {
+            "blockIdx": 15,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 47.64,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "64."
+          },
+          {
+            "blockIdx": 16,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 50.38,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "65."
+          },
+          {
+            "blockIdx": 17,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 53.11,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "66."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 9.61,
+            "y": 55.84,
+            "w": 6.97,
+            "h": 1.07,
+            "text": "[CrossRef]"
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 6.0,
+            "y": 57.21,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "67."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 9.61,
+            "y": 58.56,
+            "w": 40.91,
+            "h": 1.08,
+            "text": "labeling using neural networks. arXiv 2020, arXiv:2005.05236."
+          },
+          {
+            "blockIdx": 18,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 6.0,
+            "y": 59.94,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "68."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 0,
+            "zone": 1,
+            "x": 6.0,
+            "y": 62.68,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "69."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 1,
+            "zone": 1,
+            "x": 9.61,
+            "y": 64.03,
+            "w": 23.33,
+            "h": 1.08,
+            "text": "IRBM 2022, 43, 422–433. [CrossRef]"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 2,
+            "zone": 1,
+            "x": 6.0,
+            "y": 65.41,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "70."
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 3,
+            "zone": 1,
+            "x": 9.61,
+            "y": 66.76,
+            "w": 34.9,
+            "h": 1.08,
+            "text": "Neural Comput. Appl. 2020, 32, 4105–4120. [CrossRef]"
+          },
+          {
+            "blockIdx": 19,
+            "lineIdx": 4,
+            "zone": 1,
+            "x": 6.0,
+            "y": 68.15,
+            "w": 1.88,
+            "h": 1.07,
+            "text": "71."
+          },
+          {
+            "blockIdx": 20,
+            "lineIdx": 0,
+            "zone": 2,
+            "x": 89.43,
+            "y": 6.27,
+            "w": 4.52,
+            "h": 0.95,
+            "text": "20 of 20"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 47.65,
+            "w": 84.34,
+            "h": 1.06,
+            "text": "Acharya, U.R.; Oh, S.L.; Hagiwara, Y.; Tan, J.H.; Adam, M.; Gertych, A.; San Tan, R. A deep convolutional neural network model"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 48.99,
+            "w": 46.63,
+            "h": 1.08,
+            "text": "to classify heartbeats. Comput. Biol. Med. 2017, 89, 389–396. [CrossRef]"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 50.38,
+            "w": 84.37,
+            "h": 1.07,
+            "text": "Lu, J.; Liu, D.; Cheng, X.; Wei, L.; Hu, A.; Zou, X. An efficient unstructured sparse convolutional neural network accelerator for"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 3,
+            "zone": 3,
+            "x": 9.55,
+            "y": 51.73,
+            "w": 70.08,
+            "h": 1.08,
+            "text": "wearable ECG classification device. IEEE Trans. Circuits Syst. I Regul. Pap. 2022, 69, 4572–4582. [CrossRef]"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 4,
+            "zone": 3,
+            "x": 9.61,
+            "y": 53.1,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Lu, J.; Liu, D.; Liu, Z.; Cheng, X.; Wei, L.; Zhang, C.; Zou, X.; Liu, B. Efficient hardware architecture of convolutional neural"
+          },
+          {
+            "blockIdx": 21,
+            "lineIdx": 5,
+            "zone": 3,
+            "x": 9.61,
+            "y": 54.45,
+            "w": 84.6,
+            "h": 1.09,
+            "text": "network for ECG classification in wearable healthcare device. IEEE Trans. Circuits Syst. I Regul. Pap. 2021, 68, 2976–2985."
+          },
+          {
+            "blockIdx": 22,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 57.2,
+            "w": 84.4,
+            "h": 1.08,
+            "text": "Jimenez-Perez, G.; Alcaine, A.; Camara, O. ECG-DelNet: Delineation of ambulatory electrocardiograms with mixed quality"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 59.94,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Jimenez-Perez, G.; Acosta, J.; Alcaine, A.; Camara, O. Generalising electrocardiogram detection and delineation: Training"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 61.3,
+            "w": 84.34,
+            "h": 1.07,
+            "text": "convolutional neural networks with synthetic data augmentation. Front. Cardiovasc. Med. 2024, 11, 1341786. [CrossRef] [PubMed]"
+          },
+          {
+            "blockIdx": 23,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 62.68,
+            "w": 84.6,
+            "h": 1.07,
+            "text": "Degirmenci, M.; Ozdemir, M.A.; Izci, E.; Akan, A. Arrhythmic heartbeat classification using 2D convolutional neural networks."
+          },
+          {
+            "blockIdx": 24,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 65.42,
+            "w": 84.6,
+            "h": 1.05,
+            "text": "Zairi, H.; Kedir Talha, M.; Meddah, K.; Ould Slimane, S. FPGA-based system for artificial neural network arrhythmia classification."
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 9.61,
+            "y": 68.14,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "Liu, J.; Zhu, Z.; Zhou, Y.; Wang, N.; Dai, G.; Liu, Q.; Xiao, J.; Xie, Y.; Zhong, Z.; Liu, H.; et al. 4.5 BioAIP: A reconfigurable"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 9.61,
+            "y": 69.5,
+            "w": 84.34,
+            "h": 1.08,
+            "text": "biomedical AI processor with adaptive learning for versatile intelligent health monitoring. In Proceedings of the 2021 IEEE"
+          },
+          {
+            "blockIdx": 25,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 9.61,
+            "y": 70.88,
+            "w": 81.71,
+            "h": 1.07,
+            "text": "International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA, 13–22 February 2021; Volume 64, pp. 62–64."
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 0,
+            "zone": 3,
+            "x": 6.0,
+            "y": 73.72,
+            "w": 87.95,
+            "h": 1.09,
+            "text": "Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 1,
+            "zone": 3,
+            "x": 6.0,
+            "y": 75.11,
+            "w": 87.95,
+            "h": 1.06,
+            "text": "author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to"
+          },
+          {
+            "blockIdx": 26,
+            "lineIdx": 2,
+            "zone": 3,
+            "x": 5.95,
+            "y": 76.47,
+            "w": 69.63,
+            "h": 1.07,
+            "text": "people or property resulting from any ideas, methods, instructions or products referred to in the content."
+          }
+        ]
+      }
+    ],
+    "translations": {
+      "1": {
+        "title": "Trang 1: Tiêu Đề, Tóm Tắt (Abstract) & Đặt Vấn Đề Phân Loại ECG Đa Lớp",
+        "badge": "ABSTRACT & BÀI TOÁN",
+        "sections": [
+          {
+            "id": "ecg-p1-title",
+            "tag": "TIÊU ĐỀ & TÁC GIẢ",
+            "en": "A Multi-Class ECG Signal Classifier Using a Binarized Depthwise Separable CNN with the Merged Convolution–Pooling Method Rui Zhang Ranran Zhou Zuting Zhong Haifeng Qi Yong Wang",
+            "vi": "**Bộ Phân Loại Tín Hiệu Điện Tâm Đồ (ECG) Đa Lớp Sử Dụng Mạng Nơ-ron Tích Chập Tách Biệt Theo Chiều Sâu Nhị Phân Hóa (`bDSCNN`) Kết Hợp Phương Pháp Gộp Tích Chập – Gộp Cực Đại (`MCP`)**\n\n*Nhóm tác giả:* Rui Zhang, Ranran Zhou*, Zuting Zhong, Haifeng Qi, Yong Wang* — Trường Vi mạch Tích hợp (*School of Integrated Circuits*), Đại học Sơn Đông, Trung Quốc (*Sensors 2024, 24, 7207*).",
+            "insight": "Bài báo xuất bản từ Trường Vi mạch Tích hợp, tập trung tối ưu sâu phần cứng FPGA Intel Cyclone V DE1-SoC (cùng họ FPGA với kit DE10-Nano trong hệ thống của nhóm)."
+          },
+          {
+            "id": "ecg-p1-abstract",
+            "tag": "TÓM TẮT (ABSTRACT)",
+            "en": "Binarized convolutional neural networks (bCNNs) are favored for the design of low-storage, low-power cardiac arrhythmia classifiers owing to their high weight compression rate. In this paper, an effective multi-classifier system is proposed for electrocardiogram (ECG) signals using a binarized depthwise separable convolutional neural network (bDSCNN) with the merged convolution–pooling (MCP) method.",
+            "vi": "**TÓM TẮT BÀI BÁO (ABSTRACT):**\n\n* **Bối cảnh:** Mạng tích chập nhị phân (`bCNN`) có tỷ lệ nén trọng số rất cao nhưng khi mở rộng từ phân loại nhị phân sang **phân loại ECG đa lớp (5 lớp)** thường bị sụt giảm độ chính xác.\n* **3 giải pháp kiến trúc cốt lõi của `bDSCNN`:**\n  1. Dùng lớp **Tích chập tách biệt theo chiều sâu nhị phân (`bDSC`: `DW + PW`)** để cắt giảm mạnh số tham số khi tăng độ phân giải ảnh.\n  2. Đề xuất **Phương pháp Gộp Tích chập & Gộp cực đại (`MCP`)** hợp nhất phép tích chập và Max-Pooling thành 1 tầng duy nhất để loại bỏ tính toán lặp.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch (*Blockwise Incremental Calculation*)** kết hợp đặc trưng **khoảng R-R** và **P-QRS-T** để triệt tiêu bộ nhớ đệm trung gian thừa.\n* **Kết quả thực nghiệm trên Intel Cyclone V DE1-SoC:** Đạt độ chính xác **5 lớp = `96,61%`**, `Macro-F1 = 89,08%`, công suất động **`20 µW`** (@ `100 KHz`); giảm tài nguyên **BRAM tối thiểu `2,94×`** và **LUT+REG tối thiểu `1,74×`** so với các bộ phân loại `bCNN` trước đây.",
+            "insight": "Con số 0 DSP, 3.799 LUT+REG và 20 µW chứng minh hiệu quả cực lớn của nhị phân hóa {0, 1} kết hợp kiến trúc cuốn chiếu theo khối gạch."
+          },
+          {
+            "id": "ecg-p1-intro",
+            "tag": "MỤC 1: ĐẶT VẤN ĐỀ THIẾT BỊ Y TẾ ĐEO TAY",
+            "en": "According to the World Health Organization, cardiovascular diseases (CVDs) are the leading cause of death, having been estimated to cause 17.9 million annual deaths globally. Limited by local data processing capability, early versions of wearable ECG monitoring devices transmit raw ECG data to health centers via wireless networks.",
+            "vi": "**MỤC 1: ĐỘNG LỰC & THÁCH THỨC THIẾT BỊ GIÁM SÁT ECG BIÊN:**\n\nTheo WHO, bệnh tim mạch gây ra ~17,9 triệu ca tử vong mỗi năm. Các thiết bị đeo đo ECG thế hệ cũ phải truyền thô dữ liệu qua mạng không dây về máy chủ gây **hao pin nghiêm trọng**, vì vậy xu hướng hiện đại là đưa bộ phân loại AI xử lý trực tiếp tại biên (*on-the-spot*).",
+            "insight": "Tương đồng trực tiếp với bài toán giám sát sức khỏe tại biên: xử lý cục bộ trên FPGA để giảm băng thông truyền dẫn và tiết kiệm năng lượng."
+          }
+        ]
+      },
+      "2": {
+        "title": "Trang 2: Tổng Quan Các Công Trình Liên Quan & Lựa Chọn DSC Nhị Phân",
+        "badge": "TỔNG QUAN & ĐỘNG LỰC DSC",
+        "sections": [
+          {
+            "id": "ecg-p2-rel",
+            "tag": "MỤC 1 (TIẾP): HẠN CHẾ CỦA CNN ĐA BIT & bCNN CỔ ĐIỂN",
+            "en": "Considering the hardware resources and the power constraints of edge biomedical devices, using fewer bits for neural networks is desirable when the accuracy requirement permits. As an extreme case, a binarized CNN (bCNN) is expected to have the most concise format.",
+            "vi": "**SO SÁNH CÁC HƯỚNG TRIỂN KHAI PHẦN CỨNG:**\n\n* Các bộ phân loại dùng LSTM, SNN hay ANN dấu phẩy động / cố định `n-bit` đòi hỏi quá nhiều phép nhân phức tạp.\n* `bCNN` nén trọng số và kích hoạt xuống **1-bit**, giảm mạnh băng thông và bộ nhớ, nhưng đa số công trình `bCNN` trước đây chỉ dừng ở phân loại **2 lớp**.\n* Để nâng lên **5 lớp** mà không phình to phần cứng, nhóm tác giả đưa **Tích chập tách biệt theo chiều sâu (`DSC`: `DW` + `1×1 PW`)** vào mạng `bCNN`.",
+            "insight": "DSC tách phép tích chập 3D tốn kém thành tích chập theo kênh (DW) và trộn kênh 1×1 (PW) — nền tảng của MobileNet."
+          }
+        ]
+      },
+      "3": {
+        "title": "Trang 3: Kiến Trúc SoC Tổng Thể (Hình 1) & 4 Đóng Góp Chính",
+        "badge": "HÌNH 1 · KIẾN TRÚC SOC",
+        "sections": [
+          {
+            "id": "ecg-p3-fig1",
+            "tag": "HÌNH 1: HỆ THỐNG SOC VỚI BỘ ĐỒNG XỬ LÝ bDSCNN",
+            "en": "Figure 1. The SoC architecture with the bDSCNN model. Although this paper is only focused on bDSCNN, a complete ECG monitoring system also requires an analog front-end (AFE) for tasks such as signal amplification, DC blocking, anti-aliasing filtering",
+            "vi": "**HÌNH 1 & 4 ĐÓNG GÓP CHÍNH CỦA BÀI BÁO:**\n\n* **Kiến trúc SoC tổng thể:** Tín hiệu từ điện cực ECG đi qua khối tiền xử lý tương tự (`AFE`) → `ADC` → bộ lọc `FIR` → tách đỉnh R (`R-Peak Detection`) và lượng tử hóa nhị phân, kết nối qua bus `AHB/DMA` tới bộ đồng xử lý **`Binarized-DSCNN`** để phân loại 5 nhịp tim `N, S, V, F, Q`.\n* **4 đóng góp chính:**\n  1. Dùng chuẩn nhị phân **`{0, 1}`** + lớp `bDSC` (gọn hơn chuẩn `{-1, 1}`).\n  2. Đề xuất **`MCP`** loại bỏ tính toán lặp giữa Conv và MaxPool mà **không mất độ chính xác**.\n  3. Áp dụng **Tính toán cuốn chiếu theo khối gạch** triệt tiêu lưu trữ trung gian thừa.\n  4. Kết hợp dữ liệu **khoảng R-R** với đặc trưng sóng **P-QRS-T**.",
+            "insight": "Chuẩn nhị phân {0, 1} biến phép nhân thành cổng AND 2 ngõ vào cực gọn trên LUT FPGA (thay vì XNOR như {-1, 1})."
+          }
+        ]
+      },
+      "4": {
+        "title": "Trang 4: Thiết Kế Mô Hình bDSCNN (Hình 2), Công Thức (1)-(2) & Lớp BN",
+        "badge": "HÌNH 2 · CÔNG THỨC (1)-(2)",
+        "sections": [
+          {
+            "id": "ecg-p4-model",
+            "tag": "MỤC 2.1.1 & HÌNH 2: CẤU TRÚC MÔ HÌNH bDSCNN",
+            "en": "The structure of the bDSCNN model is shown in Figure 2. The inputs of the model include 2D ECG images and extracted R peak interval data, which are combined together to improve the classification accuracy.",
+            "vi": "**MÔ HÌNH `bDSCNN` (HÌNH 2) & HÀM NHỊ PHÂN HÓA (1):**\n\n* Ảnh ECG 2D đi qua `Convolution + MaxPool` → `Depthwise Separable Convolution (DSC)` → `Flatten`, ghép nối (*concat*) với vector **khoảng R-R nhị phân hóa** rồi đưa vào 2 tầng kết nối đầy đủ (`FC1`, `FC2`) và `Softmax` ra 5 lớp (`N, S, V, F, Q`).\n* **Hàm nhị phân hóa `{0, 1}` — Công thức (1):**\n$$\\text{Binarized}(x) = \\begin{cases} 1, & \\text{nếu } x > 0 \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n* **Giảm tham số nhờ `DSC`:** Với `N` bộ lọc `3×3`, tích chập thường tốn `9 × N` tham số, còn `DSC` (`DW 3×3` + `PW 1×1`) chỉ tốn `9 + N`. Với `N = 18`, số tham số giảm **6 lần** (`162 → 27`).",
+            "insight": "Ngoài giảm 6× tham số tích chập, việc chèn Batch Normalization (BN) sau DSC và FC giúp mạng nhị phân hội tụ ổn định."
+          },
+          {
+            "id": "ecg-p4-bn",
+            "tag": "CÔNG THỨC (2): CHUẨN HÓA LÔ (BATCH NORMALIZATION)",
+            "en": "Therefore, BN layers are inserted after the DSC and the FC layers. The value x is normalized with the BN layer as",
+            "vi": "**CHUẨN HÓA LÔ `BN` — CÔNG THỨC (2):**\n\n$$\\hat{x} = \\gamma \\frac{x - \\mu}{\\sqrt{\\sigma^2 + \\epsilon}} + \\beta$$\n\nTrong đó $\\mu, \\sigma$ là trung bình và độ lệch chuẩn theo lô; $\\gamma, \\beta$ là tham số tỷ lệ và dịch chuyển học được; $\\epsilon$ tránh chia cho 0.",
+            "insight": "Ở pha suy luận phần cứng (Mục 2.2.3), toàn bộ phép tính dấu phẩy động này được gộp gọn thành 1 ngưỡng nguyên cho bộ so sánh COMP."
+          }
+        ]
+      },
+      "5": {
+        "title": "Trang 5: Tập Dữ Liệu MIT-BIH, Cân Bằng Z-Score & Chuyển Ảnh 2D 32×32",
+        "badge": "MIT-BIH & ẢNH 32×32",
+        "sections": [
+          {
+            "id": "ecg-p5-data",
+            "tag": "MỤC 2.1.2: TẬP DỮ LIỆU MIT-BIH & CHUẨN AAMI 5 LỚP",
+            "en": "The MIT-BIH Arrhythmia Database, developed by the Massachusetts Institute of Technology and Beth Israel Hospital, is a widely utilized repository containing 48 digitized electrocardiogram signals",
+            "vi": "**TẬP DỮ LIỆU `MIT-BIH` & TĂNG CƯỜNG DỮ LIỆU Z-SCORE:**\n\n* Sử dụng 48 bản ghi ECG (tần số lấy mẫu `360 Hz`, độ phân giải `11-bit`) phân chia theo chuẩn **AAMI** thành 5 lớp: `N` (bình thường), `S` (trên thất), `V` (thất), `F` (hỗn hợp), `Q` (không xác định).\n* Áp dụng tăng cường dữ liệu **Z-score** cho các lớp thiểu số trong tập huấn luyện (tổng mẫu train tăng từ `56.273` lên `217.730`, cân bằng ~`18,85% – 20,63%`/lớp).\n* Lấy `300` mẫu quanh đỉnh R (`100` mẫu trái + `200` mẫu phải), chuyển thành ảnh nhị phân **`32 × 32 px`** để cân bằng giữa chi tiết sóng `P-QRS-T` và tài nguyên phần cứng.",
+            "insight": "Tập test giữ nguyên phân bố thực tế (không augment) để đánh giá khách quan độ chính xác và Macro-F1."
+          }
+        ]
+      },
+      "6": {
+        "title": "Trang 6: Phân Bố Lớp (Hình 3-4) & Mở Đầu Thiết Kế Phần Cứng MCP",
+        "badge": "HÌNH 3-4 & THIẾT KẾ PHẦN CỨNG",
+        "sections": [
+          {
+            "id": "ecg-p6-hw",
+            "tag": "MỤC 2.2: HAI KỸ THUẬT TỐI ƯU PHẦN CỨNG CỐT LÕI",
+            "en": "First, instead of conducting convolution and max-pooling operations sequentially, an MCP method that merges the pooling with the convolution layer is proposed to save the number of operations. Second, a blockwise incremental calculation is designed",
+            "vi": "**MỤC 2.2: KIẾN TRÚC PHẦN CỨNG `bDSCNN` (HÌNH 3–4 & MỤC 2.2.1):**\n\n* **Hình 3–4:** Minh họa tỷ lệ cân bằng 5 lớp sau Z-score và ảnh ECG `32 × 32 px` giữ rõ các đỉnh sóng `P, Q, R, S, T`.\n* **Vấn đề của `Baseline` tuần tự:** Trượt 4 cửa sổ `3 × 3` (bước trượt `1`) trên vùng `4 × 4` để tạo `2 × 2` rồi mới `Max-Pooling 2 × 2` gây ra **rất nhiều phép tính trùng lặp** tại các điểm ảnh chồng lấn.\n* **Giải pháp:** Đề xuất **Gộp Tích chập & Gộp cực đại (`MCP`)** và **Tính toán cuốn chiếu theo khối gạch**.",
+            "insight": "Đây là điểm sáng kiến trúc phần cứng quan trọng nhất của bài báo: khai thác tính chất nhị phân {0, 1} để biến Max-Pooling thành cổng OR."
+          }
+        ]
+      },
+      "7": {
+        "title": "Trang 7: Cơ Chế Gộp Tích Chập – Pooling (MCP, Hình 5) Giảm 3,6× Phép Tính",
+        "badge": "HÌNH 5 · PHƯƠNG PHÁP MCP",
+        "sections": [
+          {
+            "id": "ecg-p7-mcp",
+            "tag": "HÌNH 5: TÁI CẤU TRÚC KERNEL MCPK 4×4 (GIẢM 36 → 10 PHÉP AND)",
+            "en": "Figure 5. The proposed MCP method with kernel size of 4 × 4 and transposed stride of 2: (a) the comparison of parallel computations between “baseline” and MCP methods; (b) the reconstruction process of the proposed merged convolution–pooling kernel",
+            "vi": "**PHƯƠNG PHÁP GỘP TÍCH CHẬP – POOLING (`MCP`, HÌNH 5):**\n\n* **Ý tưởng cốt lõi:** Gộp 4 kernel `3 × 3` ban đầu thành **1 kernel tương đương `4 × 4` (`MCPK`)** với bước trượt `2`:\n  * Các vùng không chồng lấn giữ nguyên giá trị trọng số.\n  * Các vùng chồng lấn 2 lớp (`1×2` hoặc `2×1`) gộp bằng phép **`OR`** (vd: `J = B | A`).\n  * Các vùng chồng lấn 4 lớp (`2×2`) gộp bằng phép **`OR`** 4 ngõ (vd: `M = E | D | B | A`).\n* **Hiệu quả (Hình 5c):** Thay vì cần `4 × 9 = 36` phép `AND` ở cách truyền thống, `MCP` chỉ cần `1` khối PE `16` phép `AND`; sau khi **tỉa nhánh có trọng số `0` (*Pruning*)** chỉ còn **`10` phép `AND`** — **giảm `3,6×` số phép tính** mà đầu ra tương đương 100%!",
+            "insight": "Vì dữ liệu đầu vào và trọng số là nhị phân {0, 1}, phép Max-Pooling trên vùng chồng lấn chính là phép OR logic."
+          }
+        ]
+      },
+      "8": {
+        "title": "Trang 8: Thuật Toán 1 (MCPK), Cắt Tỉa Phần Cứng (Hình 6) & Công Thức (3)-(4)",
+        "badge": "THUẬT TOÁN 1 & HÌNH 6",
+        "sections": [
+          {
+            "id": "ecg-p8-alg1",
+            "tag": "THUẬT TOÁN 1 & HÌNH 6: CẮT TỈA CỔNG AND BẰNG 0",
+            "en": "Algorithm 1: MCPK Weight Calculation. Figure 6. Illustration of the pruning process in the MCP method. Note that the proposed MCP method is not limited to convolution kernels with 3 × 3 size",
+            "vi": "**THUẬT TOÁN 1 (`MCPK`) & CẮT TỈA PHẦN CỨNG (HÌNH 6):**\n\n* Sau khi huấn luyện xong offline, **Thuật toán 1** duyệt từng bit của kernel `4×4`, thực hiện phép `OR` theo chỉ số chồng lấn `OI[Bit]` rồi **cắt bỏ hoàn toàn các cổng `AND` có trọng số `K[i] = 0`** trên RTL (Hình 6).\n* **Công thức tổng quát (3)–(4):**\n$$K_R = K_O + (S_O \\times (P - 1)), \\qquad S_R = S_O \\times S_P$$",
+            "insight": "Cắt tỉa (Pruning) trọng số 0 trực tiếp ở bước tổng hợp phần cứng giúp loại bỏ hẳn cổng AND và dây nối thừa."
+          }
+        ]
+      },
+      "9": {
+        "title": "Trang 9: Tính Toán Cuốn Chiếu Theo Khối Gạch (Hình 7) — Giảm 90% Thanh Ghi",
+        "badge": "HÌNH 7 · BLOCKWISE",
+        "sections": [
+          {
+            "id": "ecg-p9-block",
+            "tag": "MỤC 2.2.2 & HÌNH 7: TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH",
+            "en": "To reduce computations and eliminate repetitive storage between the input image and the first FC (FC1) layer, a blockwise incremental calculation scheme is adopted in the hardware implementation.",
+            "vi": "**TÍNH TOÁN CUỐN CHIẾU THEO KHỐI GẠCH (*BLOCKWISE INCREMENTAL*, HÌNH 7):**\n\n* Thay vì tính xong toàn bộ bản đồ đặc trưng của 1 tầng rồi lưu hết vào RAM/FF (`32×32`, `15×15×3`, `13×13×3`, `13×13×18`, `3.042`), phần cứng chia ảnh thành từng **khối gạch nhỏ `8×8`** và xử lý cuốn chiếu qua `MCP → DSC-DW → DSC-PW → cộng dồn từng phần vào FC1` (lặp `13×13 = 169` lần).\n* **Bộ nhớ trung gian thu gọn chỉ còn:** `8×8`, `3×3×3`, `1×1×3`, `1×1×18` và `18` phần tử — **giảm 90% thanh ghi lưu trữ bản đồ đặc trưng** (từ `5.285` xuống **`542` thanh ghi**).",
+            "insight": "Kỹ thuật kinh điển trên FPGA (tương tự Line-Buffer / Tiling) để triệt tiêu BRAM/FF đệm giữa các tầng CNN."
+          }
+        ]
+      },
+      "10": {
+        "title": "Trang 10: Lập Lịch Pipeline Giữa Các Khối (Hình 8) & Công Thức Độ Trễ (6)-(8)",
+        "badge": "HÌNH 8 · PIPELINE",
+        "sections": [
+          {
+            "id": "ecg-p10-pipe",
+            "tag": "HÌNH 8: LẬP LỊCH PIPELINE SONG SONG CHO BLOCKWISE",
+            "en": "Figure 8. (a) The latency of traditional layer-by-layer calculation. (b) The latency of blockwise incremental calculation. (c) Pipeline scheduling for blockwise incremental calculation.",
+            "vi": "**LẬP LỊCH PIPELINE CHO TÍNH TOÁN CUỐN CHIẾU (HÌNH 8):**\n\n* Nếu chạy tuần tự từng khối gạch không pipeline, độ trễ là $L_B = (K_D^2 + 2 + K_P)\\times M_D^2 = 4.901$ chu kỳ (cao hơn `3.605` của chạy theo tầng).\n* Bằng cách **gối đầu Pipeline** (Hình 8c: chạy song song `MCP + DSC-DW + DSC-PW` của khối gạch tiếp theo trong lúc đang tính `FC1` của khối gạch hiện tại), độ trễ giảm xuống chỉ còn bị chặn bởi `FC1`: $L_B = K_P \\times M_D^2 = \\mathbf{3.042}$ **chu kỳ** (nhanh hơn cả kiến trúc chạy từng tầng truyền thống!).",
+            "insight": "Pipeline giữa các khối chức năng giúp vừa giữ được ưu điểm tiết kiệm 90% bộ nhớ của Blockwise, vừa có độ trễ thấp hơn Layer-by-Layer."
+          }
+        ]
+      },
+      "11": {
+        "title": "Trang 11: Gộp Batch Normalization Thành Bộ So Sánh Ngưỡng COMP (Công Thức 10)",
+        "badge": "BN → COMP · MỤC 2.2.4",
+        "sections": [
+          {
+            "id": "ecg-p11-bn",
+            "tag": "MỤC 2.2.3 & CÔNG THỨC (10): BINARIZED-BN THÀNH BỘ SO SÁNH",
+            "en": "The BN transformation in the hardware can be simplified by combining the BN layer and the activation layer. Referring to (1) and (2), the combined activation function can be written as",
+            "vi": "**BIẾN ĐỔI `BN` + HÀM KÍCH HOẠT THÀNH BỘ SO SÁNH NGƯỠNG (`COMP`) — CÔNG THỨC (10):**\n\n$$\\text{Binarized-BN}(x) = \\begin{cases} 1, & \\text{nếu } x > \\left\\lfloor \\mu - \\frac{\\beta\\sqrt{\\sigma^2+\\epsilon}}{\\gamma} \\right\\rfloor \\\\ 0, & \\text{ngược lại} \\end{cases}$$\n\nToàn bộ phép trừ, nhân, chia căn bậc hai của `BN` được tính trước trên phần mềm thành **1 hằng số nguyên ngưỡng** lưu trong BRAM; phần cứng chỉ cần **1 bộ so sánh `COMP`** (với `FC2-BN` dùng bảng tra `LUT`).",
+            "insight": "Đây là kỹ thuật tối ưu PPA cực mạnh cho BNN: loại bỏ 100% phép chia/nhân dấu phẩy động ở tầng BN."
+          }
+        ]
+      },
+      "12": {
+        "title": "Trang 12: Sơ Đồ Phần Cứng Tổng Thể bDSCNN (Hình 9)",
+        "badge": "HÌNH 9 · KIẾN TRÚC PHẦN CỨNG",
+        "sections": [
+          {
+            "id": "ecg-p12-fig9",
+            "tag": "HÌNH 9: VI KIẾN TRÚC BỘ TĂNG TỐC PHẦN CỨNG bDSCNN",
+            "en": "Figure 9. The overall hardware architecture of the proposed bDSCNN. The FC1 module consists of 32 blocks, with each block containing a two-input AND gate, an accumulator, a register, and a comparator.",
+            "vi": "**HÌNH 9: SƠ ĐỒ PHẦN CỨNG TỔNG THỂ `bDSCNN`:**\n\n* **`MCP Module`:** 3 kernel dùng cổng `AND` + `COMP` tính từng khối gạch `8×8`.\n* **`DSC Module`:** Gồm `3` khối `DW` (mỗi khối 9 cổng `AND` 2 ngõ + `Popcount`) và `18` khối `PW+BN` (cổng `AND` 4-bit + bộ tích lũy + `COMP`).\n* **`FC1 Module` (32 khối song song):** Mỗi khối chỉ gồm **1 cổng `AND` 2 ngõ + 1 bộ cộng tích lũy + 1 thanh ghi `REG` + 1 bộ so sánh `COMP`**.\n* **`FC2 Module` + `FC2-BN LUT`:** Tính 5 lớp rồi đưa qua bộ so sánh tìm nhãn `one-hot` (`N, S, V, F, Q`).",
+            "insight": "Quan sát Hình 9: toàn bộ hệ thống không dùng bất kỳ bộ nhân phần cứng (DSP) nào — mọi phép nhân 1-bit đều là cổng AND."
+          }
+        ]
+      },
+      "13": {
+        "title": "Trang 13: Bảng 1 Cấu Hình Phần Mềm/Phần Cứng & Chỉ Số Đánh Giá (Mục 3.1)",
+        "badge": "BẢNG 1 · CẤU HÌNH",
+        "sections": [
+          {
+            "id": "ecg-p13-t1",
+            "tag": "BẢNG 1 & MỤC 3.1: ĐỐI CHIẾU CẤU HÌNH SW vs. HW",
+            "en": "Table 1. Model configurations in software and hardware. To verify the effectiveness of the proposed bDSCNN, several models with different structures are trained, tested, and evaluated",
+            "vi": "**BẢNG 1: CẤU HÌNH PHẦN MỀM vs. PHẦN CỨNG `bDSCNN`:**\n\n* **Độ phân giải thanh ghi kết quả giảm mạnh nhờ Blockwise:** `MCP` chỉ cần `27` bit (thay vì `15×15×3`), `DSC-DW` chỉ `12` bit, `DSC-PW` chỉ `18` bit, `FC1` là `416` bit (`32×12-bit + 32-bit`), `FC2` là `5` bit.\n* **Kết quả tối ưu kênh:** Chọn `3` kênh cho tầng tích chập đầu (`MCP`) và `18` kênh cho tầng `DSC` giúp `bDSCNN` đạt `Acc = 96,61%`, `Macro-F1 = 89,08%`, `Loss = 0,1099` với chỉ `13.689` phép tích chập.",
+            "insight": "Bảng 1 cho thấy rõ kích thước thanh ghi trung gian cực nhỏ khi chuyển từ kiến trúc SW sang HW Blockwise."
+          }
+        ]
+      },
+      "14": {
+        "title": "Trang 14: Bảng 2 (Ablation Study) & Bảng 3 (Ma Trận Nhầm Lẫn 5 Lớp ECG)",
+        "badge": "BẢNG 2 & BẢNG 3",
+        "sections": [
+          {
+            "id": "ecg-p14-t23",
+            "tag": "BẢNG 2 & BẢNG 3: VAI TRÒ CỦA BN + RR-INTERVAL & MA TRẬN NHẦM LẪN",
+            "en": "Table 2. The performance enhancements of different model structures for offline learning. Table 3. Confusion matrix and evaluation metrics for ECG heartbeats.",
+            "vi": "**BẢNG 2 (ABLATION STUDY) & BẢNG 3 (CONFUSION MATRIX):**\n\n* **Vai trò của `BN` & `RR interval` (Bảng 2):**\n  * Không có `BN` (`bDSCNN-NoBN`): `Acc` tụt xuống `77,28%` (`79,97%` khi có RR).\n  * Có `BN` + `RR interval` + `DSC`: `Acc` vọt lên **`96,61%`**, `Macro-F1 = 89,08%` — gần như ngang bằng `bCNN-SC` (`96,66%`) nhưng giảm **`6×` số phép tích chập** (`82.134 → 13.689`).\n* **Độ nhạy từng lớp (Bảng 3):** `Acc` 5 lớp = `96,61%`; `Acc` từng lớp `N/S/V/F/Q` đạt `96,96% / 98,50% / 98,73% / 99,60% / 99,43%`.",
+            "insight": "Bảng 2 chứng minh BN là thành phần sống còn cho BNN (tăng +16.6% độ chính xác), còn DSC giảm 6× khối lượng tính toán."
+          }
+        ]
+      },
+      "15": {
+        "title": "Trang 15: Bảng 4 So Sánh Độ Phức Tạp Mô Hình & Giảm 90% Thanh Ghi",
+        "badge": "BẢNG 4 · SO SÁNH MÔ HÌNH",
+        "sections": [
+          {
+            "id": "ecg-p15-t4",
+            "tag": "BẢNG 4 & PHÂN TÍCH TÀI NGUYÊN LƯU TRỮ",
+            "en": "Table 4. Model complexity and performance evaluation. To reduce the extra storage caused by higher image resolution for five-type ECG signal classification, the blockwise incremental calculation method is employed.",
+            "vi": "**BẢNG 4: SO SÁNH ĐỘ PHỨC TẠP VỚI CÁC CÔNG TRÌNH CNN/bCNN KHÁC:**\n\n* Chỉ dùng `2` tầng tích chập, `24` kernel, **`108` tham số kernel**, `122.697` phép toán sau khi áp dụng `MCP` (thấp nhất trong các công trình so sánh).\n* Nhờ tính toán cuốn chiếu theo khối gạch, số thanh ghi lưu bản đồ đặc trưng giảm **90%** (từ `5.285` xuống `542`), giúp tổng tài nguyên logic trên FPGA chỉ còn **`3.799` (LUT + REG)** và **`0` khối DSP**.",
+            "insight": "So với các CNN float-32 tốn hàng trăm nghìn đến hàng triệu MAC, bDSCNN chỉ cần 108 tham số kernel 1-bit."
+          }
+        ]
+      },
+      "16": {
+        "title": "Trang 16: Bảng 5 Kết Quả Triển Khai FPGA Intel DE1-SoC (0 DSP, 20 µW)",
+        "badge": "BẢNG 5 · KẾT QUẢ FPGA",
+        "sections": [
+          {
+            "id": "ecg-p16-t5",
+            "tag": "BẢNG 5: ĐỐI CHUẨN PHẦN CỨNG FPGA VỚI CÁC CÔNG TRÌNH TRƯỚC",
+            "en": "Table 5. FPGA performance evaluation of binarized-DSCNN-based heartbeat multi-classifier. Using the Altera Powerplay Power Analysis tool, the dynamic power and energy per classification are evaluated as 20 µW and 617.4 nJ",
+            "vi": "**BẢNG 5: KẾT QUẢ TRIỂN KHAI TRÊN `INTEL CYCLONE V DE1-SOC`:**\n\n* **Nền tảng:** `DE1-SoC` (`100 KHz`), độ chính xác trọng số `1-bit`, không cần bộ trích xuất đặc trưng ngoài.\n* **Tài nguyên phần cứng:** **`0` DSP Blocks**, **`3.799` (LUT + REG)** (giảm ít nhất `1,74×` LUT+REG và `2,94×` BRAM so với các `bCNN` trước).\n* **Hiệu năng & Năng lượng:** `3.087` chu kỳ/nhịp tim, công suất động **`20 µW`** (Altera PowerPlay), năng lượng **`617,4 nJ`/lần phân loại**, phân loại đủ **5 lớp** với `Acc = 96,6%` (`AccV = 98,7%`, `F1-scoreV = 92,9%`).",
+            "insight": "Bảng 5 là bảng kết quả đinh chứng minh thiết kế bDSCNN vượt trội cả về tài nguyên (0 DSP, 3.799 LUT+REG) lẫn công suất (20 µW)."
+          }
+        ]
+      },
+      "17": {
+        "title": "Trang 17: Thảo Luận (1D→2D, Patient-Specific vs. Patient-Wise Bảng 6) & Kết Luận",
+        "badge": "BẢNG 6 & KẾT LUẬN",
+        "sections": [
+          {
+            "id": "ecg-p17-disc",
+            "tag": "MỤC 4 & MỤC 5: BẢNG 6 SO SÁNH CHIA TẬP & KẾT LUẬN",
+            "en": "Table 6. Performance comparison between patient-specific and patient-wise dataset splitting methods. 5. Conclusions In this paper, an efficient bDSCNN model was proposed and implemented for the classification of multi-class ECG signals.",
+            "vi": "**MỤC 4 & 5: THẢO LUẬN & KẾT LUẬN (BẢNG 6):**\n\n* **Chuyển 1D → 2D (`32×32`):** Ảnh 2D cung cấp thêm thông tin không gian, cho phép lượng tử hóa cực đoan xuống `1-bit` mà vẫn giữ hình thái sóng P-QRS-T.\n* **Chia tập theo bệnh nhân (`Patient-wise` vs. `Patient-specific`, Bảng 6):** Khi đánh giá trên bệnh nhân hoàn toàn mới (`Patient-wise`), `Acc` đạt `92,1%` (`3.815` LUT+REG, `3.785` chu kỳ, `757 nJ`) — nhóm đề xuất hướng học thích ứng tại chip (*on-chip learning*) để bù sai khác cá nhân.\n* **Kết luận:** `bDSCNN` trên `DE1-SoC` đạt `96,61%` (5 lớp), `Macro-F1 = 89,08%`, `~3,8k` LUT+REG, `0` DSP và công suất động `20 µW`.",
+            "insight": "Nhận xét về sụt giảm độ chính xác khi chuyển sang bệnh nhân mới (Patient-wise) và đề xuất On-chip Learning liên kết trực tiếp với hướng Continual Learning/OnlineHD của nhóm!"
+          }
+        ]
+      },
+      "18": {
+        "title": "Trang 18: Tài Liệu Tham Khảo (References)",
+        "badge": "TÀI LIỆU THAM KHẢO",
+        "sections": [
+          {
+            "id": "ecg-p18-refs",
+            "tag": "TÀI LIỆU THAM KHẢO (TRANG 18)",
+            "en": "References",
+            "vi": "**DANH MỤC TÀI LIỆU THAM KHẢO (TRANG 18/20):**\n\nLiệt kê các công trình nền tảng về xử lý tín hiệu ECG, mạng nơ-ron nhị phân (`BNN/bCNN`), tích chập tách biệt theo chiều sâu (`MobileNet/DSC`) và các bộ tăng tốc phần cứng FPGA/ASIC y sinh.\n\n*Sếp có thể bôi đen bất kỳ mục trích dẫn nào bên cột trái để xem chi tiết.*",
+            "insight": "Các trích dẫn [36], [46], [47], [49], [62], [63] là các mốc đối chuẩn trực tiếp trong Bảng 4 và Bảng 5."
+          }
+        ]
+      },
+      "19": {
+        "title": "Trang 19: Tài Liệu Tham Khảo (References)",
+        "badge": "TÀI LIỆU THAM KHẢO",
+        "sections": [
+          {
+            "id": "ecg-p19-refs",
+            "tag": "TÀI LIỆU THAM KHẢO (TRANG 19)",
+            "en": "References",
+            "vi": "**DANH MỤC TÀI LIỆU THAM KHẢO (TRANG 19/20):**\n\nLiệt kê các công trình nền tảng về xử lý tín hiệu ECG, mạng nơ-ron nhị phân (`BNN/bCNN`), tích chập tách biệt theo chiều sâu (`MobileNet/DSC`) và các bộ tăng tốc phần cứng FPGA/ASIC y sinh.\n\n*Sếp có thể bôi đen bất kỳ mục trích dẫn nào bên cột trái để xem chi tiết.*",
+            "insight": "Các trích dẫn [36], [46], [47], [49], [62], [63] là các mốc đối chuẩn trực tiếp trong Bảng 4 và Bảng 5."
+          }
+        ]
+      },
+      "20": {
+        "title": "Trang 20: Tài Liệu Tham Khảo (References)",
+        "badge": "TÀI LIỆU THAM KHẢO",
+        "sections": [
+          {
+            "id": "ecg-p20-refs",
+            "tag": "TÀI LIỆU THAM KHẢO (TRANG 20)",
+            "en": "References",
+            "vi": "**DANH MỤC TÀI LIỆU THAM KHẢO (TRANG 20/20):**\n\nLiệt kê các công trình nền tảng về xử lý tín hiệu ECG, mạng nơ-ron nhị phân (`BNN/bCNN`), tích chập tách biệt theo chiều sâu (`MobileNet/DSC`) và các bộ tăng tốc phần cứng FPGA/ASIC y sinh.\n\n*Sếp có thể bôi đen bất kỳ mục trích dẫn nào bên cột trái để xem chi tiết.*",
+            "insight": "Các trích dẫn [36], [46], [47], [49], [62], [63] là các mốc đối chuẩn trực tiếp trong Bảng 4 và Bảng 5."
+          }
+        ]
+      }
+    }
   }
 ];

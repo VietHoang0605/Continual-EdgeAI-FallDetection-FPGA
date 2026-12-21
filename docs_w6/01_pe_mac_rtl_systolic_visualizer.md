@@ -1,5 +1,9 @@
 # Tuần 06 · Thiết kế RTL Khối PE Nhân Ma trận (`pe_mac`), WaveDrom, `cocotb` & Đánh giá PPA
 
+![Kiến trúc tổng thể Systolic Matrix Accelerator (INT8 · 4-DFF) kèm phóng to vi kiến trúc lõi pe_mac (49 FF)](images/w6/pe_mac_ieee_fig6_style.png)
+
+*Hình 6-0: Kiến trúc tổng thể Systolic Matrix Accelerator (`INT8 · 4-DFF`) kèm phóng to vi kiến trúc lõi `pe_mac` (`49 FF`). (Nhấp vào ảnh để phóng to Lightbox).*
+
 ## 0. Mục tiêu & Danh sách Task Tuần 06
 
 Trong tuần này, nhóm tập trung xây dựng từ gốc một viên gạch tính toán cơ sở (**Processing Element — PE**) có khả năng tái sử dụng cao cho các khối tăng tốc phần cứng AI (CNN `ImageHD` / mảng Systolic Array) theo đúng quy trình thiết kế vi mạch chuẩn công nghiệp (**Spec-First → Timing → RTL → Verification → PPA**):

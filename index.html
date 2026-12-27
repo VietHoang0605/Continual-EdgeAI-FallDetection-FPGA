@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=zoomfix1" />
+  <link rel="stylesheet" href="styles.css?v=hltool1" />
 </head>
 <body>
 
@@ -168,6 +168,19 @@
               <button type="button" class="sel-mode-btn" id="btn-sel-mode-box" onclick="WebReport.setPdfSelectionMode('box')" title="Kéo khung chữ nhật tự do để chọn bảng biểu, công thức, sơ đồ hoặc vùng bất kỳ (hoặc giữ phím Alt khi kéo)">Quét vùng ⬚</button>
             </div>
 
+            <div class="highlight-toolbar-group" role="group" aria-label="Công cụ tô sáng văn bản (Highlight)">
+              <button type="button" class="hl-tool-btn" id="btn-hl-pen-toggle" onclick="WebReport.togglePdfHighlightPen()" title="Bật/Tắt bút Highlight — kéo hoặc nhấp trực tiếp vào bất kỳ từ/vùng nào để tô sáng">🖍 Highlight</button>
+              <div class="hl-swatches" role="group" aria-label="Chọn màu tô sáng">
+                <button type="button" class="hl-swatch-btn active" data-hl-color="yellow" onclick="WebReport.selectPdfHighlightColor('yellow')" title="Vàng — Ý chính"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="green" onclick="WebReport.selectPdfHighlightColor('green')" title="Xanh lá — Kết quả / Chỉ số"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="blue" onclick="WebReport.selectPdfHighlightColor('blue')" title="Xanh dương — Kiến trúc / Phần cứng"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="pink" onclick="WebReport.selectPdfHighlightColor('pink')" title="Hồng — Cảnh báo / Hạn chế"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="orange" onclick="WebReport.selectPdfHighlightColor('orange')" title="Cam — Công thức / Thuật toán"></button>
+              </div>
+              <button type="button" class="hl-tool-btn" id="btn-hl-eraser-toggle" onclick="WebReport.togglePdfHighlightEraser()" title="Bật tẩy — nhấp vào vết tô sáng bất kỳ để xóa">🧹 Tẩy</button>
+              <button type="button" class="hl-tool-btn hl-clear-btn" id="btn-hl-clear-page" onclick="WebReport.clearPdfPageHighlights()" title="Xóa toàn bộ highlight trên trang hiện tại">✕ <span id="hl-page-count">0</span></button>
+            </div>
+
             <button type="button" class="paper-btn btn-select-all-page" id="btn-select-all-page" onclick="WebReport.selectAllPdfPage()" title="Bôi đen và dịch toàn bộ văn bản trang PDF hiện tại [Ctrl+A]">Chọn cả trang</button>
             <button type="button" class="paper-btn btn-toggle-hotspots" id="btn-toggle-hotspots" onclick="WebReport.toggleHotspots()" title="Bật/Tắt viền gợi ý các khối đoạn văn trên trang">Khối chữ</button>
             <button type="button" class="paper-btn btn-fullscreen-toggle" id="btn-fullscreen-toggle" onclick="WebReport.togglePdfFullscreen()" title="Toàn màn hình [F hoặc Esc]">
@@ -247,6 +260,7 @@
         <div class="pdf-scroll-canvas" id="pdf-scroll-canvas">
           <div class="pdf-page-container" id="pdf-page-container">
             <img id="pdf-page-img" class="pdf-page-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Trang bài báo gốc" loading="lazy" />
+            <div id="pdf-user-highlights-layer" class="pdf-user-highlights-layer"></div>
             <div id="pdf-custom-selection-layer" class="pdf-custom-selection-layer"></div>
             <div id="pdf-marquee-rect" class="pdf-marquee-rect" style="display: none;"></div>
             <div id="pdf-hotspots-layer" class="pdf-hotspots-layer"></div>
@@ -300,6 +314,6 @@
   <script src="vendor/wavedrom-default.js?v=w6pemac7"></script>
   <script src="vendor/wavedrom.min.js?v=w6pemac7"></script>
   <script src="pe_mac_sim.js?v=w6pemac7"></script>
-  <script src="app.js?v=w6pemac7"></script>
+  <script src="app.js?v=hltool1"></script>
 </body>
 </html>

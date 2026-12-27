@@ -1505,6 +1505,10 @@ const WebReport = (function () {
     activeSelectedText: '',
     activeSelectedBlockIdx: null,
     activeSelectedSpans: [],
+    highlightStorageKey: 'nckh_paper_highlights_v1',
+    highlightMode: 'off', // 'off' | 'pen' | 'eraser'
+    activeHighlightColor: 'yellow',
+    highlightsByPage: {},
     isSpacePressed: false,
     translationCache: new Map(),
     activeTranslateReqId: 0,
@@ -1601,6 +1605,7 @@ const WebReport = (function () {
 
       this.initSearchInputEvents();
       this.initFullscreenEvents();
+      this.loadHighlights();
       this.setupGeometricSelectionEngine();
     },
 
@@ -1695,6 +1700,167 @@ const WebReport = (function () {
           canvas.classList.remove('is-panning');
         }
       });
+    },
+
+    // =========================================================================
+    // MULTI-COLOR PDF HIGHLIGHTER (ALL WORDS, PHRASES, TABLES & FIGURE REGIONS)
+    // =========================================================================
+    loadHighlights() {
+      try {
+        const raw = localStorage.getItem(this.highlightStorageKey);
+        this.highlightsByPage = raw ? (JSON.parse(raw) || {}) : {};
+      } catch (e) {
+        this.highlightsByPage = {};
+      }
+    },
+
+    saveHighlights() {
+      try {
+        localStorage.setItem(this.highlightStorageKey, JSON.stringify(this.highlightsByPage));
+      } catch (e) {}
+    },
+
+    getHighlightPageKey() {
+      return `${this.activePaperId}::${this.activePage}`;
+    },
+
+    getPageHighlights() {
+      const key = this.getHighlightPageKey();
+      return Array.isArray(this.highlightsByPage[key]) ? this.highlightsByPage[key] : [];
+    },
+
+    syncHighlightToolbarUI() {
+      const penBtn = document.getElementById('btn-hl-pen-toggle');
+      const eraserBtn = document.getElementById('btn-hl-eraser-toggle');
+      const countEl = document.getElementById('hl-page-count');
+      const hotspotsLayer = document.getElementById('pdf-hotspots-layer');
+      const hlLayer = document.getElementById('pdf-user-highlights-layer');
+
+      if (penBtn) penBtn.classList.toggle('active', this.highlightMode === 'pen');
+      if (eraserBtn) eraserBtn.classList.toggle('active', this.highlightMode === 'eraser');
+      if (countEl) countEl.textContent = String(this.getPageHighlights().length);
+      if (hotspotsLayer) hotspotsLayer.classList.toggle('mode-highlight', this.highlightMode === 'pen');
+      if (hlLayer) hlLayer.classList.toggle('mode-eraser', this.highlightMode === 'eraser');
+
+      document.querySelectorAll('.hl-swatch-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.hlColor === this.activeHighlightColor);
+      });
+    },
+
+    renderUserHighlights() {
+      const hlLayer = document.getElementById('pdf-user-highlights-layer');
+      if (!hlLayer) return;
+      const list = this.getPageHighlights();
+      if (!list.length) {
+        hlLayer.innerHTML = '';
+        this.syncHighlightToolbarUI();
+        return;
+      }
+      const padY = 0.14;
+      hlLayer.innerHTML = list.map((hl) =>
+        (hl.rects || []).map((r) => {
+          const w = Math.max(0.4, r.x1 - r.x0);
+          return `<div class="pdf-user-hl-rect hl-${hl.color || 'yellow'}" data-hl-id="${hl.id}" title="${this.highlightMode === 'eraser' ? 'Nhấp để xóa highlight này' : ''}" style="left:${r.x0.toFixed(2)}%;top:${Math.max(0, r.y - padY).toFixed(2)}%;width:${w.toFixed(2)}%;height:${(r.h + padY * 2).toFixed(2)}%;"></div>`;
+        }).join('')
+      ).join('');
+
+      hlLayer.querySelectorAll('.pdf-user-hl-rect').forEach((el) => {
+        el.addEventListener('click', (ev) => {
+          if (this.highlightMode !== 'eraser') return;
+          ev.stopPropagation();
+          this.removeHighlightById(el.dataset.hlId);
+        });
+      });
+      this.syncHighlightToolbarUI();
+    },
+
+    addHighlightFromSpans(spans, color) {
+      if (!spans || !spans.length) return;
+      const key = this.getHighlightPageKey();
+      if (!Array.isArray(this.highlightsByPage[key])) this.highlightsByPage[key] = [];
+      const hl = {
+        id: 'hl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        color: color || this.activeHighlightColor || 'yellow',
+        text: this.stitchSpansToText(spans, false).slice(0, 200),
+        rects: spans.map((s) => ({
+          x0: Number(s.x0.toFixed(3)),
+          x1: Number(s.x1.toFixed(3)),
+          y: Number(s.y.toFixed(3)),
+          h: Number(s.h.toFixed(3))
+        }))
+      };
+      this.highlightsByPage[key].push(hl);
+      this.saveHighlights();
+      this.renderUserHighlights();
+    },
+
+    removeHighlightById(id) {
+      const key = this.getHighlightPageKey();
+      const list = this.highlightsByPage[key];
+      if (!Array.isArray(list)) return;
+      this.highlightsByPage[key] = list.filter((h) => h.id !== id);
+      this.saveHighlights();
+      this.renderUserHighlights();
+    },
+
+    clearCurrentPageHighlights() {
+      const key = this.getHighlightPageKey();
+      if (!this.getPageHighlights().length) return;
+      this.highlightsByPage[key] = [];
+      this.saveHighlights();
+      this.renderUserHighlights();
+    },
+
+    toggleHighlightPen() {
+      this.highlightMode = this.highlightMode === 'pen' ? 'off' : 'pen';
+      this.renderUserHighlights();
+    },
+
+    toggleHighlightEraser() {
+      this.highlightMode = this.highlightMode === 'eraser' ? 'off' : 'eraser';
+      this.renderUserHighlights();
+    },
+
+    selectHighlightColor(color) {
+      if (!['yellow', 'green', 'blue', 'pink', 'orange'].includes(color)) return;
+      this.activeHighlightColor = color;
+      // If user already selected text/words, immediately apply this highlight color!
+      if (this.activeSelectedSpans && this.activeSelectedSpans.length > 0) {
+        this.addHighlightFromSpans(this.activeSelectedSpans, color);
+        this.renderSelectionOverlay([]);
+      } else {
+        this.highlightMode = 'pen';
+        this.renderUserHighlights();
+      }
+    },
+
+    highlightWordAtPoint(px, py) {
+      const lines = this.currentRenderedLines || [];
+      const near = lines.filter((l) =>
+        py >= (l.y - 0.9) && py <= (l.y + l.h + 0.9) &&
+        px >= (l.x - 2.0) && px <= (l.x + l.w + 2.0)
+      );
+      if (!near.length) return false;
+      near.sort((a, b) => Math.abs(py - (a.y + a.h * 0.5)) - Math.abs(py - (b.y + b.h * 0.5)));
+      const line = near[0];
+      const idx = Math.max(0, Math.min(line.text.length - 1, this.charAtX(line, px)));
+      let s = idx, e = idx + 1;
+      [s, e] = this.snapWordBounds(line.text, s, e);
+      if (e <= s) return false;
+      const span = {
+        lineIdx: line.idx,
+        c0: s,
+        c1: e,
+        x0: this.xAtChar(line, s),
+        x1: this.xAtChar(line, e),
+        y: line.y,
+        h: line.h,
+        blockIdx: line.blockIdx,
+        zone: line.zone,
+        text: line.text.slice(s, e)
+      };
+      this.addHighlightFromSpans([span], this.activeHighlightColor);
+      return true;
     },
 
     setSelectionMode(mode) {
@@ -2335,6 +2501,25 @@ const WebReport = (function () {
           updateDragAtClient(e.clientX, e.clientY);
           const marqueeAfter = document.getElementById('pdf-marquee-rect');
           if (marqueeAfter) marqueeAfter.style.display = 'none';
+
+          if (this.highlightMode === 'pen') {
+            if (liveSpans.length > 0) {
+              this.addHighlightFromSpans(liveSpans, this.activeHighlightColor);
+              this.renderSelectionOverlay([]);
+            } else {
+              // Fallback for rasterized figures/equations/diagrams where no PDF text line exists
+              const endPct = this.clientToPagePct(e.clientX, e.clientY);
+              const rx0 = Math.min(startPct.px, endPct.px);
+              const ry0 = Math.min(startPct.py, endPct.py);
+              const rw = Math.abs(endPct.px - startPct.px);
+              const rh = Math.abs(endPct.py - startPct.py);
+              if (rw >= 0.6 && rh >= 0.5) {
+                this.addHighlightFromSpans([{ x0: rx0, x1: rx0 + rw, y: ry0, h: rh, text: '[Vùng sơ đồ]' }], this.activeHighlightColor);
+              }
+            }
+            return;
+          }
+
           if (liveSpans.length > 0) {
             // Check if selection lies inside a single paragraph block for context & paragraph expansion
             const touchedBlocks = Array.from(new Set(liveSpans.map(s => s.blockIdx)));
@@ -2364,8 +2549,13 @@ const WebReport = (function () {
           return;
         }
 
-        // Single-click without drag: find clicked line (within comfortable tolerance) and select its complete sentence!
+        // Single-click without drag:
         const clickPct = this.clientToPagePct(e.clientX, e.clientY);
+        if (this.highlightMode === 'pen') {
+          this.highlightWordAtPoint(clickPct.px, clickPct.py);
+          return;
+        }
+        // Normal mode: find clicked line (within comfortable tolerance) and select its complete sentence!
         const nearLines = this.currentRenderedLines.filter(l =>
           clickPct.py >= (l.y - 0.85) &&
           clickPct.py <= (l.y + l.h + 0.85) &&
@@ -2542,6 +2732,7 @@ const WebReport = (function () {
       ).join('');
 
       this.renderSearchHighlights();
+      this.renderUserHighlights();
 
       if (canvas && !this.preserveScroll) {
         canvas.scrollTop = 0;
@@ -2812,6 +3003,7 @@ const WebReport = (function () {
           this.goToPage(firstMatch.pageNumber, false);
         } else {
           this.renderSearchHighlights();
+      this.renderUserHighlights();
         }
         this.scrollToMatch(firstMatch);
       } else {
@@ -2834,6 +3026,7 @@ const WebReport = (function () {
         this.goToPage(match.pageNumber, false);
       } else {
         this.renderSearchHighlights();
+      this.renderUserHighlights();
       }
       this.scrollToMatch(match);
     },
@@ -2852,6 +3045,7 @@ const WebReport = (function () {
         this.goToPage(match.pageNumber, false);
       } else {
         this.renderSearchHighlights();
+      this.renderUserHighlights();
       }
       this.scrollToMatch(match);
     },
@@ -3475,6 +3669,10 @@ const WebReport = (function () {
     resetPdfZoom: () => PaperReader.resetPdfZoom(),
     toggleHotspots: () => PaperReader.toggleHotspots(),
     setPdfSelectionMode: (m) => PaperReader.setSelectionMode(m),
+    togglePdfHighlightPen: () => PaperReader.toggleHighlightPen(),
+    togglePdfHighlightEraser: () => PaperReader.toggleHighlightEraser(),
+    selectPdfHighlightColor: (c) => PaperReader.selectHighlightColor(c),
+    clearPdfPageHighlights: () => PaperReader.clearCurrentPageHighlights(),
     selectAllPdfPage: () => PaperReader.selectAllCurrentPage(),
     expandPdfSelectionToBlock: () => PaperReader.expandSelectionToBlock(),
     toggleExpandWidth: () => PaperReader.toggleExpandWidth(),

@@ -56,7 +56,7 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=w7pcudcu1" />
+  <link rel="stylesheet" href="styles.css?v=w7tabs2" />
 </head>
 <body>
 
@@ -66,20 +66,22 @@
     <div class="top-nav-inner">
       <a href="#week-4" class="nav-wordmark" onclick="WebReport.switchWeek(4); WebReport.scrollToTop(); return false;">Continual-EdgeAI-FallDetection-FPGA</a>
 
-      <nav class="session-tabs-container" id="session-tabs-container" role="tablist" aria-label="Điều hướng tuần nghiên cứu">
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-0" onclick="WebReport.switchWeek(0)">Tuần 01 · Thuật toán</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-1" onclick="WebReport.switchWeek(1)">Tuần 02 · Radar Glasgow</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-2" onclick="WebReport.switchWeek(2)">Tuần 03 · K-Means RTL</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-3" onclick="WebReport.switchWeek(3)">Tuần 04 · Vector &amp; AI</button>
-        <button type="button" role="tab" aria-selected="true" class="session-tab-btn active" id="tab-btn-week-4" onclick="WebReport.switchWeek(4)">Tuần 05 · Kiến trúc</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-5" onclick="WebReport.switchWeek(5)">Tuần 06 · pe_mac RTL</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-6" onclick="WebReport.switchWeek(6)">Tuần 07 · PCU &amp; DCU</button>
-        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-7" onclick="WebReport.switchWeek(7)">Bài báo gốc</button>
-      </nav>
-
       <div class="nav-utilities">
         <span class="nav-date" id="nav-scope-tag">Cyclone V · Sky130</span>
       </div>
+    </div>
+
+    <div class="top-nav-tabs-bar">
+      <nav class="session-tabs-container" id="session-tabs-container" role="tablist" aria-label="Điều hướng tuần nghiên cứu">
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-0" onclick="WebReport.switchWeek(0)"><span class="tab-kicker">TUẦN 01</span><span class="tab-topic">Thuật toán</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-1" onclick="WebReport.switchWeek(1)"><span class="tab-kicker">TUẦN 02</span><span class="tab-topic">Radar Glasgow</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-2" onclick="WebReport.switchWeek(2)"><span class="tab-kicker">TUẦN 03</span><span class="tab-topic">K-Means RTL</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-3" onclick="WebReport.switchWeek(3)"><span class="tab-kicker">TUẦN 04</span><span class="tab-topic">Vector &amp; AI</span></button>
+        <button type="button" role="tab" aria-selected="true" class="session-tab-btn active" id="tab-btn-week-4" onclick="WebReport.switchWeek(4)"><span class="tab-kicker">TUẦN 05</span><span class="tab-topic">Kiến trúc</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-5" onclick="WebReport.switchWeek(5)"><span class="tab-kicker">TUẦN 06</span><span class="tab-topic">pe_mac RTL</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-6" onclick="WebReport.switchWeek(6)"><span class="tab-kicker">TUẦN 07</span><span class="tab-topic">PCU &amp; DCU</span></button>
+        <button type="button" role="tab" aria-selected="false" class="session-tab-btn" id="tab-btn-week-7" onclick="WebReport.switchWeek(7)"><span class="tab-kicker">TÀI LIỆU</span><span class="tab-topic">Bài báo gốc</span></button>
+      </nav>
     </div>
   </header>
 

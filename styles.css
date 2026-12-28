@@ -109,19 +109,19 @@ canvas {
 }
 
 .top-nav-inner {
-  max-width: 1420px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 20px;
-  min-height: 54px;
+  padding: 0 28px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .nav-wordmark {
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-heading);
@@ -134,45 +134,78 @@ canvas {
   color: var(--accent);
 }
 
-.session-tabs-container {
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  gap: 1px;
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+.top-nav-tabs-bar {
+  border-top: 1px solid var(--border);
+  background: rgba(248, 250, 252, 0.78);
 }
 
-.session-tabs-container::-webkit-scrollbar {
-  display: none;
+.session-tabs-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .session-tab-btn {
   appearance: none;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
-  padding: 15px 6px 13px 6px;
-  font-family: var(--font-sans);
-  font-size: 0.775rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  border-bottom: 2.5px solid transparent;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.tab-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.tab-topic {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
 }
 
 .session-tab-btn:hover {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.session-tab-btn:hover .tab-topic {
   color: var(--text-heading);
 }
 
 .session-tab-btn.active {
-  color: var(--accent);
-  font-weight: 700;
+  background: #EFF6FF;
   border-bottom-color: var(--accent);
+}
+
+.session-tab-btn.active .tab-kicker {
+  color: var(--accent);
+}
+
+.session-tab-btn.active .tab-topic {
+  color: var(--text-heading);
+  font-weight: 700;
 }
 
 .nav-utilities {
@@ -180,12 +213,6 @@ canvas {
   align-items: center;
   gap: 14px;
   flex-shrink: 0;
-}
-
-@media (max-width: 1480px) {
-  .nav-utilities {
-    display: none;
-  }
 }
 
 .nav-date {
@@ -3531,19 +3558,14 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
 /* ================== RESPONSIVE BREAKPOINTS ================== */
 @media (max-width: 1240px) {
   .top-nav-inner {
-    padding: 10px 24px;
-    flex-wrap: wrap;
-    gap: 10px 16px;
+    padding: 0 24px;
   }
   .session-tabs-container {
-    order: 3;
-    width: 100%;
-    border-top: 1px solid var(--border);
-    padding-top: 4px;
-    overflow-x: auto;
+    padding: 0 18px;
+    gap: 4px;
   }
   .session-tab-btn {
-    padding: 10px 10px 9px 10px;
+    padding: 8px 6px 7px 6px;
   }
   #content {
     padding: 0 24px 48px 24px;
@@ -3588,19 +3610,35 @@ body.pdf-fullscreen-active .btn-exit-fs-mini {
     position: static;
   }
   .top-nav-inner {
-    padding: 10px 16px;
+    padding: 8px 16px;
+    min-height: 40px;
   }
   .nav-wordmark {
     white-space: normal;
     font-size: 0.9375rem;
   }
+  .nav-utilities {
+    display: none;
+  }
   .session-tabs-container {
-    gap: 2px;
+    padding: 6px 12px;
+    gap: 6px;
     flex-wrap: wrap;
     overflow-x: visible;
   }
   .session-tab-btn {
-    padding: 8px 8px 7px 8px;
+    flex: 1 1 calc(50% - 6px);
+    align-items: flex-start;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+  }
+  .session-tab-btn.active {
+    border-color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: #EFF6FF;
   }
   .floating-dock {
     right: 10px;

@@ -174,8 +174,6 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
   <div style="margin-top: 8px; font-size: 0.88rem; color: #475569;">Video hoạt ảnh 3Blue1Brown (1080p60 · 133.93s · 6 phân cảnh) — Bấm Play để xem trực tiếp trên web.</div>
 </div>
 
-![Contact Sheet 20 khung hình Video DCU 3x3 3B1B](images/w7/qa_contact_sheet_dcu_3x3.png)
-
 | Cảnh | Mốc thời gian | Nội dung chính để thuyết minh trực tiếp |
 | :---: | :---: | :--- |
 | **1** | `0.00s → 14.25s` | **Hộp 4 ngăn `32-bit`:** `{ch3, ch2, ch1, ch0}` (Tím / Vàng / Xanh / Đỏ), không trộn kênh |

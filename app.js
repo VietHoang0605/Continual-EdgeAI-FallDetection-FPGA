@@ -4,7 +4,7 @@
 // ==============================================================================
 
 const WebReport = (function () {
-  const PAPER_READER_INDEX = 6;
+  const PAPER_READER_INDEX = 7;
   let bookmarkedPlaceholders = {};
   let currentWeekIndex = 4;
   let currentTopicIndex = 0;
@@ -109,6 +109,10 @@ const WebReport = (function () {
       5: {
         lead: 'Tuần 6 — Thiết kế khối nhân cộng tích lũy pe_mac V3 (4-DFF PPA, 49 FF/PE, Latency = 1 clk, II = 1 clk) & Mô hình mô phỏng ống nước tương tác (1 PE 4-DFF + Mảng Systolic 2×2 tái sử dụng a_out/b_out), kiểm chứng WaveDrom và cocotb + NumPy.',
         spec: 'pe_mac V3 · 4-DFF · Systolic 2×2',
+      },
+      6: {
+        lead: 'Tuần 7 — Thiết kế & kiểm chứng bit-exact PCU 1×1 (p=2, 8 PPE, 32 MAC/clk) và DCU 3×3 (n=4, 4 DPE, 36 MAC/clk, Row Buffer 3-Bank Modulo-3 + Window Buffer 192 DFF) trên 52 lớp MobileNetV2 (ImageHD FCCM 2026): 52,224/52,224 đầu ra CIFAR-10 bit-exact, ModelSim ASE 0 Err/0 Warn & video 3Blue1Brown 1080p60.',
+        spec: 'PCU 1×1 & DCU 3×3 · 68 MAC/clk · Bit-Exact',
       },
     };
     const activeCopy = introCopyMap[currentWeekIndex] || introCopyMap[4] || introCopyMap[3];

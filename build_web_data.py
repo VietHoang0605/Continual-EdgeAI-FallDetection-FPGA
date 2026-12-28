@@ -14,6 +14,7 @@ docs_dir_w4_web = r"D:\NCKH\Web_Report\docs_w4"
 docs_dir_w4_dsp = r"D:\NCKH\docs\tuan_5\03_conv_bnn_notes"
 docs_dir_w5_web = r"D:\NCKH\Web_Report\docs_w5"
 docs_dir_w6_web = r"D:\NCKH\Web_Report\docs_w6"
+docs_dir_w7_web = r"D:\NCKH\Web_Report\docs_w7"
 master_timeline_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\output_master\master_timeline.json"
 t53_manifest_json = r"D:\NCKH\video_minh_hoa_hinh_hoc_manim\package_master_tuan5_convolution_report\subtitles\master_tuan5_manifest.json"
 web_dir = r"D:\NCKH\Web_Report"
@@ -65,6 +66,10 @@ files_order_w5 = [
 
 files_order_w6 = [
     ("01_pe_mac_rtl_systolic_visualizer.md", docs_dir_w6_web)
+]
+
+files_order_w7 = [
+    ("01_pcu_dcu_imagehd_report.md", docs_dir_w7_web)
 ]
 
 md_converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'])
@@ -862,6 +867,16 @@ for fname, base_dir in files_order_w6:
         print(f"WARNING: Missing Week 6 file: {fpath}")
 print(f"Processed {len(week6_topics)} topics for Week 6.")
 
+print("Processing Week 7 topics...")
+week7_topics = []
+for fname, base_dir in files_order_w7:
+    fpath = os.path.join(base_dir, fname)
+    if os.path.exists(fpath):
+        week7_topics.append(process_file(fpath, fname, week_num=7))
+    else:
+        print(f"WARNING: Missing Week 7 file: {fpath}")
+print(f"Processed {len(week7_topics)} topics for Week 7.")
+
 weeks_data = [
     {
         "id": "tuan-01",
@@ -958,6 +973,22 @@ weeks_data = [
             { "label": "Tái sử dụng Systolic 2×2", "value": "a_out · b_out", "sub": "A×B = [[19,22],[43,50]] · cocotb 3/3 PASS", "color": "#9a3412" }
         ],
         "topics": week6_topics
+    },
+    {
+        "id": "tuan-07",
+        "badge": "TUẦN 07",
+        "tabTitle": "TUẦN 07: THIẾT KẾ & KIỂM CHỨNG PCU 1×1 & DCU 3×3 (IMAGEHD)",
+        "shortTitle": "Tuần 07: PCU 1×1 & DCU 3×3 (ImageHD)",
+        "date": "21/12/2026 - 28/12/2026",
+        "icon": "🧩",
+        "summary": "Báo cáo tổng hợp Tuần 07 — Thiết kế & kiểm chứng bit-exact PCU 1×1 (p=2, 8 PPE, 32 MAC/clk, 4 Bank M10K shared P0/P1) và DCU 3×3 (n=4, 4 DPE, 36 MAC/clk, Row Buffer 3-Bank Modulo-3 + Window Buffer 192 DFF + Bit Slicing 4×72b) cho 52 lớp MobileNetV2 (ImageHD FCCM 2026), kèm 10 sơ đồ Pin-Box/3D chuẩn hình học và video hoạt ảnh 3Blue1Brown 1080p60.",
+        "kpis": [
+            { "label": "Thông lượng đỉnh", "value": "68 MAC/clk", "sub": "PCU 32 MAC/clk + DCU 36 MAC/clk (p=2, m=4, n=4)", "color": "#1d4ed8" },
+            { "label": "Kiểm chứng CIFAR-10", "value": "52,224 / 52,224", "sub": "PCU 36,864 + DCU 15,360 · 100% Bit-Exact", "color": "#047857" },
+            { "label": "Hiệu suất pipeline", "value": "99.83% / 85.33%", "sub": "PCU 98.97–99.83% · DCU 85.33% (s=1)", "color": "#0f766e" },
+            { "label": "Biên dịch ModelSim", "value": "0 Err / 0 Warn", "sub": "52 lớp MobileNetV2 · Weight Buf ≤ 4 KB", "color": "#9a3412" }
+        ],
+        "topics": week7_topics
     }
 ]
 
@@ -983,12 +1014,12 @@ window.GLOBAL_PROJECT_INFO = {{
   author: "Trương Công Việt Hoàng (Lead System Architect)",
   academicYear: "2026",
   targetConference: "Q1 Scientific Publication & ASIC Tape-out SkyWater 130nm",
-  totalWeeks: 6,
-  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics) + len(week5_topics) + len(week6_topics)}
+  totalWeeks: 7,
+  totalTopics: {len(week1_topics) + len(week2_topics) + len(week3_topics) + len(week4_topics) + len(week5_topics) + len(week6_topics) + len(week7_topics)}
 }};
 """
 
 with open(output_js, 'w', encoding='utf-8') as fp:
     fp.write(js_content)
 
-print(f"Successfully generated {output_js} with 5 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} + {len(week4_topics)} + {len(week5_topics)} topics)!")
+print(f"Successfully generated {output_js} with 7 Weeks ({len(week1_topics)} + {len(week2_topics)} + {len(week3_topics)} + {len(week4_topics)} + {len(week5_topics)} + {len(week6_topics)} + {len(week7_topics)} topics)!")

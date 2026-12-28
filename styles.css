@@ -109,19 +109,19 @@ canvas {
 }
 
 .top-nav-inner {
-  max-width: 1380px;
+  max-width: 1420px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 20px;
   min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .nav-wordmark {
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-heading);
@@ -137,8 +137,16 @@ canvas {
 .session-tabs-container {
   display: flex;
   align-items: stretch;
-  gap: 2px;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.session-tabs-container::-webkit-scrollbar {
+  display: none;
 }
 
 .session-tab-btn {
@@ -146,9 +154,9 @@ canvas {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 15px 8px 13px 8px;
+  padding: 15px 6px 13px 6px;
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.775rem;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -172,6 +180,12 @@ canvas {
   align-items: center;
   gap: 14px;
   flex-shrink: 0;
+}
+
+@media (max-width: 1480px) {
+  .nav-utilities {
+    display: none;
+  }
 }
 
 .nav-date {

@@ -279,6 +279,17 @@ TOPIC_META = {
         "readTime": "16 phút",
         "icon": "🚰",
         "summary": "Mô hình mô phỏng ống nước tương tác trực tiếp (1 PE 4-DFF & Mảng Systolic 2×2) đồng bộ WaveDrom Cycle 0..10 (có STALL + Back-to-back II=1), kèm Đặc tả kỹ thuật V3 (giảm 40% FF: 81 → 49 FF/PE), biên bản Design Review, RTL SystemVerilog sạch 0 Errors/Warnings và kiểm chứng cocotb + NumPy."
+    },
+    # ========================== TUẦN 07 ==========================
+    "01_pcu_dcu_imagehd_report.md": {
+        "id": "tuan07-01",
+        "code": "TUẦN 07 · PCU 1×1 & DCU 3×3 (IMAGEHD)",
+        "menuTitle": "01. Báo cáo Tổng hợp PCU 1×1 & DCU 3×3 (ImageHD)",
+        "shortTitle": "Thiết kế & Kiểm chứng PCU 1×1 (p=2) & DCU 3×3 (n=4) — ImageHD",
+        "category": "TUẦN 7 · KIẾN TRÚC PHẦN CỨNG PCU 1×1 & DCU 3×3 (MOBILENETV2 / IMAGEHD)",
+        "readTime": "24 phút",
+        "icon": "🧩",
+        "summary": "Báo cáo tổng hợp thiết kế & kiểm chứng bit-exact PCU 1×1 (p=2, 8 PPE, 32 MAC/clk) và DCU 3×3 (n=4, 4 DPE, 36 MAC/clk, Row Buffer 3-Bank Modulo-3 + Window Buffer 192 DFF) trên 52 lớp MobileNetV2 (ImageHD FCCM 2026): 52,224/52,224 đầu ra CIFAR-10 INT8 bit-exact, ModelSim ASE 0 Err/0 Warn, 10 sơ đồ Pin-Box/3D chuẩn hình học và video hoạt ảnh 3Blue1Brown 1080p60 (133.93s)."
     }
 }
 

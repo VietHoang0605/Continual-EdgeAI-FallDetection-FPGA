@@ -34,7 +34,7 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 * **Chuỗi phân bổ 17 khối (`[X]` = tắt Residual `7` khối, `[+]` = bật Residual `10` khối):**
   `[X] → [X] → [+] → [X] → [+][+] → [X] → [+][+][+] → [X] → [+][+] → [X] → [+][+] → [X]`
 
-![Toàn bộ 17 khối MobileNetV2](images/w7/mobilenetv2_17blocks_full.png)
+![Toàn bộ 17 khối MobileNetV2](images/w7/mobilenetv2_17blocks_full.png?v=w7upd2)
 
 > File nguồn gốc chỉnh sửa trực tiếp: `mobilenetv2_17blocks_full.drawio` · `mobilenetv2_residual_vs_plain.drawio` · `layer_config.json`
 
@@ -103,11 +103,13 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 
 ![Minh họa 3D PCU p=2 trên B2_pcu_exp](images/w7/pcu_1x1_concept_b2.png)
 
+![Sơ đồ Fig. 2 phóng to Weight Buffer PCU (Expand) — 4 cây kim trọng số song song](images/w7/imagehd_fig2_pcu_wbuf_zoom.png?v=w7upd2)
+
 ![Sơ đồ khối RTL Pin-Box Top-Level PCU 1x1 p=2](images/w7/pcu_1x1_pinbox_top.png)
 
 ![Phóng to mạch chi tiết ppe_mac4 (4-Lane MAC)](images/w7/pcu_1x1_pinbox_ppe_zoom.png)
 
-> **Mã nguồn & tài liệu gốc `PCU`:** `ppe_mac4.sv` · `pcu_1x1.sv` · `pcu_1x1_concept_b2.drawio` · `pcu_1x1_pinbox.drawio` (`top` · `ppe_zoom`) · `pcu_1x1_timing.wavedrom.json`
+> **Mã nguồn & tài liệu gốc `PCU`:** `ppe_mac4.sv` · `pcu_1x1.sv` · `pcu_1x1_concept_b2.drawio` · `imagehd_fig2_pcu_wbuf_zoom.drawio` · `pcu_1x1_pinbox.drawio` (`top` · `ppe_zoom`) · `pcu_1x1_timing.wavedrom.json`
 
 ### 2.5 Kết quả kiểm chứng thực tế (`cocotb` trên dữ liệu thật CIFAR-10)
 
@@ -167,8 +169,8 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 * **Mã nguồn Manim gốc:** `dcu_3x3_explained.py` (`package_dcu_3x3_deep_dive_3b1b`)
 
 <div style="margin: 18px 0 22px 0; text-align: center;">
-  <video id="w7-dcu-video" controls preload="metadata" playsinline poster="images/w7/qa_contact_sheet_dcu_3x3.png" style="width: 100%; max-width: 960px; border-radius: 12px; background: #000; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14); display: block; margin: 0 auto;">
-    <source src="videos/w7/DCU_3x3_ImageHD_Explained_3B1B_1080p60.mp4" type="video/mp4" />
+  <video id="w7-dcu-video" controls preload="metadata" playsinline poster="images/w7/qa_contact_sheet_dcu_3x3.png?v=w7upd2" style="width: 100%; max-width: 960px; border-radius: 12px; background: #000; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14); display: block; margin: 0 auto;">
+    <source src="videos/w7/DCU_3x3_ImageHD_Explained_3B1B_1080p60.mp4?v=w7upd2" type="video/mp4" />
     Trình duyệt không hỗ trợ phát video HTML5 MP4.
   </video>
   <div style="margin-top: 8px; font-size: 0.88rem; color: #475569;">Video hoạt ảnh 3Blue1Brown (1080p60 · 136.48s · 6 phân cảnh) — Bấm Play để xem trực tiếp trên web.</div>

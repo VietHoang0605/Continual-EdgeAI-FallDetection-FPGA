@@ -105,7 +105,7 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 
 ![Sơ đồ Fig. 2 phóng to Weight Buffer PCU (Expand) — 4 cây kim trọng số song song](images/w7/imagehd_fig2_pcu_wbuf_zoom.png?v=w7upd2)
 
-![Sơ đồ khối RTL Pin-Box Top-Level PCU 1x1 p=2](images/w7/pcu_1x1_pinbox_top.png)
+![Sơ đồ khối RTL Pin-Box Top-Level PCU 1x1 p=2](images/w7/pcu_1x1_pinbox_top.png?v=w7upd3)
 
 ![Phóng to mạch chi tiết ppe_mac4 (4-Lane MAC)](images/w7/pcu_1x1_pinbox_ppe_zoom.png)
 
@@ -153,7 +153,7 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 ![Sơ đồ Fig. 2 phóng to 2 tầng Window Buffer](images/w7/imagehd_fig2_window_zoom.png)
 
 #### (b) Sơ đồ khối cấp RTL `Pin-Box` (`dcu_3x3` & phóng to `dpe_mac9`)
-![Sơ đồ khối RTL Pin-Box Top-Level DCU 3x3](images/w7/dcu_3x3_pinbox_top.png)
+![Sơ đồ khối RTL Pin-Box Top-Level DCU 3x3](images/w7/dcu_3x3_pinbox_top.png?v=w7upd3)
 
 ![Phóng to mạch chi tiết dpe_mac9 (9-Tap Depthwise MAC)](images/w7/dcu_3x3_pinbox_dpe_zoom.png)
 

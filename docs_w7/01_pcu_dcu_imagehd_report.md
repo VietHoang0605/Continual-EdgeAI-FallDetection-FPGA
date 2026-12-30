@@ -163,7 +163,7 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 
 ### 3.5 Video Hoạt Ảnh 3Blue1Brown Minh Họa `DCU 3×3` (`1080p60` — 6 Phân Cảnh, Không Vietsub)
 
-* **Video trình chiếu nhúng trực tiếp:** `DCU_3x3_ImageHD_Explained_3B1B_1080p60.mp4` (`136.48s`, `1920×1080 @ 60fps`, `8,189 frames`, `15.90 MiB`, `H.264 High`)
+* **Video trình chiếu nhúng trực tiếp:** `DCU_3x3_ImageHD_Explained_3B1B_1080p60.mp4` (`136.48s`, `1920×1080 @ 60fps`, `8,189 frames`, `15.72 MiB`, `H.264 High`)
 * **Mã nguồn Manim gốc:** `dcu_3x3_explained.py` (`package_dcu_3x3_deep_dive_3b1b`)
 
 <div style="margin: 18px 0 22px 0; text-align: center;">
@@ -178,10 +178,10 @@ Mỗi khối Inverted Residual chuẩn chạy theo đúng chuỗi streaming củ
 | :---: | :---: | :--- |
 | **1** | `0.00s → 14.25s` | **Hộp 4 ngăn `32-bit`:** `{ch3, ch2, ch1, ch0}` (Tím / Vàng / Xanh / Đỏ), không trộn kênh |
 | **2** | `14.25s → 47.08s` | **`Row Buffer 3 Bank` xoay vòng Modulo-3:** nhãn rõ `r0..r3`, `wr_bank = row % 3`, `ST_FLUSH_ROW` *(nhịp chậm `~1.4×`)* |
-| **3** | `47.08s → 80.58s` | **`Window Buffer 3×3` đủ 3 lát cắt `3×6` (`6×6` ảo):** Biên trên (`out_r=0`) → Giữa ảnh (`out_r=1`) → Biên dưới (`out_r=3`), **trượt đủ `c = 0 → 1 → 2 → 3`** ở cả 3 hàng (`r0,c0 … r3,c3`) |
-| **3B** | `80.58s → 103.53s` | **Chèn Trái & Phải — Mạch 2 FF + 2 `MUX`:** `s1_col = 0→1→2→3→0` khoảnh khắc **2 trong 1** (`0` chu kỳ trống!) |
-| **4** | `103.53s → 123.48s` | **Chẻ dây đồng (`Bit Slicing`) → `4 DPE` song song:** `4 × 9B = 36 B/lượt`, `36 MAC/clk`, `INT32` |
-| **5** | `123.48s → 136.48s` | **Lọc `Stride = 1 / 2` & kết quả thực đo:** `B3_dcu` (`85.33%`) vs `B2_dcu` (`s=2`), `15,360 / 15,360 Bit-Exact` |
+| **3** | `47.08s → 70.03s` | **Chèn Trái & Phải — Mạch 2 FF + 2 `MUX`:** `s1_col = 0→1→2→3→0` khoảnh khắc **2 trong 1** (`0` chu kỳ trống!) |
+| **4** | `70.03s → 103.53s` | **`Window Buffer 3×3` đủ 3 lát cắt `3×6` (`6×6` ảo):** Biên trên (`out_r=0`) → Giữa ảnh (`out_r=1`) → Biên dưới (`out_r=3`), **trượt đủ `c = 0 → 1 → 2 → 3`** ở cả 3 hàng (`r0,c0 … r3,c3`) |
+| **5** | `103.53s → 123.48s` | **Chẻ dây đồng (`Bit Slicing`) → `4 DPE` song song:** `4 × 9B = 36 B/lượt`, `36 MAC/clk`, `INT32` |
+| **6** | `123.48s → 136.48s` | **Lọc `Stride = 1 / 2` & kết quả thực đo:** `B3_dcu` (`85.33%`) vs `B2_dcu` (`s=2`), `15,360 / 15,360 Bit-Exact` |
 
 ### 3.6 Kết quả kiểm chứng thực tế (`cocotb` trên dữ liệu thật CIFAR-10)
 
